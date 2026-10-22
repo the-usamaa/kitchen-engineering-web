@@ -23,7 +23,5 @@ pool.pool.on("connection", (connection) => {
 // mode "default" = MySQL/MariaDB (not PlanetScale).
 export const db = drizzle({ client: pool, schema, casing: "snake_case", mode: "default" });
 
-export type Db = typeof db;
-
 /** Closes the pool so CLI scripts and tests can exit. */
 export const closeDb = () => pool.end();

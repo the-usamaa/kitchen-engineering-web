@@ -41,12 +41,6 @@ yarn-error.log*
 next-env.d.ts
 !.env.example
 
-# local libSQL database files
-*.db
-*.db-journal
-*.db-shm
-*.db-wal
-
 # editor
 .vscode/*
 !.vscode/extensions.json

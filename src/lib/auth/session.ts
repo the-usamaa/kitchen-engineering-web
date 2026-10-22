@@ -2,6 +2,7 @@ import "server-only";
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { cache } from "react";
 
 import type { UserRole } from "@/config/constants";
@@ -51,6 +52,9 @@ export async function endSession(): Promise<void> {
  * Memoized per request with React cache, never cached across requests.
  */
 export const getCurrentSession = cache(async (): Promise<CurrentSession | null> => {
+  // Session checks compare against the clock and the DB, so they run per request only;
+  // without this, partial prefetching pre-renders them with cookies and trips on new Date().
+  await connection();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
 

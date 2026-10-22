@@ -5,10 +5,13 @@ import { usePathname } from "next/navigation";
 
 import { ADMIN_ROUTE_LABELS } from "@/config/admin-nav";
 
+// Record ids in the URL read as "Edit"; the page heading names the record.
 const humanize = (segment: string) =>
-  decodeURIComponent(segment)
-    .replace(/-/g, " ")
-    .replace(/^\w/, (c) => c.toUpperCase());
+  /^\d+$/.test(segment)
+    ? "Edit"
+    : decodeURIComponent(segment)
+        .replace(/-/g, " ")
+        .replace(/^\w/, (c) => c.toUpperCase());
 
 export function Breadcrumbs() {
   const pathname = usePathname();

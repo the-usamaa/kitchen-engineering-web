@@ -2,6 +2,22 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-23 — Rich text: Tiptap v3 (StarterKit subset) + sanitize-html on save
+
+- **Editor:** paragraphs, H2/H3, bold, italic, lists, blockquote, links, undo/redo. Code, strike and underline are disabled so the editor can only produce what the sanitizer allows. Client-only render (`immediatelyRender: false`).
+- **Sanitizer:** `sanitize-html` (pure Node, no jsdom) with the same allow-list; links limited to http(s)/mailto/tel, `rel="noopener noreferrer"` forced on new-tab links. Every content Server Action runs `sanitizeRichTextFields(schema, value)`, which finds rich-text fields by schema metadata at any depth. Output is sanitized again at render (Phase 6) per docs/04.
+
+## 2026-10-23 — Coded-page slugs and redirects
+
+- Editors cannot change a coded page's slug; admins can (server-enforced). Home is always `/`.
+- A slug change writes a 301 in the same transaction and flattens chains: redirects to the old path are repointed to the new one, and a redirect from the new path is removed (no loops). Covered by a test against a real migrated SQLite file.
+- Slugs may not use route-owned paths (`ROUTE_RESERVED_SLUGS`).
+
+## 2026-10-23 — Publish rules and scheduling
+
+- Publishing (or scheduling) is refused while any image used by the record — at any depth, plus the share image — lacks alt text or no longer exists.
+- Scheduled times are entered and shown in Pakistan time (UTC+5, no DST). Flipping scheduled → published needs an external cron hitting a protected route (docs/06); not built yet.
+
 ## 2026-10-22 — One schema-driven form for every dashboard editor
 
 - **Why:** docs/02 wants coded-page forms generated from field config; settings and media use the same machinery. Zod schemas carry `.meta({ label, widget, help, itemLabel })` (`src/lib/forms/meta.ts`); `SchemaForm` walks them (`src/lib/forms/introspect.ts`) and the server validates with the identical schema. Widgets are inferred from types when not given.

@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-10-23 — Phase 4 slice 3 (Coded-page editors)
+
+### Done
+
+- Tiptap rich-text widget used by every generated form; server-side `sanitize-html` for all rich-text fields.
+- `EditorForm` shell (SchemaForm now builds on it) so editors combine generated fields with custom panels.
+- Pages list (`/admin/pages`): search, status filter, pagination.
+- Coded-page editor (`/admin/pages/[id]`): basics (title, slug with lock rules), content fields from `page-fields.ts`, publish panel (draft/published/scheduled), SEO panel with Google preview, counters and warnings (missing/short description, long title, duplicate title across the site, long slug, missing share image, noindex).
+- Automatic 301 on slug change with chain/loop flattening; publish blocked while used images lack alt text; audit log with action (publish/unpublish/update) and diff; `updateTag` for pages, page:{slug}, redirects.
+- Tests: 127 (sanitizer, SEO fallbacks/warnings, redirect chains on a real DB, media-id collection, PKT time).
+
+### Next
+
+- Phase 4 slice 4: generic pages (block editor for sections, create/delete with soft delete, reserved slugs, preview).
+
+### Open questions
+
+- Draft preview needs public templates (Phase 6); preview links will be added then.
+- Scheduled publishing needs an external cron on Hostinger (docs/06).
+
 ## 2026-10-22 — Phase 4 slice 1–2 (Settings, Media library)
 
 ### Done

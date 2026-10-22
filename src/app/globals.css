@@ -20,6 +20,10 @@
   --success: #067647;
   --success-surface: #ecfdf3;
   --focus: #1f4fd1;
+  /* Google result preview in the SEO panel mimics Google's own colours. */
+  --serp-url: #202124;
+  --serp-title: #1a0dab;
+  --serp-text: #4d5156;
 }
 
 @theme inline {
@@ -37,6 +41,9 @@
   --color-success: var(--success);
   --color-success-surface: var(--success-surface);
   --color-focus: var(--focus);
+  --color-serp-url: var(--serp-url);
+  --color-serp-title: var(--serp-title);
+  --color-serp-text: var(--serp-text);
 }
 
 body {

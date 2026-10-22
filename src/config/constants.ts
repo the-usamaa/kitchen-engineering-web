@@ -68,8 +68,8 @@ export const SECTION_BLOCK_TYPES = [
 ] as const;
 export type SectionBlockType = (typeof SECTION_BLOCK_TYPES)[number];
 
-/** Generic-page slugs that would collide with routes or coded pages (docs/02). */
-export const RESERVED_SLUGS = [
+/** Top-level paths owned by app routes; no page may use them as a slug. */
+export const ROUTE_RESERVED_SLUGS = [
   "admin",
   "api",
   "sitemap.xml",
@@ -78,8 +78,14 @@ export const RESERVED_SLUGS = [
   "case-studies",
   "products",
   "catalogue",
-  ...CODED_PAGE_KEYS,
+  "media-local",
 ] as const;
+
+/** Generic-page slugs that would collide with routes or coded pages (docs/02). */
+export const RESERVED_SLUGS = [...ROUTE_RESERVED_SLUGS, ...CODED_PAGE_KEYS] as const;
+
+/** Statuses a coded page can take; coded pages are never archived or deleted. */
+export const CODED_PAGE_STATUSES = ["draft", "published", "scheduled"] as const;
 
 export const MAX_CATEGORY_DEPTH = 2;
 export const MAX_SLUG_LENGTH = 75;

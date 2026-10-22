@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     // Vendored agent skills, not app code.
     ".agents/**",
     ".claude/**",
+    "graphify-out/**",
   ]),
 ]);
 

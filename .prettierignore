@@ -5,3 +5,4 @@ src/db/migrations
 .agents
 .claude
 next-env.d.ts
+graphify-out

@@ -5,6 +5,7 @@ import { pageFieldSchemas } from "@/config/page-fields";
 import { arrayElement, objectShape, widgetOf } from "@/lib/forms/introspect";
 import { BLOCK_SCHEMAS } from "@/lib/validation/blocks";
 import { caseStudyContentSchema } from "@/lib/validation/case-study";
+import { categoryContentSchema, productContentSchema } from "@/lib/validation/catalogue";
 import { settingsSchemas } from "@/lib/validation/settings";
 import { MEDIA_ID_KEY, sniffMime } from "./rules";
 
@@ -44,12 +45,12 @@ describe("media id naming convention", () => {
   const imageFieldNames = (schema: z.ZodType, out: string[] = []): string[] => {
     for (const [key, field] of Object.entries(objectShape(schema))) {
       const widget = widgetOf(field);
-      if (widget === "image") out.push(key);
+      if (widget === "image" || widget === "document") out.push(key);
       if (widget === "group") imageFieldNames(field, out);
       if (widget === "list") {
         const item = arrayElement(field);
         if (widgetOf(item) === "group") imageFieldNames(item, out);
-        if (widgetOf(item) === "image") out.push(key);
+        if (widgetOf(item) === "image" || widgetOf(item) === "document") out.push(key);
       }
     }
     return out;
@@ -61,6 +62,8 @@ describe("media id naming convention", () => {
       ...Object.values(pageFieldSchemas),
       ...Object.values(BLOCK_SCHEMAS),
       caseStudyContentSchema,
+      productContentSchema,
+      categoryContentSchema,
     ].map((s, i) => [i, s]),
   )("schema #%i image fields match MEDIA_ID_KEY", (_i, schema) => {
     for (const name of imageFieldNames(schema as z.ZodType)) {

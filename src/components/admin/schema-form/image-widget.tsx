@@ -12,7 +12,13 @@ import type { WidgetProps } from "./field-renderer";
 import { useFieldError } from "./widgets";
 
 /** A media id field: preview, choose from the library (or upload), remove. */
-export function ImageWidget({ name, label, help, hideLabel }: WidgetProps) {
+export function ImageWidget({
+  name,
+  label,
+  help,
+  hideLabel,
+  mediaType = "image",
+}: WidgetProps & { mediaType?: "image" | "document" }) {
   const { field } = useController({ name });
   const id = typeof field.value === "number" ? field.value : null;
   const [item, setItem] = useState<MediaItem | null>(null);
@@ -48,7 +54,7 @@ export function ImageWidget({ name, label, help, hideLabel }: WidgetProps) {
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="secondary" onClick={() => setOpen(true)}>
-              {id === null ? "Choose image" : "Change"}
+              {id === null ? (mediaType === "image" ? "Choose image" : "Choose file") : "Change"}
             </Button>
             {id !== null && (
               <Button type="button" variant="ghost" onClick={() => field.onChange(null)}>
@@ -56,7 +62,7 @@ export function ImageWidget({ name, label, help, hideLabel }: WidgetProps) {
               </Button>
             )}
           </div>
-          {current && !current.altText && (
+          {current && mediaType === "image" && !current.altText && (
             <p className="text-danger text-xs">
               This image has no alt text.{" "}
               <Link href={`/admin/media/${current.id}`} className="underline" target="_blank">
@@ -70,6 +76,7 @@ export function ImageWidget({ name, label, help, hideLabel }: WidgetProps) {
       {help && <p className="text-muted text-xs">{help}</p>}
       {error && <p className="text-danger text-xs">{error}</p>}
       <MediaPicker
+        type={mediaType}
         open={open}
         onClose={() => setOpen(false)}
         onSelect={(selected) => {

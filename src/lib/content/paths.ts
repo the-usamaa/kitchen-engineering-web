@@ -15,3 +15,13 @@ export const CASE_STUDIES_BASE = "/case-studies";
 export function caseStudyPath(slug: string): string {
   return `${CASE_STUDIES_BASE}/${slug}`;
 }
+
+export const PRODUCTS_BASE = "/products";
+
+export function categoryPath(slug: string): string {
+  return `${PRODUCTS_BASE}/${slug}`;
+}
+
+export function productPath(categorySlug: string, slug: string): string {
+  return `${PRODUCTS_BASE}/${categorySlug}/${slug}`;
+}

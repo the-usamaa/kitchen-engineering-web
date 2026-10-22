@@ -81,32 +81,28 @@ export async function isPageSlugTaken(slug: string, exceptId: number): Promise<b
  * Titles (SEO override or plain title) of every other live record, for the duplicate
  * title warning. Raw titles are returned; the caller applies the title template.
  */
-export async function listOtherTitles(except: { entity: "page" | "caseStudy"; id: number }) {
+export async function listOtherTitles(except: {
+  entity: "page" | "caseStudy" | "product" | "category";
+  id: number;
+}) {
+  const skip = (entity: typeof except.entity) => (except.entity === entity ? except.id : -1);
   const [pageRows, caseRows, productRows, categoryRows] = await Promise.all([
     db
       .select({ title: pages.title, seoTitle: pages.seoTitle })
       .from(pages)
-      .where(
-        except.entity === "page"
-          ? and(isNull(pages.deletedAt), ne(pages.id, except.id))
-          : isNull(pages.deletedAt),
-      ),
+      .where(and(isNull(pages.deletedAt), ne(pages.id, skip("page")))),
     db
       .select({ title: caseStudies.title, seoTitle: caseStudies.seoTitle })
       .from(caseStudies)
-      .where(
-        except.entity === "caseStudy"
-          ? and(isNull(caseStudies.deletedAt), ne(caseStudies.id, except.id))
-          : isNull(caseStudies.deletedAt),
-      ),
+      .where(and(isNull(caseStudies.deletedAt), ne(caseStudies.id, skip("caseStudy")))),
     db
       .select({ title: products.title, seoTitle: products.seoTitle })
       .from(products)
-      .where(isNull(products.deletedAt)),
+      .where(and(isNull(products.deletedAt), ne(products.id, skip("product")))),
     db
       .select({ title: productCategories.name, seoTitle: productCategories.seoTitle })
       .from(productCategories)
-      .where(isNull(productCategories.deletedAt)),
+      .where(and(isNull(productCategories.deletedAt), ne(productCategories.id, skip("category")))),
   ]);
   return [...pageRows, ...caseRows, ...productRows, ...categoryRows];
 }

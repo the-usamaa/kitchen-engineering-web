@@ -2,6 +2,14 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-23 — Catalogue: categories and products
+
+- **Categories:** two levels (parent must be top-level; a parent can't become a child). URL `/products/{slug}`. A published category's slug change redirects the category and every published product under it. Unpublishing is refused while it has published products; delete is refused while it has sub-categories or products whose primary category it is (extra-category links are dropped on delete).
+- **Products:** URL `/products/{primary-category}/{slug}`; slug or primary-category changes of a published product add a 301 (chains flattened). Publishing needs ≥ 1 image, a short description, alt text on every image, and a published primary category. Extra categories exclude the primary; related products exclude self.
+- **Pricing:** whole PKR; `range` shows "PKR min – max" (max optional = single price) with an enquiry button; `on_request` hides the price. The external URL is only kept for `buy_link`.
+- **SKU:** optional, unique among products; released (set to null) on soft delete so a replacement can reuse it.
+- **Drizzle gotcha:** columns are unqualified in single-table queries, so correlated subqueries are written with explicit table names (the product count per category compared products with themselves before).
+
 ## 2026-10-23 — Session checks always run at request time
 
 - `getCurrentSession()` starts with `await connection()`. With partial prefetching on, Next.js pre-renders authenticated routes with cookies available, and the session check's `new Date()` comparisons then error during that pre-render. The admin is fully dynamic, so nothing is lost.

@@ -16,6 +16,7 @@ export const FIELD_WIDGETS = [
   "select",
   "boolean",
   "image",
+  "document",
   "relation",
   "list",
   "blocks",

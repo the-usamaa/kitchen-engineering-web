@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-10-23 — Phase 4 slice 6 (Categories and products)
+
+### Done
+
+- Categories: tree list with product counts, new, edit (parent, description, image, sort order, publish, SEO), guarded delete; slug changes redirect the category and its products.
+- Products: list with search (title, SKU, brand), category (incl. extra categories), status, availability and featured filters; new; edit with basics, descriptions, features, images, PDF documents (new "document" picker mode), specifications, pricing panel with live "PKR min – max" preview, availability, CTA buttons (buy link URL only when needed), related products, featured, sort order; soft delete releasing the SKU.
+- Publish rules, SKU uniqueness, category existence checks, redirects, audit, cache tags.
+- Fixes: `emptyValueOf` now gives `null` for nullable strings (an empty optional URL failed validation); product counts per category were wrong (unqualified correlated subquery).
+- Shared: `loadSeoContext` / `seoFormValues`, `formatPriceRange`, `listOtherTitles` for every entity.
+- Tests: 176.
+
+### Next
+
+- Phase 4 slice 7: Enquiries inbox (status, CSV export, email notification) and WhatsApp/phone click log.
+
 ## 2026-10-23 — Phase 4 slice 5 (Case studies)
 
 ### Done

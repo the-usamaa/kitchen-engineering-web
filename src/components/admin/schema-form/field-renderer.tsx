@@ -64,6 +64,8 @@ export function FieldRenderer({
       return <BooleanWidget {...props} />;
     case "image":
       return <ImageWidget {...props} />;
+    case "document":
+      return <ImageWidget {...props} mediaType="document" />;
     case "relation":
       return <RelationWidget {...props} />;
     case "list":

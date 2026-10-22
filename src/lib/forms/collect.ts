@@ -10,7 +10,7 @@ export function collectMediaIds(
   out = new Set<number>(),
 ): Set<number> {
   const widget = widgetOf(schema);
-  if (widget === "image" && typeof value === "number") out.add(value);
+  if ((widget === "image" || widget === "document") && typeof value === "number") out.add(value);
   if (widget === "list" && Array.isArray(value)) {
     const item = arrayElement(schema);
     for (const entry of value) collectMediaIds(item, entry, out);

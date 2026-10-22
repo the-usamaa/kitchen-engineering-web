@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-10-23 — Phase 4 slice 7 (Enquiries and click log)
+
+### Done
+
+- Enquiries inbox: search, status/type/date filters, pagination, new-count badge in the sidebar, detail with contact, reply-by-email and WhatsApp buttons, attribution (page, product, referrer, campaign), status and notes editing (audited), auto mark-as-read, CSV export (audited).
+- New-enquiry email notification builder + sender (`ENQUIRY_NOTIFY_TO`), ready for the public form.
+- WhatsApp & calls log: 30-day totals by type, top pages and products, filters, pagination, CSV export.
+- Public click beacon `POST /api/leads/click` with origin check, validation, referrer stripping, rate limit.
+- Shared: date-range filters in `ListFilters`, `toCsv`, `formatDateTime`, `pktDateStamp`, `export` audit action.
+- Tests: 200.
+
+### Next
+
+- Phase 4 slice 8: Redirects manager (admin-only) — the last Phase 4 slice; then the Users screen.
+
+### Open questions
+
+- Enquiry retention period (docs/04) — e.g. delete after 24 months?
+
 ## 2026-10-23 — Phase 4 slice 6 (Categories and products)
 
 ### Done

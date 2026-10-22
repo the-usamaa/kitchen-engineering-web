@@ -2,6 +2,13 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-23 — Enquiries inbox and click log
+
+- **Inbox:** editors and admins can triage (status new/read/replied/spam, internal notes). No delete from the dashboard: spam is a status; a retention job can purge old rows later (docs/04 retention policy still to agree with the client). Opening a "new" enquiry marks it read via a client effect, so prefetches and crawls of the page never change data.
+- **Exports:** CSV with UTF-8 BOM and spreadsheet formula neutralising (cells starting with = + - @ get an apostrophe). Each export is audited (`export` action) because it contains personal data.
+- **Notifications:** `notifyNewEnquiry()` emails `ENQUIRY_NOTIFY_TO` (fallback: Settings → Contact email) a plain-text summary with source and campaign. The subject is built from collapsed, control-character-free text so form input can't inject headers. Wired to the public form in Phase 5/6.
+- **Click beacon** `POST /api/leads/click`: public, same-origin only, accepts a site _path_ (never a URL), a product id kept only if the product is live, a referrer reduced to origin + path, and UTM fields. 60 clicks/hour per hashed IP; over-limit requests still answer 204 so beacons don't retry. No personal data is stored.
+
 ## 2026-10-23 — Catalogue: categories and products
 
 - **Categories:** two levels (parent must be top-level; a parent can't become a child). URL `/products/{slug}`. A published category's slug change redirects the category and every published product under it. Unpublishing is refused while it has published products; delete is refused while it has sub-categories or products whose primary category it is (extra-category links are dropped on delete).

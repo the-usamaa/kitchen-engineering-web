@@ -6,7 +6,13 @@ import { logoutAction } from "@/lib/auth/actions";
 import { hasRole } from "@/lib/auth/session";
 import { NavLink } from "./nav-link";
 
-export function Sidebar({ user }: { user: SessionUser }) {
+export function Sidebar({
+  user,
+  badges = {},
+}: {
+  user: SessionUser;
+  badges?: Record<string, number>;
+}) {
   const groups = ADMIN_NAV.map((group) => ({
     ...group,
     items: group.items.filter((item) => hasRole(user, item.roles)),
@@ -26,7 +32,12 @@ export function Sidebar({ user }: { user: SessionUser }) {
               {group.heading}
             </p>
             {group.items.map((item) => (
-              <NavLink key={item.href} href={item.href} label={item.label} />
+              <NavLink
+                key={item.href}
+                href={item.href}
+                label={item.label}
+                badge={badges[item.href]}
+              />
             ))}
           </div>
         ))}

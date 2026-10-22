@@ -23,6 +23,8 @@ const envSchema = z
     // Resend. Without a key, emails are printed to the server log (development only).
     EMAIL_API_KEY: z.string().min(1).optional(),
     EMAIL_FROM: z.string().min(3).optional(),
+    // Where new-enquiry notifications go; falls back to Settings → Contact → email.
+    ENQUIRY_NOTIFY_TO: z.email().optional(),
     // Uploads: "local" writes to ./.uploads (development only); "r2" uses Cloudflare R2.
     MEDIA_STORAGE: z.enum(["local", "r2"]).default("local"),
     R2_ACCOUNT_ID: z.string().min(1).optional(),

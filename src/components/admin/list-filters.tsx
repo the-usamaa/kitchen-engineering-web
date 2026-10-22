@@ -15,12 +15,15 @@ export function ListFilters({
   q,
   selects,
   clearHref,
+  dateRange,
 }: {
   q: string;
   selects: SelectFilter[];
   clearHref: string;
+  /** Adds "From"/"To" date inputs (params `from`, `to`). */
+  dateRange?: { from: string; to: string };
 }) {
-  const active = Boolean(q || selects.some((s) => s.value));
+  const active = Boolean(q || selects.some((s) => s.value) || dateRange?.from || dateRange?.to);
   return (
     <form method="get" role="search" className="flex flex-wrap items-end gap-3">
       <div className="flex min-w-56 flex-1 flex-col gap-1.5">
@@ -55,6 +58,21 @@ export function ListFilters({
           </select>
         </div>
       ))}
+      {dateRange &&
+        (["from", "to"] as const).map((name) => (
+          <div key={name} className="flex flex-col gap-1.5">
+            <label htmlFor={`list-${name}`} className="text-sm font-medium">
+              {name === "from" ? "From" : "To"}
+            </label>
+            <input
+              id={`list-${name}`}
+              name={name}
+              type="date"
+              defaultValue={dateRange[name]}
+              className={`${controlClass} min-h-10`}
+            />
+          </div>
+        ))}
       <Button type="submit" variant="secondary">
         Apply
       </Button>

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/admin/breadcrumbs";
 import { Sidebar } from "@/components/admin/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
+import { countNewEnquiries } from "@/db/queries/leads";
 import { requireUser } from "@/lib/auth/session";
 
 /**
@@ -19,6 +20,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
 async function AdminShell({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
+  const badges = { "/admin/enquiries": await countNewEnquiries() };
 
   return (
     <div className="flex min-h-full flex-1 flex-col md:flex-row">
@@ -31,11 +33,11 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
             </span>
           </summary>
           <div className="border-border border-t">
-            <Sidebar user={user} />
+            <Sidebar user={user} badges={badges} />
           </div>
         </details>
         <div className="hidden h-full md:block">
-          <Sidebar user={user} />
+          <Sidebar user={user} badges={badges} />
         </div>
       </aside>
       <main id="main" className="flex min-w-0 flex-1 flex-col gap-6 px-4 py-6 sm:px-8">

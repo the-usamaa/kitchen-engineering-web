@@ -115,7 +115,8 @@ export function emptyValueOf(schema: AnySchema): unknown {
   const { inner, nullable } = unwrap(schema);
   switch (inner.def.type) {
     case "string":
-      return "";
+      // Nullable strings (e.g. an optional URL) start empty as null: "" would fail format checks.
+      return nullable ? null : "";
     case "boolean":
       return false;
     case "array":

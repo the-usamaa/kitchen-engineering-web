@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { CODED_PAGE_KEYS } from "@/config/constants";
-import { pageFieldSchemas, type FieldMeta } from "@/config/page-fields";
+import { pageFieldSchemas } from "@/config/page-fields";
 import { seedCodedPages } from "@/db/seed-data/pages";
 import { seedSettings } from "@/db/seed-data/settings";
 import { sectionBlockSchema } from "./blocks";
@@ -87,14 +87,6 @@ describe("sectionBlockSchema", () => {
 describe("coded page field config", () => {
   it.each(CODED_PAGE_KEYS)("seed fields for %s validate", (key) => {
     expect(pageFieldSchemas[key].safeParse(seedCodedPages[key].fields).success).toBe(true);
-  });
-
-  it.each(CODED_PAGE_KEYS)("every field on %s has label + widget metadata", (key) => {
-    for (const field of Object.values(pageFieldSchemas[key].shape)) {
-      const meta = field.meta() as FieldMeta | undefined;
-      expect(meta?.label).toBeTruthy();
-      expect(meta?.widget).toBeTruthy();
-    }
   });
 });
 

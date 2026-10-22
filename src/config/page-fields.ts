@@ -1,29 +1,16 @@
 import { z } from "zod";
 
 import type { CodedPageKey } from "@/config/constants";
+import { type FieldMeta } from "@/lib/forms/meta";
 import { ctaSchema, mediaIdSchema } from "@/lib/validation/common";
 
 /**
  * Named, dashboard-editable fields for each coded page (docs/02 §A).
  *
- * Each field is a Zod schema tagged with `.meta({ label, widget })`. The server
- * validates `pages.fields` with these schemas, and the admin form (Phase 4) walks the
- * same schemas to render inputs — adding a field means editing this file only.
+ * Each field is a Zod schema tagged with `.meta()` (src/lib/forms/meta.ts). The server
+ * validates `pages.fields` with these schemas, and SchemaForm walks the same schemas
+ * to render inputs — adding a field means editing this file only.
  */
-
-export const FIELD_WIDGETS = [
-  "text",
-  "textarea",
-  "rich_text",
-  "url",
-  "image",
-  "cta",
-  "list",
-  "boolean",
-] as const;
-export type FieldWidget = (typeof FIELD_WIDGETS)[number];
-
-export type FieldMeta = { label: string; widget: FieldWidget; help?: string };
 
 const text = (label: string, max = 120, help?: string) =>
   z
@@ -49,16 +36,22 @@ const image = (label: string, help?: string) =>
   mediaIdSchema.nullable().meta({ label, widget: "image", help } satisfies FieldMeta);
 
 const cta = (label: string) =>
-  ctaSchema.nullable().meta({ label, widget: "cta" } satisfies FieldMeta);
+  ctaSchema.nullable().meta({ label, widget: "group" } satisfies FieldMeta);
 
 const bool = (label: string, help?: string) =>
   z.boolean().meta({ label, widget: "boolean", help } satisfies FieldMeta);
 
-const list = <T extends z.ZodType>(label: string, item: T, max: number, help?: string) =>
+const list = <T extends z.ZodType>(
+  label: string,
+  item: T,
+  max: number,
+  itemLabel: string,
+  help?: string,
+) =>
   z
     .array(item)
     .max(max)
-    .meta({ label, widget: "list", help } satisfies FieldMeta);
+    .meta({ label, widget: "list", itemLabel, help } satisfies FieldMeta);
 
 const hero = {
   heroHeading: text("Hero heading", 90, "Rendered as the page <h1>."),
@@ -83,6 +76,7 @@ export const pageFieldSchemas = {
       "Highlights",
       z.object({ title: text("Title", 60), text: textarea("Text", 240) }),
       6,
+      "Highlight",
       "Short selling points shown under the intro.",
     ),
     categoriesHeading: text("Featured categories heading"),
@@ -99,9 +93,15 @@ export const pageFieldSchemas = {
       "Stats",
       z.object({ value: text("Value", 20), label: text("Label", 60) }),
       6,
+      "Stat",
       'e.g. "500+" / "Kitchens delivered".',
     ),
-    values: list("Values", z.object({ title: text("Title", 60), text: textarea("Text", 240) }), 6),
+    values: list(
+      "Values",
+      z.object({ title: text("Title", 60), text: textarea("Text", 240) }),
+      6,
+      "Value",
+    ),
     ...ctaBanner,
   }),
   b2b: z.object({
@@ -115,15 +115,17 @@ export const pageFieldSchemas = {
         imageId: image("Icon or image"),
       }),
       9,
+      "Service",
     ),
     processHeading: text("Process heading"),
     processSteps: list(
       "Process steps",
       z.object({ title: text("Title", 60), text: textarea("Text", 300) }),
       8,
+      "Step",
     ),
     sectorsHeading: text("Sectors heading"),
-    sectors: list("Sectors served", text("Sector", 60), 12),
+    sectors: list("Sectors served", text("Sector", 60), 12, "Sector"),
     formHeading: text("Enquiry form heading"),
     formIntro: textarea("Enquiry form intro", 300),
   }),
@@ -147,6 +149,7 @@ export const pageFieldSchemas = {
         category: text("Category", 60),
       }),
       100,
+      "Question",
       "Emitted as FAQPage structured data.",
     ),
     contactPrompt: textarea("Prompt shown below the FAQs", 300),

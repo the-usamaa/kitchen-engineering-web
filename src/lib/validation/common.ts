@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { CONTENT_STATUSES, MAX_SLUG_LENGTH } from "@/config/constants";
+import { m } from "@/lib/forms/meta";
 
 export const slugSchema = z
   .string()
@@ -43,7 +44,9 @@ export const seoSchema = z.object({
 export type SeoInput = z.infer<typeof seoSchema>;
 
 export const ctaSchema = z.object({
-  label: z.string().trim().min(1).max(40),
-  url: linkUrlSchema,
+  label: z.string().trim().min(1).max(40).meta(m("Button label")),
+  url: linkUrlSchema.meta(
+    m("Link", { help: "A site path like /contact, or a full https:// URL." }),
+  ),
 });
 export type Cta = z.infer<typeof ctaSchema>;

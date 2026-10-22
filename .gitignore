@@ -50,3 +50,6 @@ next-env.d.ts
 # editor
 .vscode/*
 !.vscode/extensions.json
+
+# local media uploads (MEDIA_STORAGE=local)
+/.uploads/

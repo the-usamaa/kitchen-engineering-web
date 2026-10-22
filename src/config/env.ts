@@ -23,7 +23,25 @@ const envSchema = z
     // Resend. Without a key, emails are printed to the server log (development only).
     EMAIL_API_KEY: z.string().min(1).optional(),
     EMAIL_FROM: z.string().min(3).optional(),
+    // Uploads: "local" writes to ./.uploads (development only); "r2" uses Cloudflare R2.
+    MEDIA_STORAGE: z.enum(["local", "r2"]).default("local"),
+    R2_ACCOUNT_ID: z.string().min(1).optional(),
+    R2_ACCESS_KEY_ID: z.string().min(1).optional(),
+    R2_SECRET_ACCESS_KEY: z.string().min(1).optional(),
+    R2_BUCKET: z.string().min(1).optional(),
+    // Public base URL of the bucket (custom domain or r2.dev), no trailing slash.
+    R2_PUBLIC_URL: z.url({ protocol: /^https$/ }).optional(),
   })
+  .refine(
+    (env) =>
+      env.MEDIA_STORAGE !== "r2" ||
+      (env.R2_ACCOUNT_ID &&
+        env.R2_ACCESS_KEY_ID &&
+        env.R2_SECRET_ACCESS_KEY &&
+        env.R2_BUCKET &&
+        env.R2_PUBLIC_URL),
+    { message: "MEDIA_STORAGE=r2 needs all R2_* variables", path: ["MEDIA_STORAGE"] },
+  )
   .refine((env) => !env.TURSO_DATABASE_URL.startsWith("libsql://") || env.TURSO_AUTH_TOKEN, {
     message: "TURSO_AUTH_TOKEN is required when TURSO_DATABASE_URL points at Turso (libsql://)",
     path: ["TURSO_AUTH_TOKEN"],

@@ -1,5 +1,6 @@
-/** Deletes the local libSQL file so migrate + seed start from nothing. Never touches Turso. */
+/** Deletes the local libSQL file (and local uploads) so migrate + seed start from nothing. Never touches Turso or R2. */
 import { rmSync } from "node:fs";
+import pathModule from "node:path";
 
 import { env } from "@/config/env";
 
@@ -12,3 +13,8 @@ if (!url.startsWith("file:")) {
 const path = url.slice("file:".length);
 for (const suffix of ["", "-journal", "-shm", "-wal"]) rmSync(`${path}${suffix}`, { force: true });
 console.log(`Removed ${path}`);
+
+if (env.MEDIA_STORAGE === "local") {
+  rmSync(pathModule.join(process.cwd(), ".uploads"), { recursive: true, force: true });
+  console.log("Removed .uploads");
+}

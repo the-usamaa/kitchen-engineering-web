@@ -8,6 +8,7 @@
 import { createHash } from "node:crypto";
 
 import { count, eq } from "drizzle-orm";
+import sharp from "sharp";
 
 import { env } from "@/config/env";
 import { CODED_PAGE_KEYS } from "@/config/constants";
@@ -15,6 +16,7 @@ import { pageFieldSchemas } from "@/config/page-fields";
 import { sectionsSchema } from "@/lib/validation/blocks";
 import { productPricingSchema, specificationsSchema } from "@/lib/validation/catalogue";
 import { metricsSchema } from "@/lib/validation/case-study";
+import { uploadMedia } from "@/lib/media/service";
 import { settingsSchemas, SETTINGS_KEYS } from "@/lib/validation/settings";
 import { db } from "./client";
 import {
@@ -22,7 +24,6 @@ import {
   caseStudies,
   enquiries,
   leadEvents,
-  media,
   pages,
   productCategories,
   productExtraCategories,
@@ -35,24 +36,29 @@ import { seedCategories, seedProducts } from "./seed-data/catalogue";
 import { seedCodedPages, seedGenericPages } from "./seed-data/pages";
 import { seedSettings } from "./seed-data/settings";
 
-type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
-
 const sampleIpHash = (seed: string) => createHash("sha256").update(`sample:${seed}`).digest("hex");
 
-/** Placeholder media rows; files are uploaded to R2 once storage exists (Phase 4). */
-async function createPlaceholderImage(tx: Tx, key: string, altText: string): Promise<number> {
-  const [row] = await tx
-    .insert(media)
-    .values({
-      storageKey: `seed/${key}.jpg`,
-      originalFilename: `${key}.jpg`,
-      mime: "image/jpeg",
-      size: 0,
-      width: 1600,
-      height: 1200,
-      altText,
-    })
-    .returning({ id: media.id });
+const PALETTE = ["#1f4fd1", "#0f766e", "#b45309", "#7c3aed", "#be123c", "#334155", "#15803d"];
+
+/**
+ * A labelled placeholder photo, pushed through the real upload pipeline (re-encode,
+ * WebP variants, storage), so the media library has working previews in development.
+ */
+async function createPlaceholderImage(name: string, label: string, index: number): Promise<number> {
+  const escaped = label.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const overlay = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200">
+      <text x="800" y="580" font-family="Helvetica, Arial, sans-serif" font-size="64" fill="#ffffff" text-anchor="middle">${escaped}</text>
+      <text x="800" y="680" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="#ffffffaa" text-anchor="middle">Placeholder image</text>
+    </svg>`,
+  );
+  const jpeg = await sharp({
+    create: { width: 1600, height: 1200, channels: 3, background: PALETTE[index % PALETTE.length] },
+  })
+    .composite([{ input: overlay }])
+    .jpeg({ quality: 80 })
+    .toBuffer();
+  const row = await uploadMedia(jpeg, `${name}.jpg`, null, label);
   return row.id;
 }
 
@@ -81,6 +87,30 @@ async function seed() {
   const now = new Date();
   const published = { status: "published" as const, publishedAt: now };
 
+  // Images are created before the transaction: uploads write through their own connection.
+  console.log("Generating placeholder images…");
+  const categoryImages = new Map<string, number>();
+  for (const [i, category] of seedCategories.entries()) {
+    categoryImages.set(
+      category.slug,
+      await createPlaceholderImage(`category-${category.slug}`, category.name, i),
+    );
+  }
+  const productImages = new Map<string, number>();
+  for (const [i, product] of seedProducts.entries()) {
+    productImages.set(
+      product.slug,
+      await createPlaceholderImage(`product-${product.slug}`, product.title, i),
+    );
+  }
+  const caseStudyImages = new Map<string, number>();
+  for (const [i, study] of seedCaseStudies.entries()) {
+    caseStudyImages.set(
+      study.slug,
+      await createPlaceholderImage(`case-study-${study.slug}`, study.title, i),
+    );
+  }
+
   await db.transaction(async (tx) => {
     await tx
       .insert(settings)
@@ -105,7 +135,7 @@ async function seed() {
 
     const categoryIds = new Map<string, number>();
     for (const [index, category] of seedCategories.entries()) {
-      const imageId = await createPlaceholderImage(tx, `category-${category.slug}`, category.name);
+      const imageId = categoryImages.get(category.slug)!;
       const [row] = await tx
         .insert(productCategories)
         .values({ ...category, imageId, sortOrder: index, ...published })
@@ -121,7 +151,7 @@ async function seed() {
 
     const productIds = new Map<string, number>();
     for (const [index, product] of seedProducts.entries()) {
-      const imageId = await createPlaceholderImage(tx, `product-${product.slug}`, product.title);
+      const imageId = productImages.get(product.slug)!;
       const { category, extraCategories = [], featured = false, ...fields } = product;
       const [row] = await tx
         .insert(products)
@@ -157,11 +187,7 @@ async function seed() {
     }
 
     for (const [index, study] of seedCaseStudies.entries()) {
-      const featuredImageId = await createPlaceholderImage(
-        tx,
-        `case-study-${study.slug}`,
-        study.title,
-      );
+      const featuredImageId = caseStudyImages.get(study.slug)!;
       await tx.insert(caseStudies).values({
         ...study,
         projectDate: new Date(study.projectDate),

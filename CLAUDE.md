@@ -22,7 +22,7 @@
 ## STACK (default — do not swap without asking)
 
 - Next.js (App Router) + TypeScript (strict) + Tailwind CSS
-- Drizzle ORM + Turso (libSQL)
+- Drizzle ORM + MariaDB on Hostinger (MySQL dialect, `mysql2` driver); local dev on MySQL 8.4 (see docs/06)
 - Admin dashboard inside the same app at `/admin` (own auth, see docs/04)
 - Deployed on Hostinger Node.js hosting via GitHub (see docs/06)
 

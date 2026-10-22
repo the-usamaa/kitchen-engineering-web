@@ -1,18 +1,18 @@
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, int, mysqlTable, varchar } from "drizzle-orm/mysql-core";
 
 import { AUDIT_ACTIONS } from "@/config/constants";
-import { id, timestamps } from "./columns";
+import { enumColumn, id, json, timestamps } from "./columns";
 import { users } from "./users";
 
-export const auditLog = sqliteTable(
+export const auditLog = mysqlTable(
   "audit_log",
   {
     id: id(),
-    userId: integer().references(() => users.id, { onDelete: "set null" }),
-    action: text({ enum: AUDIT_ACTIONS }).notNull(),
-    entity: text().notNull(),
-    entityId: text(),
-    diff: text({ mode: "json" }).$type<Record<string, unknown>>(),
+    userId: int().references(() => users.id, { onDelete: "set null" }),
+    action: enumColumn(AUDIT_ACTIONS).notNull(),
+    entity: varchar({ length: 64 }).notNull(),
+    entityId: varchar({ length: 64 }),
+    diff: json<Record<string, unknown>>(),
     ...timestamps,
   },
   (t) => [

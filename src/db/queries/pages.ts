@@ -1,5 +1,5 @@
 import { and, count, desc, eq, isNull, like, ne, or, type SQL } from "drizzle-orm";
-import { alias } from "drizzle-orm/sqlite-core";
+import { alias } from "drizzle-orm/mysql-core";
 
 import type { ContentStatus, PageKind } from "@/config/constants";
 import { db } from "@/db/client";
@@ -185,7 +185,7 @@ export async function createGenericPage(input: { title: string; slug: string; au
       authorId: input.authorId,
       status: "draft",
     })
-    .returning({ id: pages.id });
+    .$returningId();
   return row.id;
 }
 

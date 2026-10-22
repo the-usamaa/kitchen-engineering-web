@@ -1,20 +1,42 @@
-/** Deletes the local libSQL file (and local uploads) so migrate + seed start from nothing. Never touches Turso or R2. */
+/**
+ * Drops and recreates the local database (and deletes local uploads) so migrate + seed
+ * start from nothing. Refuses any host other than this machine; never touches Hostinger or R2.
+ */
 import { rmSync } from "node:fs";
 import pathModule from "node:path";
 
+import mysql from "mysql2/promise";
+
 import { env } from "@/config/env";
+import { databaseName, isLocalDatabaseUrl } from "@/db/url";
 
-const url = env.TURSO_DATABASE_URL;
-if (!url.startsWith("file:")) {
-  console.error(`Refusing to reset a non-local database (${url.split("//")[0]}//…).`);
+async function reset() {
+  const url = env.DATABASE_URL;
+  const name = databaseName(url);
+  if (!isLocalDatabaseUrl(url)) {
+    throw new Error(`Refusing to reset a non-local database (${new URL(url).hostname}).`);
+  }
+  if (!/^\w+$/.test(name))
+    throw new Error("DATABASE_URL must name a database, e.g. /kitchen_engineering");
+
+  const connection = await mysql.createConnection({ uri: url });
+  try {
+    await connection.query(`DROP DATABASE IF EXISTS \`${name}\``);
+    await connection.query(
+      `CREATE DATABASE \`${name}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
+    );
+  } finally {
+    await connection.end();
+  }
+  console.log(`Recreated database ${name}`);
+
+  if (env.MEDIA_STORAGE === "local") {
+    rmSync(pathModule.join(process.cwd(), ".uploads"), { recursive: true, force: true });
+    console.log("Removed .uploads");
+  }
+}
+
+reset().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : error);
   process.exit(1);
-}
-
-const path = url.slice("file:".length);
-for (const suffix of ["", "-journal", "-shm", "-wal"]) rmSync(`${path}${suffix}`, { force: true });
-console.log(`Removed ${path}`);
-
-if (env.MEDIA_STORAGE === "local") {
-  rmSync(pathModule.join(process.cwd(), ".uploads"), { recursive: true, force: true });
-  console.log("Removed .uploads");
-}
+});

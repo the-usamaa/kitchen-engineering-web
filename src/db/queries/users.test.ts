@@ -1,13 +1,9 @@
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import path from "node:path";
-
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-// A throwaway SQLite file, migrated with the real migrations, so the SQL is exercised.
-const dir = mkdtempSync(path.join(tmpdir(), "ke-users-"));
-process.env.TURSO_DATABASE_URL = `file:${path.join(dir, "test.db")}`;
+import { useTestDatabase } from "@/test/mysql";
+
+let cleanup: () => Promise<void>;
 
 let db: typeof import("@/db/client").db;
 let schema: typeof import("@/db/schema");
@@ -15,15 +11,14 @@ let q: typeof import("./users");
 let auth: typeof import("./auth");
 
 beforeAll(async () => {
+  ({ cleanup } = await useTestDatabase());
   ({ db } = await import("@/db/client"));
   schema = await import("@/db/schema");
   q = await import("./users");
   auth = await import("./auth");
-  const { migrate } = await import("drizzle-orm/libsql/migrator");
-  await migrate(db, { migrationsFolder: "src/db/migrations" });
 });
 
-afterAll(() => rmSync(dir, { recursive: true, force: true }));
+afterAll(() => cleanup?.());
 
 const addUser = (email: string, role: "admin" | "editor") =>
   auth.createUser({ email, name: email, role, passwordHash: "x" });
@@ -71,5 +66,21 @@ describe("updateUser", () => {
     expect((await q.listUsers({ role: "admin" })).total).toBe(1);
     expect((await q.listUsers({ q: "b@" })).total).toBe(1);
     expect(await q.isEmailTaken(" B@Example.TEST ")).toBe(true);
+  });
+});
+
+describe("consumeResetToken", () => {
+  it("returns the user once, then never again; expired tokens never", async () => {
+    const user = await addUser("d@example.test", "editor");
+    await auth.insertResetToken(user.id, "t2", new Date(Date.now() + 60_000));
+    await auth.insertResetToken(user.id, "t3", new Date(Date.now() - 1_000));
+
+    const [first, second] = await Promise.all([
+      auth.consumeResetToken("t2"),
+      auth.consumeResetToken("t2"),
+    ]);
+    expect([first, second].filter(Boolean)).toEqual([user.id]);
+    expect(await auth.consumeResetToken("t3")).toBeUndefined();
+    expect(await auth.consumeResetToken("missing")).toBeUndefined();
   });
 });

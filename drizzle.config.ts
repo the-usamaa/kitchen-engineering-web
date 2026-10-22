@@ -3,17 +3,15 @@ import { defineConfig } from "drizzle-kit";
 
 config({ path: [".env.local", ".env"], quiet: true });
 
-const url = process.env.TURSO_DATABASE_URL ?? "file:./local.db";
+const url = process.env.DATABASE_URL;
+if (!url) throw new Error("DATABASE_URL is not set (see .env.example)");
 
 export default defineConfig({
   schema: "./src/db/schema/index.ts",
   out: "./src/db/migrations",
-  dialect: "turso",
+  dialect: "mysql",
   casing: "snake_case",
-  dbCredentials: {
-    url,
-    authToken: process.env.TURSO_AUTH_TOKEN,
-  },
+  dbCredentials: { url },
   strict: true,
   verbose: true,
 });

@@ -2,6 +2,22 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-23 — Database: MariaDB on Hostinger instead of Turso (supersedes the libSQL entries below)
+
+- **Why:** Hostinger's plan already includes MySQL-compatible databases (`11.8.9-MariaDB-log`), with backups in hPanel. Dropping Turso removes one external service, account and bill, and the DB sits next to the app instead of across the internet. No production data existed, so migrations were regenerated from scratch.
+- **Driver/dialect:** `drizzle-orm/mysql2` with a small pool (`DATABASE_POOL_SIZE`, default 5; Hostinger caps connections per user). One env var, `DATABASE_URL`, replaces `TURSO_DATABASE_URL`/`TURSO_AUTH_TOKEN`.
+- **Local engine is MySQL 8.4, production is MariaDB 11.8.** MariaDB publishes no macOS builds outside Homebrew, which isn't an option on this Mac, so local dev uses Oracle's official MySQL 8.4 LTS tarball run without admin rights (`scripts/local-mysql`). A MariaDB 11.8 `docker-compose.yml` is the optional exact match. The code sticks to what both engines share:
+  - **JSON:** MariaDB's JSON is LONGTEXT and comes back as a string, so a custom `json()` column (`columns.ts`) parses strings; drizzle's own `json()` would hand raw text to the app on Hostinger. Array lookups use `JSON_CONTAINS` (not MySQL-only `MEMBER OF`); no `->`/`->>`.
+  - **Collations:** only `utf8mb4_bin` / `ascii_bin` are named (both engines have them). Never `mysqldump` local data into Hostinger: MySQL's default collation names don't exist in MariaDB.
+  - **Write conflicts:** MariaDB 11.8 has `innodb_snapshot_isolation` on, so a transaction that writes a row changed after its snapshot fails instead of overwriting. Check-then-write transactions (last admin, redirect chain flattening) lock what they read with `SELECT … FOR UPDATE`, which also closes the write-skew gap SQLite's single writer used to hide.
+  - Verified locally on MySQL 8.4 only; run the DB tests once against a Hostinger test database before cutover (docs/06).
+- **Types:** `int` auto-increment ids (not `serial`, which is BIGINT UNSIGNED and would mismatch the `int` FKs); `boolean` (tinyint); `datetime(3)` in UTC (connection `time_zone = '+00:00'`, defaults `CURRENT_TIMESTAMP(3)`), not `timestamp` (2038 limit, time-zone conversion); short machine values as `varchar(32)` typed by the `as const` lists rather than `ENUM`, so a new status needs no migration.
+- **Lengths and case:** indexed text is `varchar` (slugs 200, emails 254, paths 500, all within the utf8mb4 3072-byte index limit). Default `_ci` collation is fine for slugs and emails (both stored lowercase), but redirect paths keep their case, so `from_path`/`to_path` are `utf8mb4_bin`: otherwise `/About` and `/about` would collide. SHA-256 hex columns are `char(64) ascii_bin`.
+- **No `RETURNING`:** inserts read ids with `$returningId()`; `consumeResetToken` is a conditional update checked by `affectedRows`, then a read, in one transaction; the rate limiter is `INSERT … ON DUPLICATE KEY UPDATE` plus a read in the same transaction. Drizzle emits the SET list in schema column order and MySQL assigns left to right, so `rate_limits.count` must stay declared before `reset_at` (a test fails otherwise).
+- **Media "in use":** there is no `json_tree`, so ids nested in page fields/sections and settings are found by walking the JSON in TypeScript with `MEDIA_ID_KEY` (`src/lib/media/references.ts`); FK columns and id arrays stay in SQL. Pages and settings are small tables. The regex is now the only copy of the convention.
+- **Tests:** DB tests get a throwaway `ke_test_*` database per file from `TEST_DATABASE_URL` (`src/test/mysql.ts`) instead of a temporary SQLite file, so `npm run test` needs local MySQL running.
+- **Alternatives:** stay on Turso (one more service, remote latency from Hostinger); Homebrew MariaDB locally (not wanted on this Mac); Docker MariaDB as the default (no Docker here; kept as the documented option).
+
 ## 2026-10-23 — Users screen
 
 - **Invites, not admin-set passwords:** new users get a random password nobody knows and a single-use set-password link (72 h), reusing the reset token table and page. Admins never see or choose another person's password (docs/04).
@@ -66,7 +82,7 @@ Choices that would be painful to rediscover. Newest first. Format: date — deci
 ## 2026-10-23 — Coded-page slugs and redirects
 
 - Editors cannot change a coded page's slug; admins can (server-enforced). Home is always `/`.
-- A slug change writes a 301 in the same transaction and flattens chains: redirects to the old path are repointed to the new one, and a redirect from the new path is removed (no loops). Covered by a test against a real migrated SQLite file.
+- A slug change writes a 301 in the same transaction and flattens chains: redirects to the old path are repointed to the new one, and a redirect from the new path is removed (no loops). Covered by a test against a real migrated database (SQLite then, MySQL since the MariaDB switch).
 - Slugs may not use route-owned paths (`ROUTE_RESERVED_SLUGS`).
 
 ## 2026-10-23 — Publish rules and scheduling
@@ -93,7 +109,7 @@ Choices that would be painful to rediscover. Newest first. Format: date — deci
 
 ## 2026-10-22 — Media "in use" check relies on a key-naming convention
 
-- Media ids inside JSON (page fields, sections, settings) are found with `json_tree`, matching keys like `…ImageId`, `…imageIds`, `logo…Id`, `iconId`, `faviconId`, `documentIds` (`MEDIA_ID_KEY`). A unit test fails if any image field breaks the convention. Media is hard-deleted (file + row) only when unused; content types keep soft delete.
+- _Superseded in part (2026-10-23, MariaDB): the JSON is now walked in TypeScript, the key convention is unchanged._ Media ids inside JSON (page fields, sections, settings) are found with `json_tree`, matching keys like `…ImageId`, `…imageIds`, `logo…Id`, `iconId`, `faviconId`, `documentIds` (`MEDIA_ID_KEY`). A unit test fails if any image field breaks the convention. Media is hard-deleted (file + row) only when unused; content types keep soft delete.
 
 ## 2026-10-22 — Passwords: argon2id via @node-rs/argon2, bcryptjs fallback
 
@@ -155,12 +171,14 @@ Choices that would be painful to rediscover. Newest first. Format: date — deci
 
 ## 2026-10-22 — Local dev DB is a libSQL file (`file:./local.db`)
 
+_Superseded 2026-10-23: MariaDB on Hostinger, MySQL 8.4 locally (entry at the top)._
+
 - **Why:** no Turso credentials needed to build Phases 1–2; same driver and SQL dialect as Turso, so switching is an env change only. Separate Turso DBs (dev, production) come later per docs/04.
 - **Note:** Turso databases can be moved to the client's own Turso account later (`turso db shell <db> .dump` → `turso db create --from-dump`), or the org can be shared/transferred.
 
 ## 2026-10-22 — Integer auto-increment primary keys
 
-- **Why:** simplest with SQLite/libSQL, compact foreign keys, readable admin URLs. IDs in URLs are always re-authorized server-side (docs/04), so guessability is not a security boundary.
+- **Why:** simplest with SQLite/libSQL (still true on MySQL/MariaDB, as `int` auto-increment), compact foreign keys, readable admin URLs. IDs in URLs are always re-authorized server-side (docs/04), so guessability is not a security boundary.
 - **Alternative:** nanoid text ids — rejected, no need for client-generated or unguessable ids.
 
 ## 2026-10-22 — Rich text: Tiptap, stored as sanitized HTML

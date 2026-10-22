@@ -26,11 +26,12 @@ export async function createUser(input: {
   role: UserRole;
   passwordHash: string;
 }): Promise<SessionUser> {
-  const [user] = await db
+  const email = normalizeEmail(input.email);
+  const [{ id }] = await db
     .insert(users)
-    .values({ ...input, email: normalizeEmail(input.email), passwordChangedAt: new Date() })
-    .returning({ id: users.id, email: users.email, name: users.name, role: users.role });
-  return user;
+    .values({ ...input, email, passwordChangedAt: new Date() })
+    .$returningId();
+  return { id, email, name: input.name, role: input.role };
 }
 
 export async function recordFailedLogin(userId: number, lockedUntil: Date | null) {
@@ -108,18 +109,24 @@ export async function insertResetToken(userId: number, tokenHash: string, expire
  * under concurrent submissions.
  */
 export async function consumeResetToken(tokenHash: string): Promise<number | undefined> {
-  const [row] = await db
-    .update(passwordResetTokens)
-    .set({ usedAt: new Date() })
-    .where(
-      and(
-        eq(passwordResetTokens.tokenHash, tokenHash),
-        isNull(passwordResetTokens.usedAt),
-        gt(passwordResetTokens.expiresAt, new Date()),
-      ),
-    )
-    .returning({ userId: passwordResetTokens.userId });
-  return row?.userId;
+  return db.transaction(async (tx) => {
+    const [result] = await tx
+      .update(passwordResetTokens)
+      .set({ usedAt: new Date() })
+      .where(
+        and(
+          eq(passwordResetTokens.tokenHash, tokenHash),
+          isNull(passwordResetTokens.usedAt),
+          gt(passwordResetTokens.expiresAt, new Date()),
+        ),
+      );
+    if (result.affectedRows !== 1) return undefined;
+    const [row] = await tx
+      .select({ userId: passwordResetTokens.userId })
+      .from(passwordResetTokens)
+      .where(eq(passwordResetTokens.tokenHash, tokenHash));
+    return row?.userId;
+  });
 }
 
 export async function isResetTokenUsable(tokenHash: string): Promise<boolean> {

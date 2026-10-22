@@ -1,38 +1,38 @@
-import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { boolean, index, int, mysqlTable, text, uniqueIndex } from "drizzle-orm/mysql-core";
 
 import type { Metric } from "@/lib/validation/case-study";
-import { contentColumns, id, timestamps } from "./columns";
+import { contentColumns, dateTime, id, jsonList, timestamps } from "./columns";
 import { media } from "./media";
 import { seoColumns } from "./seo";
 import { users } from "./users";
 
-export const caseStudies = sqliteTable(
+export const caseStudies = mysqlTable(
   "case_studies",
   {
     id: id(),
     title: text().notNull(),
     ...contentColumns,
     clientName: text(),
-    clientLogoId: integer().references(() => media.id, { onDelete: "set null" }),
+    clientLogoId: int().references(() => media.id, { onDelete: "set null" }),
     industry: text(),
     location: text(),
     summary: text(),
     challenge: text(),
     solution: text(),
     results: text(),
-    metrics: text({ mode: "json" }).$type<Metric[]>().notNull().default([]),
-    servicesProvided: text({ mode: "json" }).$type<string[]>().notNull().default([]),
-    projectDate: integer({ mode: "timestamp" }),
+    metrics: jsonList<Metric>(),
+    servicesProvided: jsonList<string>(),
+    projectDate: dateTime(),
     duration: text(),
-    featuredImageId: integer().references(() => media.id, { onDelete: "set null" }),
-    galleryIds: text({ mode: "json" }).$type<number[]>().notNull().default([]),
+    featuredImageId: int().references(() => media.id, { onDelete: "set null" }),
+    galleryIds: jsonList<number>(),
     testimonialQuote: text(),
     testimonialAuthor: text(),
     testimonialRole: text(),
-    relatedCaseStudyIds: text({ mode: "json" }).$type<number[]>().notNull().default([]),
-    featured: integer({ mode: "boolean" }).notNull().default(false),
-    sortOrder: integer().notNull().default(0),
-    authorId: integer().references(() => users.id, { onDelete: "set null" }),
+    relatedCaseStudyIds: jsonList<number>(),
+    featured: boolean().notNull().default(false),
+    sortOrder: int().notNull().default(0),
+    authorId: int().references(() => users.id, { onDelete: "set null" }),
     ...seoColumns(),
     ...timestamps,
   },

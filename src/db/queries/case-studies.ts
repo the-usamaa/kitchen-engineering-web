@@ -79,7 +79,7 @@ export async function createCaseStudy(input: { title: string; slug: string; auth
   const [row] = await db
     .insert(caseStudies)
     .values({ ...input, status: "draft" })
-    .returning({ id: caseStudies.id });
+    .$returningId();
   return row.id;
 }
 

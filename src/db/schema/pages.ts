@@ -1,36 +1,41 @@
 import {
-  type AnySQLiteColumn,
+  type AnyMySqlColumn,
   index,
-  integer,
-  sqliteTable,
+  int,
+  mysqlTable,
   text,
   uniqueIndex,
-} from "drizzle-orm/sqlite-core";
+} from "drizzle-orm/mysql-core";
+import { sql } from "drizzle-orm";
 
 import { CODED_PAGE_KEYS, PAGE_KINDS } from "@/config/constants";
 import type { Sections } from "@/lib/validation/blocks";
-import { contentColumns, id, timestamps } from "./columns";
+import { contentColumns, enumColumn, id, json, timestamps } from "./columns";
 import { media } from "./media";
 import { seoColumns } from "./seo";
 import { users } from "./users";
 
-export const pages = sqliteTable(
+export const pages = mysqlTable(
   "pages",
   {
     id: id(),
-    kind: text({ enum: PAGE_KINDS }).notNull(),
+    kind: enumColumn(PAGE_KINDS).notNull(),
     // Set for coded pages only; identifies which field schema validates `fields`.
-    key: text({ enum: CODED_PAGE_KEYS }).unique(),
+    key: enumColumn(CODED_PAGE_KEYS).unique(),
     title: text().notNull(),
     ...contentColumns,
-    parentId: integer().references((): AnySQLiteColumn => pages.id, { onDelete: "set null" }),
+    parentId: int().references((): AnyMySqlColumn => pages.id, { onDelete: "set null" }),
     // Generic pages: hero + ordered blocks. Coded pages: named fields (src/config/page-fields.ts).
     heroHeading: text(),
     heroSubheading: text(),
-    heroImageId: integer().references(() => media.id, { onDelete: "set null" }),
-    sections: text({ mode: "json" }).$type<Sections>().notNull().default([]),
-    fields: text({ mode: "json" }).$type<Record<string, unknown>>().notNull().default({}),
-    authorId: integer().references(() => users.id, { onDelete: "set null" }),
+    heroImageId: int().references(() => media.id, { onDelete: "set null" }),
+    sections: json<Sections>()
+      .notNull()
+      .default(sql`(json_array())`),
+    fields: json<Record<string, unknown>>()
+      .notNull()
+      .default(sql`(json_object())`),
+    authorId: int().references(() => users.id, { onDelete: "set null" }),
     ...seoColumns(),
     ...timestamps,
   },

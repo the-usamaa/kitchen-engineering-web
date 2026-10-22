@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-10-23 — Database moved from Turso (libSQL) to MariaDB/MySQL (branch `db-mysql-migration`)
+
+### Done
+
+- Schema ported to `drizzle-orm/mysql-core`; migrations regenerated from scratch (`0000_init.sql`). Driver `mysql2` replaces `@libsql/client`; `DATABASE_URL` (+ optional `DATABASE_POOL_SIZE`) replaces `TURSO_DATABASE_URL`/`TURSO_AUTH_TOKEN`.
+- SQLite-only SQL rewritten: `RETURNING` → `$returningId()` / affected rows; upserts → `ON DUPLICATE KEY UPDATE`; `unixepoch()` → `UTC_TIMESTAMP(3)`; `json_tree`/`json_each` → `JSON_CONTAINS` + a TypeScript JSON walk; `db.run`/`db.all` → `db.execute`.
+- Last-admin check and redirect writes lock the rows they read (`FOR UPDATE`).
+- Kept compatible with Hostinger's MariaDB 11.8 (custom JSON column, shared collations, no MySQL-only JSON syntax).
+- Local MySQL 8.4 LTS (official Oracle build) in `./.local-mysql`, no admin rights: `npm run mysql:setup | mysql:start | mysql:stop`. Optional MariaDB 11.8 `docker-compose.yml`. `db:reset` now drops and recreates the local database (localhost only).
+- Tests: DB tests use a throwaway `ke_test_*` MySQL database per file (`TEST_DATABASE_URL`). New tests for the media "in use" check, the rate limiter (window, expiry, concurrency, SET-order guard), single-use reset tokens and case-sensitive redirect paths. 243 tests.
+- Docs: CLAUDE.md, docs/00, 01, 04, 05, 06 (Hostinger database setup, Remote MySQL, local setup) and DECISIONS.md.
+- Verified: `npm run check`, `npm run db:reset` (migrate + seed), sign-in and the dashboard, pages, products, categories, case studies, media (in-use list), enquiries, click log, redirects (case-sensitive add), users and a settings save.
+
+### Next
+
+- Run `npx vitest run src/db` once against a Hostinger test database (docs/06) to confirm on real MariaDB.
+- Create the staging/production databases in hPanel and set `DATABASE_URL` there.
+
 ## 2026-10-23 — Phase 4 slice 9 (Users) — Phase 4 complete
 
 ### Done

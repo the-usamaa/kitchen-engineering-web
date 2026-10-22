@@ -90,7 +90,9 @@ export async function updateUser(
       const [{ others }] = await tx
         .select({ others: count() })
         .from(users)
-        .where(and(eq(users.role, "admin"), eq(users.active, true), ne(users.id, id)));
+        .where(and(eq(users.role, "admin"), eq(users.active, true), ne(users.id, id)))
+        // Locks the other admins' rows so two admins demoting each other can't both pass.
+        .for("update");
       if (others === 0) throw new LastAdminError();
     }
     await tx.update(users).set(next).where(eq(users.id, id));

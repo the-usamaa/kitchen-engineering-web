@@ -112,12 +112,11 @@ export async function updateEnquiry(
 
 /** Marks a new enquiry read; returns whether it changed (only "new" moves to "read"). */
 export async function markEnquiryRead(id: number): Promise<boolean> {
-  const rows = await db
+  const [result] = await db
     .update(enquiries)
     .set({ status: "read" })
-    .where(and(eq(enquiries.id, id), eq(enquiries.status, "new")))
-    .returning({ id: enquiries.id });
-  return rows.length > 0;
+    .where(and(eq(enquiries.id, id), eq(enquiries.status, "new")));
+  return result.affectedRows > 0;
 }
 
 export async function countNewEnquiries(): Promise<number> {

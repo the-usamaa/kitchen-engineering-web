@@ -1,4 +1,4 @@
-import { and, count, desc, eq, like, ne, or, sql, type SQL } from "drizzle-orm";
+import { and, count, desc, eq, like, ne, or, type SQL } from "drizzle-orm";
 
 import type { RedirectStatusCode } from "@/config/constants";
 import { db } from "@/db/client";
@@ -23,9 +23,8 @@ export async function addSlugRedirect(tx: Executor, fromPath: string, toPath: st
   await tx
     .insert(redirects)
     .values({ fromPath, toPath, statusCode: 301, automatic: true })
-    .onConflictDoUpdate({
-      target: redirects.fromPath,
-      set: { toPath, statusCode: 301, automatic: true, updatedAt: sql`unixepoch()` },
+    .onDuplicateKeyUpdate({
+      set: { toPath, statusCode: 301, automatic: true, updatedAt: new Date() },
     });
 }
 
@@ -94,7 +93,8 @@ async function applyRedirect(tx: Tx, input: RedirectInput, id?: number): Promise
     .select({ id: redirects.id })
     .from(redirects)
     .where(and(eq(redirects.fromPath, input.from), notSelf))
-    .limit(1);
+    .limit(1)
+    .for("update");
   if (taken) {
     throw new RedirectConflict("fromPath", "There's already a redirect from this path");
   }
@@ -103,7 +103,8 @@ async function applyRedirect(tx: Tx, input: RedirectInput, id?: number): Promise
     .select({ toPath: redirects.toPath })
     .from(redirects)
     .where(and(eq(redirects.fromPath, input.to), notSelf))
-    .limit(1);
+    .limit(1)
+    .for("update");
   const to = onward?.toPath ?? input.to;
   if (to === input.from) {
     throw new RedirectConflict(
@@ -162,7 +163,8 @@ export async function importRedirects(rows: (RedirectInput & { line: number })[]
         .select({ id: redirects.id })
         .from(redirects)
         .where(eq(redirects.fromPath, row.from))
-        .limit(1);
+        .limit(1)
+        .for("update");
       try {
         await applyRedirect(tx, row, existing?.id);
       } catch (error) {

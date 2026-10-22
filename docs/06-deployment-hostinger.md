@@ -15,20 +15,102 @@ Hostinger runs Node.js/Next.js apps only on its **Business/Cloud web hosting pla
 
 ## Environment variables (example names)
 
-`NEXT_PUBLIC_SITE_URL`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `AUTH_SECRET`, `EMAIL_API_KEY`, `EMAIL_FROM`, `ENQUIRY_NOTIFY_TO`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, storage keys if using R2/S3, `NEXT_PUBLIC_NOINDEX` (true on staging).
+`NEXT_PUBLIC_SITE_URL`, `DATABASE_URL`, `DATABASE_POOL_SIZE` (optional), `AUTH_SECRET`, `EMAIL_API_KEY`, `EMAIL_FROM`, `ENQUIRY_NOTIFY_TO`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, storage keys if using R2/S3, `NEXT_PUBLIC_NOINDEX` (true on staging).
 
 ## Environments
 
-- **Local**: `.env.local`, dev Turso DB.
-- **Staging**: separate Hostinger Node app (subdomain, e.g. `staging.domain.com`), separate Turso DB, `noindex`, password-protected if possible.
-- **Production**: main domain, production Turso DB.
+- **Local**: `.env.local`, local MySQL 8.4 (or MariaDB 11.8 in Docker), see "Local database" below.
+- **Staging**: separate Hostinger Node app (subdomain, e.g. `staging.domain.com`), separate MariaDB database and user, `noindex`, password-protected if possible.
+- **Production**: main domain, production MariaDB database and user.
   Never point staging at the production database.
 
-## Database (Turso)
+## Database (MariaDB on Hostinger)
 
-- Run migrations from CI or locally against the target DB before/at deploy; do not auto-migrate production on every app boot without review.
-- Keep the Turso region close to the Hostinger datacenter chosen.
-- Verify backup/restore once before launch.
+Hostinger's databases are **MariaDB 11.8** (`11.8.9-MariaDB-log` when checked on 2026-10-23); the app uses Drizzle's MySQL dialect with the `mysql2` driver, which MariaDB speaks. Why we moved off Turso and what to watch for: DECISIONS.md, 2026-10-23.
+
+### Create the database (hPanel)
+
+1. hPanel → **Websites → Manage → Databases → Management**.
+2. Create a database and user per environment (Hostinger prefixes both, e.g. `u123456789_ke_prod` / `u123456789_ke`). Use a long random password.
+3. Set `DATABASE_URL` in the Node app's environment variables:
+   `mysql://u123456789_ke:PASSWORD@HOST:3306/u123456789_ke_prod`
+   - `HOST`: for the Node app on the same Hostinger account this is usually `localhost`; hPanel shows the exact host next to the database.
+   - Percent-encode special characters in the password (`encodeURIComponent`).
+4. Keep `DATABASE_POOL_SIZE` small (default 5): Hostinger limits concurrent connections per database user.
+
+### Migrations
+
+- `npm run db:generate` after a schema change (commit the SQL), then `npm run db:migrate` with `DATABASE_URL` pointing at the target database, from your machine via Remote MySQL (below), before deploying the code that needs it. The app never migrates itself on boot.
+- `npm run db:seed` refuses non-local databases unless `--allow-remote` is passed; never seed production.
+- **Never `mysqldump` the local MySQL database into Hostinger**: dumps carry MySQL-only collation names (`utf8mb4_0900_ai_ci`) that MariaDB rejects. Move content through the dashboard, or migrate + seed.
+- Backups: hPanel → Databases → Backups. Verify one restore into a scratch database before launch (docs/04).
+
+### Connect to Hostinger's database from your Mac (Remote MySQL)
+
+1. Find your public IP (e.g. search "what is my IP").
+2. hPanel → **Databases → Remote MySQL** → add your IP, pick the database, **Create**. Avoid "Any host" (`%`).
+3. The host to use is shown on that page (a server hostname or IP), port `3306`, with the same user, password and database name as above.
+4. Test it: `.local-mysql/mysql/bin/mysql -h HOST -P 3306 -u USER -p DBNAME`.
+5. TLS: if the server offers it, append `?ssl={"rejectUnauthorized":true}` (URL-encoded: `?ssl=%7B%22rejectUnauthorized%22%3Atrue%7D`) to `DATABASE_URL`. If the connection fails with a TLS error, the server doesn't offer it; then only use remote access from trusted networks.
+6. Remove your IP from Remote MySQL when you're done; your home IP may change.
+
+### Running the test suite against Hostinger's MariaDB
+
+Local tests run on MySQL 8.4, so run the suite once against real MariaDB before cutover (and after schema changes):
+create an empty database `…_ke_test` in hPanel (Hostinger users can't create databases from SQL), allow your IP in Remote MySQL, then
+
+```bash
+TEST_DATABASE_URL='mysql://USER:PASSWORD@HOST:3306/u123456789_ke_test' npx vitest run src/db
+```
+
+With a database name in the URL the helper drops and re-migrates that database's tables instead of creating new ones, and test files take turns. Never point it at staging or production: it drops every table.
+
+## Local database
+
+Two options. Both give you `DATABASE_URL` (the app's database) and `TEST_DATABASE_URL` (no database name: tests create and drop throwaway `ke_test_*` databases there).
+
+### Option A (default): bundled MySQL 8.4, no admin rights
+
+Oracle's official MySQL 8.4 LTS build for macOS, unpacked into `./.local-mysql` (gitignored). MariaDB publishes no macOS builds outside Homebrew, so this is the closest official package; the code avoids everything that differs between the two (docs/05 → Database).
+
+One-time install (Intel Macs; on Apple silicon use the `arm64` file):
+
+```bash
+mkdir -p .local-mysql && curl -fL https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.11-macos15-x86_64.tar.gz | tar -xz -C .local-mysql && mv .local-mysql/mysql-8.4.11-macos15-x86_64 .local-mysql/mysql
+```
+
+```bash
+npm run mysql:setup
+```
+
+`mysql:setup` creates `.local-mysql/my.cnf` and the data directory, starts the server on `127.0.0.1:3306`, creates the `kitchen_engineering` database and a `ke` user with a random password, and appends `DATABASE_URL` and `TEST_DATABASE_URL` to `.env.local`. Root has no password but the server only listens on 127.0.0.1. Then:
+
+```bash
+npm run db:reset
+```
+
+```bash
+npm run admin:create -- --email you@example.com --name "Your Name"
+```
+
+Day to day: `npm run mysql:start` before working, `npm run mysql:stop` when done (it does not start at login). Logs: `.local-mysql/mysqld.log`. To start over, stop it and delete `.local-mysql/data` and the two DB lines in `.env.local`, then run `mysql:setup` again.
+
+### Option B (optional): MariaDB 11.8 in Docker
+
+Exactly Hostinger's engine. Needs Docker Desktop or OrbStack.
+
+```bash
+docker compose up -d
+```
+
+Then in `.env.local` (port 3307, so it can run next to option A; change the passwords via `KE_DB_PASSWORD`/`KE_DB_ROOT_PASSWORD` before first start if you like):
+
+```
+DATABASE_URL=mysql://ke:ke-local-dev@127.0.0.1:3307/kitchen_engineering
+TEST_DATABASE_URL=mysql://ke:ke-local-dev@127.0.0.1:3307/
+```
+
+and `npm run db:reset`. `docker compose down` stops it; the data stays in the `ke-mariadb` volume.
 
 ## Uploads
 

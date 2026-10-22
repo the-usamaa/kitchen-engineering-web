@@ -9,6 +9,7 @@
 import { parseArgs } from "node:util";
 
 import { USER_ROLES, type UserRole } from "@/config/constants";
+import { closeDb } from "@/db/client";
 import { createUser, findUserByEmail, replacePassword } from "@/db/queries/auth";
 import { generatePassword } from "@/lib/auth/crypto";
 import { hashPassword } from "@/lib/auth/password";
@@ -50,7 +51,9 @@ async function main() {
   console.log(`\nPassword (shown once, store it in a password manager):\n\n  ${password}\n`);
 }
 
-main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exit(1);
-});
+main()
+  .catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+  })
+  .finally(closeDb);

@@ -2,7 +2,7 @@
  * Seeds a fresh database with realistic sample content.
  * Run: npm run db:seed (or npm run db:reset for a clean local DB).
  *
- * Refuses to run against a remote Turso DB unless --allow-remote is passed, and
+ * Refuses to run against a non-local database unless --allow-remote is passed, and
  * refuses to run twice. The admin user is created separately (Phase 3, docs/04).
  */
 import { createHash } from "node:crypto";
@@ -18,7 +18,7 @@ import { productPricingSchema, specificationsSchema } from "@/lib/validation/cat
 import { metricsSchema } from "@/lib/validation/case-study";
 import { uploadMedia } from "@/lib/media/service";
 import { settingsSchemas, SETTINGS_KEYS } from "@/lib/validation/settings";
-import { db } from "./client";
+import { closeDb, db } from "./client";
 import {
   auditLog,
   caseStudies,
@@ -35,6 +35,7 @@ import { seedCaseStudies } from "./seed-data/case-studies";
 import { seedCategories, seedProducts } from "./seed-data/catalogue";
 import { seedCodedPages, seedGenericPages } from "./seed-data/pages";
 import { seedSettings } from "./seed-data/settings";
+import { isLocalDatabaseUrl } from "./url";
 
 const sampleIpHash = (seed: string) => createHash("sha256").update(`sample:${seed}`).digest("hex");
 
@@ -74,7 +75,7 @@ function validateSeedData() {
 }
 
 async function seed() {
-  if (env.TURSO_DATABASE_URL.startsWith("libsql://") && !process.argv.includes("--allow-remote")) {
+  if (!isLocalDatabaseUrl(env.DATABASE_URL) && !process.argv.includes("--allow-remote")) {
     throw new Error("Refusing to seed a remote database without --allow-remote.");
   }
 
@@ -139,7 +140,7 @@ async function seed() {
       const [row] = await tx
         .insert(productCategories)
         .values({ ...category, imageId, sortOrder: index, ...published })
-        .returning({ id: productCategories.id });
+        .$returningId();
       categoryIds.set(category.slug, row.id);
     }
 
@@ -163,7 +164,7 @@ async function seed() {
           sortOrder: index,
           ...published,
         })
-        .returning({ id: products.id });
+        .$returningId();
       productIds.set(product.slug, row.id);
 
       if (extraCategories.length > 0) {
@@ -280,7 +281,9 @@ async function seed() {
   console.log("Seed complete:", summary);
 }
 
-seed().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exit(1);
-});
+seed()
+  .catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+  })
+  .finally(closeDb);

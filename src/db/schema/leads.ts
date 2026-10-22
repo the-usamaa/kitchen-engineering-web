@@ -1,32 +1,32 @@
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, int, mysqlTable, text, varchar } from "drizzle-orm/mysql-core";
 
 import { ENQUIRY_STATUSES, ENQUIRY_TYPES, LEAD_EVENT_TYPES } from "@/config/constants";
 import { products } from "./catalogue";
-import { id, timestamps } from "./columns";
+import { enumColumn, hashColumn, id, timestamps } from "./columns";
 
 /** Where a lead came from: the page it was sent from plus first-touch campaign data. */
 const attribution = {
-  sourcePage: text(),
+  sourcePage: varchar({ length: 500 }),
   referrer: text(),
   utmSource: text(),
   utmMedium: text(),
   utmCampaign: text(),
-  productId: integer().references(() => products.id, { onDelete: "set null" }),
-  ipHash: text(),
+  productId: int().references(() => products.id, { onDelete: "set null" }),
+  ipHash: hashColumn(),
 };
 
-export const enquiries = sqliteTable(
+export const enquiries = mysqlTable(
   "enquiries",
   {
     id: id(),
-    type: text({ enum: ENQUIRY_TYPES }).notNull().default("general"),
+    type: enumColumn(ENQUIRY_TYPES).notNull().default("general"),
     name: text().notNull(),
-    email: text().notNull(),
+    email: varchar({ length: 254 }).notNull(),
     phone: text(),
     company: text(),
     city: text(),
     message: text().notNull(),
-    status: text({ enum: ENQUIRY_STATUSES }).notNull().default("new"),
+    status: enumColumn(ENQUIRY_STATUSES).notNull().default("new"),
     // Internal staff note; never shown publicly.
     notes: text(),
     ...attribution,
@@ -40,11 +40,11 @@ export const enquiries = sqliteTable(
 );
 
 /** Clicks on WhatsApp/phone/email links — the only trace of leads that leave the site. */
-export const leadEvents = sqliteTable(
+export const leadEvents = mysqlTable(
   "lead_events",
   {
     id: id(),
-    type: text({ enum: LEAD_EVENT_TYPES }).notNull(),
+    type: enumColumn(LEAD_EVENT_TYPES).notNull(),
     ...attribution,
     ...timestamps,
   },

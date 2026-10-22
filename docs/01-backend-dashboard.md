@@ -8,6 +8,8 @@
 
 ## Core tables (Drizzle)
 
+Database: MariaDB on Hostinger (MySQL 8.4 locally); schema in `src/db/schema`, written so it runs on both (see DECISIONS.md, 2026-10-23 MySQL entry). Conventions: `int` auto-increment ids, `datetime(3)` UTC timestamps, JSON via the shared `json()` column in `columns.ts`, short machine values as `varchar` (not ENUM), and `varchar` with explicit lengths for anything indexed.
+
 Use snake_case columns, integer primary keys or nanoid text ids (pick one, stay consistent), `created_at`, `updated_at` on everything.
 
 - `users` — email (unique), password_hash, role (`admin` | `editor`), active, last_login_at

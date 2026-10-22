@@ -1,16 +1,21 @@
-import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { boolean, customType, int, mysqlTable } from "drizzle-orm/mysql-core";
 
 import { REDIRECT_STATUS_CODES } from "@/config/constants";
-import { id, timestamps } from "./columns";
+import { dateTime, id, timestamps } from "./columns";
 
-export const redirects = sqliteTable("redirects", {
+/** Paths keep their case (DECISIONS: redirects manager), so they compare byte for byte. */
+const path = customType<{ data: string }>({
+  dataType: () => "varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin",
+});
+
+export const redirects = mysqlTable("redirects", {
   id: id(),
-  fromPath: text().notNull().unique(),
-  toPath: text().notNull(),
-  statusCode: integer().$type<(typeof REDIRECT_STATUS_CODES)[number]>().notNull().default(301),
-  hits: integer().notNull().default(0),
-  lastHitAt: integer({ mode: "timestamp" }),
+  fromPath: path().notNull().unique(),
+  toPath: path().notNull(),
+  statusCode: int().$type<(typeof REDIRECT_STATUS_CODES)[number]>().notNull().default(301),
+  hits: int().notNull().default(0),
+  lastHitAt: dateTime(),
   // True when created by a slug change rather than by hand.
-  automatic: integer({ mode: "boolean" }).notNull().default(false),
+  automatic: boolean().notNull().default(false),
   ...timestamps,
 });

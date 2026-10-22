@@ -10,7 +10,7 @@ Gate: I have approved the sitemap and content types.
 ## Phase 1 — Foundation
 
 - Scaffold Next.js + TS + Tailwind, ESLint, Prettier, path aliases.
-- Drizzle + Turso connection, migration workflow, `.env.example`.
+- Drizzle + MySQL/MariaDB connection, migration workflow, `.env.example`.
 - Base folder structure per docs/05.
 - CI-lite: `npm run check` = typecheck + lint + build.
   Gate: `npm run check` passes; app boots; DB connects locally.

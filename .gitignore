@@ -53,3 +53,9 @@ next-env.d.ts
 
 # local media uploads (MEDIA_STORAGE=local)
 /.uploads/
+
+# local test logins (never commit)
+*.local.md
+
+# Local MySQL server binaries and data (scripts/local-mysql).
+.local-mysql/

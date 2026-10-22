@@ -52,6 +52,8 @@ docs/  CLAUDE.md  CHANGELOG.md  DECISIONS.md  .env.example
 ## Database
 
 - Migrations only via Drizzle Kit; never edit applied migrations.
+- SQL must run on MariaDB 11.8 (production) and MySQL 8.4 (local): no `MEMBER OF`, no `->`/`->>` JSON operators, no `RETURNING`, no engine-specific collation names. Inserts read ids with `$returningId()`; upserts use `onDuplicateKeyUpdate`. Check-then-write transactions lock what they read (`.for("update")`).
+- Indexed or unique text columns are `varchar` with an explicit length (utf8mb4 index limit); long text is `text`.
 - Add indexes for slug, status+published_at, foreign keys, and any column used in filters.
 - Soft delete with `deleted_at`; public queries always filter `status='published' AND deleted_at IS NULL`.
 
@@ -59,6 +61,7 @@ docs/  CLAUDE.md  CHANGELOG.md  DECISIONS.md  .env.example
 
 - Unit tests (Vitest) for validation schemas, slug logic, SEO fallbacks, auth helpers.
 - A small Playwright smoke suite: login, create+publish a record, view it publicly, submit an enquiry.
+- Query modules that hold real SQL get tests against a real database: `useTestDatabase()` (`src/test/mysql.ts`) creates a throwaway `ke_test_*` database from `TEST_DATABASE_URL`, migrates it and drops it afterwards. Local MySQL must be running for `npm run test`.
 - Before declaring a slice done: typecheck, lint, build, relevant tests.
 
 ## Git

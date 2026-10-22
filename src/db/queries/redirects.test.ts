@@ -1,12 +1,8 @@
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import path from "node:path";
-
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-// A throwaway SQLite file, migrated with the real migrations, so the SQL is exercised.
-const dir = mkdtempSync(path.join(tmpdir(), "ke-redirects-"));
-process.env.TURSO_DATABASE_URL = `file:${path.join(dir, "test.db")}`;
+import { useTestDatabase } from "@/test/mysql";
+
+let cleanup: () => Promise<void>;
 
 let db: typeof import("@/db/client").db;
 let redirects: typeof import("@/db/schema").redirects;
@@ -14,15 +10,14 @@ let q: typeof import("./redirects");
 let addSlugRedirect: typeof import("./redirects").addSlugRedirect;
 
 beforeAll(async () => {
+  ({ cleanup } = await useTestDatabase());
   ({ db } = await import("@/db/client"));
   ({ redirects } = await import("@/db/schema"));
   q = await import("./redirects");
   ({ addSlugRedirect } = q);
-  const { migrate } = await import("drizzle-orm/libsql/migrator");
-  await migrate(db, { migrationsFolder: "src/db/migrations" });
 });
 
-afterAll(() => rmSync(dir, { recursive: true, force: true }));
+afterAll(() => cleanup?.());
 
 const all = async () =>
   (await db.select({ from: redirects.fromPath, to: redirects.toPath }).from(redirects)).sort(
@@ -119,5 +114,12 @@ describe("hand-made redirects", () => {
     expect(automatic.items.map((r) => r.fromPath)).toEqual(["/renamed"]);
     const search = await q.listRedirects({ q: "legacy" });
     expect(search.total).toBe(1);
+  });
+
+  it("treats paths that differ only in case as different redirects", async () => {
+    await reset();
+    await q.createRedirect({ from: "/About", to: "/about-us", statusCode: 301 });
+    await q.createRedirect({ from: "/about", to: "/about-us", statusCode: 301 });
+    expect(await all()).toHaveLength(2);
   });
 });

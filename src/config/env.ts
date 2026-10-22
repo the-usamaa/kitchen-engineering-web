@@ -16,8 +16,13 @@ const envSchema = z
     NEXT_PUBLIC_SITE_URL: z.url().default("http://localhost:3000"),
     // Staging runs a production build but must never be indexed (docs/03).
     NEXT_PUBLIC_NOINDEX: booleanFlag,
-    TURSO_DATABASE_URL: z.string().min(1).default("file:./local.db"),
-    TURSO_AUTH_TOKEN: z.string().min(1).optional(),
+    // mysql://user:password@host:3306/database (MariaDB on Hostinger, see docs/06).
+    DATABASE_URL: z.url({ protocol: /^mysql$/, error: "DATABASE_URL must be a mysql:// URL" }),
+    // Max open connections per app process; Hostinger limits connections per DB user.
+    DATABASE_POOL_SIZE: z.preprocess(
+      (value) => (value === "" ? undefined : value),
+      z.coerce.number().int().min(1).max(50).default(5),
+    ),
     // Keys IP hashes (HMAC). Rotating it only breaks rate-limit continuity, not logins.
     AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 characters"),
     // Resend. Without a key, emails are printed to the server log (development only).
@@ -43,11 +48,7 @@ const envSchema = z
         env.R2_BUCKET &&
         env.R2_PUBLIC_URL),
     { message: "MEDIA_STORAGE=r2 needs all R2_* variables", path: ["MEDIA_STORAGE"] },
-  )
-  .refine((env) => !env.TURSO_DATABASE_URL.startsWith("libsql://") || env.TURSO_AUTH_TOKEN, {
-    message: "TURSO_AUTH_TOKEN is required when TURSO_DATABASE_URL points at Turso (libsql://)",
-    path: ["TURSO_AUTH_TOKEN"],
-  });
+  );
 
 const parsed = envSchema.safeParse(process.env);
 

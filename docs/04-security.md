@@ -48,7 +48,7 @@ Treat this as a gate for Phases 3, 4 and 7. Any item that cannot be met must be 
 ## Secrets and config
 
 - [ ] `.env*` gitignored; secrets only in Hostinger environment settings
-- [ ] Separate Turso DB/token for dev and production; tokens scoped minimally
+- [ ] Separate databases and DB users for staging and production (hPanel); each user granted only its own database
 - [ ] Different secrets per environment; rotate if ever exposed
 - [ ] `.env.example` has names only, never values
 
@@ -68,7 +68,7 @@ Treat this as a gate for Phases 3, 4 and 7. Any item that cannot be met must be 
 
 ## Operations
 
-- [ ] Turso backups/point-in-time restore verified once before launch
+- [ ] Hostinger database backups verified once before launch (restore a backup into a scratch database); Remote MySQL access limited to known IPs and removed when not needed
 - [ ] Uptime monitoring on home + one dynamic route
 - [ ] Error logging in place (e.g. Sentry free tier)
 - [ ] Documented rollback: redeploy previous commit from GitHub

@@ -32,6 +32,6 @@ export async function saveSetting<K extends SettingsKey>(
   await db
     .insert(settings)
     .values({ key, value, updatedBy: userId })
-    .onConflictDoUpdate({ target: settings.key, set: { value, updatedBy: userId } });
+    .onDuplicateKeyUpdate({ set: { value, updatedBy: userId, updatedAt: new Date() } });
   return previous?.value ?? null;
 }

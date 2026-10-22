@@ -1,7 +1,27 @@
-import { and, count, desc, eq, isNull, like, or, sql, type SQL } from "drizzle-orm";
+import {
+  and,
+  count,
+  desc,
+  eq,
+  isNull,
+  like,
+  or,
+  sql,
+  type SQL,
+  type SQLWrapper,
+} from "drizzle-orm";
 
 import { db } from "@/db/client";
-import { media, type MediaVariant } from "@/db/schema";
+import {
+  caseStudies,
+  media,
+  pages,
+  productCategories,
+  products,
+  settings,
+  type MediaVariant,
+} from "@/db/schema";
+import { jsonReferencesMedia } from "@/lib/media/references";
 
 export type Media = typeof media.$inferSelect;
 
@@ -59,7 +79,8 @@ export async function getMediaByIds(ids: number[]): Promise<Media[]> {
 }
 
 export async function insertMedia(values: typeof media.$inferInsert): Promise<Media> {
-  const [row] = await db.insert(media).values(values).returning();
+  const [{ id }] = await db.insert(media).values(values).$returningId();
+  const [row] = await db.select().from(media).where(eq(media.id, id));
   return row;
 }
 
@@ -95,38 +116,73 @@ export type MediaUsage = { entity: string; id: number; label: string };
  * Every record that references a media id: direct FK columns, id arrays, and ids nested
  * anywhere in JSON (page fields, page sections, settings) whose key follows the
  * MEDIA_ID_KEY convention (…ImageId, …imageIds, …LogoId, …IconId, faviconId, documentIds).
+ * Nested JSON is walked here rather than in SQL: MySQL/MariaDB have no json_tree, and
+ * pages and settings are small tables.
  */
 export async function findMediaUsage(id: number): Promise<MediaUsage[]> {
-  const inJson = (column: string) =>
-    sql
-      .raw(`exists (select 1 from json_tree(${column}) j where j.type = 'integer' and j.atom = `)
-      .append(sql`${id}`)
-      .append(
-        sql.raw(` and (
-          j.key like '%imageid' or j.key like '%iconid' or j.key like '%logoid' or
-          j.key like '%logo%id' or j.key like '%faviconid' or j.key like '%documentid' or
-          j.path like '%imageids' or j.path like '%logoids' or j.path like '%documentids'))`),
-      );
-  const inArray = (column: string) =>
-    sql.raw(`exists (select 1 from json_each(${column}) j where j.atom = `).append(sql`${id})`);
+  // JSON_CONTAINS (not MEMBER OF) so the same SQL runs on MariaDB and MySQL.
+  const inArray = (column: SQLWrapper) => sql`json_contains(${column}, ${String(id)})`;
 
-  const rows = await db.all<MediaUsage>(sql`
-    select 'page' as entity, id, title as label from pages
-      where hero_image_id = ${id} or og_image_id = ${id}
-        or ${inJson("pages.fields")} or ${inJson("pages.sections")}
-    union all
-    select 'case study', id, title from case_studies
-      where client_logo_id = ${id} or featured_image_id = ${id} or og_image_id = ${id}
-        or ${inArray("case_studies.gallery_ids")}
-    union all
-    select 'product', id, title from products
-      where og_image_id = ${id} or ${inArray("products.image_ids")}
-        or ${inArray("products.document_ids")}
-    union all
-    select 'category', id, name from product_categories
-      where image_id = ${id} or og_image_id = ${id}
-    union all
-    select 'setting', id, key from settings where ${inJson("settings.value")}
-  `);
-  return rows;
+  const [pageRows, caseRows, productRows, categoryRows, settingRows] = await Promise.all([
+    db
+      .select({
+        id: pages.id,
+        label: pages.title,
+        heroImageId: pages.heroImageId,
+        ogImageId: pages.ogImageId,
+        fields: pages.fields,
+        sections: pages.sections,
+      })
+      .from(pages)
+      .orderBy(pages.id),
+    db
+      .select({ id: caseStudies.id, label: caseStudies.title })
+      .from(caseStudies)
+      .where(
+        or(
+          eq(caseStudies.clientLogoId, id),
+          eq(caseStudies.featuredImageId, id),
+          eq(caseStudies.ogImageId, id),
+          inArray(caseStudies.galleryIds),
+        ),
+      )
+      .orderBy(caseStudies.id),
+    db
+      .select({ id: products.id, label: products.title })
+      .from(products)
+      .where(
+        or(eq(products.ogImageId, id), inArray(products.imageIds), inArray(products.documentIds)),
+      )
+      .orderBy(products.id),
+    db
+      .select({ id: productCategories.id, label: productCategories.name })
+      .from(productCategories)
+      .where(or(eq(productCategories.imageId, id), eq(productCategories.ogImageId, id)))
+      .orderBy(productCategories.id),
+    db
+      .select({ id: settings.id, label: settings.key, value: settings.value })
+      .from(settings)
+      .orderBy(settings.id),
+  ]);
+
+  const usage = (entity: string) => (row: { id: number; label: string }) => ({
+    entity,
+    id: row.id,
+    label: row.label,
+  });
+  return [
+    ...pageRows
+      .filter(
+        (p) =>
+          p.heroImageId === id ||
+          p.ogImageId === id ||
+          jsonReferencesMedia(p.fields, id) ||
+          jsonReferencesMedia(p.sections, id),
+      )
+      .map(usage("page")),
+    ...caseRows.map(usage("case study")),
+    ...productRows.map(usage("product")),
+    ...categoryRows.map(usage("category")),
+    ...settingRows.filter((s) => jsonReferencesMedia(s.value, id)).map(usage("setting")),
+  ];
 }

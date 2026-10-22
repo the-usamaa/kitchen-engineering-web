@@ -12,7 +12,7 @@ import {
   sql,
   type SQL,
 } from "drizzle-orm";
-import { alias } from "drizzle-orm/sqlite-core";
+import { alias } from "drizzle-orm/mysql-core";
 
 import type { Availability, ContentStatus } from "@/config/constants";
 import { db } from "@/db/client";
@@ -112,7 +112,7 @@ export async function createCategory(input: { name: string; slug: string; author
   const [row] = await db
     .insert(productCategories)
     .values({ ...input, status: "draft" })
-    .returning({ id: productCategories.id });
+    .$returningId();
   return row.id;
 }
 
@@ -265,7 +265,7 @@ export async function createProduct(input: { title: string; slug: string; author
   const [row] = await db
     .insert(products)
     .values({ ...input, categoryId: first.id, status: "draft" })
-    .returning({ id: products.id });
+    .$returningId();
   return row.id;
 }
 

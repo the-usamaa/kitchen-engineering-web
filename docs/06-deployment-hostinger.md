@@ -63,7 +63,14 @@ create an empty database `…_ke_test` in hPanel (Hostinger users can't create d
 TEST_DATABASE_URL='mysql://USER:PASSWORD@HOST:3306/u123456789_ke_test' npx vitest run src/db
 ```
 
-With a database name in the URL the helper drops and re-migrates that database's tables instead of creating new ones, and test files take turns. Never point it at staging or production: it drops every table.
+With a database name in the URL the helper drops and re-migrates that database's tables instead of creating new ones, test files run one at a time, and tests get 30 s instead of 5 s (each round trip to Hostinger is slow). The whole suite takes about 2 minutes. Never point it at staging or production: it drops every table. Last run: 2026-10-23, 243/243 passed on `11.8.9-MariaDB-log`.
+
+Hostinger server settings seen on that run (they differ from local MySQL 8.4, and the code works with both):
+
+- `wait_timeout` = 20 s: idle connections are closed by the server. mysql2's pool discards them and reconnects (checked); don't hold a single connection open in scripts.
+- Isolation `READ-COMMITTED` (MySQL default is `REPEATABLE-READ`); the check-then-write transactions lock rows with `FOR UPDATE`, which works under both.
+- `sql_mode` is not strict (`NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION`): an over-long value is truncated with a warning instead of rejected. Zod validation caps lengths before writes; keep it that way.
+- Per user: 75 concurrent connections, 500 connections per hour, 120 s max statement time.
 
 ## Local database
 

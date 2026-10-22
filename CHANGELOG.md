@@ -13,10 +13,12 @@
 - Docs: CLAUDE.md, docs/00, 01, 04, 05, 06 (Hostinger database setup, Remote MySQL, local setup) and DECISIONS.md.
 - Verified: `npm run check`, `npm run db:reset` (migrate + seed), sign-in and the dashboard, pages, products, categories, case studies, media (in-use list), enquiries, click log, redirects (case-sensitive add), users and a settings save.
 
+- Ran the full suite against a temporary Hostinger test database (`11.8.9-MariaDB-log`): 243/243 pass, no SQL changes needed. Two test-helper fixes for a shared remote database (Hostinger closes idle connections after 20 s; ~1 s round trips): per-step connections, files one at a time, 30 s test timeout. Hostinger's server settings are recorded in docs/06.
+
 ### Next
 
-- Run `npx vitest run src/db` once against a Hostinger test database (docs/06) to confirm on real MariaDB.
 - Create the staging/production databases in hPanel and set `DATABASE_URL` there.
+- Decide whether to force strict `sql_mode` per connection (Hostinger's is non-strict, so over-long values are truncated instead of rejected).
 
 ## 2026-10-23 — Phase 4 slice 9 (Users) — Phase 4 complete
 

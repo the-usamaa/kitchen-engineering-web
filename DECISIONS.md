@@ -2,6 +2,23 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-22 — Ordered media/related ids stored as JSON arrays; extra categories as a join table
+
+- **Why:** image galleries, documents and related items are always read as an ordered list with their parent, so JSON keeps order without a position column. Extra product categories are filtered on in listings, so they get a real join table (`product_extra_categories`) with an index.
+- **Consequence:** no FK on ids inside JSON. The media "in use" check (docs/01) must search these columns with `json_each`, and deletes must tolerate dangling ids.
+
+## 2026-10-22 — Settings stored one row per key, each validated by its own Zod schema
+
+- **Why:** the dashboard edits settings in sections (general, contact, WhatsApp, navigation, analytics…); per-key rows keep writes small and audit diffs readable. Schemas live in `src/lib/validation/settings.ts`.
+
+## 2026-10-22 — Coded-page fields defined as Zod schemas with `.meta({ label, widget })`
+
+- **Why:** one source of truth for validation, TypeScript types and the generated admin form (docs/02 §A). Adding a field = editing `src/config/page-fields.ts`.
+
+## 2026-10-22 — No users in the seed
+
+- **Why:** password hashing (argon2id vs bcrypt) is an auth decision for Phase 3. The first admin will be created by a CLI script with a generated password (docs/04).
+
 ## 2026-10-22 — Next.js 16 with Cache Components enabled
 
 - **Why:** default in `create-next-app` for Next 16; `use cache` + `cacheTag` + `revalidateTag` is exactly the tagged-caching model docs/01 asks for.

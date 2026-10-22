@@ -57,10 +57,11 @@ URLs: `/products` (all), `/products/[category]` (category), `/products/[category
 - `specifications` — array of `{group, label, value, unit}`
 - `features` — array of short strings
 - `documents` — array of media ids (datasheets, PDFs)
-- `price` (nullable), `currency`, `price_display` (`show` | `hide` | `on_request`), `availability` (`in_stock` | `on_order` | `discontinued`)
+- `price_min`, `price_max` (nullable, whole PKR; a fixed price is min = max), `currency` (default `PKR`), `price_display` (`range` | `on_request`), `availability` (`in_stock` | `on_order` | `discontinued`). A shown range still carries the enquiry CTA. (Changed from single `price` at client request — see DECISIONS.md.)
 - `related_product_ids[]`, `featured`, `sort_order`
-- `cta_mode`: `enquiry` | `whatsapp` | `buy_link` (+ `external_url`)
-- If `price` is shown, emit `Product` + `Offer` schema; if not, emit `Product` without `offers`.
+- `brand`, `model` (optional)
+- `cta_mode`: `enquiry_and_whatsapp` (default) | `enquiry` | `whatsapp` | `buy_link` (+ `external_url`). The WhatsApp message is prefilled from Settings → WhatsApp template with the product/page title and URL, and each click is logged in `lead_events`.
+- If a price range is shown, emit `Product` + `AggregateOffer` (`lowPrice`/`highPrice`, `priceCurrency`); if not, emit `Product` without `offers`.
 
 ## Settings (single record, not a post type)
 

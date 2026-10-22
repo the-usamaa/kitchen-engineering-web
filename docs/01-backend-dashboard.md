@@ -15,7 +15,9 @@ Use snake_case columns, integer primary keys or nanoid text ids (pick one, stay 
 - `settings` — key/value JSON (site name, logo media id, contact details, social links, default SEO, analytics ids, header/footer nav)
 - `media` — id, url/path, filename, mime, size, width, height, alt_text, caption, created_by
 - `pages`, `case_studies`, `products`, `product_categories` — see docs/02
-- `enquiries` — name, email, phone, message, source_page, product_id (nullable), status (`new`|`read`|`replied`|`spam`), ip_hash, created_at
+- `enquiries` — type (`general`|`product`|`b2b`), name, email, phone, company, city, message, status (`new`|`read`|`replied`|`spam`), notes (internal), plus attribution: source_page, referrer, utm_source/medium/campaign, product_id (nullable), ip_hash
+- `lead_events` — type (`whatsapp_click`|`phone_click`|`email_click`) plus the same attribution columns; records leads that leave the site
+- `password_reset_tokens`, `rate_limits` — support tables for auth and public-form rate limiting
 - `redirects` — from_path (unique), to_path, status_code (301/302), hits
 - `audit_log` — user_id, action, entity, entity_id, diff JSON, created_at
 

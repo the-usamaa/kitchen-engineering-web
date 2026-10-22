@@ -6,6 +6,7 @@ import { metaOf, objectShape, unwrap, widgetOf } from "@/lib/forms/introspect";
 import { GroupWidget } from "./group-widget";
 import { ImageWidget } from "./image-widget";
 import { ListWidget } from "./list-widget";
+import { RichTextWidget } from "./rich-text-widget";
 import { BooleanWidget, NumberWidget, SelectWidget, TextareaWidget, TextWidget } from "./widgets";
 
 export type WidgetProps = {
@@ -43,9 +44,8 @@ export function FieldRenderer({
   switch (widgetOf(schema)) {
     case "textarea":
       return <TextareaWidget {...props} />;
-    // Rich text gets a Tiptap editor with the coded-page editors; HTML textarea until then.
     case "rich_text":
-      return <TextareaWidget {...props} rows={8} />;
+      return <RichTextWidget {...props} />;
     case "url":
       return <TextWidget {...props} type="url" />;
     case "email":

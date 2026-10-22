@@ -29,16 +29,54 @@ export const linkUrlSchema = z
 
 export const contentStatusSchema = z.enum(CONTENT_STATUSES);
 
+/** SEO field group (docs/03). Fallbacks are resolved in src/lib/seo, never stored. */
 export const seoSchema = z.object({
-  seoTitle: z.string().trim().max(70).nullish(),
-  seoDescription: z.string().trim().max(160).nullish(),
-  canonicalUrl: z.url({ protocol: /^https?$/ }).nullish(),
-  ogTitle: z.string().trim().max(95).nullish(),
-  ogDescription: z.string().trim().max(200).nullish(),
-  ogImageId: mediaIdSchema.nullish(),
-  robotsIndex: z.boolean().default(true),
-  robotsFollow: z.boolean().default(true),
-  focusKeyword: z.string().trim().max(80).nullish(),
+  seoTitle: z
+    .string()
+    .trim()
+    .max(70)
+    .nullish()
+    .meta(
+      m("SEO title", { help: "Leave empty to use the page title with the site's title template." }),
+    ),
+  seoDescription: z
+    .string()
+    .trim()
+    .max(160)
+    .nullish()
+    .meta(m("Meta description", { widget: "textarea", help: "Aim for 120–155 characters." })),
+  focusKeyword: z
+    .string()
+    .trim()
+    .max(80)
+    .nullish()
+    .meta(m("Focus keyword", { help: "For your reference only; never shown on the site." })),
+  ogTitle: z.string().trim().max(95).nullish().meta(m("Social share title")),
+  ogDescription: z
+    .string()
+    .trim()
+    .max(200)
+    .nullish()
+    .meta(m("Social share description", { widget: "textarea" })),
+  ogImageId: mediaIdSchema.nullish().meta(
+    m("Social share image", {
+      widget: "image",
+      help: "1200×630. Falls back to the featured image, then the site default.",
+    }),
+  ),
+  canonicalUrl: z
+    .url({ protocol: /^https?$/ })
+    .nullish()
+    .meta(
+      m("Canonical URL override", {
+        help: "Leave empty unless this content is duplicated elsewhere.",
+      }),
+    ),
+  robotsIndex: z.boolean().default(true).meta(m("Allow search engines to index this page")),
+  robotsFollow: z
+    .boolean()
+    .default(true)
+    .meta(m("Allow search engines to follow links on this page")),
   schemaOverride: z.record(z.string(), z.unknown()).nullish(),
 });
 export type SeoInput = z.infer<typeof seoSchema>;

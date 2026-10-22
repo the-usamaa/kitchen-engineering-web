@@ -14,7 +14,9 @@
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run build",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "db:seed": "tsx --env-file-if-exists=.env.local src/db/seed.ts",
+    "db:reset": "tsx --env-file-if-exists=.env.local src/db/scripts/reset-local.ts && npm run db:migrate && npm run db:seed"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

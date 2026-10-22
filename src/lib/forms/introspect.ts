@@ -89,8 +89,29 @@ export function maxItems(schema: AnySchema): number | undefined {
   return checks?.find((c) => c._zod.def.check === "max_length")?._zod.def.maximum;
 }
 
+/** The value from the outermost `.default()` layer, if any. */
+function defaultOf(schema: AnySchema): unknown {
+  let current: AnySchema | undefined = schema;
+  while (current && WRAPPERS.has(current.def.type)) {
+    const def = current.def as unknown as {
+      type: string;
+      defaultValue?: unknown;
+      innerType?: AnySchema;
+      in?: AnySchema;
+    };
+    if (def.type === "default") {
+      const value = def.defaultValue;
+      return typeof value === "function" ? (value as () => unknown)() : structuredClone(value);
+    }
+    current = def.type === "pipe" ? def.in : def.innerType;
+  }
+  return undefined;
+}
+
 /** Empty value for a schema: what a new list item or a missing setting starts as. */
 export function emptyValueOf(schema: AnySchema): unknown {
+  const explicit = defaultOf(schema);
+  if (explicit !== undefined) return explicit;
   const { inner, nullable } = unwrap(schema);
   switch (inner.def.type) {
     case "string":

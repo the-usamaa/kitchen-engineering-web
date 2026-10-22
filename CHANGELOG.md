@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-10-23 — Phase 4 slice 4 (Generic pages)
+
+### Done
+
+- Block catalogue for the 11 section types with labelled fields; blocks editor (add, reorder, duplicate, remove, collapse); relation picker for products, case studies and categories (`/api/admin/options`).
+- New page flow (`/admin/pages/new`) with slug generated from the title; reserved and duplicate slugs rejected.
+- Generic-page editor: parent page (one level), hero fields, sections, publish panel (incl. archived), SEO panel with parent-aware URL preview.
+- Server: alt-text publish rule at any depth inside blocks, per-block rich-text sanitizing, 301s for published pages on slug/parent change (children included, chains flattened), soft delete with confirm (children moved to top level with redirects), audit and cache tags.
+- Shared helpers: `publish-rules.ts` (media check, publishedAt, SEO columns), `ConfirmDeleteButton`, `slugify`, `emptyValueOf` honours `.default()`.
+- Tests: 157.
+
+### Next
+
+- Phase 4 slice 5: Case studies.
+
+### Open questions
+
+- Reusing a deleted page's URL needs a partial unique index (schema change) — currently blocked with a clear message.
+
 ## 2026-10-23 — Phase 4 slice 3 (Coded-page editors)
 
 ### Done

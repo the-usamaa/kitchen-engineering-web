@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
 import { pageFieldSchemas } from "@/config/page-fields";
+import { BLOCK_SCHEMAS } from "@/lib/validation/blocks";
 import { settingsSchemas } from "@/lib/validation/settings";
 import { arrayElement, emptyValueOf, maxItems, metaOf, objectShape, widgetOf } from "./introspect";
 import { m } from "./meta";
@@ -32,6 +33,11 @@ describe("schema introspection", () => {
     expect(Object.keys(objectShape(arrayElement(schema)))).toEqual(["a"]);
   });
 
+  it("uses .default() values when building empty values", () => {
+    expect(emptyValueOf(z.number().int().default(3))).toBe(3);
+    expect(emptyValueOf(z.array(z.number()).default([]))).toEqual([]);
+  });
+
   it("builds empty values", () => {
     const schema = z.object({
       s: z.string(),
@@ -47,9 +53,11 @@ describe("schema introspection", () => {
   it.each([
     ...Object.entries(settingsSchemas).map(([k, s]) => [`settings.${k}`, s] as const),
     ...Object.entries(pageFieldSchemas).map(([k, s]) => [`page.${k}`, s] as const),
+    ...Object.entries(BLOCK_SCHEMAS).map(([k, s]) => [`block.${k}`, s] as const),
   ])("every field of %s has a label (recursively)", (_name, schema) => {
     const visit = (s: z.ZodType, path: string) => {
       for (const [key, field] of Object.entries(objectShape(s))) {
+        if (key === "id" || key === "type") continue; // block internals, never rendered
         expect(metaOf(field)?.label, `${path}.${key}`).toBeTruthy();
         const widget = widgetOf(field);
         if (widget === "group") visit(field, `${path}.${key}`);

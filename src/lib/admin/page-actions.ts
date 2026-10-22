@@ -6,7 +6,6 @@ import { CACHE_TAGS } from "@/config/cache-tags";
 import { CODED_PAGE_KEYS, type AuditAction, type CodedPageKey } from "@/config/constants";
 import { pageFieldSchemas } from "@/config/page-fields";
 import { recordAudit } from "@/db/queries/audit";
-import { getMediaByIds } from "@/db/queries/media";
 import { getPage, isPageSlugTaken, updateCodedPage } from "@/db/queries/pages";
 import { codedPagePath } from "@/lib/content/paths";
 import { sanitizeRichTextFields } from "@/lib/content/sanitize";
@@ -18,6 +17,7 @@ import { pktInputToDate } from "@/lib/utils/datetime";
 import { fieldErrorsFromZod } from "@/lib/validation/errors";
 import { codedPageEditSchema } from "@/lib/validation/pages";
 import { shallowDiff } from "./diff";
+import { mediaPublishProblem, nextPublishedAt, seoColumnsFrom } from "./publish-rules";
 
 const isCodedKey = (key: string | null): key is CodedPageKey =>
   key !== null && (CODED_PAGE_KEYS as readonly string[]).includes(key);
@@ -55,39 +55,17 @@ export async function saveCodedPageAction(id: number, values: unknown): Promise<
     });
   }
 
-  const isGoingLive = input.status === "published" || input.status === "scheduled";
-  if (isGoingLive) {
+  if (input.status === "published" || input.status === "scheduled") {
     const ids = collectMediaIds(pageFieldSchemas[key], input.fields);
     if (input.seo.ogImageId) ids.add(input.seo.ogImageId);
-    const found = await getMediaByIds([...ids]);
-    const missing = ids.size - found.length;
-    const noAlt = found.filter((m) => m.mime.startsWith("image/") && !m.altText?.trim());
-    if (missing > 0)
-      return failure(
-        "Some selected images have been deleted. Choose them again before publishing.",
-      );
-    if (noAlt.length > 0) {
-      return failure(
-        `Add alt text in the media library before publishing: ${noAlt.map((m) => m.originalFilename).join(", ")}.`,
-      );
-    }
+    const problem = await mediaPublishProblem(ids);
+    if (problem) return failure(problem);
   }
 
   const fields = sanitizeRichTextFields(pageFieldSchemas[key], input.fields);
   const scheduledFor = input.status === "scheduled" ? pktInputToDate(input.scheduledFor) : null;
-  const publishedAt =
-    input.status === "published" ? (page.publishedAt ?? new Date()) : page.publishedAt;
-  const seo = {
-    seoTitle: input.seo.seoTitle || null,
-    seoDescription: input.seo.seoDescription || null,
-    canonicalUrl: input.seo.canonicalUrl || null,
-    ogTitle: input.seo.ogTitle || null,
-    ogDescription: input.seo.ogDescription || null,
-    ogImageId: input.seo.ogImageId ?? null,
-    robotsIndex: input.seo.robotsIndex,
-    robotsFollow: input.seo.robotsFollow,
-    focusKeyword: input.seo.focusKeyword || null,
-  };
+  const publishedAt = nextPublishedAt(input.status, page.publishedAt);
+  const seo = seoColumnsFrom(input.seo);
 
   const redirect = slugChanged
     ? { from: codedPagePath(key, page.slug), to: codedPagePath(key, input.slug) }

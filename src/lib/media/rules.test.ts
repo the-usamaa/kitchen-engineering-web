@@ -3,6 +3,7 @@ import type { z } from "zod";
 
 import { pageFieldSchemas } from "@/config/page-fields";
 import { arrayElement, objectShape, widgetOf } from "@/lib/forms/introspect";
+import { BLOCK_SCHEMAS } from "@/lib/validation/blocks";
 import { settingsSchemas } from "@/lib/validation/settings";
 import { MEDIA_ID_KEY, sniffMime } from "./rules";
 
@@ -50,7 +51,11 @@ describe("media id naming convention", () => {
   };
 
   it.each(
-    [...Object.values(settingsSchemas), ...Object.values(pageFieldSchemas)].map((s, i) => [i, s]),
+    [
+      ...Object.values(settingsSchemas),
+      ...Object.values(pageFieldSchemas),
+      ...Object.values(BLOCK_SCHEMAS),
+    ].map((s, i) => [i, s]),
   )("schema #%i image fields match MEDIA_ID_KEY", (_i, schema) => {
     for (const name of imageFieldNames(schema as z.ZodType)) expect(name).toMatch(MEDIA_ID_KEY);
   });

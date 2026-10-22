@@ -22,14 +22,16 @@ export function EditorForm({
   onSave,
   successMessage = "Saved.",
   layout = "page",
+  submitLabel = "Save changes",
   children,
 }: {
   schema: z.ZodObject;
   defaultValues: FieldValues;
-  onSave: (values: unknown) => Promise<ActionResult>;
+  onSave: (values: unknown) => Promise<ActionResult | undefined>;
   successMessage?: string;
   /** "page": save bar sticks to the viewport bottom (form fills a p-5/sm:p-6 card). "inline": plain row. */
   layout?: "page" | "inline";
+  submitLabel?: string;
   children: ReactNode;
 }) {
   const { toast } = useToast();
@@ -44,6 +46,8 @@ export function EditorForm({
   const onSubmit = form.handleSubmit(
     async (values) => {
       const result = await onSave(values);
+      // An action that redirects (e.g. "create") navigates away and returns nothing.
+      if (!result) return;
       if (result.ok) {
         form.reset(values);
         toast("success", successMessage);
@@ -67,7 +71,7 @@ export function EditorForm({
           }
         >
           <Button type="submit" pending={isSubmitting} disabled={!isDirty}>
-            Save changes
+            {submitLabel}
           </Button>
           {isDirty && (
             <>

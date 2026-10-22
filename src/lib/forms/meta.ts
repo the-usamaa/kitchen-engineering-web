@@ -15,7 +15,9 @@ export const FIELD_WIDGETS = [
   "select",
   "boolean",
   "image",
+  "relation",
   "list",
+  "blocks",
   "group",
 ] as const;
 export type FieldWidget = (typeof FIELD_WIDGETS)[number];
@@ -30,7 +32,12 @@ export type FieldMeta = {
   itemLabel?: string;
   /** Display labels for enum values. */
   optionLabels?: Record<string, string>;
+  /** For widget "relation": which records to pick from (ids, single or array). */
+  relation?: RelationKind;
 };
+
+export const RELATION_KINDS = ["products", "caseStudies", "categories"] as const;
+export type RelationKind = (typeof RELATION_KINDS)[number];
 
 /** Shorthand: `.meta(m("Site name", { help: "…" }))`. */
 export const m = (label: string, extra: Omit<FieldMeta, "label"> = {}): FieldMeta => ({

@@ -5,6 +5,7 @@ export function codedPagePath(key: CodedPageKey, slug: string): string {
   return key === "home" ? "/" : `/${slug}`;
 }
 
-export function genericPagePath(slug: string): string {
-  return `/${slug}`;
+/** Generic pages nest one level: /parent/child. */
+export function genericPagePath(slug: string, parentSlug?: string | null): string {
+  return parentSlug ? `/${parentSlug}/${slug}` : `/${slug}`;
 }

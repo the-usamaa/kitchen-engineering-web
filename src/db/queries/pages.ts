@@ -1,4 +1,5 @@
 import { and, count, desc, eq, isNull, like, ne, or, type SQL } from "drizzle-orm";
+import { alias } from "drizzle-orm/sqlite-core";
 
 import type { ContentStatus, PageKind } from "@/config/constants";
 import { db } from "@/db/client";
@@ -8,6 +9,8 @@ import { addSlugRedirect } from "./redirects";
 export type Page = typeof pages.$inferSelect;
 
 export const PAGES_PAGE_SIZE = 25;
+
+const parentPages = alias(pages, "parent_pages");
 
 export async function listPages(filters: {
   q?: string;
@@ -35,8 +38,10 @@ export async function listPages(filters: {
         slug: pages.slug,
         status: pages.status,
         updatedAt: pages.updatedAt,
+        parentSlug: parentPages.slug,
       })
       .from(pages)
+      .leftJoin(parentPages, eq(pages.parentId, parentPages.id))
       .where(where)
       // Coded pages first (fixed order of the site), then generic pages by recency.
       .orderBy(desc(eq(pages.kind, "coded")), desc(pages.updatedAt))
@@ -51,12 +56,25 @@ export async function getPage(id: number): Promise<Page | undefined> {
   return db.query.pages.findFirst({ where: and(eq(pages.id, id), isNull(pages.deletedAt)) });
 }
 
-export async function isPageSlugTaken(slug: string, exceptId: number): Promise<boolean> {
+/**
+ * Whether another page (including soft-deleted ones, which keep their slug so the
+ * URL can answer 410) already has this slug.
+ */
+export async function findSlugConflict(
+  slug: string,
+  exceptId: number | null,
+): Promise<"live" | "deleted" | null> {
   const row = await db.query.pages.findFirst({
-    columns: { id: true },
-    where: and(eq(pages.slug, slug), ne(pages.id, exceptId)),
+    columns: { id: true, deletedAt: true },
+    where:
+      exceptId === null ? eq(pages.slug, slug) : and(eq(pages.slug, slug), ne(pages.id, exceptId)),
   });
-  return Boolean(row);
+  if (!row) return null;
+  return row.deletedAt ? "deleted" : "live";
+}
+
+export async function isPageSlugTaken(slug: string, exceptId: number): Promise<boolean> {
+  return (await findSlugConflict(slug, exceptId)) !== null;
 }
 
 /**
@@ -105,11 +123,13 @@ export type CodedPageUpdate = {
   };
 };
 
+export type PathRedirect = { from: string; to: string };
+
 /** Saves a coded page; a slug change adds its 301 in the same transaction. */
 export async function updateCodedPage(
   id: number,
   values: CodedPageUpdate,
-  redirect: { from: string; to: string } | null,
+  redirect: PathRedirect | null,
 ) {
   await db.transaction(async (tx) => {
     await tx
@@ -125,5 +145,79 @@ export async function updateCodedPage(
       })
       .where(eq(pages.id, id));
     if (redirect) await addSlugRedirect(tx, redirect.from, redirect.to);
+  });
+}
+
+/** Top-level generic pages that can be a parent (pages nest one level deep). */
+export async function listParentOptions(exceptId: number) {
+  return db
+    .select({ id: pages.id, title: pages.title, slug: pages.slug })
+    .from(pages)
+    .where(
+      and(
+        eq(pages.kind, "generic"),
+        isNull(pages.parentId),
+        isNull(pages.deletedAt),
+        ne(pages.id, exceptId),
+      ),
+    )
+    .orderBy(pages.title);
+}
+
+export async function listChildren(id: number) {
+  return db
+    .select({ id: pages.id, slug: pages.slug })
+    .from(pages)
+    .where(and(eq(pages.parentId, id), isNull(pages.deletedAt)));
+}
+
+export async function createGenericPage(input: { title: string; slug: string; authorId: number }) {
+  const [row] = await db
+    .insert(pages)
+    .values({
+      kind: "generic",
+      title: input.title,
+      slug: input.slug,
+      authorId: input.authorId,
+      status: "draft",
+    })
+    .returning({ id: pages.id });
+  return row.id;
+}
+
+export type GenericPageUpdate = Omit<CodedPageUpdate, "fields"> & {
+  parentId: number | null;
+  heroHeading: string | null;
+  heroSubheading: string | null;
+  heroImageId: number | null;
+  sections: Page["sections"];
+};
+
+/** Saves a generic page and any 301s its URL change needs, atomically. */
+export async function updateGenericPage(
+  id: number,
+  values: GenericPageUpdate,
+  redirects: PathRedirect[],
+) {
+  const { seo, ...rest } = values;
+  await db.transaction(async (tx) => {
+    await tx
+      .update(pages)
+      .set({ ...rest, ...seo })
+      .where(eq(pages.id, id));
+    for (const r of redirects) await addSlugRedirect(tx, r.from, r.to);
+  });
+}
+
+/** Soft delete (docs/01): the row and slug stay so the old URL can answer 410. */
+export async function softDeletePage(id: number, childRedirects: PathRedirect[]) {
+  await db.transaction(async (tx) => {
+    await tx
+      .update(pages)
+      .set({ deletedAt: new Date(), status: "archived" })
+      .where(eq(pages.id, id));
+    // Children move to the top level rather than pointing at a deleted parent.
+    await tx.update(pages).set({ parentId: null }).where(eq(pages.parentId, id));
+    for (const r of childRedirects) await addSlugRedirect(tx, r.from, r.to);
   });
 }

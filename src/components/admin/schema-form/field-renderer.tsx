@@ -3,9 +3,11 @@
 import type { z } from "zod";
 
 import { metaOf, objectShape, unwrap, widgetOf } from "@/lib/forms/introspect";
+import { BlocksWidget } from "./blocks-widget";
 import { GroupWidget } from "./group-widget";
 import { ImageWidget } from "./image-widget";
 import { ListWidget } from "./list-widget";
+import { RelationWidget } from "./relation-widget";
 import { RichTextWidget } from "./rich-text-widget";
 import { BooleanWidget, NumberWidget, SelectWidget, TextareaWidget, TextWidget } from "./widgets";
 
@@ -60,8 +62,12 @@ export function FieldRenderer({
       return <BooleanWidget {...props} />;
     case "image":
       return <ImageWidget {...props} />;
+    case "relation":
+      return <RelationWidget {...props} />;
     case "list":
       return <ListWidget {...props} />;
+    case "blocks":
+      return <BlocksWidget {...props} />;
     case "group":
       return <GroupWidget {...props} />;
     default:
@@ -69,14 +75,24 @@ export function FieldRenderer({
   }
 }
 
-/** Every field of an object schema, in declaration order. */
-export function SchemaFields({ schema, prefix }: { schema: z.ZodType; prefix?: string }) {
+/** Every field of an object schema, in declaration order (minus `omit`). */
+export function SchemaFields({
+  schema,
+  prefix,
+  omit = [],
+}: {
+  schema: z.ZodType;
+  prefix?: string;
+  omit?: readonly string[];
+}) {
   return (
     <div className="flex flex-col gap-5">
-      {Object.entries(objectShape(schema)).map(([key, field]) => {
-        const name = prefix ? `${prefix}.${key}` : key;
-        return <FieldRenderer key={name} name={name} schema={field} />;
-      })}
+      {Object.entries(objectShape(schema))
+        .filter(([key]) => !omit.includes(key))
+        .map(([key, field]) => {
+          const name = prefix ? `${prefix}.${key}` : key;
+          return <FieldRenderer key={name} name={name} schema={field} />;
+        })}
     </div>
   );
 }

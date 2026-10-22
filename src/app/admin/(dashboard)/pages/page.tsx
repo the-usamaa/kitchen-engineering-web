@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ListFilters } from "@/components/admin/list-filters";
 import { PageHeader } from "@/components/admin/page-header";
 import { Pagination } from "@/components/admin/pagination";
+import { Alert } from "@/components/ui/alert";
 import { EmptyState } from "@/components/ui/empty-state";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { CONTENT_STATUSES, type CodedPageKey, type ContentStatus } from "@/config/constants";
@@ -30,8 +31,17 @@ export default async function PagesListPage({ searchParams }: PageProps<"/admin/
     <>
       <PageHeader
         title="Pages"
-        description="Coded pages (Home, About, B2B, Contact, FAQs) have a fixed layout with editable fields. Generic pages are built from blocks."
+        description="Coded pages (Home, About, B2B, Contact, FAQs) have a fixed layout with editable fields. Generic pages are built from sections."
+        actions={
+          <Link
+            href="/admin/pages/new"
+            className="bg-primary text-primary-foreground hover:bg-primary-hover inline-flex min-h-10 items-center rounded-md px-4 text-sm font-medium"
+          >
+            New page
+          </Link>
+        }
       />
+      {one(params.deleted) === "1" && <Alert tone="success">Page deleted.</Alert>}
       <ListFilters
         q={q}
         selects={[
@@ -91,7 +101,7 @@ export default async function PagesListPage({ searchParams }: PageProps<"/admin/
                   <td className="text-muted px-4 py-3 font-mono text-xs">
                     {page.kind === "coded" && page.key
                       ? codedPagePath(page.key as CodedPageKey, page.slug)
-                      : genericPagePath(page.slug)}
+                      : genericPagePath(page.slug, page.parentSlug)}
                   </td>
                   <td className="px-4 py-3">
                     <StatusBadge status={page.status} />

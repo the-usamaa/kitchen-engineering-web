@@ -2,6 +2,15 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-23 — Generic pages: block editor, nesting, soft delete
+
+- **Blocks:** each block type's Zod schema carries form metadata (`BLOCK_SCHEMAS`); the "blocks" widget only manages the list (add from catalogue, reorder, duplicate, remove, collapse) and generates each block's fields. Collect-media-ids and the rich-text sanitizer recurse into blocks by type.
+- **Relations:** blocks that reference other records (products, case studies, categories) use a "relation" widget fed by `/api/admin/options` (admin-authenticated). Ids are stored; public reads filter to published records.
+- **Nesting:** one level (`/parent/child`). A page with children can't get a parent; deleting a parent moves children to the top level.
+- **Redirects:** only pages that were ever published get 301s on slug/parent change, including their children's URLs; chains are flattened.
+- **Soft delete:** sets `deleted_at` and `status = archived`; the slug stays reserved (unique index covers deleted rows) so the old URL can answer 410. Open question for the client: allow reusing a deleted page's URL (needs a partial unique index migration).
+- **Phase 5 note:** the redirect middleware must answer 410 when a redirect target is soft-deleted content.
+
 ## 2026-10-23 — Rich text: Tiptap v3 (StarterKit subset) + sanitize-html on save
 
 - **Editor:** paragraphs, H2/H3, bold, italic, lists, blockquote, links, undo/redo. Code, strike and underline are disabled so the editor can only produce what the sanitizer allows. Client-only render (`immediatelyRender: false`).

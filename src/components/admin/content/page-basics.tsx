@@ -24,7 +24,7 @@ export function PageBasics({
   const error = useFieldError("slug");
   const help = slugLocked
     ? slugLockReason
-    : "Lowercase letters, numbers and hyphens. Changing it adds a permanent redirect from the old URL.";
+    : "Lowercase letters, numbers and hyphens. Once published, changing it adds a permanent redirect from the old URL.";
 
   return (
     <div className="flex flex-col gap-5">

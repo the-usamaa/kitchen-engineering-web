@@ -2,6 +2,27 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-22 — One schema-driven form for every dashboard editor
+
+- **Why:** docs/02 wants coded-page forms generated from field config; settings and media use the same machinery. Zod schemas carry `.meta({ label, widget, help, itemLabel })` (`src/lib/forms/meta.ts`); `SchemaForm` walks them (`src/lib/forms/introspect.ts`) and the server validates with the identical schema. Widgets are inferred from types when not given.
+- **Details:** all leaf inputs are controlled (`useController`), so list add/remove/reorder works for string lists too (RHF `useFieldArray` only supports objects). Nested server errors map back by dotted path (`fieldErrorsFromZod`). Unsaved-changes guard covers tab close and in-app link clicks.
+
+## 2026-10-22 — Media storage: R2 via aws4fetch; local folder in development
+
+- **Why aws4fetch:** R2 needs only signed PUT/DELETE; aws4fetch (~10 KB, no deps) does SigV4 signing instead of the multi-MB AWS SDK.
+- **Local:** `MEDIA_STORAGE=local` writes to `./.uploads` (gitignored), served by `/media-local/[...key]` with a locked-down CSP; the route 404s when storage is R2.
+- **Keys:** `media/YYYY/MM/<random>.<ext>`; a replace writes new keys and then deletes old objects, so objects can be cached immutably for a year.
+
+## 2026-10-22 — Upload rules
+
+- Allow-list by magic bytes: JPEG, PNG, WebP, AVIF, PDF. **SVG rejected** (docs/04 allows "sanitized or rejected"; rejecting removes a script-injection vector). Images ≤ 10 MB and ≤ 50 MP; PDFs ≤ 20 MB.
+- Images are auto-rotated and re-encoded with sharp, which strips EXIF/GPS. WebP variants at 480/960/1600 px (only below the original width) are generated at upload so the site never resizes at request time (docs/06). AVIF variants skipped: slow to encode on shared hosting, marginal gain over WebP.
+- `experimental.proxyClientMaxBodySize = "21mb"`: the proxy buffers request bodies and would otherwise truncate uploads over 10 MB.
+
+## 2026-10-22 — Media "in use" check relies on a key-naming convention
+
+- Media ids inside JSON (page fields, sections, settings) are found with `json_tree`, matching keys like `…ImageId`, `…imageIds`, `logo…Id`, `iconId`, `faviconId`, `documentIds` (`MEDIA_ID_KEY`). A unit test fails if any image field breaks the convention. Media is hard-deleted (file + row) only when unused; content types keep soft delete.
+
 ## 2026-10-22 — Passwords: argon2id via @node-rs/argon2, bcryptjs fallback
 
 - **Why:** docs/01 asks for argon2id, bcrypt cost ≥ 12 if unavailable. `@node-rs/argon2` ships prebuilt binaries (no node-gyp on Hostinger); if it fails to load, new hashes use `bcryptjs` (pure JS) at cost 12. Verification dispatches on the hash prefix, and bcrypt hashes are upgraded to argon2id on next login.

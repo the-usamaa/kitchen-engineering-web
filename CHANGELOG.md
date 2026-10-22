@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-10-22 — Phase 4 slice 1–2 (Settings, Media library)
+
+### Done
+
+- Schema-driven form framework (`SchemaForm` + widgets: text, textarea, email, url, tel, number, select, checkbox, image picker, lists, nested/optional groups), unsaved-changes guard, nested server error mapping.
+- Settings: `/admin/settings/[section]` for 9 sections, admin-only (page + action), validated, audited with field diffs, `updateTag("settings")`.
+- Media: storage adapter (R2 / local), upload API with magic-byte sniffing, size/pixel caps, EXIF stripping, WebP variants; library with search, type and missing-alt filters, server pagination; detail page with alt text/caption, replace (same id), delete blocked while in use (incl. ids nested in JSON); picker dialog with search and inline upload, wired into Settings image fields.
+- Seed generates real placeholder images through the upload pipeline; `db:reset` also clears local uploads.
+- Tests: 105 unit tests (introspection, every field labelled, media key convention, mime sniffing).
+
+### Next
+
+- Phase 4 slice 3: coded-page field editors (Home, About, B2B, Contact, FAQs) with Tiptap rich text and the SEO panel.
+
+### Open questions
+
+- Cloudflare R2 bucket + API token + public URL (custom domain such as media.kitchenengineering.com.pk recommended).
+
 ## 2026-10-22 — Phase 3 (Auth and admin shell)
 
 ### Done

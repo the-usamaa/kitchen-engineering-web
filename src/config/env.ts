@@ -18,6 +18,11 @@ const envSchema = z
     NEXT_PUBLIC_NOINDEX: booleanFlag,
     TURSO_DATABASE_URL: z.string().min(1).default("file:./local.db"),
     TURSO_AUTH_TOKEN: z.string().min(1).optional(),
+    // Keys IP hashes (HMAC). Rotating it only breaks rate-limit continuity, not logins.
+    AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 characters"),
+    // Resend. Without a key, emails are printed to the server log (development only).
+    EMAIL_API_KEY: z.string().min(1).optional(),
+    EMAIL_FROM: z.string().min(3).optional(),
   })
   .refine((env) => !env.TURSO_DATABASE_URL.startsWith("libsql://") || env.TURSO_AUTH_TOKEN, {
     message: "TURSO_AUTH_TOKEN is required when TURSO_DATABASE_URL points at Turso (libsql://)",

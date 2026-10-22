@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-10-22 — Phase 3 (Auth and admin shell)
+
+### Done
+
+- Auth core (`src/lib/auth/`): argon2id hashing with bcrypt fallback, DB sessions with hashed tokens and sliding 7-day expiry, rotation on login, revocation on logout and password change/reset.
+- Login rate limits (per IP and per email, DB-backed) and progressive lockout; generic errors; timing-equalised unknown-email path.
+- Password reset: random single-use 30-minute tokens stored hashed, emailed via Resend (logged to console in dev).
+- Account page with change-password (reference React Hook Form + Zod + Server Action pattern).
+- `src/proxy.ts` gate + per-page/action/route checks; roles (admin/editor) with admin-only nav items hidden and blocked; `/api/admin/me` reference route with Origin check.
+- Admin shell: sidebar (mobile disclosure), breadcrumbs, toasts, page header, empty/loading/error states, Phase 4 placeholder route.
+- Baseline security headers; `/admin` noindex + `no-store`.
+- `npm run admin:create` (generated password, `--reset` to rotate).
+- Tests: 69 unit tests; browser + curl verification of the Phase 3 gate.
+
+### Next
+
+- Phase 4: dashboard CRUD, starting with Settings (awaiting go-ahead).
+
+### Open questions
+
+- Resend account + verified sending domain for reset and enquiry emails.
+- Real admin users for the client (run `npm run admin:create` against the Turso DB once it exists).
+
 ## 2026-10-22 — Phase 2 (Data model)
 
 ### Done
@@ -18,7 +41,6 @@
 
 ### Open questions
 
-- Hashing library for passwords (argon2id via `@node-rs/argon2` preferred; must confirm it installs on Hostinger).
 - Real contact details and brand guidelines.
 
 ## 2026-10-22 — Phase 0 + Phase 1 (Foundation)

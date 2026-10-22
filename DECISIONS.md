@@ -2,6 +2,38 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-22 — Passwords: argon2id via @node-rs/argon2, bcryptjs fallback
+
+- **Why:** docs/01 asks for argon2id, bcrypt cost ≥ 12 if unavailable. `@node-rs/argon2` ships prebuilt binaries (no node-gyp on Hostinger); if it fails to load, new hashes use `bcryptjs` (pure JS) at cost 12. Verification dispatches on the hash prefix, and bcrypt hashes are upgraded to argon2id on next login.
+- **Params:** OWASP baseline m=19 MiB, t=2, p=1.
+
+## 2026-10-22 — Database sessions with hashed tokens, sliding 7-day expiry
+
+- **Why:** revocable on logout/password change (docs/04), unlike stateless JWTs. Cookie carries a 256-bit random token; `sessions.id` is its SHA-256, so a DB leak exposes no usable tokens. Cookie is `__Host-ke_session` in production (Secure, HttpOnly, SameSite=Lax, Path=/).
+- **Sliding:** DB expiry extends once past halfway; the proxy refreshes the cookie Max-Age on GET requests only, so it never races a Server Action that rotates or clears the cookie (a bug found in testing).
+- **Lockout:** 5 free failures, then 1 min doubling to a 1 h cap; plus DB-backed rate limits per IP (20/15 min) and per email (10/15 min). One generic error message for every failure.
+
+## 2026-10-22 — Defence in depth for admin access
+
+- `src/proxy.ts` only checks a cookie exists (redirect/401). Every admin page calls `requireUser()`, every Server Action `authorizeAction()`, every admin Route Handler `authorizeApiRequest()` (also checks Origin on unsafe methods).
+- Session reads sit inside `<Suspense>` (required by Cache Components); no `use cache: private` for the user, so a deactivated user loses access on the next request.
+
+## 2026-10-22 — Admin referrer policy `same-origin`, not `no-referrer`
+
+- **Why:** `no-referrer` makes browsers send `Origin: null` on form posts, which Next.js Server Action CSRF checks reject — breaking no-JS submissions. `same-origin` still keeps reset tokens out of outbound Referer headers.
+
+## 2026-10-22 — Tailwind via `@tailwindcss/postcss` instead of `@tailwindcss/turbopack`
+
+- **Why:** the `create-next-app` default (`@tailwindcss/turbopack` loader rule) produced a production build with stale CSS (old tokens, missing new classes) until `.next` was deleted. The standard PostCSS setup rebuilt correctly in repeated tests.
+
+## 2026-10-22 — `@hookform/resolvers` pinned to v5
+
+- **Why:** v6 declares conflicting optional peers (`effect@3` vs `effect@4`) that npm cannot resolve; v5 supports Zod 4.
+
+## 2026-10-22 — Known Next.js 16.4.2 dev-mode bug
+
+- In `next dev` only, a no-JS (pre-hydration) form post that re-renders a page calling `cookies()` throws an `InvariantError` from `makeUntrackedCookiesWithDevWarnings`. Production builds handle the same request correctly (verified). Revisit on Next upgrades.
+
 ## 2026-10-22 — Ordered media/related ids stored as JSON arrays; extra categories as a join table
 
 - **Why:** image galleries, documents and related items are always read as an ordered list with their parent, so JSON keeps order without a position column. Extra product categories are filtered on in listings, so they get a real join table (`product_extra_categories`) with an index.

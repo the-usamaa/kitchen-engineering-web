@@ -1,14 +1,42 @@
 @import "tailwindcss";
 
-/* Placeholder tokens. Final palette and type scale arrive with the brand guidelines (Phase 6). */
+/*
+ * Placeholder tokens. The public palette and type scale arrive with the brand
+ * guidelines (Phase 6); the admin keeps this neutral set. Components use these
+ * token utilities only (bg-surface, text-muted, border-border…), never raw hex.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f7f8;
+  --foreground: #16181d;
+  --surface: #ffffff;
+  --surface-muted: #eef0f3;
+  --border: #d9dde3;
+  --muted: #5b6270;
+  --primary: #1f4fd1;
+  --primary-hover: #183fa8;
+  --primary-foreground: #ffffff;
+  --danger: #b42318;
+  --danger-surface: #fef3f2;
+  --success: #067647;
+  --success-surface: #ecfdf3;
+  --focus: #1f4fd1;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-danger: var(--danger);
+  --color-danger-surface: var(--danger-surface);
+  --color-success: var(--success);
+  --color-success-surface: var(--success-surface);
+  --color-focus: var(--focus);
 }
 
 body {

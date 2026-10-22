@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-10-23 — Phase 4 slice 8 (Redirects manager)
+
+### Done
+
+- Redirects list (admin only): search by path, filters for created by hand/automatically and 301/302, pagination, hits and last hit per redirect.
+- New, edit and delete (with confirm). Old paths accept a full old-site URL and are reduced to the path; targets must be on this site (no open redirects); `/`, `/admin`, `/api`, `/_next` and `/media-local` can't be redirected.
+- Hand-made redirects keep the table flat like slug changes: a target that redirects is followed to its final page, redirects into the old path are repointed, loops are refused on the field.
+- Bulk import (paste or load a CSV/TSV): `old, new[, 301|302]` per line, header and comments skipped, every bad row listed by line number, all or nothing; existing redirects from the same path are replaced. For mapping the old site before cutover.
+- Audit for create/update/delete and a new `import` action; `updateTag("redirects")` on every write.
+- Shared: `SchemaForm` accepts `submitLabel`.
+- Verified in the browser as admin (create, loop refused, import with errors then success, edit flattening, delete) and as editor (blocked).
+- Tests: 229.
+
+### Next
+
+- Users screen (admin only): list, invite/create, role, deactivate, reset password. This completes Phase 4; then the Phase 4 gate report.
+
+### Open questions
+
+- Enquiry retention period (docs/04), e.g. delete after 24 months? Still open.
+- The old site's URL list (a crawl or sitemap export) to build the import file before cutover.
+
 ## 2026-10-23 — Phase 4 slice 7 (Enquiries and click log)
 
 ### Done

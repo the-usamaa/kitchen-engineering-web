@@ -14,6 +14,7 @@ export function SchemaForm(props: {
   onSave: (values: unknown) => Promise<ActionResult>;
   successMessage?: string;
   layout?: "page" | "inline";
+  submitLabel?: string;
 }) {
   return (
     <EditorForm {...props}>

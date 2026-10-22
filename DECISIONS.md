@@ -2,6 +2,15 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-23 — Redirects manager
+
+- **Paths are normalised on save** (`normalizeRedirectPath`): site-relative, no query or fragment, no trailing slash except `/`, case kept. The Phase 5 middleware must normalise request paths the same way (strip the trailing slash) before looking them up.
+- **Targets are on-site only.** A full URL is accepted only for the old/new site hosts and is stored as a path. This rules out open redirects (docs/04); an off-site target can be added later as an explicit admin-only option if the client needs one.
+- **Flat table invariant:** every write (slug change, hand-made, import) leaves no chains and no loops, so the middleware needs a single lookup. Editing an automatic redirect turns it into a hand-made one.
+- **Import is all or nothing**, validated twice (row syntax, then loops inside a transaction) and capped at 2,000 rows per run. Errors list every bad line because the generated form shows only one message per field.
+- **Delete is a hard delete**: redirects are configuration, not content, and the audit log keeps the deleted row.
+- **Phase 5 note:** a redirect can shadow a live URL (e.g. one from `/products`). Decide in the middleware whether live content wins, or warn in the dashboard once public path resolution exists.
+
 ## 2026-10-23 — Enquiries inbox and click log
 
 - **Inbox:** editors and admins can triage (status new/read/replied/spam, internal notes). No delete from the dashboard: spam is a status; a retention job can purge old rows later (docs/04 retention policy still to agree with the client). Opening a "new" enquiry marks it read via a client effect, so prefetches and crawls of the page never change data.

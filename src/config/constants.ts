@@ -51,6 +51,7 @@ export const AUDIT_ACTIONS = [
   "login",
   "logout",
   "export",
+  "import",
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 

@@ -12,6 +12,7 @@ export const FIELD_WIDGETS = [
   "email",
   "tel",
   "number",
+  "date",
   "select",
   "boolean",
   "image",

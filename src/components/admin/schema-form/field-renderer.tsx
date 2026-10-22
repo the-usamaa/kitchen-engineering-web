@@ -54,6 +54,8 @@ export function FieldRenderer({
       return <TextWidget {...props} type="email" />;
     case "tel":
       return <TextWidget {...props} type="tel" />;
+    case "date":
+      return <TextWidget {...props} type="date" />;
     case "number":
       return <NumberWidget {...props} />;
     case "select":

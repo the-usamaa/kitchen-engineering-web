@@ -21,7 +21,7 @@ export function TextWidget({
   nullable,
   hideLabel,
   type,
-}: WidgetProps & { type: "text" | "url" | "email" | "tel" }) {
+}: WidgetProps & { type: "text" | "url" | "email" | "tel" | "date" }) {
   const id = useId();
   const { field } = useController({ name });
   const error = useFieldError(name);

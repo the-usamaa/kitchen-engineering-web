@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-10-23 — Phase 4 slice 5 (Case studies)
+
+### Done
+
+- Case studies list (search, status and featured filters, pagination), new (auto slug), edit, soft delete with confirm.
+- Editor: all docs/02 fields incl. metrics, services, gallery, testimonial, related case studies, featured, sort order; date widget; SEO panel falls back to the summary live.
+- Publish rules with field-level errors; alt-text rule; 301 on slug change once published; audit with exact column diff; `updateTag` for case-studies and case-study:{slug}.
+- Fixes: session check now request-time only (removed `new Date()` prerender errors on every admin route); new-record form no longer receives a schema prop (crashed in production).
+- Shared: `scheduleRule`, `NewRecordForm`, `PageBasics` title override, `listOtherTitles` for case studies.
+- Tests: 163.
+
+### Next
+
+- Phase 4 slice 6: Product categories, then products.
+
 ## 2026-10-23 — Phase 4 slice 4 (Generic pages)
 
 ### Done

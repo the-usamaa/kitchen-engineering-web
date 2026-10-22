@@ -4,6 +4,7 @@ import type { z } from "zod";
 import { pageFieldSchemas } from "@/config/page-fields";
 import { arrayElement, objectShape, widgetOf } from "@/lib/forms/introspect";
 import { BLOCK_SCHEMAS } from "@/lib/validation/blocks";
+import { caseStudyContentSchema } from "@/lib/validation/case-study";
 import { settingsSchemas } from "@/lib/validation/settings";
 import { MEDIA_ID_KEY, sniffMime } from "./rules";
 
@@ -33,6 +34,10 @@ describe("sniffMime", () => {
   });
 });
 
+// Stored in their own table columns and checked by name in findMediaUsage, so they are
+// not found by the JSON key convention. Add a field here only alongside that query.
+const COLUMN_CHECKED = new Set(["galleryIds"]);
+
 describe("media id naming convention", () => {
   // findMediaUsage searches JSON by key name; an image field that breaks the convention
   // could have its file deleted while still in use.
@@ -55,8 +60,12 @@ describe("media id naming convention", () => {
       ...Object.values(settingsSchemas),
       ...Object.values(pageFieldSchemas),
       ...Object.values(BLOCK_SCHEMAS),
+      caseStudyContentSchema,
     ].map((s, i) => [i, s]),
   )("schema #%i image fields match MEDIA_ID_KEY", (_i, schema) => {
-    for (const name of imageFieldNames(schema as z.ZodType)) expect(name).toMatch(MEDIA_ID_KEY);
+    for (const name of imageFieldNames(schema as z.ZodType)) {
+      if (COLUMN_CHECKED.has(name)) continue;
+      expect(name).toMatch(MEDIA_ID_KEY);
+    }
   });
 });

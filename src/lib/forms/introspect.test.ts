@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { pageFieldSchemas } from "@/config/page-fields";
 import { BLOCK_SCHEMAS } from "@/lib/validation/blocks";
+import { caseStudyContentSchema } from "@/lib/validation/case-study";
 import { settingsSchemas } from "@/lib/validation/settings";
 import { arrayElement, emptyValueOf, maxItems, metaOf, objectShape, widgetOf } from "./introspect";
 import { m } from "./meta";
@@ -54,6 +55,7 @@ describe("schema introspection", () => {
     ...Object.entries(settingsSchemas).map(([k, s]) => [`settings.${k}`, s] as const),
     ...Object.entries(pageFieldSchemas).map(([k, s]) => [`page.${k}`, s] as const),
     ...Object.entries(BLOCK_SCHEMAS).map(([k, s]) => [`block.${k}`, s] as const),
+    ["caseStudy", caseStudyContentSchema] as const,
   ])("every field of %s has a label (recursively)", (_name, schema) => {
     const visit = (s: z.ZodType, path: string) => {
       for (const [key, field] of Object.entries(objectShape(s))) {

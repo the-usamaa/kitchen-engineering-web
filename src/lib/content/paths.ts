@@ -9,3 +9,9 @@ export function codedPagePath(key: CodedPageKey, slug: string): string {
 export function genericPagePath(slug: string, parentSlug?: string | null): string {
   return parentSlug ? `/${parentSlug}/${slug}` : `/${slug}`;
 }
+
+export const CASE_STUDIES_BASE = "/case-studies";
+
+export function caseStudyPath(slug: string): string {
+  return `${CASE_STUDIES_BASE}/${slug}`;
+}

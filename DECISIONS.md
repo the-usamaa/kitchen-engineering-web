@@ -2,6 +2,21 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-23 — Session checks always run at request time
+
+- `getCurrentSession()` starts with `await connection()`. With partial prefetching on, Next.js pre-renders authenticated routes with cookies available, and the session check's `new Date()` comparisons then error during that pre-render. The admin is fully dynamic, so nothing is lost.
+
+## 2026-10-23 — Client forms get schemas by key, never as props
+
+- Zod schemas are class instances and cannot cross the Server→Client boundary. Server pages pass a string (`<NewRecordForm kind="caseStudy" />`) and the client component looks up schema + Server Action. (Found when a refactor passed a schema prop and the page crashed in production.)
+
+## 2026-10-23 — Case studies
+
+- Same editor pattern as pages: `caseStudyContentSchema` (labelled fields) + publish panel + SEO panel (description falls back to the live summary).
+- Publish rules (docs/02): summary, featured image, at least one of challenge/solution/results; every used image needs alt text. Errors are attached to the fields.
+- 301 on slug change once published (`/case-studies/{slug}`); soft delete keeps the slug reserved; a case study is never related to itself (filtered on save).
+- `galleryIds` is checked by column in the media "in use" query, so the naming-convention test lists it as an explicit exception.
+
 ## 2026-10-23 — Generic pages: block editor, nesting, soft delete
 
 - **Blocks:** each block type's Zod schema carries form metadata (`BLOCK_SCHEMAS`); the "blocks" widget only manages the list (add from catalogue, reorder, duplicate, remove, collapse) and generates each block's fields. Collect-media-ids and the rich-text sanitizer recurse into blocks by type.

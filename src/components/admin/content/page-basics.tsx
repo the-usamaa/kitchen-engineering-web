@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import { useController } from "react-hook-form";
+import type { z } from "zod";
 
 import { FieldRenderer } from "@/components/admin/schema-form/field-renderer";
 import { useFieldError } from "@/components/admin/schema-form/widgets";
@@ -13,11 +14,13 @@ export function PageBasics({
   urlPrefix,
   slugLocked,
   slugLockReason,
+  titleSchema = pageTitleSchema,
 }: {
   /** null = the page lives at "/" and has no editable path. */
   urlPrefix: string | null;
   slugLocked: boolean;
   slugLockReason: string;
+  titleSchema?: z.ZodType;
 }) {
   const slugId = useId();
   const { field } = useController({ name: "slug" });
@@ -28,7 +31,7 @@ export function PageBasics({
 
   return (
     <div className="flex flex-col gap-5">
-      <FieldRenderer name="title" schema={pageTitleSchema} />
+      <FieldRenderer name="title" schema={titleSchema} />
       <FormControl id={slugId} label="URL" help={help} error={error}>
         <div className="flex items-center">
           <span className="border-border bg-surface-muted text-muted flex min-h-10 items-center rounded-l-md border border-r-0 px-3 font-mono text-xs">

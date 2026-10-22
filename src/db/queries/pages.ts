@@ -81,16 +81,24 @@ export async function isPageSlugTaken(slug: string, exceptId: number): Promise<b
  * Titles (SEO override or plain title) of every other live record, for the duplicate
  * title warning. Raw titles are returned; the caller applies the title template.
  */
-export async function listOtherTitles(except: { entity: "page"; id: number }) {
+export async function listOtherTitles(except: { entity: "page" | "caseStudy"; id: number }) {
   const [pageRows, caseRows, productRows, categoryRows] = await Promise.all([
     db
       .select({ title: pages.title, seoTitle: pages.seoTitle })
       .from(pages)
-      .where(and(isNull(pages.deletedAt), ne(pages.id, except.id))),
+      .where(
+        except.entity === "page"
+          ? and(isNull(pages.deletedAt), ne(pages.id, except.id))
+          : isNull(pages.deletedAt),
+      ),
     db
       .select({ title: caseStudies.title, seoTitle: caseStudies.seoTitle })
       .from(caseStudies)
-      .where(isNull(caseStudies.deletedAt)),
+      .where(
+        except.entity === "caseStudy"
+          ? and(isNull(caseStudies.deletedAt), ne(caseStudies.id, except.id))
+          : isNull(caseStudies.deletedAt),
+      ),
     db
       .select({ title: products.title, seoTitle: products.seoTitle })
       .from(products)

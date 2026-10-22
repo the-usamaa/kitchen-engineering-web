@@ -9,26 +9,9 @@ import {
 } from "@/config/constants";
 import { pageFieldSchemas } from "@/config/page-fields";
 import { m } from "@/lib/forms/meta";
-import { pktInputToDate } from "@/lib/utils/datetime";
 import { sectionsSchema } from "./blocks";
 import { mediaIdSchema, seoSchema, slugSchema } from "./common";
-
-const scheduleRule = (
-  value: { status: string; scheduledFor: string | null },
-  ctx: z.RefinementCtx,
-) => {
-  if (value.status !== "scheduled") return;
-  const when = pktInputToDate(value.scheduledFor);
-  if (!when) {
-    ctx.addIssue({
-      code: "custom",
-      path: ["scheduledFor"],
-      message: "Choose a publish date and time",
-    });
-  } else if (when.getTime() <= Date.now()) {
-    ctx.addIssue({ code: "custom", path: ["scheduledFor"], message: "Must be in the future" });
-  }
-};
+import { scheduleRule } from "./schedule";
 
 export const pageTitleSchema = z
   .string()

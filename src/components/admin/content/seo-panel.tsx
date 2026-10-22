@@ -34,6 +34,7 @@ export function SeoPanel({
   pathForSlug,
   titleTemplate,
   fallbackDescription,
+  fallbackField,
   takenTitles,
 }: {
   siteUrl: string;
@@ -41,6 +42,8 @@ export function SeoPanel({
   pathForSlug: { prefix: string; isHome?: boolean };
   titleTemplate: string;
   fallbackDescription: string;
+  /** Form field whose value is the first description fallback (e.g. "content.summary"). */
+  fallbackField?: string;
   takenTitles: string[];
 }) {
   const [title, slug, seo] = useWatch({ name: ["title", "slug", "seo"] }) as [
@@ -52,7 +55,12 @@ export function SeoPanel({
   const seoDescription = (seo?.seoDescription as string | null | undefined) ?? "";
 
   const resolvedTitle = resolveTitle({ seoTitle, title: title ?? "", template: titleTemplate });
-  const description = resolveDescription(seoDescription, fallbackDescription);
+  const fieldFallback = useWatch({ name: fallbackField ?? "__none__" }) as string | undefined;
+  const description = resolveDescription(
+    seoDescription,
+    fallbackField ? fieldFallback : null,
+    fallbackDescription,
+  );
   const path = pathForSlug.isHome ? "/" : `${pathForSlug.prefix}${slug ?? ""}`;
   const displayUrl = `${siteUrl.replace(/^https?:\/\//, "")}${path === "/" ? "" : path.replace(/\//g, " › ")}`;
   const warnings = seoWarnings({

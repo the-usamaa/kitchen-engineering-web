@@ -1,0 +1,7 @@
+.next
+node_modules
+package-lock.json
+src/db/migrations
+.agents
+.claude
+next-env.d.ts

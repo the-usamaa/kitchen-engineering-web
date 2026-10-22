@@ -1,0 +1,62 @@
+# 01 — Backend and Admin Dashboard
+
+## Principles
+
+- One source of truth: the database. The dashboard edits it; the public site reads it.
+- Server Components and Server Actions/Route Handlers for all data access. No DB access from client components.
+- Every mutation: authenticate → authorize → validate (Zod) → write → revalidate tags → audit log.
+
+## Core tables (Drizzle)
+
+Use snake_case columns, integer primary keys or nanoid text ids (pick one, stay consistent), `created_at`, `updated_at` on everything.
+
+- `users` — email (unique), password_hash, role (`admin` | `editor`), active, last_login_at
+- `sessions` — id, user_id, expires_at, ip, user_agent
+- `settings` — key/value JSON (site name, logo media id, contact details, social links, default SEO, analytics ids, header/footer nav)
+- `media` — id, url/path, filename, mime, size, width, height, alt_text, caption, created_by
+- `pages`, `case_studies`, `products`, `product_categories` — see docs/02
+- `enquiries` — name, email, phone, message, source_page, product_id (nullable), status (`new`|`read`|`replied`|`spam`), ip_hash, created_at
+- `redirects` — from_path (unique), to_path, status_code (301/302), hits
+- `audit_log` — user_id, action, entity, entity_id, diff JSON, created_at
+
+## Shared content columns (all content types)
+
+`id, slug (unique per type), status (draft|published|scheduled|archived), published_at, scheduled_for, deleted_at (soft delete), author_id`, plus the SEO group from docs/03.
+
+## Dashboard requirements
+
+- Route group `/admin` with its own layout; excluded from sitemap and `noindex`.
+- List screens: search, status filter, sort, pagination (server-side), bulk actions where useful.
+- Forms: React Hook Form + Zod, same Zod schema reused on the server. Autosave-draft is optional; unsaved-changes warning is required.
+- Rich text: pick one editor (e.g. Tiptap), store as sanitized HTML or JSON; sanitize on output.
+- Slug field auto-generates from title, editable, uniqueness-checked, changes create an automatic 301 in `redirects`.
+- Preview: draft preview via signed, expiring URL or admin-only route.
+- SEO panel on every content form (docs/03): live SERP preview, character counters, missing-field warnings.
+- Media library: upload, replace, delete (blocked if in use), alt text required before publish.
+- Enquiries inbox: status changes, export CSV, email notification to client on new enquiry.
+- Settings screen: everything the client might want to change without a developer.
+- Roles: `admin` can manage users/settings/redirects; `editor` can manage content and enquiries only.
+
+## Auth
+
+- Email + password, hashed with argon2id (or bcrypt cost ≥ 12 if argon2 unavailable on host).
+- Sessions in DB, httpOnly + Secure + SameSite=Lax cookie, rotating on login, 7-day sliding expiry.
+- Login rate limiting and lockout/backoff after repeated failures.
+- Optional later: TOTP 2FA for admins.
+- No public registration. Admin user is created via seed/CLI script.
+
+## Uploads
+
+- Validate mime by content sniffing, not extension. Allow-list: jpg, png, webp, avif, svg (sanitized or disallowed), pdf.
+- Max size per type, enforced server-side.
+- Hostinger Node hosting: do **not** rely on local disk for user uploads surviving redeploys. Use external object storage (e.g. Cloudflare R2 / S3-compatible) or a persistent directory outside the build output. Decision recorded in DECISIONS.md.
+- Generate responsive variants (webp/avif) on upload or via next/image; store width/height.
+
+## Email
+
+- Transactional provider (e.g. Resend/SMTP) for enquiry notifications and password reset. Keys in env only.
+
+## Caching and revalidation
+
+- Public reads use tagged caching (`pages`, `page:{slug}`, `products`, `product:{slug}`, etc.).
+- Every admin mutation calls `revalidateTag` for affected tags and `revalidatePath` for list pages and sitemap.

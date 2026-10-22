@@ -11,8 +11,11 @@ import { databaseName } from "@/db/url";
  * TEST_DATABASE_URL without a database name (mysql://ke:…@127.0.0.1:3306/): each file
  * creates a throwaway ke_test_<random> database and drops it afterwards.
  * With a name (e.g. a ke_test database made in Hostinger hPanel, where users can't
- * create databases): its tables are dropped and re-migrated, and files take turns
- * through a named lock.
+ * create databases): its tables are dropped and re-migrated, and vitest runs the
+ * files one at a time (vitest.config.mts).
+ *
+ * Connections are opened per step rather than held: Hostinger closes connections
+ * idle for 20 s, which is shorter than a test file.
  *
  * Call in beforeAll, before importing anything that loads "@/db/client".
  */
@@ -26,19 +29,11 @@ export async function useTestDatabase(): Promise<{ cleanup: () => Promise<void> 
 
   const fixed = databaseName(base);
   const name = fixed || `ke_test_${randomBytes(6).toString("hex")}`;
-  const admin = await mysql.createConnection({ uri: base, multipleStatements: false });
-
-  if (fixed) {
-    const [[{ locked }]] = await admin.query<mysql.RowDataPacket[]>(
-      "SELECT GET_LOCK('ke_test_suite', 600) AS locked",
-    );
-    if (locked !== 1) throw new Error("Timed out waiting for the shared test database");
-    await dropAllTables(admin, name);
-  } else {
-    await admin.query(
-      `CREATE DATABASE \`${name}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
-    );
-  }
+  await withConnection(base, (admin) =>
+    fixed
+      ? dropAllTables(admin, name)
+      : admin.query(`CREATE DATABASE \`${name}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`),
+  );
 
   const url = new URL(base);
   url.pathname = `/${name}`;
@@ -51,15 +46,20 @@ export async function useTestDatabase(): Promise<{ cleanup: () => Promise<void> 
   return {
     async cleanup() {
       await closeDb();
-      if (fixed) {
-        await dropAllTables(admin, name);
-        await admin.query("SELECT RELEASE_LOCK('ke_test_suite')");
-      } else {
-        await admin.query(`DROP DATABASE IF EXISTS \`${name}\``);
-      }
-      await admin.end();
+      await withConnection(base, (admin) =>
+        fixed ? dropAllTables(admin, name) : admin.query(`DROP DATABASE IF EXISTS \`${name}\``),
+      );
     },
   };
+}
+
+async function withConnection(uri: string, run: (c: mysql.Connection) => Promise<unknown>) {
+  const connection = await mysql.createConnection({ uri });
+  try {
+    await run(connection);
+  } finally {
+    await connection.end();
+  }
 }
 
 async function dropAllTables(connection: mysql.Connection, schema: string) {

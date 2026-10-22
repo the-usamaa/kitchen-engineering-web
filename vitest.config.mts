@@ -14,6 +14,8 @@ const localEnv = (() => {
   }
 })();
 const testDatabaseUrl = process.env.TEST_DATABASE_URL ?? localEnv.TEST_DATABASE_URL;
+// A URL that names a database means one shared database (e.g. on Hostinger): files must take turns.
+const sharedTestDatabase = Boolean(testDatabaseUrl && new URL(testDatabaseUrl).pathname.length > 1);
 
 export default defineConfig({
   resolve: {
@@ -27,6 +29,9 @@ export default defineConfig({
     environment: "node",
     include: ["src/**/*.test.ts"],
     passWithNoTests: true,
+    fileParallelism: !sharedTestDatabase,
+    // A remote database (Hostinger, ~1 s per connection) makes multi-query tests slow, not wrong.
+    testTimeout: sharedTestDatabase ? 30_000 : 5_000,
     // Creating and migrating a database takes a few seconds.
     hookTimeout: 60_000,
     env: {

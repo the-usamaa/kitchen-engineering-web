@@ -5,6 +5,8 @@ export const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 export const SESSION_REFRESH_THRESHOLD_MS = SESSION_TTL_MS / 2;
 
 export const RESET_TOKEN_TTL_MS = 30 * 60 * 1000;
+/** Invite links ("set your password") give new users a few days to respond. */
+export const INVITE_TOKEN_TTL_MS = 72 * 60 * 60 * 1000;
 
 export const LOCKOUT_FREE_ATTEMPTS = 5;
 const LOCKOUT_BASE_MS = 60 * 1000;
@@ -37,4 +39,21 @@ export function safeAdminRedirect(next: unknown): string {
   if (!next.startsWith("/admin") || next.startsWith("//") || next.includes("\\")) return "/admin";
   if (/^\/admin\/(login|forgot-password|reset-password)/.test(next)) return "/admin";
   return next;
+}
+
+/**
+ * Admins can't lock themselves out: no deactivating or demoting your own account.
+ * (The "last active admin" rule is checked in the database write, see updateUser.)
+ */
+export function selfChangeProblem(
+  actorId: number,
+  targetId: number,
+  next: { role: string; active: boolean },
+): { field: "role" | "active"; message: string } | null {
+  if (actorId !== targetId) return null;
+  if (!next.active) return { field: "active", message: "You can't deactivate your own account" };
+  if (next.role !== "admin") {
+    return { field: "role", message: "You can't remove your own admin role" };
+  }
+  return null;
 }

@@ -8,6 +8,7 @@ import {
   LOCKOUT_FREE_ATTEMPTS,
   lockoutDurationMs,
   safeAdminRedirect,
+  selfChangeProblem,
   SESSION_TTL_MS,
   shouldRefreshSession,
 } from "./policy";
@@ -113,5 +114,14 @@ describe("auth schemas", () => {
       confirmPassword: "same password 123",
     });
     expect(result.success).toBe(false);
+  });
+});
+
+describe("selfChangeProblem", () => {
+  it("stops admins deactivating or demoting themselves, not others", () => {
+    expect(selfChangeProblem(1, 1, { role: "admin", active: true })).toBeNull();
+    expect(selfChangeProblem(1, 1, { role: "admin", active: false })?.field).toBe("active");
+    expect(selfChangeProblem(1, 1, { role: "editor", active: true })?.field).toBe("role");
+    expect(selfChangeProblem(1, 2, { role: "editor", active: false })).toBeNull();
   });
 });

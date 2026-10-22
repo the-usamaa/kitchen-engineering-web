@@ -11,7 +11,7 @@ import { SchemaFields } from "./field-renderer";
 export function SchemaForm(props: {
   schema: z.ZodObject;
   defaultValues: FieldValues;
-  onSave: (values: unknown) => Promise<ActionResult>;
+  onSave: (values: unknown) => Promise<ActionResult | undefined>;
   successMessage?: string;
   layout?: "page" | "inline";
   submitLabel?: string;

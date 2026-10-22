@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-10-23 — Phase 4 slice 9 (Users) — Phase 4 complete
+
+### Done
+
+- Users list (admin only): search by name/email, role and status filters (active, invited = never signed in, deactivated), last sign-in, "You" marker.
+- Invite: name, email, role. The account gets an unknown random password and the user is emailed a single-use "set your password" link (72 hours) on the existing reset page. Until Resend is configured the link is shown to the admin once, with a copy button.
+- Edit: name, role, active. Deactivating signs the user out everywhere and voids their reset links; role changes apply on their next request.
+- "Send password reset" / "Resend invite": voids the current password, signs them out, sends a fresh link (30 minutes, or 72 hours for invites); same show-once fallback.
+- Safety: no deactivating or demoting yourself; the last active admin can't be demoted or deactivated (checked inside the write transaction); emails unique, case-insensitive; no hard delete.
+- Audit for invite, edit and admin-triggered resets.
+- Fixes: the sidebar list didn't scroll on short screens, so the footer covered the last links (Users); `SchemaForm` accepts actions that navigate (return nothing).
+- Verified in the browser as admin (invite, duplicate email, link opens the set-password page, self-deactivation refused, resend, deactivate) and as editor (blocked).
+- Tests: 233.
+
+### Next
+
+- Phase 4 gate report, then Phase 5: public data layer (typed published-only reads, cache tags, sitemap, robots, redirect middleware).
+
+### Open questions
+
+- Enquiry retention period (docs/04).
+- Resend account + verified sending domain (until then invite/reset links are passed on by hand).
+- The old site's URL list for the redirects import.
+
 ## 2026-10-23 — Phase 4 slice 8 (Redirects manager)
 
 ### Done

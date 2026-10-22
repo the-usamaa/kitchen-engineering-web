@@ -2,6 +2,11 @@ import "server-only";
 
 import { env } from "@/config/env";
 
+/** False until Resend is set up; callers can then offer a manual fallback. */
+export function isEmailConfigured(): boolean {
+  return Boolean(env.EMAIL_API_KEY && env.EMAIL_FROM);
+}
+
 type Email = { to: string; subject: string; text: string };
 
 /**

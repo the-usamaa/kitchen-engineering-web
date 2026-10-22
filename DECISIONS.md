@@ -2,6 +2,14 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-23 — Users screen
+
+- **Invites, not admin-set passwords:** new users get a random password nobody knows and a single-use set-password link (72 h), reusing the reset token table and page. Admins never see or choose another person's password (docs/04).
+- **Show-once fallback:** while Resend isn't configured, the link is returned to the admin once (never stored readable) so onboarding isn't blocked. Once `EMAIL_API_KEY`/`EMAIL_FROM` are set, links only go by email.
+- **Lock-out protection:** self-deactivation/demotion is refused in the action; "at least one active admin" is enforced in the same transaction as the write so two admins demoting each other at once can't both succeed.
+- **Deactivate, never delete:** keeps audit history attributable (`audit_log.user_id`); sessions and reset links are deleted on deactivation, and the session check already rejects inactive users.
+- **Admin reset voids the old password** (random hash + `replacePassword`, which also revokes sessions), so a suspected-compromised account is locked immediately.
+
 ## 2026-10-23 — Redirects manager
 
 - **Paths are normalised on save** (`normalizeRedirectPath`): site-relative, no query or fragment, no trailing slash except `/`, case kept. The Phase 5 middleware must normalise request paths the same way (strip the trailing slash) before looking them up.

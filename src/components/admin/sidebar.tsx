@@ -25,7 +25,7 @@ export function Sidebar({
         <span className="text-muted block text-xs font-normal">Admin</span>
       </Link>
 
-      <div className="flex flex-1 flex-col gap-5 overflow-y-auto">
+      <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto">
         {groups.map((group) => (
           <div key={group.heading} className="flex flex-col gap-1">
             <p className="text-muted px-3 text-xs font-medium tracking-wide uppercase">

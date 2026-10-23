@@ -45,7 +45,14 @@ export function EditorForm({
 
   const onSubmit = form.handleSubmit(
     async (values) => {
-      const result = await onSave(values);
+      let result: Awaited<ReturnType<typeof onSave>>;
+      try {
+        result = await onSave(values);
+      } catch {
+        // Expected failures come back as results; a throw is a server or network error.
+        toast("error", "Couldn't save. Check your connection and try again.");
+        return;
+      }
       // An action that redirects (e.g. "create") navigates away and returns nothing.
       if (!result) return;
       if (result.ok) {

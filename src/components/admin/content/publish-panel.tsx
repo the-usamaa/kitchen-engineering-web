@@ -14,8 +14,7 @@ const LABELS: Record<string, string> = {
   archived: "Archived",
 };
 
-const SCHEDULE_HELP =
-  "Scheduled content goes live automatically once scheduled publishing is enabled on the server.";
+const SCHEDULE_HELP = "Pakistan time. Goes live within a few minutes of this time.";
 
 /** Status select + scheduled time (Pakistan time). Values: `status`, `scheduledFor`. */
 export function PublishPanel({

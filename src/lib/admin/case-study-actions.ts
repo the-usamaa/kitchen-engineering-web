@@ -13,12 +13,12 @@ import {
   softDeleteCaseStudy,
   updateCaseStudy,
 } from "@/db/queries/case-studies";
+import { releasePath } from "@/db/queries/redirects";
 import { authorizeAction } from "@/lib/auth/guards";
 import { caseStudyPath } from "@/lib/content/paths";
 import { sanitizeRichTextFields } from "@/lib/content/sanitize";
 import { collectMediaIds } from "@/lib/forms/collect";
 import { failure, success, type ActionResult } from "@/lib/utils/action-result";
-import { pktInputToDate } from "@/lib/utils/datetime";
 import {
   caseStudyContentSchema,
   caseStudyEditSchema,
@@ -26,8 +26,10 @@ import {
   newCaseStudySchema,
 } from "@/lib/validation/case-study";
 import { fieldErrorsFromZod } from "@/lib/validation/errors";
+import { goesLive, resolveSchedule } from "@/lib/validation/schedule";
 import { shallowDiff } from "./diff";
-import { mediaPublishProblem, nextPublishedAt, seoColumnsFrom } from "./publish-rules";
+import { withUniqueFields } from "./unique";
+import { mediaPublishProblem, seoColumnsFrom } from "./publish-rules";
 
 const FIX = "Please fix the highlighted fields.";
 const slugError = (conflict: "live" | "deleted") =>
@@ -44,7 +46,12 @@ export async function createCaseStudyAction(values: unknown): Promise<ActionResu
   const conflict = await findCaseStudySlugConflict(parsed.data.slug, null);
   if (conflict) return failure(FIX, { slug: [slugError(conflict)] });
 
-  const id = await createCaseStudy({ ...parsed.data, authorId: auth.user.id });
+  const created = await withUniqueFields(
+    () => createCaseStudy({ ...parsed.data, authorId: auth.user.id }),
+    { case_studies_slug_idx: ["slug", slugError("live")] },
+  );
+  if (!created.ok) return created;
+  const id = created.value;
   updateTag(CACHE_TAGS.caseStudies);
   await recordAudit({
     userId: auth.user.id,
@@ -67,13 +74,15 @@ export async function saveCaseStudyAction(id: number, values: unknown): Promise<
   if (!parsed.success) return failure(FIX, fieldErrorsFromZod(parsed.error));
   const input = parsed.data;
   const content = input.content;
+  const schedule = resolveSchedule(input, study);
+  if ("error" in schedule) return failure(FIX, { scheduledFor: [schedule.error] });
 
   if (input.slug !== study.slug) {
     const conflict = await findCaseStudySlugConflict(input.slug, id);
     if (conflict) return failure(FIX, { slug: [slugError(conflict)] });
   }
 
-  if (input.status === "published" || input.status === "scheduled") {
+  if (goesLive(input.status)) {
     const problems = caseStudyPublishProblems(content);
     if (Object.keys(problems).length) {
       return failure("This case study isn't ready to publish yet.", problems);
@@ -88,9 +97,9 @@ export async function saveCaseStudyAction(id: number, values: unknown): Promise<
   const next = {
     title: input.title,
     slug: input.slug,
-    status: input.status,
-    publishedAt: nextPublishedAt(input.status, study.publishedAt),
-    scheduledFor: input.status === "scheduled" ? pktInputToDate(input.scheduledFor) : null,
+    status: schedule.status,
+    publishedAt: schedule.publishedAt,
+    scheduledFor: schedule.scheduledFor,
     summary: clean.summary || null,
     clientName: clean.clientName || null,
     clientLogoId: clean.clientLogoId,
@@ -119,18 +128,22 @@ export async function saveCaseStudyAction(id: number, values: unknown): Promise<
     study.publishedAt && input.slug !== study.slug
       ? { from: caseStudyPath(study.slug), to: caseStudyPath(input.slug) }
       : null;
-  await updateCaseStudy(id, next, redirectPaths);
+  const saved = await withUniqueFields(() => updateCaseStudy(id, next, redirectPaths), {
+    case_studies_slug_idx: ["slug", slugError("live")],
+  });
+  if (!saved.ok) return saved;
+  const released = goesLive(schedule.status) && (await releasePath(caseStudyPath(input.slug)));
 
   updateTag(CACHE_TAGS.caseStudies);
   updateTag(CACHE_TAGS.caseStudy(study.slug));
   if (input.slug !== study.slug) updateTag(CACHE_TAGS.caseStudy(input.slug));
-  if (redirectPaths) updateTag(CACHE_TAGS.redirects);
+  if (redirectPaths || released) updateTag(CACHE_TAGS.redirects);
 
   const wasLive = study.status === "published";
   const action: AuditAction =
-    input.status === "published" && !wasLive
+    schedule.status === "published" && !wasLive
       ? "publish"
-      : wasLive && input.status !== "published"
+      : wasLive && schedule.status !== "published"
         ? "unpublish"
         : "update";
   // Compare exactly the columns this save writes.

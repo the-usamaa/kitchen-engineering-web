@@ -25,6 +25,8 @@ const envSchema = z
     ),
     // Keys IP hashes (HMAC). Rotating it only breaks rate-limit continuity, not logins.
     AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 characters"),
+    // Bearer token for /api/cron/* (scheduled publishing, cleanup). Unset: those routes 404.
+    CRON_SECRET: z.string().min(32, "CRON_SECRET must be at least 32 characters").optional(),
     // Resend. Without a key, emails are printed to the server log (development only).
     EMAIL_API_KEY: z.string().min(1).optional(),
     EMAIL_FROM: z.string().min(3).optional(),

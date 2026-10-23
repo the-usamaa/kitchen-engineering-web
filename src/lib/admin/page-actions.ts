@@ -7,17 +7,19 @@ import { CODED_PAGE_KEYS, type AuditAction, type CodedPageKey } from "@/config/c
 import { pageFieldSchemas } from "@/config/page-fields";
 import { recordAudit } from "@/db/queries/audit";
 import { getPage, isPageSlugTaken, updateCodedPage } from "@/db/queries/pages";
+import { releasePath } from "@/db/queries/redirects";
 import { codedPagePath } from "@/lib/content/paths";
 import { sanitizeRichTextFields } from "@/lib/content/sanitize";
 import { authorizeAction } from "@/lib/auth/guards";
 import { hasRole } from "@/lib/auth/session";
 import { collectMediaIds } from "@/lib/forms/collect";
 import { failure, success, type ActionResult } from "@/lib/utils/action-result";
-import { pktInputToDate } from "@/lib/utils/datetime";
 import { fieldErrorsFromZod } from "@/lib/validation/errors";
 import { codedPageEditSchema } from "@/lib/validation/pages";
+import { goesLive, resolveSchedule } from "@/lib/validation/schedule";
 import { shallowDiff } from "./diff";
-import { mediaPublishProblem, nextPublishedAt, seoColumnsFrom } from "./publish-rules";
+import { withUniqueFields } from "./unique";
+import { mediaPublishProblem, seoColumnsFrom } from "./publish-rules";
 
 const isCodedKey = (key: string | null): key is CodedPageKey =>
   key !== null && (CODED_PAGE_KEYS as readonly string[]).includes(key);
@@ -41,6 +43,10 @@ export async function saveCodedPageAction(id: number, values: unknown): Promise<
     return failure("Please fix the highlighted fields.", fieldErrorsFromZod(parsed.error));
   }
   const input = parsed.data;
+  const schedule = resolveSchedule(input, page);
+  if ("error" in schedule) {
+    return failure("Please fix the highlighted fields.", { scheduledFor: [schedule.error] });
+  }
 
   // Slugs of coded pages are locked: admins may change them (with a 301), home never.
   const slugChanged = input.slug !== page.slug;
@@ -55,7 +61,7 @@ export async function saveCodedPageAction(id: number, values: unknown): Promise<
     });
   }
 
-  if (input.status === "published" || input.status === "scheduled") {
+  if (goesLive(input.status)) {
     const ids = collectMediaIds(pageFieldSchemas[key], input.fields);
     if (input.seo.ogImageId) ids.add(input.seo.ogImageId);
     const problem = await mediaPublishProblem(ids);
@@ -63,40 +69,43 @@ export async function saveCodedPageAction(id: number, values: unknown): Promise<
   }
 
   const fields = sanitizeRichTextFields(pageFieldSchemas[key], input.fields);
-  const scheduledFor = input.status === "scheduled" ? pktInputToDate(input.scheduledFor) : null;
-  const publishedAt = nextPublishedAt(input.status, page.publishedAt);
+  const { status, scheduledFor, publishedAt } = schedule;
   const seo = seoColumnsFrom(input.seo);
 
   const redirect = slugChanged
     ? { from: codedPagePath(key, page.slug), to: codedPagePath(key, input.slug) }
     : null;
 
-  await updateCodedPage(
-    id,
-    {
-      title: input.title,
-      slug: input.slug,
-      status: input.status,
-      publishedAt,
-      scheduledFor,
-      fields,
-      seo,
-    },
-    redirect,
+  const saved = await withUniqueFields(
+    () =>
+      updateCodedPage(
+        id,
+        {
+          title: input.title,
+          slug: input.slug,
+          status,
+          publishedAt,
+          scheduledFor,
+          fields,
+          seo,
+        },
+        redirect,
+      ),
+    { pages_slug_idx: ["slug", "Another page already uses this URL"] },
   );
+  if (!saved.ok) return saved;
+  const released = goesLive(status) && (await releasePath(codedPagePath(key, input.slug)));
 
   updateTag(CACHE_TAGS.pages);
   updateTag(CACHE_TAGS.page(page.slug));
-  if (slugChanged) {
-    updateTag(CACHE_TAGS.page(input.slug));
-    updateTag(CACHE_TAGS.redirects);
-  }
+  if (slugChanged) updateTag(CACHE_TAGS.page(input.slug));
+  if (slugChanged || released) updateTag(CACHE_TAGS.redirects);
 
   const wasLive = page.status === "published";
   const action: AuditAction =
-    input.status === "published" && !wasLive
+    schedule.status === "published" && !wasLive
       ? "publish"
-      : wasLive && input.status !== "published"
+      : wasLive && schedule.status !== "published"
         ? "unpublish"
         : "update";
   await recordAudit({
@@ -121,7 +130,7 @@ export async function saveCodedPageAction(id: number, values: unknown): Promise<
         robotsFollow: page.robotsFollow,
         focusKeyword: page.focusKeyword,
       },
-      { title: input.title, slug: input.slug, status: input.status, scheduledFor, fields, ...seo },
+      { title: input.title, slug: input.slug, status, scheduledFor, fields, ...seo },
     ),
   });
   return success();

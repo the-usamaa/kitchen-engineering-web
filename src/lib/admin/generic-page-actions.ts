@@ -15,16 +15,18 @@ import {
   updateGenericPage,
   type PathRedirect,
 } from "@/db/queries/pages";
+import { releasePath } from "@/db/queries/redirects";
 import { authorizeAction } from "@/lib/auth/guards";
 import { genericPagePath } from "@/lib/content/paths";
 import { sanitizeRichTextFields } from "@/lib/content/sanitize";
 import { collectMediaIds } from "@/lib/forms/collect";
 import { failure, success, type ActionResult } from "@/lib/utils/action-result";
-import { pktInputToDate } from "@/lib/utils/datetime";
 import { fieldErrorsFromZod } from "@/lib/validation/errors";
 import { genericPageEditSchema, newGenericPageSchema } from "@/lib/validation/pages";
+import { goesLive, resolveSchedule } from "@/lib/validation/schedule";
 import { shallowDiff } from "./diff";
-import { mediaPublishProblem, nextPublishedAt, seoColumnsFrom } from "./publish-rules";
+import { withUniqueFields } from "./unique";
+import { mediaPublishProblem, seoColumnsFrom } from "./publish-rules";
 
 const slugError = (conflict: "live" | "deleted") =>
   conflict === "live"
@@ -48,7 +50,12 @@ export async function createGenericPageAction(values: unknown): Promise<ActionRe
   if (conflict)
     return failure("Please fix the highlighted fields.", { slug: [slugError(conflict)] });
 
-  const id = await createGenericPage({ ...parsed.data, authorId: auth.user.id });
+  const created = await withUniqueFields(
+    () => createGenericPage({ ...parsed.data, authorId: auth.user.id }),
+    { pages_slug_idx: ["slug", slugError("live")] },
+  );
+  if (!created.ok) return created;
+  const id = created.value;
   updateTag(CACHE_TAGS.pages);
   await recordAudit({
     userId: auth.user.id,
@@ -72,6 +79,10 @@ export async function saveGenericPageAction(id: number, values: unknown): Promis
     return failure("Please fix the highlighted fields.", fieldErrorsFromZod(parsed.error));
   }
   const input = parsed.data;
+  const schedule = resolveSchedule(input, page);
+  if ("error" in schedule) {
+    return failure("Please fix the highlighted fields.", { scheduledFor: [schedule.error] });
+  }
 
   if (input.slug !== page.slug) {
     const conflict = await findSlugConflict(input.slug, id);
@@ -98,7 +109,7 @@ export async function saveGenericPageAction(id: number, values: unknown): Promis
     parentSlug = parent.slug;
   }
 
-  if (input.status === "published" || input.status === "scheduled") {
+  if (goesLive(input.status)) {
     const ids = collectMediaIds(genericPageEditSchema, input);
     const problem = await mediaPublishProblem(ids);
     if (problem) return failure(problem);
@@ -117,7 +128,6 @@ export async function saveGenericPageAction(id: number, values: unknown): Promis
   }
 
   const sections = sanitizeRichTextFields(genericPageEditSchema.shape.sections, input.sections);
-  const scheduledFor = input.status === "scheduled" ? pktInputToDate(input.scheduledFor) : null;
   const next = {
     title: input.title,
     slug: input.slug,
@@ -125,24 +135,28 @@ export async function saveGenericPageAction(id: number, values: unknown): Promis
     heroHeading: input.heroHeading || null,
     heroSubheading: input.heroSubheading || null,
     heroImageId: input.heroImageId,
-    status: input.status,
-    publishedAt: nextPublishedAt(input.status, page.publishedAt),
-    scheduledFor,
+    status: schedule.status,
+    publishedAt: schedule.publishedAt,
+    scheduledFor: schedule.scheduledFor,
     sections,
     seo: seoColumnsFrom(input.seo),
   };
-  await updateGenericPage(id, next, redirects);
+  const saved = await withUniqueFields(() => updateGenericPage(id, next, redirects), {
+    pages_slug_idx: ["slug", slugError("live")],
+  });
+  if (!saved.ok) return saved;
+  const released = goesLive(schedule.status) && (await releasePath(newPath));
 
   updateTag(CACHE_TAGS.pages);
   updateTag(CACHE_TAGS.page(page.slug));
   if (input.slug !== page.slug) updateTag(CACHE_TAGS.page(input.slug));
-  if (redirects.length) updateTag(CACHE_TAGS.redirects);
+  if (redirects.length || released) updateTag(CACHE_TAGS.redirects);
 
   const wasLive = page.status === "published";
   const action: AuditAction =
-    input.status === "published" && !wasLive
+    schedule.status === "published" && !wasLive
       ? "publish"
-      : wasLive && input.status !== "published"
+      : wasLive && schedule.status !== "published"
         ? "unpublish"
         : "update";
   const { seo: nextSeo, ...nextRest } = next;

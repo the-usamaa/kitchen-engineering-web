@@ -16,12 +16,12 @@ import {
   softDeleteProduct,
   updateProduct,
 } from "@/db/queries/catalogue";
+import { releasePath } from "@/db/queries/redirects";
 import { authorizeAction } from "@/lib/auth/guards";
 import { productPath } from "@/lib/content/paths";
 import { sanitizeRichTextFields } from "@/lib/content/sanitize";
 import { collectMediaIds } from "@/lib/forms/collect";
 import { failure, success, type ActionResult } from "@/lib/utils/action-result";
-import { pktInputToDate } from "@/lib/utils/datetime";
 import {
   newProductSchema,
   productContentSchema,
@@ -29,8 +29,10 @@ import {
   productPublishProblems,
 } from "@/lib/validation/catalogue";
 import { fieldErrorsFromZod } from "@/lib/validation/errors";
+import { goesLive, resolveSchedule } from "@/lib/validation/schedule";
 import { shallowDiff } from "./diff";
-import { mediaPublishProblem, nextPublishedAt, seoColumnsFrom } from "./publish-rules";
+import { withUniqueFields } from "./unique";
+import { mediaPublishProblem, seoColumnsFrom } from "./publish-rules";
 
 const FIX = "Please fix the highlighted fields.";
 const slugError = (conflict: "live" | "deleted") =>
@@ -47,7 +49,12 @@ export async function createProductAction(values: unknown): Promise<ActionResult
   const conflict = await findProductSlugConflict(parsed.data.slug, null);
   if (conflict) return failure(FIX, { slug: [slugError(conflict)] });
 
-  const id = await createProduct({ ...parsed.data, authorId: auth.user.id });
+  const created = await withUniqueFields(
+    () => createProduct({ ...parsed.data, authorId: auth.user.id }),
+    { products_slug_idx: ["slug", slugError("live")] },
+  );
+  if (!created.ok) return created;
+  const id = created.value;
   if (id === null) return failure("Create a product category first.");
   updateTag(CACHE_TAGS.products);
   await recordAudit({
@@ -71,6 +78,8 @@ export async function saveProductAction(id: number, values: unknown): Promise<Ac
   if (!parsed.success) return failure(FIX, fieldErrorsFromZod(parsed.error));
   const input = parsed.data;
   const content = input.content;
+  const schedule = resolveSchedule(input, product);
+  if ("error" in schedule) return failure(FIX, { scheduledFor: [schedule.error] });
 
   if (input.slug !== product.slug) {
     const conflict = await findProductSlugConflict(input.slug, id);
@@ -93,7 +102,7 @@ export async function saveProductAction(id: number, values: unknown): Promise<Ac
     });
   }
 
-  if (input.status === "published" || input.status === "scheduled") {
+  if (goesLive(schedule.status)) {
     const problems = productPublishProblems(content);
     if (category.status !== "published") {
       problems["content.categoryId"] = ["Publish this category first, or choose a published one"];
@@ -118,9 +127,9 @@ export async function saveProductAction(id: number, values: unknown): Promise<Ac
   const next = {
     title: input.title,
     slug: input.slug,
-    status: input.status,
-    publishedAt: nextPublishedAt(input.status, product.publishedAt),
-    scheduledFor: input.status === "scheduled" ? pktInputToDate(input.scheduledFor) : null,
+    status: schedule.status,
+    publishedAt: schedule.publishedAt,
+    scheduledFor: schedule.scheduledFor,
     categoryId: category.id,
     sku: clean.sku || null,
     brand: clean.brand || null,
@@ -142,19 +151,24 @@ export async function saveProductAction(id: number, values: unknown): Promise<Ac
     sortOrder: clean.sortOrder,
     ...seoColumnsFrom(input.seo),
   };
-  await updateProduct(id, next, extraIds, redirects);
+  const saved = await withUniqueFields(() => updateProduct(id, next, extraIds, redirects), {
+    products_slug_idx: ["slug", slugError("live")],
+    products_sku_unique: ["content.sku", "Another product already has this SKU"],
+  });
+  if (!saved.ok) return saved;
+  const released = goesLive(schedule.status) && (await releasePath(newPath));
 
   updateTag(CACHE_TAGS.products);
   updateTag(CACHE_TAGS.product(product.slug));
   if (input.slug !== product.slug) updateTag(CACHE_TAGS.product(input.slug));
   updateTag(CACHE_TAGS.categories);
-  if (redirects.length) updateTag(CACHE_TAGS.redirects);
+  if (redirects.length || released) updateTag(CACHE_TAGS.redirects);
 
   const wasLive = product.status === "published";
   const action: AuditAction =
-    input.status === "published" && !wasLive
+    schedule.status === "published" && !wasLive
       ? "publish"
-      : wasLive && input.status !== "published"
+      : wasLive && schedule.status !== "published"
         ? "unpublish"
         : "update";
   const before = {

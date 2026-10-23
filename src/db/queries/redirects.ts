@@ -28,6 +28,15 @@ export async function addSlugRedirect(tx: Executor, fromPath: string, toPath: st
     });
 }
 
+/**
+ * Content is live (or scheduled to be) at this path, so no redirect may hide it: a new
+ * record can take a URL an older one was renamed away from. Returns true if one was removed.
+ */
+export async function releasePath(path: string): Promise<boolean> {
+  const [result] = await db.delete(redirects).where(eq(redirects.fromPath, path));
+  return result.affectedRows > 0;
+}
+
 // ------------------------------------------------------------------ dashboard
 
 export type RedirectFilters = {

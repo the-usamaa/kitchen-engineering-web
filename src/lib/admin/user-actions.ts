@@ -13,6 +13,7 @@ import { failure, success, type ActionResult } from "@/lib/utils/action-result";
 import { fieldErrorsFromZod } from "@/lib/validation/errors";
 import { inviteUserSchema, userEditSchema } from "@/lib/validation/users";
 import { shallowDiff } from "./diff";
+import { withUniqueFields } from "./unique";
 
 const FIX = "Please fix the highlighted fields.";
 const ADMIN = ["admin"] as const;
@@ -60,10 +61,12 @@ export async function inviteUserAction(values: unknown): Promise<ActionResult<Li
   }
 
   // Nobody knows this password; the user sets their own through the link.
-  const user = await createUser({
-    ...parsed.data,
-    passwordHash: await hashPassword(generatePassword(32)),
+  const passwordHash = await hashPassword(generatePassword(32));
+  const created = await withUniqueFields(() => createUser({ ...parsed.data, passwordHash }), {
+    users_email_unique: ["email", "There's already a user with this email"],
   });
+  if (!created.ok) return created;
+  const user = created.value;
   const link = await sendSetPasswordLink(user, "invite");
   await recordAudit({
     userId: auth.user.id,

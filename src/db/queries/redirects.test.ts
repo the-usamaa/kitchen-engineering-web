@@ -123,3 +123,28 @@ describe("hand-made redirects", () => {
     expect(await all()).toHaveLength(2);
   });
 });
+
+describe("releasePath", () => {
+  it("removes the redirect from a URL that new content now owns, and only that one", async () => {
+    await db.delete(redirects);
+    await addSlugRedirect(db, "/case-studies/old", "/case-studies/renamed");
+    await addSlugRedirect(db, "/case-studies/other", "/case-studies/elsewhere");
+
+    expect(await q.releasePath("/case-studies/old")).toBe(true);
+    expect(await all()).toEqual([{ from: "/case-studies/other", to: "/case-studies/elsewhere" }]);
+    expect(await q.releasePath("/case-studies/old")).toBe(false);
+  });
+});
+
+describe("duplicate key errors", () => {
+  it("name the unique index the write hit, as raised through drizzle", async () => {
+    const { duplicateKeyIndex } = await import("@/db/errors");
+    await db.delete(redirects);
+    await db.insert(redirects).values({ fromPath: "/dup", toPath: "/a" });
+    const error = await db
+      .insert(redirects)
+      .values({ fromPath: "/dup", toPath: "/b" })
+      .catch((e: unknown) => e);
+    expect(duplicateKeyIndex(error)).toBe("redirects_fromPath_unique");
+  });
+});

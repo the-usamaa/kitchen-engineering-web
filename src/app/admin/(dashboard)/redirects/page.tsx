@@ -6,7 +6,11 @@ import { PageHeader } from "@/components/admin/page-header";
 import { Pagination } from "@/components/admin/pagination";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState } from "@/components/ui/empty-state";
-import { REDIRECT_STATUS_CODES, type RedirectStatusCode } from "@/config/constants";
+import {
+  GONE_STATUS_CODE,
+  REDIRECT_STATUS_CODES,
+  type RedirectRowStatus,
+} from "@/config/constants";
 import { listRedirects } from "@/db/queries/redirects";
 import { hasRole, requireUser } from "@/lib/auth/session";
 import { formatDate, formatDateTime } from "@/lib/utils/format";
@@ -33,8 +37,8 @@ export default async function RedirectsPage({ searchParams }: PageProps<"/admin/
   const originParam = one(params.origin);
   const origin = ORIGINS.find((o) => o === originParam);
   const statusParam = Number(one(params.status));
-  const statusCode = REDIRECT_STATUS_CODES.find((c) => c === statusParam) as
-    RedirectStatusCode | undefined;
+  const statusCode = [...REDIRECT_STATUS_CODES, GONE_STATUS_CODE].find((c) => c === statusParam) as
+    RedirectRowStatus | undefined;
   const result = await listRedirects({
     q,
     origin,
@@ -93,6 +97,7 @@ export default async function RedirectsPage({ searchParams }: PageProps<"/admin/
             options: [
               { value: "301", label: "301 permanent" },
               { value: "302", label: "302 temporary" },
+              { value: "410", label: "410 gone (deleted)" },
             ],
           },
         ]}
@@ -149,7 +154,9 @@ export default async function RedirectsPage({ searchParams }: PageProps<"/admin/
                       {r.automatic && <span className="text-muted ml-2 text-xs">Automatic</span>}
                     </td>
                     <td className="text-muted max-w-xs px-4 py-3 font-mono text-xs break-all">
-                      {r.toPath}
+                      {r.toPath ?? (
+                        <span className="font-sans break-normal">Gone (content deleted)</span>
+                      )}
                     </td>
                     <td className="text-muted px-4 py-3">{r.statusCode}</td>
                     <td className="text-muted px-4 py-3 whitespace-nowrap">

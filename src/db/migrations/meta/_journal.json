@@ -15,6 +15,13 @@
       "when": 1792755722824,
       "tag": "0001_rich_text_mediumtext",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1792757670243,
+      "tag": "0002_redirects_gone",
+      "breakpoints": true
     }
   ]
 }

@@ -4,7 +4,7 @@ import { alias } from "drizzle-orm/mysql-core";
 import type { ContentStatus, PageKind } from "@/config/constants";
 import { db } from "@/db/client";
 import { caseStudies, pages, productCategories, products } from "@/db/schema";
-import { addSlugRedirect } from "./redirects";
+import { addSlugRedirect, markPathGone } from "./redirects";
 
 export type Page = typeof pages.$inferSelect;
 
@@ -213,8 +213,15 @@ export async function updateGenericPage(
   });
 }
 
-/** Soft delete (docs/01): the row and slug stay so the old URL can answer 410. */
-export async function softDeletePage(id: number, childRedirects: PathRedirect[]) {
+/**
+ * Soft delete (docs/01): the row and slug stay reserved, and `gonePath` (its public URL,
+ * when it was ever published) answers 410 from now on.
+ */
+export async function softDeletePage(
+  id: number,
+  childRedirects: PathRedirect[],
+  gonePath: string | null,
+) {
   await db.transaction(async (tx) => {
     await tx
       .update(pages)
@@ -223,5 +230,6 @@ export async function softDeletePage(id: number, childRedirects: PathRedirect[])
     // Children move to the top level rather than pointing at a deleted parent.
     await tx.update(pages).set({ parentId: null }).where(eq(pages.parentId, id));
     for (const r of childRedirects) await addSlugRedirect(tx, r.from, r.to);
+    if (gonePath) await markPathGone(tx, gonePath);
   });
 }

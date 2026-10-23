@@ -38,8 +38,13 @@ export type CtaMode = (typeof CTA_MODES)[number];
 
 export const DEFAULT_CURRENCY = "PKR";
 
+/** Codes an admin can choose for a redirect. */
 export const REDIRECT_STATUS_CODES = [301, 302] as const;
 export type RedirectStatusCode = (typeof REDIRECT_STATUS_CODES)[number];
+
+/** Written automatically when published content is deleted: the old URL answers 410 Gone. */
+export const GONE_STATUS_CODE = 410;
+export type RedirectRowStatus = RedirectStatusCode | typeof GONE_STATUS_CODE;
 
 export const AUDIT_ACTIONS = [
   "create",
@@ -81,6 +86,7 @@ export const ROUTE_RESERVED_SLUGS = [
   "products",
   "catalogue",
   "media-local",
+  "page-not-found",
 ] as const;
 
 /** Generic-page slugs that would collide with routes or coded pages (docs/02). */

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { getMediaByIds } from "@/db/queries/media";
+import { parseSchemaOverride } from "@/lib/validation/common";
 
 /**
  * Content may only go live when every image it uses still exists and has alt text
@@ -34,6 +35,7 @@ export function seoColumnsFrom(seo: {
   robotsIndex: boolean;
   robotsFollow: boolean;
   focusKeyword?: string | null;
+  schemaOverride?: string | null;
 }) {
   return {
     seoTitle: seo.seoTitle || null,
@@ -45,5 +47,6 @@ export function seoColumnsFrom(seo: {
     robotsIndex: seo.robotsIndex,
     robotsFollow: seo.robotsFollow,
     focusKeyword: seo.focusKeyword || null,
+    schemaOverride: parseSchemaOverride(seo.schemaOverride),
   };
 }

@@ -77,8 +77,41 @@ export const seoSchema = z.object({
     .boolean()
     .default(true)
     .meta(m("Allow search engines to follow links on this page")),
-  schemaOverride: z.record(z.string(), z.unknown()).nullish(),
+  schemaOverride: z
+    .string()
+    .trim()
+    .max(10_000)
+    .nullish()
+    .superRefine((value, ctx) => {
+      if (value && parseSchemaOverride(value) === null) {
+        ctx.addIssue({
+          code: "custom",
+          message: 'Must be a JSON object, e.g. {"brand": "Rational"}',
+        });
+      }
+    })
+    .meta(
+      m("Structured data override (JSON-LD)", {
+        widget: "textarea",
+        help: "Advanced, usually empty. A JSON object merged into this page's main schema.org entry; its keys replace the generated ones.",
+      }),
+    ),
 });
+
+/** The override as stored: a plain JSON object, or null when empty or not an object. */
+export function parseSchemaOverride(
+  value: string | null | undefined,
+): Record<string, unknown> | null {
+  if (!value?.trim()) return null;
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : null;
+  } catch {
+    return null;
+  }
+}
 export type SeoInput = z.infer<typeof seoSchema>;
 
 export const ctaSchema = z.object({

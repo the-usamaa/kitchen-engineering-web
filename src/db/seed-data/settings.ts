@@ -63,6 +63,17 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
       },
     ],
   },
+  listings: {
+    productsHeading: "Commercial kitchen equipment",
+    productsIntro:
+      "Ovens, coffee machines, grills, blenders and more for restaurants, cafés, hotels and bakeries, delivered across Pakistan.",
+    productsSeoDescription:
+      "Browse commercial kitchen equipment: deck ovens, coffee machines, waffle makers, toasters, panini grills, blenders and slush machines.",
+    caseStudiesHeading: "Our projects",
+    caseStudiesIntro: "Commercial kitchens we have designed, equipped and installed.",
+    caseStudiesSeoDescription:
+      "Commercial kitchen projects by Kitchen Engineering for restaurants, hotels and cafés across Pakistan.",
+  },
   seoDefaults: {
     defaultDescription:
       "Commercial kitchen equipment, design and installation in Karachi with delivery and service across Pakistan.",

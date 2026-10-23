@@ -192,7 +192,10 @@ export async function deleteProductAction(id: number): Promise<ActionResult> {
   const product = Number.isInteger(id) ? await getProduct(id) : undefined;
   if (!product) return failure("This product no longer exists.");
 
-  await softDeleteProduct(id);
+  const category = product.publishedAt ? await getCategory(product.categoryId) : undefined;
+  const gonePath = category ? productPath(category.slug, product.slug) : null;
+  await softDeleteProduct(id, gonePath);
+  if (gonePath) updateTag(CACHE_TAGS.redirects);
   updateTag(CACHE_TAGS.products);
   updateTag(CACHE_TAGS.product(product.slug));
   updateTag(CACHE_TAGS.categories);

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ConfirmDeleteButton } from "@/components/admin/confirm-delete-button";
 import { PageHeader } from "@/components/admin/page-header";
 import { RedirectForm } from "@/components/admin/redirects/redirect-form";
+import { Alert } from "@/components/ui/alert";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getRedirect } from "@/db/queries/redirects";
 import { deleteRedirectAction } from "@/lib/admin/redirect-actions";
@@ -21,6 +22,7 @@ export default async function EditRedirectPage({ params }: PageProps<"/admin/red
   const row = Number.isInteger(id) ? await getRedirect(id) : undefined;
   if (!row) notFound();
 
+  const gone = row.toPath === null;
   const hits = row.hits
     ? `${row.hits} hit${row.hits === 1 ? "" : "s"}${row.lastHitAt ? `, last ${formatDateTime(row.lastHitAt)}` : ""}`
     : "No hits yet";
@@ -38,6 +40,14 @@ export default async function EditRedirectPage({ params }: PageProps<"/admin/red
           />
         }
       />
+      {gone && (
+        <div className="mb-4 max-w-xl">
+          <Alert tone="info">
+            The content at this address was deleted, so it answers &ldquo;410 Gone&rdquo; and search
+            engines drop it. To send visitors somewhere instead, enter a new path and save.
+          </Alert>
+        </div>
+      )}
       <div className="border-border bg-surface max-w-xl rounded-lg border p-5 sm:p-6">
         {/* key: remount with the stored values after a save (the target may be flattened) */}
         <RedirectForm
@@ -45,8 +55,8 @@ export default async function EditRedirectPage({ params }: PageProps<"/admin/red
           id={row.id}
           values={{
             fromPath: row.fromPath,
-            toPath: row.toPath,
-            statusCode: String(row.statusCode) as "301" | "302",
+            toPath: row.toPath ?? "",
+            statusCode: gone ? "301" : (String(row.statusCode) as "301" | "302"),
           }}
         />
       </div>

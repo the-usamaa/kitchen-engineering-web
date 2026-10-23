@@ -14,6 +14,7 @@ import { getSettingForEdit } from "@/db/queries/settings";
 import { deleteGenericPageAction } from "@/lib/admin/generic-page-actions";
 import { hasRole, requireUser } from "@/lib/auth/session";
 import { emptyValueOf } from "@/lib/forms/introspect";
+import { seoFormValues } from "@/lib/admin/seo-context";
 import { normalizeTitle, resolveTitle } from "@/lib/seo/fallbacks";
 import { dateToPktInput } from "@/lib/utils/datetime";
 
@@ -40,18 +41,7 @@ export default async function EditPagePage({ params }: PageProps<"/admin/pages/[
       ),
     ),
   };
-  const seoValues = {
-    seoTitle: page.seoTitle,
-    seoDescription: page.seoDescription,
-    focusKeyword: page.focusKeyword,
-    ogTitle: page.ogTitle,
-    ogDescription: page.ogDescription,
-    ogImageId: page.ogImageId,
-    canonicalUrl: page.canonicalUrl,
-    robotsIndex: page.robotsIndex,
-    robotsFollow: page.robotsFollow,
-    schemaOverride: page.schemaOverride,
-  };
+  const seoValues = seoFormValues(page);
 
   if (page.kind === "generic") {
     const [parents, children] = await Promise.all([

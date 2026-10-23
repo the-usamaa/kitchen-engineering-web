@@ -208,11 +208,14 @@ export async function deleteGenericPageAction(id: number): Promise<ActionResult>
         to: genericPagePath(c.slug),
       }))
     : [];
-  await softDeletePage(id, childRedirects);
+  const parent = page.parentId ? await getPage(page.parentId) : undefined;
+  const gonePath = page.publishedAt ? genericPagePath(page.slug, parent?.slug) : null;
+  await softDeletePage(id, childRedirects, gonePath);
 
   updateTag(CACHE_TAGS.pages);
   updateTag(CACHE_TAGS.page(page.slug));
-  if (childRedirects.length) updateTag(CACHE_TAGS.redirects);
+  for (const child of children) updateTag(CACHE_TAGS.page(child.slug));
+  if (childRedirects.length || gonePath) updateTag(CACHE_TAGS.redirects);
   await recordAudit({ userId: auth.user.id, action: "delete", entity: "page", entityId: id });
   redirect("/admin/pages?deleted=1");
 }

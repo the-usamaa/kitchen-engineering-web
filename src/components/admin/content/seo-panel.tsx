@@ -23,6 +23,7 @@ const PANEL_FIELDS = [
   "canonicalUrl",
   "robotsIndex",
   "robotsFollow",
+  "schemaOverride",
 ] as const;
 
 /**

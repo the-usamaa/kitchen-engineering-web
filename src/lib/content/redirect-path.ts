@@ -126,3 +126,25 @@ function unquote(cell: string): string {
     ? value.slice(1, -1).replace(/""/g, '"').trim()
     : value;
 }
+
+/** Paths the proxy never looks up: the app's own routes and files. */
+const SKIP_LOOKUP = /^\/(?:_next|api|admin|media-local)(?:\/|$)/i;
+
+/**
+ * Spellings of a request path to look up in the redirects table, normalised the way
+ * normalizeRedirectPath stores them (no trailing slash). A path pasted as a full URL is
+ * stored percent-encoded, a typed one as text, so both forms are tried. Empty when the
+ * path belongs to the app.
+ */
+export function redirectLookupPaths(pathname: string): string[] {
+  if (pathname === "/" || SKIP_LOOKUP.test(pathname)) return [];
+  const trimmed = pathname.replace(/\/+$/, "") || "/";
+  if (trimmed.length > MAX_REDIRECT_PATH_LENGTH * 3) return [];
+  let decoded = trimmed;
+  try {
+    decoded = decodeURIComponent(trimmed);
+  } catch {
+    // Malformed escapes: only the raw form can match.
+  }
+  return decoded === trimmed ? [trimmed] : [trimmed, decoded];
+}

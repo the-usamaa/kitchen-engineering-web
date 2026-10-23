@@ -1,6 +1,10 @@
-import { and, count, desc, eq, like, ne, or, type SQL } from "drizzle-orm";
+import { and, count, desc, eq, inArray, like, ne, or, sql, type SQL } from "drizzle-orm";
 
-import type { RedirectStatusCode } from "@/config/constants";
+import {
+  GONE_STATUS_CODE,
+  type RedirectRowStatus,
+  type RedirectStatusCode,
+} from "@/config/constants";
 import { db } from "@/db/client";
 import { redirects } from "@/db/schema";
 
@@ -37,12 +41,55 @@ export async function releasePath(path: string): Promise<boolean> {
   return result.affectedRows > 0;
 }
 
+/**
+ * Published content at `path` was deleted: the URL answers 410 Gone (docs/03), and so do
+ * redirects that pointed at it, keeping the table flat. Content going live at the path
+ * again removes the row (releasePath / addSlugRedirect).
+ */
+export async function markPathGone(tx: Executor, path: string) {
+  await tx
+    .update(redirects)
+    .set({ toPath: null, statusCode: GONE_STATUS_CODE })
+    .where(eq(redirects.toPath, path));
+  await tx
+    .insert(redirects)
+    .values({ fromPath: path, toPath: null, statusCode: GONE_STATUS_CODE, automatic: true })
+    .onDuplicateKeyUpdate({
+      set: { toPath: null, statusCode: GONE_STATUS_CODE, automatic: true, updatedAt: new Date() },
+    });
+}
+
+// ------------------------------------------------------------------- public
+
+export type RedirectMatch = { id: number; toPath: string | null; statusCode: number };
+
+/** Proxy lookup: one indexed read. `paths` are spellings of the same request path. */
+export async function findRedirect(paths: string[]): Promise<RedirectMatch | undefined> {
+  const [row] = await db
+    .select({ id: redirects.id, toPath: redirects.toPath, statusCode: redirects.statusCode })
+    .from(redirects)
+    .where(inArray(redirects.fromPath, paths))
+    .limit(1);
+  return row;
+}
+
+export async function recordRedirectHit(id: number) {
+  await db
+    .update(redirects)
+    .set({
+      hits: sql`${redirects.hits} + 1`,
+      lastHitAt: new Date(),
+      updatedAt: sql`${redirects.updatedAt}`,
+    })
+    .where(eq(redirects.id, id));
+}
+
 // ------------------------------------------------------------------ dashboard
 
 export type RedirectFilters = {
   q?: string;
   origin?: "manual" | "automatic";
-  statusCode?: RedirectStatusCode;
+  statusCode?: RedirectRowStatus;
 };
 
 function redirectWhere(filters: RedirectFilters) {
@@ -114,6 +161,12 @@ async function applyRedirect(tx: Tx, input: RedirectInput, id?: number): Promise
     .where(and(eq(redirects.fromPath, input.to), notSelf))
     .limit(1)
     .for("update");
+  if (onward && onward.toPath === null) {
+    throw new RedirectConflict(
+      "toPath",
+      `${input.to} was deleted; choose a page that's still live`,
+    );
+  }
   const to = onward?.toPath ?? input.to;
   if (to === input.from) {
     throw new RedirectConflict(

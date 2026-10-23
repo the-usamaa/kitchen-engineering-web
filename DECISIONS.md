@@ -2,6 +2,18 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-23 — Phase 5: public data layer
+
+- **Statuses are decided in the proxy, not the page.** With Cache Components a page's static shell streams first with a 200, so a page calling `notFound()` can only produce a soft 404 (200 + noindex) and `permanentRedirect()` only a client-side redirect. Next.js's documented answer is to check in Proxy. The proxy runs the redirect lookup, then `resolvePublicPath()` (one indexed query) and rewrites missing content to `/page-not-found`, which calls `notFound()` at prerender and is served as a static 404. Pages still call `notFound()` as a fallback for the instant between check and render. Alternatives: `generateStaticParams` for everything (needs the DB at build, unknown URLs still soft-404), or a dynamic root layout (no static shell anywhere, admin included).
+- **Deleted content → 410 via the redirects table** (user's choice): one lookup in the proxy covers 301/302/410. Only content that was ever published gets a row; never-published drafts just 404.
+- **Redirect lookup per request, no in-memory map** (user's choice): edits apply immediately; the proxy is bundled apart from the app, so it can't share the app's tag cache anyway. The two proxy queries run one after the other so a request uses one pooled connection (Hostinger: 500 connections/hour per user).
+- **No database at build time:** public routes are request-time (`instant = false` on the public layout; `connection()` where a page has no params), and their reads are `use cache` entries, so repeat requests come from memory. A deploy never fails because the build can't reach MariaDB, and nothing is baked stale into a build. Revisit static shells in Phase 7 if Lighthouse needs them.
+- **Proxy decides on path shape, not route files:** content positions must match the slug pattern; file-like paths (`.html`, `.php`) without a redirect are 404s; listing pages and unknown shapes are left to Next.js. Paging past the last page is still a soft 404 (rare, harmless).
+- **One "public" rule** (`isLive`) and parent liveness enforced on read (a sub-category under an unpublished parent hides its products), so a write-side gap can't leak drafts.
+- **schema_override is edited as JSON text** and parsed on save (`parseSchemaOverride`); it is merged over the page's main entity, never replaces the graph, and can't change `@id`/`@context`. Rendered with `<` escaped, so editors (not only admins) may use it.
+- **Listing pages get a Settings section** instead of hard-coded headings; `LISTING_FALLBACK_TITLES` only covers an empty field.
+- **Deferred:** draft preview (Phase 6, with templates); 410 page and 404 page design (Phase 6); sitemap split past ~500 URLs; the proxy's DB pool sharing a process with the app's pool is to be watched on staging.
+
 ## 2026-10-23 — Pre-Phase-5 review fixes
 
 - **Scheduling:** a cron route with a bearer secret (`CRON_SECRET`), not a read-time "scheduledFor ≤ now" rule, because the publish flips `status` and stamps `publishedAt`, which later slug changes rely on to add 301s. A past time is refused only when newly chosen; an overdue stored time publishes on save (as of that time), so a late job never locks editors out. Alternative: Vercel-style cron (not on Hostinger).

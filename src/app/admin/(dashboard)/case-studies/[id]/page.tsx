@@ -11,6 +11,7 @@ import { listOtherTitles } from "@/db/queries/pages";
 import { getSettingForEdit } from "@/db/queries/settings";
 import { deleteCaseStudyAction } from "@/lib/admin/case-study-actions";
 import { requireUser } from "@/lib/auth/session";
+import { seoFormValues } from "@/lib/admin/seo-context";
 import { normalizeTitle, resolveTitle } from "@/lib/seo/fallbacks";
 import { dateToPktInput } from "@/lib/utils/datetime";
 
@@ -58,18 +59,7 @@ export default async function EditCaseStudyPage({ params }: PageProps<"/admin/ca
       featured: study.featured,
       sortOrder: study.sortOrder,
     },
-    seo: {
-      seoTitle: study.seoTitle,
-      seoDescription: study.seoDescription,
-      focusKeyword: study.focusKeyword,
-      ogTitle: study.ogTitle,
-      ogDescription: study.ogDescription,
-      ogImageId: study.ogImageId,
-      canonicalUrl: study.canonicalUrl,
-      robotsIndex: study.robotsIndex,
-      robotsFollow: study.robotsFollow,
-      schemaOverride: study.schemaOverride,
-    },
+    seo: seoFormValues(study),
   };
 
   return (

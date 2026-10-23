@@ -3,7 +3,7 @@ import { and, asc, count, desc, eq, isNull, like, ne, or, type SQL } from "drizz
 import type { ContentStatus } from "@/config/constants";
 import { db } from "@/db/client";
 import { caseStudies } from "@/db/schema";
-import { addSlugRedirect } from "./redirects";
+import { addSlugRedirect, markPathGone } from "./redirects";
 
 export type CaseStudy = typeof caseStudies.$inferSelect;
 
@@ -85,7 +85,7 @@ export async function createCaseStudy(input: { title: string; slug: string; auth
 
 export type CaseStudyUpdate = Omit<
   typeof caseStudies.$inferInsert,
-  "id" | "createdAt" | "updatedAt" | "deletedAt" | "authorId" | "schemaOverride"
+  "id" | "createdAt" | "updatedAt" | "deletedAt" | "authorId"
 >;
 
 export async function updateCaseStudy(
@@ -99,9 +99,13 @@ export async function updateCaseStudy(
   });
 }
 
-export async function softDeleteCaseStudy(id: number) {
-  await db
-    .update(caseStudies)
-    .set({ deletedAt: new Date(), status: "archived", featured: false })
-    .where(eq(caseStudies.id, id));
+/** Soft delete; `gonePath` (its URL, if it was ever published) answers 410 from now on. */
+export async function softDeleteCaseStudy(id: number, gonePath: string | null) {
+  await db.transaction(async (tx) => {
+    await tx
+      .update(caseStudies)
+      .set({ deletedAt: new Date(), status: "archived", featured: false })
+      .where(eq(caseStudies.id, id));
+    if (gonePath) await markPathGone(tx, gonePath);
+  });
 }

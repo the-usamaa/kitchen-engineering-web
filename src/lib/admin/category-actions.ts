@@ -180,7 +180,9 @@ export async function deleteCategoryAction(id: number): Promise<ActionResult> {
     return failure(`Move or delete its ${parts.join(" and ")} first.`);
   }
 
-  await softDeleteCategory(id);
+  const gonePath = category.publishedAt ? categoryPath(category.slug) : null;
+  await softDeleteCategory(id, gonePath);
+  if (gonePath) updateTag(CACHE_TAGS.redirects);
   updateTag(CACHE_TAGS.categories);
   updateTag(CACHE_TAGS.products);
   await recordAudit({ userId: auth.user.id, action: "delete", entity: "category", entityId: id });

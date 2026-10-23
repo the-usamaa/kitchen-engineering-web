@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-10-23 — Phase 5: public data layer (branch `review-fixes`)
+
+### Done
+
+- **Published-only reads** (`src/db/queries/public/`): settings, media, pages (home at `/`, coded pages by their DB slug, generic pages and `/parent/child`), categories and products (main category + parent must be live; extra categories included in listings), case studies, sitemap entries. One rule, `isLive()`: `status = published` and not deleted. Related products/case studies and relation ids are filtered to live records; author and focus keyword never leave the DB.
+- **Caching:** every reader is `use cache` + `cacheLife("max")` + tags that match what the admin actions and the cron job already fire (`pages`, `page:{slug}` for every slug in the path, `products` + `categories` + `product:{slug}`, `case-studies` + `case-study:{slug}`, `settings`, `media`).
+- **Proxy** (`src/proxy.ts`): for public GET/HEAD requests, the redirects table (one indexed lookup; trailing slash stripped, encoded and decoded spellings tried, query string kept, hits counted after the response), then a check that live content exists at a content URL: missing → real 404 (rewrite to `/page-not-found`), product under a non-main category → 308. Pages stream with Cache Components, so this is where statuses are decided.
+- **410 Gone:** deleting published content writes a 410 row in `redirects` (migration `0002`: `to_path` nullable); redirects into that URL become 410 too. Shown as "Gone (content deleted)" in the Redirects manager (filter "410"); editing it into a 301 points the old URL somewhere. Hand-made redirects to a deleted URL are refused. Content going live at the path removes the row.
+- **Routes** (bare stubs until Phase 6): `/`, `/[slug]`, `/[slug]/[child]`, `/products`, `/products/[category]` (paginated, canonical to itself), `/products/[category]/[slug]`, `/case-studies` (paginated), `/case-studies/[slug]`, `not-found`. Each has `generateMetadata` (title template, description fallbacks, absolute canonical, OG/Twitter, robots = record AND Settings → Search engines AND not `NEXT_PUBLIC_NOINDEX`).
+- **`sitemap.xml`** (published, indexable, canonical URLs with `lastModified`) and **`robots.txt`** (allow all but `/admin`, `/api` when indexable; otherwise disallow all).
+- **JSON-LD** (`src/lib/seo/json-ld.ts`): Organization/LocalBusiness, WebSite, WebPage, BreadcrumbList, FAQPage (FAQs page and FAQ blocks), Article (case studies), Product with Offer/AggregateOffer only when a price is shown, CollectionPage + ItemList. `<` escaped.
+- **`schema_override` editor** in every SEO panel: JSON object, validated, merged over the page's main entity (keeps `@id`, drops `@context`).
+- **Settings → Listing pages:** heading, intro and meta description for `/products` and `/case-studies`.
+- Nothing reads the database at build time (verified with an unreachable `DATABASE_URL`).
+- Tests: 319 (public readers against MySQL incl. drafts/scheduled/deleted/hidden parents, tag coverage, sitemap, proxy path resolution, 410 rows, redirect lookup, metadata and JSON-LD builders, override validation).
+- Verified on `next start`: an admin save shows on the public page on the next request; unpublishing 404s the URL and drops it from the category page and sitemap; deleting a published page answers 410 and shows in Redirects; `/shop` 301s; unknown, `.html` and 3-segment URLs 404; override JSON refused when invalid and merged when valid.
+
+### Next
+
+- Phase 5 gate report, then Phase 6 (design tokens first).
+- Local test admin `phase5-check@example.test` was created for the browser checks; deactivate it from Users when convenient.
+
+### Open questions
+
+- Enquiry retention period (docs/04).
+- Resend account + verified sending domain.
+- The old site's URL list for the redirects import.
+
 ## 2026-10-23 — Pre-Phase-5 review fixes (branch `review-fixes`)
 
 Code review of Phases 1–4 (auth/security, data model/MySQL, dashboard CRUD): no critical issues; Phase 1–4 gates pass. Fixed before Phase 5:

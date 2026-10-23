@@ -148,3 +148,61 @@ describe("duplicate key errors", () => {
     expect(duplicateKeyIndex(error)).toBe("redirects_fromPath_unique");
   });
 });
+
+describe("gone (410) rows", () => {
+  const reset = () => db.delete(redirects);
+  const rows = async () =>
+    (
+      await db
+        .select({ from: redirects.fromPath, to: redirects.toPath, code: redirects.statusCode })
+        .from(redirects)
+    ).sort((a, b) => a.from.localeCompare(b.from));
+
+  it("marks a deleted URL gone, and redirects into it too", async () => {
+    await reset();
+    await addSlugRedirect(db, "/old-oven", "/products/ovens/deck");
+    await q.markPathGone(db, "/products/ovens/deck");
+    expect(await rows()).toEqual([
+      { from: "/old-oven", to: null, code: 410 },
+      { from: "/products/ovens/deck", to: null, code: 410 },
+    ]);
+  });
+
+  it("is cleared when content goes live at the path again", async () => {
+    await reset();
+    await q.markPathGone(db, "/case-studies/hotel");
+    expect(await q.releasePath("/case-studies/hotel")).toBe(true);
+    expect(await rows()).toEqual([]);
+
+    await q.markPathGone(db, "/case-studies/hotel");
+    await addSlugRedirect(db, "/case-studies/old-hotel", "/case-studies/hotel");
+    expect(await rows()).toEqual([
+      { from: "/case-studies/old-hotel", to: "/case-studies/hotel", code: 301 },
+    ]);
+  });
+
+  it("refuses hand-made redirects to a deleted URL, but can turn a gone row into a redirect", async () => {
+    await reset();
+    await q.markPathGone(db, "/gone");
+    await expect(
+      q.createRedirect({ from: "/a", to: "/gone", statusCode: 301 }),
+    ).rejects.toMatchObject({ field: "toPath" });
+    const [row] = await db.select().from(redirects);
+    await q.updateRedirect(row.id, { from: "/gone", to: "/products", statusCode: 301 });
+    expect(await rows()).toEqual([{ from: "/gone", to: "/products", code: 301 }]);
+  });
+
+  it("finds a redirect by any spelling and counts hits without touching updatedAt", async () => {
+    await reset();
+    await q.createRedirect({ from: "/café", to: "/about", statusCode: 302 });
+    const match = await q.findRedirect(["/caf%C3%A9", "/café"]);
+    expect(match).toMatchObject({ toPath: "/about", statusCode: 302 });
+    const before = await q.getRedirect(match!.id);
+    await q.recordRedirectHit(match!.id);
+    const after = await q.getRedirect(match!.id);
+    expect(after).toMatchObject({ hits: 1 });
+    expect(after!.lastHitAt).toBeInstanceOf(Date);
+    expect(after!.updatedAt.getTime()).toBe(before!.updatedAt.getTime());
+    expect(await q.findRedirect(["/nope"])).toBeUndefined();
+  });
+});

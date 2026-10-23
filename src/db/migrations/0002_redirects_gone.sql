@@ -1,0 +1,1 @@
+ALTER TABLE `redirects` MODIFY COLUMN `to_path` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;

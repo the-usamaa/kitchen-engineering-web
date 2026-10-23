@@ -6,7 +6,7 @@ import { seedCodedPages } from "@/db/seed-data/pages";
 import { seedSettings } from "@/db/seed-data/settings";
 import { sectionBlockSchema } from "./blocks";
 import { productCtaSchema, productPricingSchema } from "./catalogue";
-import { linkUrlSchema, slugSchema } from "./common";
+import { linkUrlSchema, parseSchemaOverride, seoSchema, slugSchema } from "./common";
 import { SETTINGS_KEYS, settingsSchemas } from "./settings";
 
 describe("slugSchema", () => {
@@ -98,5 +98,24 @@ describe("settings", () => {
   it("requires %s in the title template", () => {
     const general = { ...seedSettings.general, titleTemplate: "Kitchen Engineering" };
     expect(settingsSchemas.general.safeParse(general).success).toBe(false);
+  });
+});
+
+describe("schema_override", () => {
+  it("accepts a JSON object or nothing, and rejects anything else", () => {
+    const parse = (schemaOverride: string | null) =>
+      seoSchema.safeParse({ robotsIndex: true, robotsFollow: true, schemaOverride }).success;
+    expect(parse(null)).toBe(true);
+    expect(parse("")).toBe(true);
+    expect(parse('{"brand": {"@type": "Brand", "name": "Rational"}}')).toBe(true);
+    expect(parse("[1, 2]")).toBe(false);
+    expect(parse('"text"')).toBe(false);
+    expect(parse("{not json")).toBe(false);
+  });
+
+  it("is stored as an object, or null when empty", () => {
+    expect(parseSchemaOverride(' {"a": 1} ')).toEqual({ a: 1 });
+    expect(parseSchemaOverride("  ")).toBeNull();
+    expect(parseSchemaOverride(null)).toBeNull();
   });
 });

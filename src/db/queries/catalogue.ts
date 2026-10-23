@@ -17,7 +17,7 @@ import { alias } from "drizzle-orm/mysql-core";
 import type { Availability, ContentStatus } from "@/config/constants";
 import { db } from "@/db/client";
 import { productCategories, productExtraCategories, products } from "@/db/schema";
-import { addSlugRedirect } from "./redirects";
+import { addSlugRedirect, markPathGone } from "./redirects";
 
 export type Category = typeof productCategories.$inferSelect;
 export type Product = typeof products.$inferSelect;
@@ -127,14 +127,18 @@ export async function updateCategory(
   });
 }
 
-/** Soft delete; products that only listed it as an extra category simply lose that link. */
-export async function softDeleteCategory(id: number) {
+/**
+ * Soft delete; products that only listed it as an extra category simply lose that link.
+ * `gonePath` (its URL, if it was ever published) answers 410 from now on.
+ */
+export async function softDeleteCategory(id: number, gonePath: string | null) {
   await db.transaction(async (tx) => {
     await tx
       .update(productCategories)
       .set({ deletedAt: new Date(), status: "archived" })
       .where(eq(productCategories.id, id));
     await tx.delete(productExtraCategories).where(eq(productExtraCategories.categoryId, id));
+    if (gonePath) await markPathGone(tx, gonePath);
   });
 }
 
@@ -287,12 +291,18 @@ export async function updateProduct(
   });
 }
 
-/** Soft delete; the SKU is released so it can be reused by a replacement product. */
-export async function softDeleteProduct(id: number) {
-  await db
-    .update(products)
-    .set({ deletedAt: new Date(), status: "archived", sku: null, featured: false })
-    .where(eq(products.id, id));
+/**
+ * Soft delete; the SKU is released so it can be reused by a replacement product.
+ * `gonePath` (its URL, if it was ever published) answers 410 from now on.
+ */
+export async function softDeleteProduct(id: number, gonePath: string | null) {
+  await db.transaction(async (tx) => {
+    await tx
+      .update(products)
+      .set({ deletedAt: new Date(), status: "archived", sku: null, featured: false })
+      .where(eq(products.id, id));
+    if (gonePath) await markPathGone(tx, gonePath);
+  });
 }
 
 export async function categoriesByIds(ids: number[]) {

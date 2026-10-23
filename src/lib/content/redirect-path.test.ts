@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { normalizeRedirectPath, parseRedirectImport } from "./redirect-path";
+import { normalizeRedirectPath, parseRedirectImport, redirectLookupPaths } from "./redirect-path";
 
 describe("normalizeRedirectPath", () => {
   it.each([
@@ -82,5 +82,27 @@ describe("parseRedirectImport", () => {
   it("refuses very large imports", () => {
     const text = Array.from({ length: 2001 }, (_, i) => `/old-${i},/new`).join("\n");
     expect(parseRedirectImport(text).errors[0].message).toMatch(/at most/);
+  });
+});
+
+describe("redirectLookupPaths", () => {
+  it("strips the trailing slash and tries the encoded and decoded spellings", () => {
+    expect(redirectLookupPaths("/old-page/")).toEqual(["/old-page"]);
+    expect(redirectLookupPaths("/caf%C3%A9")).toEqual(["/caf%C3%A9", "/café"]);
+    expect(redirectLookupPaths("/bad%E0%A4%A")).toEqual(["/bad%E0%A4%A"]);
+  });
+
+  it("skips the home page and the app's own paths", () => {
+    for (const path of [
+      "/",
+      "/admin",
+      "/admin/pages",
+      "/api/leads/click",
+      "/_next/x",
+      "/media-local/a",
+    ]) {
+      expect(redirectLookupPaths(path), path).toEqual([]);
+    }
+    expect(redirectLookupPaths("/administrators")).toEqual(["/administrators"]);
   });
 });

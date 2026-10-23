@@ -125,6 +125,38 @@ export const settingsSchemas = {
       .max(5)
       .meta(m("Footer columns", { itemLabel: "Column" })),
   }),
+  listings: z.object({
+    productsHeading: z
+      .string()
+      .trim()
+      .max(90)
+      .meta(m("Catalogue heading", { help: "The <h1> of /products." })),
+    productsIntro: z
+      .string()
+      .trim()
+      .max(600)
+      .meta(m("Catalogue intro", { widget: "textarea" })),
+    productsSeoDescription: z
+      .string()
+      .trim()
+      .max(160)
+      .meta(m("Catalogue meta description", { widget: "textarea" })),
+    caseStudiesHeading: z
+      .string()
+      .trim()
+      .max(90)
+      .meta(m("Case studies heading", { help: "The <h1> of /case-studies." })),
+    caseStudiesIntro: z
+      .string()
+      .trim()
+      .max(600)
+      .meta(m("Case studies intro", { widget: "textarea" })),
+    caseStudiesSeoDescription: z
+      .string()
+      .trim()
+      .max(160)
+      .meta(m("Case studies meta description", { widget: "textarea" })),
+  }),
   seoDefaults: z.object({
     defaultDescription: z
       .string()
@@ -185,6 +217,10 @@ export const SETTINGS_SECTIONS: Record<SettingsKey, { label: string; description
   whatsapp: { label: "WhatsApp", description: "Prefilled message for WhatsApp buttons." },
   social: { label: "Social", description: "Social media profiles." },
   navigation: { label: "Navigation", description: "Header and footer menus." },
+  listings: {
+    label: "Listing pages",
+    description: "Headings and descriptions of the product catalogue and case studies pages.",
+  },
   seoDefaults: { label: "SEO defaults", description: "Fallback description and share image." },
   analytics: { label: "Analytics", description: "GA4, Search Console, Bing and Clarity IDs." },
   cookieBanner: { label: "Cookie banner", description: "Consent banner text and buttons." },

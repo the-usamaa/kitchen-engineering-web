@@ -167,9 +167,11 @@ export async function deleteCaseStudyAction(id: number): Promise<ActionResult> {
   const study = Number.isInteger(id) ? await getCaseStudy(id) : undefined;
   if (!study) return failure("This case study no longer exists.");
 
-  await softDeleteCaseStudy(id);
+  const gonePath = study.publishedAt ? caseStudyPath(study.slug) : null;
+  await softDeleteCaseStudy(id, gonePath);
   updateTag(CACHE_TAGS.caseStudies);
   updateTag(CACHE_TAGS.caseStudy(study.slug));
+  if (gonePath) updateTag(CACHE_TAGS.redirects);
   await recordAudit({ userId: auth.user.id, action: "delete", entity: "case_study", entityId: id });
   redirect("/admin/case-studies?deleted=1");
 }

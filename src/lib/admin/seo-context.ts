@@ -49,6 +49,7 @@ export function seoFormValues(r: SeoRecord) {
     canonicalUrl: r.canonicalUrl,
     robotsIndex: r.robotsIndex,
     robotsFollow: r.robotsFollow,
-    schemaOverride: r.schemaOverride,
+    // Edited as text; parsed back into an object on save (seoColumnsFrom).
+    schemaOverride: r.schemaOverride ? JSON.stringify(r.schemaOverride, null, 2) : null,
   };
 }

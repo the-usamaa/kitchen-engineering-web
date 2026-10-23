@@ -5,7 +5,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
-  // Nothing is indexable until the public data layer and per-route metadata exist (Phase 5).
+  // Default for anything without its own metadata (dashboard, 404). Public routes set robots
+  // from their SEO fields, Settings → Search engines and NEXT_PUBLIC_NOINDEX.
   robots: { index: false, follow: false },
 };
 

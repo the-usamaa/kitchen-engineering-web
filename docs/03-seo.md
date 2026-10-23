@@ -37,6 +37,7 @@ Dashboard SEO panel must show: SERP preview, character counters, warnings for mi
 - `app/robots.ts`: allow all on production; disallow `/admin` and `/api`; reference the sitemap.
 - Redirect table in DB, applied in middleware before routing. Slug changes auto-create 301s. Avoid redirect chains.
 - Custom 404 with helpful links; return a real 404 status. Soft-deleted or draft content returns 404 (or 410 for deleted).
+  - Implemented in `src/proxy.ts` (statuses can't be set once a page streams): redirects table first (301/302, and 410 rows written when published content is deleted), then a live-content check that rewrites misses to a static 404.
 
 ## On-page
 

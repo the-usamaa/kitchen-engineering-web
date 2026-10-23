@@ -147,6 +147,8 @@ Use the staging host and staging secret for staging. If the job stops, overdue i
 - Client IP: `X-Forwarded-For` as seen by the app. The code trusts only the right-most entry (`src/lib/auth/request.ts`); if Hostinger adds more than one hop, raise `TRUSTED_PROXY_HOPS`.
 - Origin/Host: an upload in the media library and a WhatsApp click both succeed (they 403 if the proxy rewrites `Host` without `X-Forwarded-Host`).
 - The cron job above returns `{"ok":true,…}` and a scheduled test page goes live.
+- Public routing (Phase 5): an unknown URL returns a real `404`, a deleted page `410`, an old URL its `301`; `curl -I` shows the status, not a 200. The proxy queries the database on every page request: watch connections per hour under crawler traffic (Server settings above).
+- `robots.txt` says `Disallow: /` on staging (`NEXT_PUBLIC_NOINDEX=true`); `sitemap.xml` lists only published pages.
 - Check Next.js feature compatibility on the host (ISR, image optimization, middleware, Node vs Edge runtime). Use the Node runtime for anything needing the DB driver or auth.
 - If limits become a problem, fallback options: VPS with Node + PM2 + Nginx, or keep the app on a different Node host and use Hostinger for the domain/DNS only.
 

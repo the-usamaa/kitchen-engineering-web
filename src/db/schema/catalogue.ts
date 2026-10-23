@@ -3,6 +3,7 @@ import {
   boolean,
   index,
   int,
+  mediumtext,
   mysqlTable,
   primaryKey,
   text,
@@ -55,7 +56,8 @@ export const products = mysqlTable(
       .notNull()
       .references(() => productCategories.id, { onDelete: "restrict" }),
     shortDescription: text(),
-    description: text(),
+    // Rich text: up to 50k characters, which can exceed TEXT's 64 KB in utf8mb4.
+    description: mediumtext(),
     // Ordered media ids; the first is the primary image.
     imageIds: jsonList<number>(),
     specifications: jsonList<Specification>(),

@@ -1,4 +1,12 @@
-import { boolean, index, int, mysqlTable, text, uniqueIndex } from "drizzle-orm/mysql-core";
+import {
+  boolean,
+  index,
+  int,
+  mediumtext,
+  mysqlTable,
+  text,
+  uniqueIndex,
+} from "drizzle-orm/mysql-core";
 
 import type { Metric } from "@/lib/validation/case-study";
 import { contentColumns, dateTime, id, jsonList, timestamps } from "./columns";
@@ -17,9 +25,10 @@ export const caseStudies = mysqlTable(
     industry: text(),
     location: text(),
     summary: text(),
-    challenge: text(),
-    solution: text(),
-    results: text(),
+    // Rich text: up to 50k characters, which can exceed TEXT's 64 KB in utf8mb4.
+    challenge: mediumtext(),
+    solution: mediumtext(),
+    results: mediumtext(),
     metrics: jsonList<Metric>(),
     servicesProvided: jsonList<string>(),
     projectDate: dateTime(),

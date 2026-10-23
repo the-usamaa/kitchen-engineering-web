@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-10-23 — Pre-Phase-5 review fixes (branch `review-fixes`)
+
+Code review of Phases 1–4 (auth/security, data model/MySQL, dashboard CRUD): no critical issues; Phase 1–4 gates pass. Fixed before Phase 5:
+
+### Done
+
+- Rich-text columns (`products.description`, `case_studies.challenge/solution/results`) → MEDIUMTEXT (migration `0001`); 50k non-ASCII characters no longer truncate on Hostinger.
+- Rate limits keyed on the right-most `X-Forwarded-For` entry (the proxy's), not the client-supplied left-most one.
+- Scheduled publishing: `POST /api/cron/publish-scheduled` (bearer `CRON_SECRET`, new env var) publishes due pages, case studies, categories and products, refreshes cache tags, audits, and prunes expired rate limits. Hostinger cron setup in docs/06.
+- Saving an overdue scheduled record publishes it instead of failing "Must be in the future"; a newly chosen past time is still refused.
+- A published category can't move to scheduled while it has published products.
+- Saving content as published/scheduled removes any redirect from its own URL (a new page at a renamed page's old URL was unreachable).
+- `db:reset`/`db:seed` refuse Hostinger databases and production; the test helper refuses databases not named `ke_test`/`*_ke_test`. Pool idle timeout 15 s (below Hostinger's 20 s).
+- Editors show an error toast when a save throws; slug/SKU/email duplicate-key races become field errors.
+- List pages ignore bad `?page=` values and invalid dates instead of a 500.
+- Forgot-password answers in the same time for known and unknown emails; expired rate-limit rows are pruned (login and cron); CSV export guards formulas after leading spaces; sessions are stamped with the app clock.
+- Tests: new for all of the above.
+
+### Next
+
+- Phase 5: public data layer. It must treat only `status = published` (and not deleted, with a live parent category/page) as public, filter related ids for deleted/unpublished items, route coded pages by their DB slug, and tag product/page reads with the list tags too.
+- On staging: the checks listed in docs/06 → "Check on staging", and the cron job.
+
+### Open questions
+
+- Enquiry retention period (docs/04).
+- Resend account + verified sending domain.
+- The old site's URL list for the redirects import.
+
 ## 2026-10-23 — Database moved from Turso (libSQL) to MariaDB/MySQL (branch `db-mysql-migration`)
 
 ### Done

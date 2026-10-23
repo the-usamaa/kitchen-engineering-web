@@ -34,9 +34,11 @@ Hostinger's databases are **MariaDB 11.8** (`11.8.9-MariaDB-log` when checked on
 2. Create a database and user per environment (Hostinger prefixes both, e.g. `u123456789_ke_prod` / `u123456789_ke`). Use a long random password.
 3. Set `DATABASE_URL` in the Node app's environment variables:
    `mysql://u123456789_ke:PASSWORD@HOST:3306/u123456789_ke_prod`
-   - `HOST`: for the Node app on the same Hostinger account this is usually `localhost`; hPanel shows the exact host next to the database.
+   - `HOST`: for the Node app on the same Hostinger account use `127.0.0.1` (not `localhost`, which Node may resolve to IPv6 `::1`, which the database user may not be allowed from); hPanel shows the exact host next to the database.
    - Percent-encode special characters in the password (`encodeURIComponent`).
 4. Keep `DATABASE_POOL_SIZE` small (default 5): Hostinger limits concurrent connections per database user.
+5. Check the database's character set once: `SELECT @@character_set_database, @@collation_database;` must be `utf8mb4` / a `utf8mb4_*` collation (tables inherit it). If not: `ALTER DATABASE u123456789_ke_prod CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;` before the first migration.
+6. `npm run db:reset` and `npm run db:seed` refuse Hostinger-named databases (`u<digits>_…`) and production processes even on `127.0.0.1`, since the production database is on the same server as the app.
 
 ### Migrations
 
@@ -67,10 +69,10 @@ With a database name in the URL the helper drops and re-migrates that database's
 
 Hostinger server settings seen on that run (they differ from local MySQL 8.4, and the code works with both):
 
-- `wait_timeout` = 20 s: idle connections are closed by the server. mysql2's pool discards them and reconnects (checked); don't hold a single connection open in scripts.
+- `wait_timeout` = 20 s: idle connections are closed by the server. The pool drops idle connections after 15 s (`src/db/client.ts`), before the server does; don't hold a single connection open in scripts.
 - Isolation `READ-COMMITTED` (MySQL default is `REPEATABLE-READ`); the check-then-write transactions lock rows with `FOR UPDATE`, which works under both.
 - `sql_mode` is not strict (`NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION`): an over-long value is truncated with a warning instead of rejected. Zod validation caps lengths before writes; keep it that way.
-- Per user: 75 concurrent connections, 500 connections per hour, 120 s max statement time.
+- Per user: 75 concurrent connections, 500 connections per hour, 120 s max statement time. Because idle connections can't outlive 20 s, every quiet spell means new connections on the next request (up to `DATABASE_POOL_SIZE` for a page that runs queries in parallel). Watch the hourly limit on staging under crawler traffic; if it bites, lower `DATABASE_POOL_SIZE` to 2–3 or try `SET SESSION wait_timeout` in the pool's connection hook (not yet checked whether Hostinger allows it).
 
 ## Local database
 
@@ -126,7 +128,25 @@ Local disk may not persist across deployments. Use external object storage for m
 ## Constraints to watch
 
 - Plan resource limits (RAM/CPU/processes). Avoid heavy server-side image processing at request time; prefer pre-generated variants or an external image CDN.
-- No long-running background workers on the managed Node product; use external schedulers/cron services or webhooks for scheduled publishing (e.g. a protected `/api/cron/publish` hit by an external cron).
+- No long-running background workers on the managed Node product; scheduled publishing runs from a cron job (below).
+
+## Scheduled publishing (cron)
+
+`POST /api/cron/publish-scheduled` publishes everything whose scheduled time has passed, refreshes the cache tags, and clears expired rate-limit rows. It needs `CRON_SECRET` (32+ random characters) in the app's environment; without it the route answers 404.
+
+hPanel → **Advanced → Cron Jobs**, every 5 minutes (`*/5 * * * *`), command:
+
+```bash
+curl -fsS -X POST -H "Authorization: Bearer CRON_SECRET_VALUE" https://kitchenengineering.com.pk/api/cron/publish-scheduled
+```
+
+Use the staging host and staging secret for staging. If the job stops, overdue items still go live the next time an editor saves them, and the public data layer (Phase 5) must only show `status = published`.
+
+## Check on staging (can't be settled by code review)
+
+- Client IP: `X-Forwarded-For` as seen by the app. The code trusts only the right-most entry (`src/lib/auth/request.ts`); if Hostinger adds more than one hop, raise `TRUSTED_PROXY_HOPS`.
+- Origin/Host: an upload in the media library and a WhatsApp click both succeed (they 403 if the proxy rewrites `Host` without `X-Forwarded-Host`).
+- The cron job above returns `{"ok":true,…}` and a scheduled test page goes live.
 - Check Next.js feature compatibility on the host (ISR, image optimization, middleware, Node vs Edge runtime). Use the Node runtime for anything needing the DB driver or auth.
 - If limits become a problem, fallback options: VPS with Node + PM2 + Nginx, or keep the app on a different Node host and use Hostinger for the domain/DNS only.
 
@@ -137,7 +157,9 @@ Local disk may not persist across deployments. Use external object storage for m
 
 ## Launch checklist
 
-- [ ] Production env vars set; secrets differ from staging
+- [ ] Production env vars set (incl. `CRON_SECRET`); secrets differ from staging
+- [ ] Scheduled-publishing cron job set up and returning ok
+- [ ] Staging checks above done
 - [ ] SSL active, HTTP→HTTPS, one canonical host
 - [ ] Admin user created, default seed data removed
 - [ ] Enquiry form delivers email to the client; spam protection live

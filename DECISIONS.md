@@ -2,6 +2,25 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-23 — Pre-Phase-5 review fixes
+
+- **Scheduling:** a cron route with a bearer secret (`CRON_SECRET`), not a read-time "scheduledFor ≤ now" rule, because the publish flips `status` and stamps `publishedAt`, which later slug changes rely on to add 301s. A past time is refused only when newly chosen; an overdue stored time publishes on save (as of that time), so a late job never locks editors out. Alternative: Vercel-style cron (not on Hostinger).
+- **Scheduled counts as live for the category rule:** a category with published products can't move to scheduled (its products would sit behind an unpublished category page).
+- **Live content wins over redirects:** saving a record as published or scheduled deletes any redirect from its own URL (e.g. left by an earlier rename). Manual redirects created later still take precedence; that's an admin's deliberate choice.
+- **Client IP:** only the right-most `X-Forwarded-For` entry (the one Hostinger appends) is trusted. Taking the left-most let anyone pick their rate-limit key.
+- **Forgot password:** the token and email are created in `after()`, so known and unknown emails answer in the same time.
+- **Unique-index races:** checks stay as friendly pre-checks; a duplicate-key error on the write (`ER_DUP_ENTRY`) becomes the same field error (`withUniqueFields`).
+- **Rich-text columns are MEDIUMTEXT:** 50,000 characters can exceed TEXT's 65,535 bytes in utf8mb4, and Hostinger's non-strict `sql_mode` truncates silently.
+- **Destructive scripts:** `db:reset`/`db:seed` refuse Hostinger-named databases and `NODE_ENV=production`; the test helper only wipes databases named `ke_test`/`*_ke_test`.
+- **Deferred, with reasons:**
+  - `schema_override` (docs/03) editing → Phase 5, with the JSON-LD output it overrides.
+  - Draft preview (docs/01) → Phase 5/6, needs the public templates.
+  - "Missing alt text" warning in the SEO panel → not needed: publishing is already blocked without alt text.
+  - Categories list search/filter/pagination → fine at ~7–20 categories; add if the tree grows past ~50.
+  - CSP and HSTS headers → Phase 7 hardening (CSP needs the final third-party list: GA4, Clarity, Turnstile, Maps).
+  - Login lockout per email can be triggered by anyone who knows an admin email (the usual trade-off for brute-force protection); admins can still reset by email link.
+  - Dev may sign itself out after a password change only if app and DB clocks differ: fixed by stamping sessions with the app clock.
+
 ## 2026-10-23 — Database: MariaDB on Hostinger instead of Turso (supersedes the libSQL entries below)
 
 - **Why:** Hostinger's plan already includes MySQL-compatible databases (`11.8.9-MariaDB-log`), with backups in hPanel. Dropping Turso removes one external service, account and bill, and the DB sits next to the app instead of across the internet. No production data existed, so migrations were regenerated from scratch.
@@ -88,7 +107,7 @@ Choices that would be painful to rediscover. Newest first. Format: date — deci
 ## 2026-10-23 — Publish rules and scheduling
 
 - Publishing (or scheduling) is refused while any image used by the record — at any depth, plus the share image — lacks alt text or no longer exists.
-- Scheduled times are entered and shown in Pakistan time (UTC+5, no DST). Flipping scheduled → published needs an external cron hitting a protected route (docs/06); not built yet.
+- Scheduled times are entered and shown in Pakistan time (UTC+5, no DST). Flipping scheduled → published is done by Hostinger's cron calling `POST /api/cron/publish-scheduled` (docs/06); see 2026-10-23 "Pre-Phase-5 review fixes".
 
 ## 2026-10-22 — One schema-driven form for every dashboard editor
 

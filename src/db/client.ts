@@ -9,7 +9,9 @@ const pool = mysql.createPool({
   connectionLimit: env.DATABASE_POOL_SIZE,
   // Hostinger's MySQL accounts allow few concurrent connections; idle ones are released.
   maxIdle: 2,
-  idleTimeout: 60_000,
+  // Below Hostinger's 20 s wait_timeout, so the pool drops idle connections before the
+  // server does instead of handing out dead ones (docs/06 → Server settings).
+  idleTimeout: 15_000,
   enableKeepAlive: true,
 });
 

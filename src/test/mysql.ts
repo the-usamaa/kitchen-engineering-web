@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 
 import mysql from "mysql2/promise";
 
-import { databaseName } from "@/db/url";
+import { databaseName, isTestDatabaseName } from "@/db/url";
 
 /**
  * A real database for a test file, migrated with the real migrations, so the SQL is
@@ -28,6 +28,12 @@ export async function useTestDatabase(): Promise<{ cleanup: () => Promise<void> 
   }
 
   const fixed = databaseName(base);
+  // Every table in a named database is dropped, so only accept names that are clearly for tests.
+  if (fixed && !isTestDatabaseName(fixed)) {
+    throw new Error(
+      `TEST_DATABASE_URL names "${fixed}", which doesn't look like a test database (expected ke_test or <prefix>_ke_test). Refusing to drop its tables.`,
+    );
+  }
   const name = fixed || `ke_test_${randomBytes(6).toString("hex")}`;
   await withConnection(base, (admin) =>
     fixed

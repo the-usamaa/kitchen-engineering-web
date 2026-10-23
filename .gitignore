@@ -53,3 +53,5 @@ next-env.d.ts
 
 # Local MySQL server binaries and data (scripts/local-mysql).
 .local-mysql/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/

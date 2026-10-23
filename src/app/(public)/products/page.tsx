@@ -11,6 +11,9 @@ import { breadcrumbNode, collectionNode } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { getSiteInfo, siteNodes } from "@/lib/seo/site-info";
 
+// Blocks on purpose: see src/app/(public)/layout.tsx.
+export const instant = false;
+
 async function listing() {
   const { listings } = await getPublicSettings();
   return {

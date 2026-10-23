@@ -13,6 +13,9 @@ import { pageMetadata } from "@/lib/seo/page-metadata";
 import { getSiteInfo, siteNodes } from "@/lib/seo/site-info";
 import { pageParam } from "@/lib/utils/search-params";
 
+// Blocks on purpose: see src/app/(public)/layout.tsx.
+export const instant = false;
+
 const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
 const pagedPath = (page: number) =>
   page > 1 ? `${CASE_STUDIES_BASE}?page=${page}` : CASE_STUDIES_BASE;

@@ -6,6 +6,9 @@ import { getHomePage, getPageByPath } from "@/db/queries/public/pages";
 import { contentPageJsonLd, contentPageMetadata } from "@/lib/seo/page-seo";
 import { getSiteInfo } from "@/lib/seo/site-info";
 
+// Blocks on purpose: see src/app/(public)/layout.tsx.
+export const instant = false;
+
 /** Generic pages nested one level under a live parent: /parent/child. */
 export async function generateMetadata({
   params,

@@ -12,6 +12,9 @@ import { applyOverride, breadcrumbNode, productNode, webPageNode } from "@/lib/s
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { getSiteInfo, siteNodes } from "@/lib/seo/site-info";
 
+// Blocks on purpose: see src/app/(public)/layout.tsx.
+export const instant = false;
+
 export async function generateMetadata({
   params,
 }: PageProps<"/products/[category]/[slug]">): Promise<Metadata> {

@@ -7,6 +7,9 @@ import { getHomePage } from "@/db/queries/public/pages";
 import { contentPageJsonLd, contentPageMetadata } from "@/lib/seo/page-seo";
 import { getSiteInfo } from "@/lib/seo/site-info";
 
+// Blocks on purpose: see src/app/(public)/layout.tsx.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   await connection();
   const page = await getHomePage();

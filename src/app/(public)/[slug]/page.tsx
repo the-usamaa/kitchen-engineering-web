@@ -6,6 +6,9 @@ import { getHomePage, getPageByPath } from "@/db/queries/public/pages";
 import { contentPageJsonLd, contentPageMetadata } from "@/lib/seo/page-seo";
 import { getSiteInfo } from "@/lib/seo/site-info";
 
+// Blocks on purpose: see src/app/(public)/layout.tsx.
+export const instant = false;
+
 /** Coded pages (About, B2B, Contact, FAQs) by their editable slug, and top-level generic pages. */
 export async function generateMetadata({ params }: PageProps<"/[slug]">): Promise<Metadata> {
   const page = await getPageByPath([(await params).slug]);

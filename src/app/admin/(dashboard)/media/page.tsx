@@ -11,6 +11,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { listMedia } from "@/db/queries/media";
 import { requireUser } from "@/lib/auth/session";
 import { toMediaItem } from "@/lib/media/service";
+import { pageParam } from "@/lib/utils/search-params";
 
 export const metadata: Metadata = { title: "Media" };
 
@@ -23,7 +24,7 @@ export default async function MediaLibraryPage({ searchParams }: PageProps<"/adm
   const typeParam = one(params.type);
   const type = typeParam === "image" || typeParam === "document" ? typeParam : undefined;
   const missingAlt = one(params.missingAlt) === "1";
-  const page = Number(one(params.page)) || 1;
+  const page = pageParam(one(params.page));
 
   const result = await listMedia({ q, type, missingAlt, page });
   const filtered = Boolean(q || type || missingAlt);

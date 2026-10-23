@@ -10,6 +10,7 @@ import { REDIRECT_STATUS_CODES, type RedirectStatusCode } from "@/config/constan
 import { listRedirects } from "@/db/queries/redirects";
 import { hasRole, requireUser } from "@/lib/auth/session";
 import { formatDate, formatDateTime } from "@/lib/utils/format";
+import { pageParam } from "@/lib/utils/search-params";
 
 export const metadata: Metadata = { title: "Redirects" };
 
@@ -38,7 +39,7 @@ export default async function RedirectsPage({ searchParams }: PageProps<"/admin/
     q,
     origin,
     statusCode,
-    page: Number(one(params.page)) || 1,
+    page: pageParam(one(params.page)),
   });
   const filtered = Boolean(q || origin || statusCode);
   const imported = one(params.imported);

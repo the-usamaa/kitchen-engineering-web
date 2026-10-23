@@ -17,6 +17,7 @@ import { listCategoryTree, listProducts } from "@/db/queries/catalogue";
 import { requireUser } from "@/lib/auth/session";
 import { formatPriceRange } from "@/lib/content/price";
 import { formatDate } from "@/lib/utils/format";
+import { pageParam } from "@/lib/utils/search-params";
 
 export const metadata: Metadata = { title: "Products" };
 
@@ -45,7 +46,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
       availability,
       categoryId,
       featured,
-      page: Number(one(params.page)) || 1,
+      page: pageParam(one(params.page)),
     }),
     listCategoryTree(),
   ]);

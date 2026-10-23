@@ -12,6 +12,7 @@ import { listPages } from "@/db/queries/pages";
 import { requireUser } from "@/lib/auth/session";
 import { codedPagePath, genericPagePath } from "@/lib/content/paths";
 import { formatDate } from "@/lib/utils/format";
+import { pageParam } from "@/lib/utils/search-params";
 
 export const metadata: Metadata = { title: "Pages" };
 
@@ -25,7 +26,7 @@ export default async function PagesListPage({ searchParams }: PageProps<"/admin/
   const status = (CONTENT_STATUSES as readonly string[]).includes(statusParam ?? "")
     ? (statusParam as ContentStatus)
     : undefined;
-  const result = await listPages({ q, status, page: Number(one(params.page)) || 1 });
+  const result = await listPages({ q, status, page: pageParam(one(params.page)) });
 
   return (
     <>

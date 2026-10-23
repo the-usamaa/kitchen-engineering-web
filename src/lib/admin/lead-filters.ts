@@ -1,6 +1,7 @@
 import { ENQUIRY_STATUSES, ENQUIRY_TYPES, LEAD_EVENT_TYPES } from "@/config/constants";
 import type { EnquiryFilters, LeadEventFilters } from "@/db/queries/leads";
 import { parseDateRange } from "@/lib/utils/date-range";
+import { pageParam } from "@/lib/utils/search-params";
 
 type Params = Record<string, string | string[] | undefined> | URLSearchParams;
 
@@ -26,7 +27,7 @@ export function enquiryFiltersFrom(params: Params) {
     type: pick(ENQUIRY_TYPES, raw.type),
     ...parseDateRange(raw.from, raw.to),
   };
-  return { raw, filters, page: Number(read(params, "page")) || 1 };
+  return { raw, filters, page: pageParam(read(params, "page")) };
 }
 
 export function leadEventFiltersFrom(params: Params) {
@@ -41,7 +42,7 @@ export function leadEventFiltersFrom(params: Params) {
     type: pick(LEAD_EVENT_TYPES, raw.type),
     ...parseDateRange(raw.from, raw.to),
   };
-  return { raw, filters, page: Number(read(params, "page")) || 1 };
+  return { raw, filters, page: pageParam(read(params, "page")) };
 }
 
 /** Query string of the active filters (no page), for export links and pagination. */

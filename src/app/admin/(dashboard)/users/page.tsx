@@ -10,6 +10,7 @@ import { USER_ROLES } from "@/config/constants";
 import { listUsers, type UserFilters } from "@/db/queries/users";
 import { hasRole, requireUser } from "@/lib/auth/session";
 import { formatDateTime } from "@/lib/utils/format";
+import { pageParam } from "@/lib/utils/search-params";
 
 export const metadata: Metadata = { title: "Users" };
 
@@ -32,7 +33,7 @@ export default async function UsersPage({ searchParams }: PageProps<"/admin/user
   const q = one(params.q)?.slice(0, 100) ?? "";
   const role = USER_ROLES.find((r) => r === one(params.role));
   const status: UserFilters["status"] = STATUSES.find((s) => s === one(params.status));
-  const result = await listUsers({ q, role, status, page: Number(one(params.page)) || 1 });
+  const result = await listUsers({ q, role, status, page: pageParam(one(params.page)) });
   const filtered = Boolean(q || role || status);
 
   return (

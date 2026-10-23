@@ -12,6 +12,7 @@ import { listCaseStudies } from "@/db/queries/case-studies";
 import { requireUser } from "@/lib/auth/session";
 import { caseStudyPath } from "@/lib/content/paths";
 import { formatDate } from "@/lib/utils/format";
+import { pageParam } from "@/lib/utils/search-params";
 
 export const metadata: Metadata = { title: "Case studies" };
 
@@ -30,7 +31,7 @@ export default async function CaseStudiesPage({ searchParams }: PageProps<"/admi
     q,
     status,
     featured,
-    page: Number(one(params.page)) || 1,
+    page: pageParam(one(params.page)),
   });
   const filtered = Boolean(q || status || featured);
 

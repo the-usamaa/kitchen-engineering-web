@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 
 import { env } from "@/config/env";
@@ -16,7 +17,7 @@ import {
   recordSuccessfulLogin,
   replacePassword,
 } from "@/db/queries/auth";
-import { consumeRateLimit } from "@/db/queries/rate-limits";
+import { consumeRateLimit, deleteExpiredRateLimits } from "@/db/queries/rate-limits";
 import { sendEmail } from "@/lib/email/send";
 import { failure, success, type ActionResult } from "@/lib/utils/action-result";
 import {
@@ -80,6 +81,7 @@ export async function loginAction(_prev: unknown, formData: FormData): Promise<A
   await startSession(user.id);
   await recordAudit({ userId: user.id, action: "login", entity: "user", entityId: user.id });
   await deleteExpiredSessions();
+  await deleteExpiredRateLimits();
 
   redirect(safeAdminRedirect(next));
 }
@@ -121,13 +123,16 @@ export async function requestPasswordResetAction(
 
   const user = await findUserByEmail(email);
   if (user?.active) {
-    const token = generateToken();
-    await insertResetToken(user.id, hashToken(token), new Date(Date.now() + RESET_TOKEN_TTL_MS));
-    const link = `${env.NEXT_PUBLIC_SITE_URL}/admin/reset-password?token=${token}`;
-    await sendEmail({
-      to: user.email,
-      subject: "Reset your Kitchen Engineering admin password",
-      text: `Hi ${user.name},\n\nUse this link to set a new password. It expires in 30 minutes and works once:\n\n${link}\n\nIf you didn't ask for this, you can ignore this email.`,
+    // After the response, so a real account doesn't answer measurably slower than an unknown one.
+    after(async () => {
+      const token = generateToken();
+      await insertResetToken(user.id, hashToken(token), new Date(Date.now() + RESET_TOKEN_TTL_MS));
+      const link = `${env.NEXT_PUBLIC_SITE_URL}/admin/reset-password?token=${token}`;
+      await sendEmail({
+        to: user.email,
+        subject: "Reset your Kitchen Engineering admin password",
+        text: `Hi ${user.name},\n\nUse this link to set a new password. It expires in 30 minutes and works once:\n\n${link}\n\nIf you didn't ask for this, you can ignore this email.`,
+      });
     });
   }
 

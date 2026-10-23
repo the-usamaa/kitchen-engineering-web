@@ -57,3 +57,21 @@ describe("consumeRateLimit", () => {
     expect(row.count).toBe(12);
   });
 });
+
+describe("deleteExpiredRateLimits", () => {
+  it("removes expired windows and keeps current ones", async () => {
+    const { deleteExpiredRateLimits } = await import("./rate-limits");
+    await consumeRateLimit("prune:old", 5, MINUTE);
+    await consumeRateLimit("prune:current", 5, MINUTE);
+    await db
+      .update(rateLimits)
+      .set({ resetAt: new Date(Date.now() - MINUTE) })
+      .where(eq(rateLimits.key, "prune:old"));
+
+    await deleteExpiredRateLimits();
+
+    const keys = (await db.select({ key: rateLimits.key }).from(rateLimits)).map((r) => r.key);
+    expect(keys).not.toContain("prune:old");
+    expect(keys).toContain("prune:current");
+  });
+});

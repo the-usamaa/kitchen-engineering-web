@@ -1,4 +1,4 @@
-import { eq, sql } from "drizzle-orm";
+import { eq, lte, sql } from "drizzle-orm";
 
 import { db } from "@/db/client";
 import { rateLimits } from "@/db/schema";
@@ -42,4 +42,9 @@ export async function consumeRateLimit(
 
   const retryAfterSeconds = Math.max(0, Math.ceil((row.resetAt.getTime() - Date.now()) / 1000));
   return { allowed: row.count <= limit, retryAfterSeconds };
+}
+
+/** Expired windows count for nothing; without this every client ever seen keeps a row. */
+export async function deleteExpiredRateLimits() {
+  await db.delete(rateLimits).where(lte(rateLimits.resetAt, sql`utc_timestamp(3)`));
 }

@@ -72,7 +72,9 @@ export async function insertSession(input: {
   ipHash: string | null;
   userAgent: string | null;
 }) {
-  await db.insert(sessions).values(input);
+  // App clock, like passwordChangedAt: a session is revoked when it predates a password
+  // change, so both must come from the same clock (the DB server's may differ).
+  await db.insert(sessions).values({ ...input, createdAt: new Date() });
 }
 
 export async function findSessionWithUser(

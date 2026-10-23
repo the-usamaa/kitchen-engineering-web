@@ -1,8 +1,9 @@
 /**
- * RFC 4180 CSV. Cells that a spreadsheet would treat as a formula (=, +, -, @, tab, CR)
- * are prefixed with an apostrophe so exported enquiry text can't run in Excel.
+ * RFC 4180 CSV. Cells that a spreadsheet would treat as a formula (=, +, -, @, tab, CR,
+ * also after leading spaces, which some spreadsheets trim) are prefixed with an
+ * apostrophe so exported enquiry text can't run in Excel.
  */
-const FORMULA_START = /^[=+\-@\t\r]/;
+const FORMULA_START = /^(?:[\t\r]|\s*[=+\-@])/;
 
 export function csvCell(value: unknown): string {
   if (value === null || value === undefined) return "";

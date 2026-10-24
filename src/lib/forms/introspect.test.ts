@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { pageFieldSchemas } from "@/config/page-fields";
-import { BLOCK_SCHEMAS } from "@/lib/validation/blocks";
 import { caseStudyContentSchema } from "@/lib/validation/case-study";
 import { categoryContentSchema, productContentSchema } from "@/lib/validation/catalogue";
 import { settingsSchemas } from "@/lib/validation/settings";
@@ -54,16 +52,14 @@ describe("schema introspection", () => {
 
   it.each([
     ...Object.entries(settingsSchemas).map(([k, s]) => [`settings.${k}`, s] as const),
-    ...Object.entries(pageFieldSchemas).map(([k, s]) => [`page.${k}`, s] as const),
-    ...Object.entries(BLOCK_SCHEMAS).map(([k, s]) => [`block.${k}`, s] as const),
     ["caseStudy", caseStudyContentSchema] as const,
     ["product", productContentSchema] as const,
     ["category", categoryContentSchema] as const,
   ])("every field of %s has a label (recursively)", (_name, schema) => {
     const visit = (s: z.ZodType, path: string) => {
       for (const [key, field] of Object.entries(objectShape(s))) {
-        // Block internals and fields with custom editors (parent pickers) are never generated.
-        if (key === "id" || key === "type" || key === "parentId") continue;
+        // Fields with custom editors (parent pickers) are never generated.
+        if (key === "parentId") continue;
         expect(metaOf(field)?.label, `${path}.${key}`).toBeTruthy();
         const widget = widgetOf(field);
         if (widget === "group") visit(field, `${path}.${key}`);

@@ -22,6 +22,13 @@
       "when": 1792757670243,
       "tag": "0002_redirects_gone",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1792849251901,
+      "tag": "0003_static_pages_seo_only",
+      "breakpoints": true
     }
   ]
 }

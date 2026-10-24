@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import { CODED_PAGE_KEYS } from "@/config/constants";
-import { pageFieldSchemas } from "@/config/page-fields";
 import { seedCodedPages } from "@/db/seed-data/pages";
 import { seedSettings } from "@/db/seed-data/settings";
-import { sectionBlockSchema } from "./blocks";
 import { productCtaSchema, productPricingSchema } from "./catalogue";
-import { linkUrlSchema, parseSchemaOverride, seoSchema, slugSchema } from "./common";
+import { ctaSchema, linkUrlSchema, parseSchemaOverride, seoSchema, slugSchema } from "./common";
+import { codedPageEditSchema } from "./pages";
 import { SETTINGS_KEYS, settingsSchemas } from "./settings";
 
 describe("slugSchema", () => {
@@ -69,24 +68,22 @@ describe("productCtaSchema", () => {
   });
 });
 
-describe("sectionBlockSchema", () => {
-  it("rejects unknown block types", () => {
-    expect(sectionBlockSchema.safeParse({ id: "x", type: "carousel" }).success).toBe(false);
-  });
-
-  it("rejects unsafe CTA links inside blocks", () => {
-    const block = {
-      id: "cta",
-      type: "cta_banner",
-      cta: { label: "Go", url: "javascript:alert(1)" },
-    };
-    expect(sectionBlockSchema.safeParse(block).success).toBe(false);
+describe("ctaSchema", () => {
+  it("rejects unsafe CTA links", () => {
+    expect(ctaSchema.safeParse({ label: "Go", url: "javascript:alert(1)" }).success).toBe(false);
   });
 });
 
-describe("coded page field config", () => {
-  it.each(CODED_PAGE_KEYS)("seed fields for %s validate", (key) => {
-    expect(pageFieldSchemas[key].safeParse(seedCodedPages[key].fields).success).toBe(true);
+describe("static pages", () => {
+  it.each(CODED_PAGE_KEYS)("seed row for %s validates", (key) => {
+    const { title, slug } = seedCodedPages[key];
+    const values = { title, slug, status: "published", scheduledFor: null, seo: {} };
+    expect(codedPageEditSchema.safeParse(values).success).toBe(true);
+  });
+
+  it("refuses a slug owned by an app route", () => {
+    const values = { title: "x", slug: "products", status: "draft", scheduledFor: null, seo: {} };
+    expect(codedPageEditSchema.safeParse(values).success).toBe(false);
   });
 });
 

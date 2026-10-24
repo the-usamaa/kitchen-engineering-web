@@ -52,47 +52,20 @@ async function insert<T extends { $inferInsert: unknown }>(
 async function seed() {
   const { pages, productCategories, products, productExtraCategories, caseStudies } = schema;
 
-  await insert(pages, "home", { kind: "coded", key: "home", title: "Home", slug: "home", ...live });
-  await insert(pages, "about", {
-    kind: "coded",
-    key: "about",
-    title: "About",
-    slug: "about-us",
-    ...live,
-  });
-  await insert(pages, "faqs", { kind: "coded", key: "faqs", title: "FAQs", slug: "faqs" });
-  await insert(pages, "services", {
-    kind: "generic",
-    title: "Services",
-    slug: "services",
-    ...live,
-  });
-  await insert(pages, "install", {
-    kind: "generic",
-    title: "Installation",
-    slug: "installation",
-    parentId: ids.services,
-    ...live,
-  });
-  await insert(pages, "hiddenParent", { kind: "generic", title: "Hidden", slug: "hidden" });
-  await insert(pages, "orphan", {
-    kind: "generic",
-    title: "Orphan",
-    slug: "orphan",
-    parentId: ids.hiddenParent,
-    ...live,
-  });
+  await insert(pages, "home", { key: "home", title: "Home", slug: "home", ...live });
+  await insert(pages, "about", { key: "about", title: "About", slug: "about-us", ...live });
+  await insert(pages, "faqs", { key: "faqs", title: "FAQs", slug: "faqs" });
   await insert(pages, "deletedPage", {
-    kind: "generic",
+    key: "privacy",
     title: "Deleted",
     slug: "deleted-page",
     ...live,
     deletedAt: new Date(),
   });
   await insert(pages, "noindex", {
-    kind: "generic",
-    title: "Thanks",
-    slug: "thanks",
+    key: "terms",
+    title: "Terms",
+    slug: "terms",
     robotsIndex: false,
     ...live,
   });
@@ -185,33 +158,24 @@ async function seed() {
 }
 
 describe("pages", () => {
-  it("serves home at / only, and coded pages by their database slug", async () => {
+  it("serves home at / only, and static pages by their database slug", async () => {
     expect((await pagesQ.getHomePage())?.path).toBe("/");
-    expect(await pagesQ.getPageByPath(["home"])).toBeNull();
-    expect(await pagesQ.getPageByPath(["about"])).toBeNull();
-    const about = await pagesQ.getPageByPath(["about-us"]);
-    expect(about).toMatchObject({ kind: "coded", key: "about", path: "/about-us" });
-    expect(about && "fields" in about && about.fields).toMatchObject({ heroHeading: "" });
+    expect(await pagesQ.getPageBySlug("home")).toBeNull();
+    expect(await pagesQ.getPageBySlug("about")).toBeNull();
+    const about = await pagesQ.getPageBySlug("about-us");
+    expect(about).toMatchObject({ key: "about", path: "/about-us" });
     expect(about).not.toHaveProperty("authorId");
     expect(about).not.toHaveProperty("focusKeyword");
   });
 
-  it("never returns drafts, deleted pages or children of hidden parents", async () => {
-    expect(await pagesQ.getPageByPath(["faqs"])).toBeNull();
-    expect(await pagesQ.getPageByPath(["deleted-page"])).toBeNull();
-    expect(await pagesQ.getPageByPath(["hidden", "orphan"])).toBeNull();
-    // A child page lives only under its parent's URL.
-    expect(await pagesQ.getPageByPath(["installation"])).toBeNull();
-    expect(await pagesQ.getPageByPath(["services", "installation"])).toMatchObject({
-      path: "/services/installation",
-      parent: { slug: "services" },
-    });
-    expect(await pagesQ.getPageByPath(["a", "b", "c"])).toBeNull();
+  it("never returns drafts or deleted pages", async () => {
+    expect(await pagesQ.getPageBySlug("faqs")).toBeNull();
+    expect(await pagesQ.getPageBySlug("deleted-page")).toBeNull();
   });
 
-  it("tags reads with the list tag and every slug in the path", async () => {
-    await pagesQ.getPageByPath(["services", "installation"]);
-    expect([...tags].sort()).toEqual(["page:installation", "page:services", "pages"]);
+  it("tags reads with the list tag and the slug", async () => {
+    await pagesQ.getPageBySlug("about-us");
+    expect([...tags].sort()).toEqual(["page:about-us", "pages"]);
   });
 });
 
@@ -295,8 +259,6 @@ describe("sitemap", () => {
         "/products/deck-ovens",
         "/products/deck-ovens/deck-pro",
         "/products/ovens",
-        "/services",
-        "/services/installation",
       ].sort(),
     );
   });
@@ -308,8 +270,6 @@ describe("resolvePublicPath (proxy 404s)", () => {
   it("agrees with the readers on what is live", async () => {
     for (const path of [
       "/about-us",
-      "/services",
-      "/services/installation",
       "/products/ovens",
       "/products/deck-ovens/deck-pro",
       "/case-studies/hotel",
@@ -320,8 +280,6 @@ describe("resolvePublicPath (proxy 404s)", () => {
       "/home",
       "/about",
       "/faqs",
-      "/installation",
-      "/hidden/orphan",
       "/deleted-page",
       "/products/coming-soon",
       "/products/under-draft",
@@ -344,7 +302,7 @@ describe("resolvePublicPath (proxy 404s)", () => {
   });
 
   it("leaves listing pages and unknown shapes to Next.js", async () => {
-    for (const path of ["/", "/products", "/case-studies", "/a/b/c", "/case-studies/a/b"]) {
+    for (const path of ["/", "/products", "/case-studies", "/a/b", "/a/b/c", "/case-studies/a/b"]) {
       expect(await resolve(path), path).toEqual({ kind: "pass" });
     }
   });

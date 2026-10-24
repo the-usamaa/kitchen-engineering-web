@@ -25,7 +25,7 @@ Dashboard SEO panel must show: SERP preview, character counters, warnings for mi
 ## Structured data (JSON-LD, server-rendered)
 
 - Site-wide: `Organization` (or `LocalBusiness` if they have a location) and `WebSite`.
-- Pages: `WebPage`; FAQ blocks emit `FAQPage`.
+- Pages: `WebPage`; the FAQs page emits `FAQPage` from its coded FAQ list.
 - Case studies: `Article` (or `CreativeWork`) with `headline`, `image`, `datePublished`, `dateModified`, `author`/`publisher`.
 - Products: `Product` (+ `Offer` only when a real price is shown); categories: `CollectionPage` + `ItemList`.
 - All pages except home: `BreadcrumbList`.

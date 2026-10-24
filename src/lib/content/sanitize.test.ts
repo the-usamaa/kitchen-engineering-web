@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { pageFieldSchemas } from "@/config/page-fields";
+import { z } from "zod";
+
+import { m } from "@/lib/forms/meta";
 import { sanitizeRichText, sanitizeRichTextFields } from "./sanitize";
 
 describe("sanitizeRichText", () => {
@@ -37,15 +39,23 @@ describe("sanitizeRichText", () => {
 
 describe("sanitizeRichTextFields", () => {
   it("sanitizes rich text nested in lists and leaves plain text alone", () => {
+    const schema = z.object({
+      heading: z.string().meta(m("Heading")),
+      items: z
+        .array(
+          z.object({
+            question: z.string().meta(m("Question")),
+            answer: z.string().meta(m("Answer", { widget: "rich_text" })),
+          }),
+        )
+        .meta(m("Items", { widget: "list" })),
+    });
     const value = {
-      heroHeading: "<b>not rich</b>",
-      introText: "",
-      items: [{ question: "Q?", answer: "<p>A<script>x</script></p>", category: "C" }],
-      contactPrompt: "",
-      contactCta: null,
+      heading: "<b>not rich</b>",
+      items: [{ question: "Q?", answer: "<p>A<script>x</script></p>" }],
     };
-    const out = sanitizeRichTextFields(pageFieldSchemas.faqs, value);
+    const out = sanitizeRichTextFields(schema, value);
     expect(out.items[0].answer).toBe("<p>A</p>");
-    expect(out.heroHeading).toBe("<b>not rich</b>");
+    expect(out.heading).toBe("<b>not rich</b>");
   });
 });

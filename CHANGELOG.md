@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-10-24 — Static pages coded, SEO-only in the dashboard; branches merged (`main`)
+
+### Done
+
+- **Branches merged:** `main` fast-forwarded to `review-fixes` (Phases 1–5); `db-mysql-migration` was already contained and is deleted.
+- **Pages are static and coded:** Home, About, B2B, Contact, FAQs, Privacy, Terms. Each is a component in `src/components/site/pages/` (registry `CODED_PAGES`); the FAQ list is `src/content/faqs.ts` and feeds the FAQPage JSON-LD. Copy is placeholder until the client supplies it; designs come in Phase 6.
+- **Dashboard → Pages** lists the seven pages; the editor has Basics (name, slug), Publishing and SEO only. No "New page", no delete.
+- **Removed:** generic pages and the block editor (`blocks.ts`, `blocks-widget.tsx`, generic editor/actions, `/admin/pages/new`, `/[slug]/[child]`), the per-page field config (`page-fields.ts`) and the `blocks` form widget.
+- **Migration `0003_static_pages_seo_only`:** drops `kind`, `parent_id`, hero fields, `sections`, `fields`; `key` is now required. Generic Privacy/Terms rows become coded rows; other generic pages are deleted (410 if ever published). Applied and checked on local MySQL.
+- Docs updated: CLAUDE.md (content types, non-negotiable), docs/00, 02, 03, 05, DECISIONS.
+- `npm run check` passes (287 tests; the generic-page and block tests went with the code).
+
+### Next
+
+- Run `npm run db:migrate` on staging before deploying this build.
+- Phase 6 (design tokens first).
+
 ## 2026-10-23 — Phase 5: public data layer (branch `review-fixes`)
 
 ### Done
@@ -19,7 +36,7 @@
 
 ### Next
 
-- Phase 5 gate report, then Phase 6 (design tokens first).
+- Phase 5 gate report (done 2026-10-24), then Phase 6 (design tokens first).
 - Local test admin `phase5-check@example.test` was created for the browser checks; deactivate it from Users when convenient.
 
 ### Open questions

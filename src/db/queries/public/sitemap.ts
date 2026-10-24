@@ -5,13 +5,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { CACHE_TAGS } from "@/config/cache-tags";
 import { db } from "@/db/client";
 import { caseStudies, pages, productCategories, products } from "@/db/schema";
-import {
-  caseStudyPath,
-  categoryPath,
-  codedPagePath,
-  genericPagePath,
-  productPath,
-} from "@/lib/content/paths";
+import { caseStudyPath, categoryPath, codedPagePath, productPath } from "@/lib/content/paths";
 import { isLive } from "./live";
 
 export type SitemapEntry = { path: string; lastModified: Date; canonicalUrl: string | null };
@@ -25,7 +19,6 @@ export async function listSitemapEntries(): Promise<SitemapEntry[]> {
   cacheLife("max");
   cacheTag(CACHE_TAGS.pages, CACHE_TAGS.caseStudies, CACHE_TAGS.categories, CACHE_TAGS.products);
 
-  const parentPage = alias(pages, "parent_page");
   const category = alias(productCategories, "category");
   const parentCategory = alias(productCategories, "parent_category");
 
@@ -34,19 +27,11 @@ export async function listSitemapEntries(): Promise<SitemapEntry[]> {
       .select({
         key: pages.key,
         slug: pages.slug,
-        parentSlug: parentPage.slug,
         updatedAt: pages.updatedAt,
         canonicalUrl: pages.canonicalUrl,
       })
       .from(pages)
-      .leftJoin(parentPage, eq(parentPage.id, pages.parentId))
-      .where(
-        and(
-          isLive(pages),
-          eq(pages.robotsIndex, true),
-          or(isNull(pages.parentId), isLive(parentPage)),
-        ),
-      ),
+      .where(and(isLive(pages), eq(pages.robotsIndex, true))),
     db
       .select({
         slug: caseStudies.slug,
@@ -92,7 +77,7 @@ export async function listSitemapEntries(): Promise<SitemapEntry[]> {
 
   return [
     ...pageRows.map((row) => ({
-      path: row.key ? codedPagePath(row.key, row.slug) : genericPagePath(row.slug, row.parentSlug),
+      path: codedPagePath(row.key, row.slug),
       lastModified: row.updatedAt,
       canonicalUrl: row.canonicalUrl,
     })),

@@ -12,8 +12,6 @@ import sharp from "sharp";
 
 import { env } from "@/config/env";
 import { CODED_PAGE_KEYS } from "@/config/constants";
-import { pageFieldSchemas } from "@/config/page-fields";
-import { sectionsSchema } from "@/lib/validation/blocks";
 import { productPricingSchema, specificationsSchema } from "@/lib/validation/catalogue";
 import { metricsSchema } from "@/lib/validation/case-study";
 import { uploadMedia } from "@/lib/media/service";
@@ -33,7 +31,7 @@ import {
 } from "./schema";
 import { seedCaseStudies } from "./seed-data/case-studies";
 import { seedCategories, seedProducts } from "./seed-data/catalogue";
-import { seedCodedPages, seedGenericPages } from "./seed-data/pages";
+import { seedCodedPages } from "./seed-data/pages";
 import { seedSettings } from "./seed-data/settings";
 import { isLocalDatabaseUrl } from "./url";
 
@@ -65,8 +63,6 @@ async function createPlaceholderImage(name: string, label: string, index: number
 
 function validateSeedData() {
   for (const key of SETTINGS_KEYS) settingsSchemas[key].parse(seedSettings[key]);
-  for (const key of CODED_PAGE_KEYS) pageFieldSchemas[key].parse(seedCodedPages[key].fields);
-  for (const page of seedGenericPages) sectionsSchema.parse(page.sections);
   for (const product of seedProducts) {
     specificationsSchema.parse(product.specifications);
     productPricingSchema.parse({ ...product, currency: "PKR" });
@@ -118,20 +114,7 @@ async function seed() {
       .values(SETTINGS_KEYS.map((key) => ({ key, value: seedSettings[key] })));
 
     for (const key of CODED_PAGE_KEYS) {
-      const page = seedCodedPages[key];
-      await tx.insert(pages).values({
-        kind: "coded",
-        key,
-        title: page.title,
-        slug: page.slug,
-        fields: page.fields,
-        seoDescription: page.seoDescription,
-        ...published,
-      });
-    }
-
-    for (const page of seedGenericPages) {
-      await tx.insert(pages).values({ kind: "generic", ...page, ...published });
+      await tx.insert(pages).values({ key, ...seedCodedPages[key], ...published });
     }
 
     const categoryIds = new Map<string, number>();
@@ -275,7 +258,7 @@ async function seed() {
     categories: seedCategories.length,
     products: seedProducts.length,
     caseStudies: seedCaseStudies.length,
-    pages: CODED_PAGE_KEYS.length + seedGenericPages.length,
+    pages: CODED_PAGE_KEYS.length,
     settings: SETTINGS_KEYS.length,
   };
   console.log("Seed complete:", summary);

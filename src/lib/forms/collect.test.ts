@@ -1,62 +1,41 @@
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 
-import { pageFieldSchemas } from "@/config/page-fields";
-import { sanitizeRichTextFields } from "@/lib/content/sanitize";
-import { genericPageEditSchema } from "@/lib/validation/pages";
 import { dateToPktInput, pktInputToDate } from "@/lib/utils/datetime";
 import { collectMediaIds } from "./collect";
+import { m } from "./meta";
 
 describe("collectMediaIds", () => {
-  it("finds image ids at any depth", () => {
-    const ids = collectMediaIds(pageFieldSchemas.b2b, {
+  it("finds image and document ids at any depth, but not relation ids", () => {
+    const image = (label: string) =>
+      z
+        .number()
+        .nullable()
+        .meta(m(label, { widget: "image" }));
+    const schema = z.object({
+      heroImageId: image("Hero"),
+      services: z
+        .array(z.object({ title: z.string().meta(m("Title")), imageId: image("Image") }))
+        .meta(m("Services", { widget: "list" })),
+      seo: z.object({ ogImageId: image("Share image") }).meta(m("SEO", { widget: "group" })),
+      documentIds: z
+        .array(z.number().meta(m("File", { widget: "document" })))
+        .meta(m("Files", { widget: "list" })),
+      productIds: z
+        .array(z.number())
+        .meta(m("Products", { widget: "relation", relation: "products" })),
+    });
+    const ids = collectMediaIds(schema, {
       heroImageId: 3,
       services: [
-        { title: "a", text: "", imageId: 7 },
-        { title: "b", text: "", imageId: null },
+        { title: "a", imageId: 7 },
+        { title: "b", imageId: null },
       ],
-      sectors: ["Hotels"],
-    });
-    expect([...ids].sort()).toEqual([3, 7]);
-  });
-});
-
-describe("blocks", () => {
-  const sections = [
-    { id: "a", type: "gallery", heading: "", imageIds: [11, 12] },
-    {
-      id: "b",
-      type: "image_text",
-      heading: "",
-      body: "<p>x<script>y</script></p>",
-      imageId: 13,
-      imagePosition: "left",
-      cta: null,
-    },
-    { id: "c", type: "feature_grid", heading: "", items: [{ title: "t", text: "", iconId: 14 }] },
-    { id: "d", type: "logo_strip", heading: "", logoIds: [15] },
-    {
-      id: "e",
-      type: "product_list",
-      heading: "",
-      source: "manual",
-      categoryId: 99,
+      seo: { ogImageId: 9 },
+      documentIds: [11],
       productIds: [98],
-      limit: 6,
-    },
-  ];
-
-  it("collects media ids inside every block type, but not relation ids", () => {
-    const ids = collectMediaIds(genericPageEditSchema, {
-      heroImageId: 10,
-      sections,
-      seo: { ogImageId: 16 },
     });
-    expect([...ids].sort((a, b) => a - b)).toEqual([10, 11, 12, 13, 14, 15, 16]);
-  });
-
-  it("sanitizes rich text inside blocks", () => {
-    const out = sanitizeRichTextFields(genericPageEditSchema.shape.sections, sections);
-    expect((out[1] as { body: string }).body).toBe("<p>x</p>");
+    expect([...ids].sort((a, b) => a - b)).toEqual([3, 7, 9, 11]);
   });
 });
 

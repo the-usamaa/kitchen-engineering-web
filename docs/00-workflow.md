@@ -29,7 +29,7 @@ Gate: I have approved the sitemap and content types.
 
 ## Phase 4 — Dashboard CRUD per content type
 
-Build in this order: Settings → Media library → Coded-page field editors (Home, About, Contact, FAQs, B2B) → Generic pages → Case Studies → Products/Catalogue (categories first) → Enquiries inbox → Redirects.
+Build in this order: Settings → Media library → Static-page SEO editors (Home, About, B2B, Contact, FAQs, Privacy, Terms) → Case Studies → Products/Catalogue (categories first) → Enquiries inbox → Redirects.
 Each includes: list (search, filter, pagination), create/edit form with validation, draft/published/scheduled status, SEO panel, slug uniqueness, delete with confirm (soft delete).
 Gate (per type): can create, edit, publish, unpublish, and delete a record entirely from the dashboard.
 
@@ -42,7 +42,7 @@ Gate (per type): can create, edit, publish, unpublish, and delete a record entir
 ## Phase 6 — Frontend
 
 - Design tokens (colors, type, spacing) agreed with me first.
-- Components → shared templates (case study list/detail, catalogue list/category/detail, generic page) → each coded page built and designed one at a time (Home, About, Contact, FAQs, B2B), reading its content from the dashboard fields.
+- Components → shared templates (case study list/detail, catalogue list/category/detail) → each static page built and designed one at a time (Home, About, B2B, Contact, FAQs, Privacy, Terms) with its copy in code; only its URL, status and SEO come from the dashboard.
 - Accessibility pass (keyboard, contrast, alt text, landmarks), performance pass (images, fonts, JS size).
   Gate: Lighthouse mobile ≥ 90 on Performance, ≥ 95 on SEO/Best Practices/Accessibility for home + one of each template.
 
@@ -58,7 +58,7 @@ Gate (per type): can create, edit, publish, unpublish, and delete a record entir
 - Typecheck, lint, build pass.
 - Inputs validated server-side.
 - Empty, loading, and error states handled.
-- No hard-coded client copy.
+- No hard-coded client copy, except in the coded static pages (docs/02).
 - Short note added to `CHANGELOG.md` and any new env var added to `.env.example`.
 
 ## Session habits

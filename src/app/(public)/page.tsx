@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
-import { StubPage } from "@/components/site/stub-page";
+import { CODED_PAGES } from "@/components/site/pages";
 import { getHomePage } from "@/db/queries/public/pages";
 import { contentPageJsonLd, contentPageMetadata } from "@/lib/seo/page-seo";
 import { getSiteInfo } from "@/lib/seo/site-info";
@@ -16,18 +16,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return page ? contentPageMetadata(page) : {};
 }
 
-// Bare data until the Phase 6 home template; content comes from the `home` page fields.
+/** Home: coded layout (src/components/site/pages/home.tsx); status and SEO from the dashboard. */
 export default async function HomePage() {
   await connection();
   const page = await getHomePage();
   if (!page) notFound();
   const site = await getSiteInfo();
-  const { nodes } = contentPageJsonLd(page, site, page.title);
-  return (
-    <StubPage
-      heading={page.fields.heroHeading || page.title}
-      intro={page.fields.heroSubheading}
-      jsonLd={nodes}
-    />
-  );
+  const { crumbs, nodes } = contentPageJsonLd(page, site, page.title);
+  const { Page } = CODED_PAGES.home;
+  return <Page page={page} breadcrumbs={crumbs} jsonLd={nodes} />;
 }

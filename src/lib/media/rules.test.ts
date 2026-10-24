@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { z } from "zod";
 
-import { pageFieldSchemas } from "@/config/page-fields";
 import { arrayElement, objectShape, widgetOf } from "@/lib/forms/introspect";
-import { BLOCK_SCHEMAS } from "@/lib/validation/blocks";
 import { caseStudyContentSchema } from "@/lib/validation/case-study";
 import { categoryContentSchema, productContentSchema } from "@/lib/validation/catalogue";
 import { settingsSchemas } from "@/lib/validation/settings";
@@ -59,8 +57,6 @@ describe("media id naming convention", () => {
   it.each(
     [
       ...Object.values(settingsSchemas),
-      ...Object.values(pageFieldSchemas),
-      ...Object.values(BLOCK_SCHEMAS),
       caseStudyContentSchema,
       productContentSchema,
       categoryContentSchema,

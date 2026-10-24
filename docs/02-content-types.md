@@ -4,27 +4,16 @@ Every type includes the **shared columns** and **SEO group** (see docs/01 and do
 
 ## Pages
 
-Two kinds. Do not build a full drag-and-drop page builder.
+Static pages only. No page builder and no dashboard content fields.
 
-### A. Coded pages (Home, About, Contact, FAQs, B2B, other one-offs)
-
-- Layout is hand-built React in its own route file, designed per page.
-- Content is editable in the dashboard through **named fields** defined per page in a config (`src/config/page-fields.ts`), e.g. `hero_heading`, `intro_text`, `faq_items[]`, `cta_label`, `cta_url`, images by media id.
-- Storage: one `pages` row per coded page (`key` such as `home`, `about`), with a `fields` JSON validated by a per-page Zod schema, plus the SEO group.
-- The dashboard form for each page is generated from its field config, so adding a field means editing the config, not building a new screen.
-- Coded pages are created by seed, cannot be deleted from the dashboard, and their slugs are locked (editable only by admin, with an automatic 301).
-- Pages with FAQ content emit `FAQPage` schema.
-
-### B. Generic pages (future/extra pages the client adds: campaign landing pages, legal pages)
-
-- Fields: `title`, `slug`, `parent_id` (optional), hero fields, and `sections` — an ordered JSON array of typed blocks validated by Zod:
-  - `rich_text`, `image_text`, `feature_grid`, `cta_banner`, `faq`, `logo_strip`, `testimonials`, `gallery`, `case_study_list`, `product_list`, `contact_form`
-- One shared template renders any generic page. Fully creatable/deletable in the dashboard.
-
-### Shared
-
-- `status`, `published_at`, and the SEO group apply to both kinds.
-- Reserved slugs for generic pages: `admin`, `api`, `sitemap.xml`, `robots.txt`, `_next`, `case-studies`, `products`, `catalogue`, plus every coded page key.
+- Home, About, B2B, Contact, FAQs, Privacy Policy, Terms (`CODED_PAGE_KEYS`).
+- Layout **and copy** are coded: one component per page in `src/components/site/pages/` (registry `CODED_PAGES`), shared copy such as the FAQ list in `src/content/`. Pages use shared components and loops, but none of that is managed from the dashboard.
+- Storage: one `pages` row per page (`key`, `title`, `slug`, `status`, `published_at`, `scheduled_for`) plus the SEO group. That is everything the dashboard edits.
+- Rows are created by seed and cannot be deleted from the dashboard. Slugs are editable by admins only, with an automatic 301; home is always `/`. Status: draft, published or scheduled (draft hides the page: 404).
+- Each page component exports a `summary` used as the meta description fallback when the SEO description is empty.
+- The FAQs page emits `FAQPage` schema from its coded FAQ list.
+- Reserved slugs: `admin`, `api`, `sitemap.xml`, `robots.txt`, `_next`, `case-studies`, `products`, `catalogue`, `media-local`, `page-not-found`.
+- Location pages will be their own content type (decided later), not pages.
 
 ## Case Studies
 

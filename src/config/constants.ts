@@ -9,11 +9,20 @@ export type UserRole = (typeof USER_ROLES)[number];
 export const CONTENT_STATUSES = ["draft", "published", "scheduled", "archived"] as const;
 export type ContentStatus = (typeof CONTENT_STATUSES)[number];
 
-export const PAGE_KINDS = ["coded", "generic"] as const;
-export type PageKind = (typeof PAGE_KINDS)[number];
-
-/** One `pages` row per coded page; created by seed, never deletable from the dashboard. */
-export const CODED_PAGE_KEYS = ["home", "about", "b2b", "contact", "faqs"] as const;
+/**
+ * Every static page of the site. Each is a route component in code (src/components/site/
+ * pages/); its `pages` row holds only the URL slug, publish status and SEO, is created by
+ * seed and is never deletable from the dashboard.
+ */
+export const CODED_PAGE_KEYS = [
+  "home",
+  "about",
+  "b2b",
+  "contact",
+  "faqs",
+  "privacy",
+  "terms",
+] as const;
 export type CodedPageKey = (typeof CODED_PAGE_KEYS)[number];
 
 export const ENQUIRY_STATUSES = ["new", "read", "replied", "spam"] as const;
@@ -60,21 +69,6 @@ export const AUDIT_ACTIONS = [
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 
-export const SECTION_BLOCK_TYPES = [
-  "rich_text",
-  "image_text",
-  "feature_grid",
-  "cta_banner",
-  "faq",
-  "logo_strip",
-  "testimonials",
-  "gallery",
-  "case_study_list",
-  "product_list",
-  "contact_form",
-] as const;
-export type SectionBlockType = (typeof SECTION_BLOCK_TYPES)[number];
-
 /** Top-level paths owned by app routes; no page may use them as a slug. */
 export const ROUTE_RESERVED_SLUGS = [
   "admin",
@@ -88,9 +82,6 @@ export const ROUTE_RESERVED_SLUGS = [
   "media-local",
   "page-not-found",
 ] as const;
-
-/** Generic-page slugs that would collide with routes or coded pages (docs/02). */
-export const RESERVED_SLUGS = [...ROUTE_RESERVED_SLUGS, ...CODED_PAGE_KEYS] as const;
 
 /** Statuses a coded page can take; coded pages are never archived or deleted. */
 export const CODED_PAGE_STATUSES = ["draft", "published", "scheduled"] as const;

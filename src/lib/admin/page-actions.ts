@@ -4,15 +4,12 @@ import { updateTag } from "next/cache";
 
 import { CACHE_TAGS } from "@/config/cache-tags";
 import { CODED_PAGE_KEYS, type AuditAction, type CodedPageKey } from "@/config/constants";
-import { pageFieldSchemas } from "@/config/page-fields";
 import { recordAudit } from "@/db/queries/audit";
 import { getPage, isPageSlugTaken, updateCodedPage } from "@/db/queries/pages";
 import { releasePath } from "@/db/queries/redirects";
 import { codedPagePath } from "@/lib/content/paths";
-import { sanitizeRichTextFields } from "@/lib/content/sanitize";
 import { authorizeAction } from "@/lib/auth/guards";
 import { hasRole } from "@/lib/auth/session";
-import { collectMediaIds } from "@/lib/forms/collect";
 import { failure, success, type ActionResult } from "@/lib/utils/action-result";
 import { fieldErrorsFromZod } from "@/lib/validation/errors";
 import { codedPageEditSchema } from "@/lib/validation/pages";
@@ -21,24 +18,24 @@ import { shallowDiff } from "./diff";
 import { withUniqueFields } from "./unique";
 import { mediaPublishProblem, seoColumnsFrom } from "./publish-rules";
 
-const isCodedKey = (key: string | null): key is CodedPageKey =>
-  key !== null && (CODED_PAGE_KEYS as readonly string[]).includes(key);
+const isCodedKey = (key: string): key is CodedPageKey =>
+  (CODED_PAGE_KEYS as readonly string[]).includes(key);
 
 /**
  * authenticate → load (ids from the client are never trusted) → validate → publish
- * rules → sanitize → write (+ slug 301) → revalidate → audit.
+ * rules → write (+ slug 301) → revalidate → audit.
  */
 export async function saveCodedPageAction(id: number, values: unknown): Promise<ActionResult> {
   const auth = await authorizeAction();
   if ("denied" in auth) return auth.denied;
 
   const page = Number.isInteger(id) ? await getPage(id) : undefined;
-  if (!page || page.kind !== "coded" || !isCodedKey(page.key)) {
+  if (!page || !isCodedKey(page.key)) {
     return failure("This page no longer exists.");
   }
   const key = page.key;
 
-  const parsed = codedPageEditSchema(key).safeParse(values);
+  const parsed = codedPageEditSchema.safeParse(values);
   if (!parsed.success) {
     return failure("Please fix the highlighted fields.", fieldErrorsFromZod(parsed.error));
   }
@@ -61,14 +58,11 @@ export async function saveCodedPageAction(id: number, values: unknown): Promise<
     });
   }
 
-  if (goesLive(input.status)) {
-    const ids = collectMediaIds(pageFieldSchemas[key], input.fields);
-    if (input.seo.ogImageId) ids.add(input.seo.ogImageId);
-    const problem = await mediaPublishProblem(ids);
+  if (goesLive(input.status) && input.seo.ogImageId) {
+    const problem = await mediaPublishProblem(new Set([input.seo.ogImageId]));
     if (problem) return failure(problem);
   }
 
-  const fields = sanitizeRichTextFields(pageFieldSchemas[key], input.fields);
   const { status, scheduledFor, publishedAt } = schedule;
   const seo = seoColumnsFrom(input.seo);
 
@@ -86,7 +80,6 @@ export async function saveCodedPageAction(id: number, values: unknown): Promise<
           status,
           publishedAt,
           scheduledFor,
-          fields,
           seo,
         },
         redirect,
@@ -119,7 +112,6 @@ export async function saveCodedPageAction(id: number, values: unknown): Promise<
         slug: page.slug,
         status: page.status,
         scheduledFor: page.scheduledFor,
-        fields: page.fields,
         seoTitle: page.seoTitle,
         seoDescription: page.seoDescription,
         canonicalUrl: page.canonicalUrl,
@@ -130,7 +122,7 @@ export async function saveCodedPageAction(id: number, values: unknown): Promise<
         robotsFollow: page.robotsFollow,
         focusKeyword: page.focusKeyword,
       },
-      { title: input.title, slug: input.slug, status, scheduledFor, fields, ...seo },
+      { title: input.title, slug: input.slug, status, scheduledFor, ...seo },
     ),
   });
   return success();

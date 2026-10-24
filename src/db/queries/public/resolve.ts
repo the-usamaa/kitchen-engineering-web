@@ -35,10 +35,7 @@ export async function resolvePublicPath(segments: string[]): Promise<PathResolut
     if (segments.length !== 2) return { kind: "pass" };
     return liveIf(SLUG.test(second) && (await caseStudyIsLive(second)));
   }
-  if (segments.length === 1) return liveIf(SLUG.test(first) && (await topLevelPageIsLive(first)));
-  if (segments.length === 2) {
-    return liveIf(SLUG.test(first) && SLUG.test(second) && (await childPageIsLive(first, second)));
-  }
+  if (segments.length === 1) return liveIf(SLUG.test(first) && (await pageIsLive(first)));
   return { kind: "pass" };
 }
 
@@ -83,40 +80,12 @@ async function caseStudyIsLive(slug: string) {
   return Boolean(row);
 }
 
-async function topLevelPageIsLive(slug: string) {
+/** Static pages live at `/slug`; home only at "/", which the proxy never resolves. */
+async function pageIsLive(slug: string) {
   const [row] = await db
     .select({ id: pages.id })
     .from(pages)
-    .where(
-      and(
-        eq(pages.slug, slug),
-        isLive(pages),
-        or(
-          and(eq(pages.kind, "coded"), ne(pages.key, "home")),
-          and(eq(pages.kind, "generic"), isNull(pages.parentId)),
-        ),
-      ),
-    )
-    .limit(1);
-  return Boolean(row);
-}
-
-async function childPageIsLive(parentSlug: string, slug: string) {
-  const parent = alias(pages, "parent");
-  const [row] = await db
-    .select({ id: pages.id })
-    .from(pages)
-    .innerJoin(parent, eq(parent.id, pages.parentId))
-    .where(
-      and(
-        eq(pages.slug, slug),
-        eq(pages.kind, "generic"),
-        isLive(pages),
-        eq(parent.slug, parentSlug),
-        eq(parent.kind, "generic"),
-        isLive(parent),
-      ),
-    )
+    .where(and(eq(pages.slug, slug), ne(pages.key, "home"), isLive(pages)))
     .limit(1);
   return Boolean(row);
 }

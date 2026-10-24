@@ -2,6 +2,15 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-24 — Static pages: coded, SEO-only in the dashboard (user's choice)
+
+- **All static pages are coded** (Home, About, B2B, Contact, FAQs, Privacy, Terms): layout and copy live in `src/components/site/pages/` and `src/content/`. The dashboard edits only each page's name, slug, status and SEO. Replaces the per-page field config (`page-fields.ts`), generic pages and the block editor, which were removed (migration `0003`).
+- **Why:** these pages are designed one by one and rarely change; dashboard fields added a schema, form and validation per page for copy the developer edits anyway. SEO is what the client needs to tune.
+- **Kept:** editable slug (admin only, 301) and draft/published/scheduled (user's choice), so the `pages` row still decides whether a URL is live; `/[slug]` resolves the row and renders `CODED_PAGES[key]`.
+- **Migration 0003:** the generic Privacy/Terms rows become `privacy`/`terms` coded rows; every other generic page is deleted, and any that was ever published answers 410 (redirects into it too). Fresh databases get all seven rows from seed.
+- **Location pages:** a separate content type later, not pages.
+- Supersedes the 2026-10-23 "Generic pages" and 2026-10-22 "Coded-page fields" entries below.
+
 ## 2026-10-23 — Phase 5: public data layer
 
 - **Statuses are decided in the proxy, not the page.** With Cache Components a page's static shell streams first with a 200, so a page calling `notFound()` can only produce a soft 404 (200 + noindex) and `permanentRedirect()` only a client-side redirect. Next.js's documented answer is to check in Proxy. The proxy runs the redirect lookup, then `resolvePublicPath()` (one indexed query) and rewrites missing content to `/page-not-found`, which calls `notFound()` at prerender and is served as a static 404. Pages still call `notFound()` as a fallback for the instant between check and render. Alternatives: `generateStaticParams` for everything (needs the DB at build, unknown URLs still soft-404), or a dynamic root layout (no static shell anywhere, admin included).
@@ -96,7 +105,7 @@ Choices that would be painful to rediscover. Newest first. Format: date — deci
 - 301 on slug change once published (`/case-studies/{slug}`); soft delete keeps the slug reserved; a case study is never related to itself (filtered on save).
 - `galleryIds` is checked by column in the media "in use" query, so the naming-convention test lists it as an explicit exception.
 
-## 2026-10-23 — Generic pages: block editor, nesting, soft delete
+## 2026-10-23 — Generic pages: block editor, nesting, soft delete _(superseded 2026-10-24: removed)_
 
 - **Blocks:** each block type's Zod schema carries form metadata (`BLOCK_SCHEMAS`); the "blocks" widget only manages the list (add from catalogue, reorder, duplicate, remove, collapse) and generates each block's fields. Collect-media-ids and the rich-text sanitizer recurse into blocks by type.
 - **Relations:** blocks that reference other records (products, case studies, categories) use a "relation" widget fed by `/api/admin/options` (admin-authenticated). Ids are stored; public reads filter to published records.
@@ -183,7 +192,7 @@ Choices that would be painful to rediscover. Newest first. Format: date — deci
 
 - **Why:** the dashboard edits settings in sections (general, contact, WhatsApp, navigation, analytics…); per-key rows keep writes small and audit diffs readable. Schemas live in `src/lib/validation/settings.ts`.
 
-## 2026-10-22 — Coded-page fields defined as Zod schemas with `.meta({ label, widget })`
+## 2026-10-22 — Coded-page fields defined as Zod schemas with `.meta({ label, widget })` _(superseded 2026-10-24: pages have no fields; the same machinery still drives settings, case studies and catalogue)_
 
 - **Why:** one source of truth for validation, TypeScript types and the generated admin form (docs/02 §A). Adding a field = editing `src/config/page-fields.ts`.
 

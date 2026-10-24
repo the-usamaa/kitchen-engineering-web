@@ -3,7 +3,6 @@
 import type { z } from "zod";
 
 import { metaOf, objectShape, unwrap, widgetOf } from "@/lib/forms/introspect";
-import { BlocksWidget } from "./blocks-widget";
 import { GroupWidget } from "./group-widget";
 import { ImageWidget } from "./image-widget";
 import { ListWidget } from "./list-widget";
@@ -70,8 +69,6 @@ export function FieldRenderer({
       return <RelationWidget {...props} />;
     case "list":
       return <ListWidget {...props} />;
-    case "blocks":
-      return <BlocksWidget {...props} />;
     case "group":
       return <GroupWidget {...props} />;
     default:

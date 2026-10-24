@@ -9,22 +9,19 @@ import { FieldRenderer } from "@/components/admin/schema-form/field-renderer";
 import { slugify } from "@/lib/content/slug";
 import { createCaseStudyAction } from "@/lib/admin/case-study-actions";
 import { createCategoryAction } from "@/lib/admin/category-actions";
-import { createGenericPageAction } from "@/lib/admin/generic-page-actions";
 import { createProductAction } from "@/lib/admin/product-actions";
 import { newCaseStudySchema } from "@/lib/validation/case-study";
 import { newCategorySchema, newProductSchema } from "@/lib/validation/catalogue";
-import { newGenericPageSchema } from "@/lib/validation/pages";
 
 // Zod schemas can't be passed from Server to Client Components, so pages pass a kind
 // and the client looks up the schema and action here.
 const KINDS = {
-  page: { schema: newGenericPageSchema, onCreate: createGenericPageAction },
   caseStudy: { schema: newCaseStudySchema, onCreate: createCaseStudyAction },
   category: { schema: newCategorySchema, onCreate: createCategoryAction },
   product: { schema: newProductSchema, onCreate: createProductAction },
 } as const;
 
-/** Title + slug "create draft" form shared by pages, case studies, products… */
+/** Title + slug "create draft" form shared by case studies, categories, products… */
 export function NewRecordForm({ kind }: { kind: keyof typeof KINDS }) {
   const { schema, onCreate } = KINDS[kind];
   return (

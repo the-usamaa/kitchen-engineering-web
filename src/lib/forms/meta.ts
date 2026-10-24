@@ -19,7 +19,6 @@ export const FIELD_WIDGETS = [
   "document",
   "relation",
   "list",
-  "blocks",
   "group",
 ] as const;
 export type FieldWidget = (typeof FIELD_WIDGETS)[number];

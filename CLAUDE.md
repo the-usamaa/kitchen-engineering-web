@@ -9,7 +9,7 @@
 - Business type / audience: Kitchen Engineering is a seller for kitchen equipment and mainly on high end scale for industrial and such as well as smaller products for daily use. Our main audiencce are those building commercial kitchens for their business and need equipmenr or we build it for them from start to end. We operate in Karachi Pakistan and can deliver all over the pakistan, as well provide our services all over the Pakistan as well.
 - Domain: https://kitchenengineering.com.pk/ (current site stays live; new site is built on a subdomain/staging host and cut over later, with redirects mapped from old URLs)
 - Primary goal of the site: B2B leads and catalogue enquiries first; SEO is the traffic channel
-- Content types needed: Coded pages (Home, About, B2B, Contact, FAQs) with dashboard-editable fields, generic pages (Privacy Policy, Terms, later location pages), Case Studies, Products/Catalogue (see docs/02)
+- Content types needed: Static pages (Home, About, B2B, Contact, FAQs, Privacy Policy, Terms) fully coded, with only URL slug, publish status and SEO managed in the dashboard; Case Studies; Products/Catalogue (see docs/02). Location pages: a separate content type, decided later.
 - Languages / regions: English, Pakistan (PKR)
 - Sitemap (approved Phase 0): `/`, `/about`, `/b2b`, `/contact`, `/faqs`, `/products`, `/products/[category]`, `/products/[category]/[slug]`, `/case-studies`, `/case-studies/[slug]`, `/privacy-policy`, `/terms`. Services page deferred; location pages planned later.
 - Catalogue: enquiry-based. Per product either a PKR price range is shown (still with enquiry CTA) or price is "on request". Every product has an enquiry form and a WhatsApp button whose prefilled message identifies the page/product the visitor came from.
@@ -52,5 +52,5 @@
 - No secrets in the repo. `.env.local` is gitignored; `.env.example` is kept current.
 - Every public write endpoint (contact/enquiry forms) is validated, rate-limited, and spam-protected.
 - Every public page has unique title, meta description, canonical URL, and OG image.
-- All content is editable from the dashboard. No client copy hard-coded in components.
+- Case Studies, Products/Catalogue, Settings and every page's SEO are editable from the dashboard. Static pages are the one exception: their layout and copy are coded (`src/components/site/pages/`, shared copy in `src/content/`), never dashboard fields.
 - Never mark a phase done until its gate in docs/00 passes.

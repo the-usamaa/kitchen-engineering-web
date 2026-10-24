@@ -50,23 +50,8 @@ describe("findMediaUsage", () => {
     const { pages, caseStudies, productCategories, products, settings } = schema;
 
     await db.insert(pages).values([
-      { kind: "generic", title: "Hero", slug: "hero", heroImageId: used },
-      {
-        kind: "generic",
-        title: "Nested block",
-        slug: "nested",
-        sections: [{ id: "b1", type: "gallery", items: [{ imageId: used }] }] as never,
-      },
-      {
-        kind: "coded",
-        key: "about",
-        title: "Coded",
-        slug: "about",
-        fields: { team: [{ photoImageId: used }] },
-      },
-      // Same number under a key that isn't a media reference: not a use.
-      { kind: "generic", title: "Decoy", slug: "decoy", fields: { columns: used } },
-      { kind: "generic", title: "Other image", slug: "other", heroImageId: other },
+      { key: "about", title: "Share image", slug: "about", ogImageId: used },
+      { key: "faqs", title: "Other image", slug: "faqs", ogImageId: other },
     ]);
     const [{ id: categoryId }] = await db
       .insert(productCategories)
@@ -95,9 +80,7 @@ describe("findMediaUsage", () => {
 
     const usage = await q.findMediaUsage(used);
     expect(usage.map((u) => `${u.entity}: ${u.label}`)).toEqual([
-      "page: Hero",
-      "page: Nested block",
-      "page: Coded",
+      "page: Share image",
       "case study: Logo study",
       "case study: Gallery study",
       "product: Gallery product",

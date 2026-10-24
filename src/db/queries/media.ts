@@ -114,10 +114,10 @@ export type MediaUsage = { entity: string; id: number; label: string };
 
 /**
  * Every record that references a media id: direct FK columns, id arrays, and ids nested
- * anywhere in JSON (page fields, page sections, settings) whose key follows the
+ * anywhere in settings JSON whose key follows the
  * MEDIA_ID_KEY convention (…ImageId, …imageIds, …LogoId, …IconId, faviconId, documentIds).
  * Nested JSON is walked here rather than in SQL: MySQL/MariaDB have no json_tree, and
- * pages and settings are small tables.
+ * settings is a small table.
  */
 export async function findMediaUsage(id: number): Promise<MediaUsage[]> {
   // JSON_CONTAINS (not MEMBER OF) so the same SQL runs on MariaDB and MySQL.
@@ -128,12 +128,9 @@ export async function findMediaUsage(id: number): Promise<MediaUsage[]> {
       .select({
         id: pages.id,
         label: pages.title,
-        heroImageId: pages.heroImageId,
-        ogImageId: pages.ogImageId,
-        fields: pages.fields,
-        sections: pages.sections,
       })
       .from(pages)
+      .where(eq(pages.ogImageId, id))
       .orderBy(pages.id),
     db
       .select({ id: caseStudies.id, label: caseStudies.title })
@@ -171,15 +168,7 @@ export async function findMediaUsage(id: number): Promise<MediaUsage[]> {
     label: row.label,
   });
   return [
-    ...pageRows
-      .filter(
-        (p) =>
-          p.heroImageId === id ||
-          p.ogImageId === id ||
-          jsonReferencesMedia(p.fields, id) ||
-          jsonReferencesMedia(p.sections, id),
-      )
-      .map(usage("page")),
+    ...pageRows.map(usage("page")),
     ...caseRows.map(usage("case study")),
     ...productRows.map(usage("product")),
     ...categoryRows.map(usage("category")),

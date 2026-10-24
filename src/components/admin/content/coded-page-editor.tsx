@@ -1,9 +1,7 @@
 "use client";
 
 import { EditorForm } from "@/components/admin/schema-form/editor-form";
-import { SchemaFields } from "@/components/admin/schema-form/field-renderer";
 import { CODED_PAGE_STATUSES, type CodedPageKey } from "@/config/constants";
-import { pageFieldSchemas } from "@/config/page-fields";
 import { saveCodedPageAction } from "@/lib/admin/page-actions";
 import { codedPageEditSchema } from "@/lib/validation/pages";
 import { PageBasics } from "./page-basics";
@@ -35,22 +33,22 @@ export function CodedPageEditor({
   return (
     <div className="border-border bg-surface rounded-lg border p-5 sm:p-6">
       <EditorForm
-        schema={codedPageEditSchema(pageKey)}
+        schema={codedPageEditSchema}
         defaultValues={values}
         onSave={(next) => saveCodedPageAction(id, next)}
         successMessage="Page saved."
       >
         <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="flex min-w-0 flex-col gap-8">
+            <p className="text-muted text-sm">
+              The layout and copy of this page are coded. Edit its URL, publishing and SEO here.
+            </p>
             <Section title="Basics">
               <PageBasics
                 urlPrefix={pageKey === "home" ? null : "/"}
                 slugLocked={slugLocked}
                 slugLockReason={slugLockReason}
               />
-            </Section>
-            <Section title="Content">
-              <SchemaFields schema={pageFieldSchemas[pageKey]} prefix="fields" />
             </Section>
           </div>
           <aside className="xl:border-border flex flex-col gap-8 xl:border-l xl:pl-8">

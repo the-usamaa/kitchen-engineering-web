@@ -18,7 +18,7 @@ src/
   components/
     ui/                  # primitives (button, input, dialog, table)
     admin/               # dashboard-only components
-    site/                # public site components, blocks/
+    site/                # public site components; pages/ = one coded component per static page
   db/
     schema/              # one file per entity
     migrations/
@@ -27,6 +27,7 @@ src/
   lib/
     auth/  validation/  seo/  media/  email/  utils/
   config/                # constants, nav, env parsing (Zod-validated env)
+  content/               # coded copy shared by static pages (e.g. FAQs)
 docs/  CLAUDE.md  CHANGELOG.md  DECISIONS.md  .env.example
 ```
 

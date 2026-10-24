@@ -53,12 +53,12 @@ Use snake_case columns, integer primary keys or nanoid text ids (pick one, stay 
 
 - Validate mime by content sniffing, not extension. Allow-list: jpg, png, webp, avif, svg (sanitized or disallowed), pdf.
 - Max size per type, enforced server-side.
-- Hostinger Node hosting: do **not** rely on local disk for user uploads surviving redeploys. Use external object storage (e.g. Cloudflare R2 / S3-compatible) or a persistent directory outside the build output. Decision recorded in DECISIONS.md.
+- Hostinger Node hosting: uploads live in `MEDIA_DIR`, a folder on the Hostinger account outside the deployed app (each deploy replaces the app's folder), served by `/media/<key>` with immutable caching. In production the site answers 500, with the reason in the runtime log, until it is set and writable. Decision: DECISIONS.md, 2026-10-24.
 - Generate responsive variants (webp/avif) on upload or via next/image; store width/height.
 
 ## Email
 
-- Transactional provider (e.g. Resend/SMTP) for enquiry notifications and password reset. Keys in env only.
+- Transactional email over SMTP (Hostinger Email sending mailbox) for enquiry notifications and password reset. Credentials in env only.
 
 ## Caching and revalidation
 

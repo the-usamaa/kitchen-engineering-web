@@ -62,7 +62,7 @@ export async function uploadMedia(
   altText?: string | null,
 ): Promise<Media> {
   const processed = await processUpload(input);
-  await Promise.all(processed.files.map((f) => putObject(f.key, f.body, f.contentType)));
+  await Promise.all(processed.files.map((f) => putObject(f.key, f.body)));
   try {
     return await insertMedia({
       storageKey: processed.storageKey,
@@ -86,7 +86,7 @@ export async function replaceMedia(id: number, input: Buffer, filename: string):
   const existing = await getMedia(id);
   if (!existing) throw new UploadError("Media not found.");
   const processed = await processUpload(input);
-  await Promise.all(processed.files.map((f) => putObject(f.key, f.body, f.contentType)));
+  await Promise.all(processed.files.map((f) => putObject(f.key, f.body)));
   await replaceMediaFile(id, {
     storageKey: processed.storageKey,
     originalFilename: cleanFilename(filename),

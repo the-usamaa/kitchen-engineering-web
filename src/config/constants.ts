@@ -79,7 +79,7 @@ export const ROUTE_RESERVED_SLUGS = [
   "case-studies",
   "products",
   "catalogue",
-  "media-local",
+  "media",
   "page-not-found",
 ] as const;
 

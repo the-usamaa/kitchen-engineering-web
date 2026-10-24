@@ -1,6 +1,6 @@
 /**
  * Drops and recreates the local database (and deletes local uploads) so migrate + seed
- * start from nothing. Refuses any host other than this machine; never touches Hostinger or R2.
+ * start from nothing. Refuses any host other than this machine; never touches Hostinger.
  */
 import { rmSync } from "node:fs";
 import pathModule from "node:path";
@@ -30,7 +30,8 @@ async function reset() {
   }
   console.log(`Recreated database ${name}`);
 
-  if (env.MEDIA_STORAGE === "local") {
+  // Only the default development folder: a MEDIA_DIR is never wiped from here.
+  if (!env.MEDIA_DIR) {
     rmSync(pathModule.join(process.cwd(), ".uploads"), { recursive: true, force: true });
     console.log("Removed .uploads");
   }

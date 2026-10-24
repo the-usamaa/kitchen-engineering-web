@@ -16,7 +16,7 @@ import {
   type AllowedMime,
 } from "./rules";
 
-export type StoredFile = { key: string; body: Buffer; contentType: string };
+export type StoredFile = { key: string; body: Buffer };
 
 export type ProcessedUpload = {
   mime: AllowedMime;
@@ -55,7 +55,7 @@ export async function processUpload(input: Buffer): Promise<ProcessedUpload> {
       height: null,
       storageKey,
       variants: [],
-      files: [{ key: storageKey, body: input, contentType: mime }],
+      files: [{ key: storageKey, body: input }],
     };
   }
 
@@ -78,7 +78,7 @@ export async function processUpload(input: Buffer): Promise<ProcessedUpload> {
 
   const { width, height } = original.info;
   const storageKey = `${base}.${EXTENSIONS[mime]}`;
-  const files: StoredFile[] = [{ key: storageKey, body: original.data, contentType: mime }];
+  const files: StoredFile[] = [{ key: storageKey, body: original.data }];
   const variants: MediaVariant[] = [];
 
   for (const variantWidth of VARIANT_WIDTHS.filter((w) => w < width)) {
@@ -88,7 +88,7 @@ export async function processUpload(input: Buffer): Promise<ProcessedUpload> {
       .resize({ width: variantWidth })
       .webp({ quality: 80 })
       .toBuffer();
-    files.push({ key, body, contentType: "image/webp" });
+    files.push({ key, body });
     variants.push({ format: "webp", width: variantWidth, storageKey: key });
   }
 

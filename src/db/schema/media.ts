@@ -9,7 +9,7 @@ export const media = mysqlTable(
   "media",
   {
     id: id(),
-    // Object key in R2 (random name); the public URL is built from the configured base URL.
+    // Random file key under the media folder; the public URL (/media/<key>) is built from it.
     storageKey: varchar({ length: 255 }).notNull().unique(),
     originalFilename: text().notNull(),
     mime: varchar({ length: 100 }).notNull(),

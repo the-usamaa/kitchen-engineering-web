@@ -15,7 +15,7 @@ const site: SiteInfo = { url: "https://kitchenengineering.com.pk", name: "Kitche
 const product = {
   path: "/products/coffee/espresso",
   name: "Espresso One",
-  imageUrls: ["/media-local/e.jpg"],
+  imageUrls: ["/media/e.jpg"],
   priceDisplay: "range" as const,
   priceMin: 100_000,
   priceMax: 150_000,
@@ -39,7 +39,7 @@ describe("JSON-LD builders", () => {
       "offers",
     );
     expect(productNode(site, product).image).toEqual([
-      "https://kitchenengineering.com.pk/media-local/e.jpg",
+      "https://kitchenengineering.com.pk/media/e.jpg",
     ]);
   });
 

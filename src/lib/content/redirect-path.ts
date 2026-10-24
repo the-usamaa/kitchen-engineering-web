@@ -9,7 +9,7 @@ export const SITE_HOSTS = [
 ].filter(Boolean) as string[];
 
 /** Paths owned by the app itself; redirecting them would break the site or the dashboard. */
-const PROTECTED_PREFIXES = ["/admin", "/api", "/_next", "/media-local"];
+const PROTECTED_PREFIXES = ["/admin", "/api", "/_next", "/media"];
 
 export const MAX_REDIRECT_PATH_LENGTH = 500;
 export const MAX_IMPORT_ROWS = 2000;
@@ -128,7 +128,7 @@ function unquote(cell: string): string {
 }
 
 /** Paths the proxy never looks up: the app's own routes and files. */
-const SKIP_LOOKUP = /^\/(?:_next|api|admin|media-local)(?:\/|$)/i;
+const SKIP_LOOKUP = /^\/(?:_next|api|admin|media)(?:\/|$)/i;
 
 /**
  * Spellings of a request path to look up in the redirects table, normalised the way

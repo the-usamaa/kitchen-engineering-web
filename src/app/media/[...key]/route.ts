@@ -2,7 +2,6 @@ import { readFile } from "node:fs/promises";
 
 import { connection } from "next/server";
 
-import { env } from "@/config/env";
 import { localPath } from "@/lib/media/storage";
 
 const TYPES: Record<string, string> = {
@@ -13,10 +12,9 @@ const TYPES: Record<string, string> = {
   pdf: "application/pdf",
 };
 
-/** Serves ./.uploads when MEDIA_STORAGE=local (development). 404 everywhere else. */
-export async function GET(_request: Request, { params }: RouteContext<"/media-local/[...key]">) {
+/** Serves the media folder (MEDIA_DIR on Hostinger, ./.uploads in development). */
+export async function GET(_request: Request, { params }: RouteContext<"/media/[...key]">) {
   await connection();
-  if (env.MEDIA_STORAGE !== "local") return new Response("Not found", { status: 404 });
 
   const key = (await params).key.join("/");
   const type = TYPES[key.split(".").pop() ?? ""];

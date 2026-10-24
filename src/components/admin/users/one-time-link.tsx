@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { controlClass } from "@/components/ui/form-control";
 
 /**
- * Shown when the set-password link couldn't be emailed (Resend not set up yet). The
+ * Shown when the set-password link couldn't be emailed (email not set up yet). The
  * link is a credential: it's shown once, never stored in a readable form, and works once.
  */
 export function OneTimeLink({ link, expires }: { link: string; expires: string }) {

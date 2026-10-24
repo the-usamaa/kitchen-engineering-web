@@ -2,6 +2,15 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-24 — Media in a folder on the Hostinger account; email over Hostinger SMTP (user's choice)
+
+- **Media:** uploads go to `MEDIA_DIR`, an absolute path on the Hostinger account outside the deployed app (`/home/u217069425/ke-media/<env>`), served by the app at `/media/<key>` with immutable caching, so the Hostinger CDN caches them. In production, if it isn't set or writable, every request answers 500 and the runtime log says why (`src/instrumentation-node.ts`). The route was `/media-local`; URLs are built from stored keys, so nothing in the database changes.
+- **Why:** each deploy replaces the app's folder (seen on staging), so storage must live outside it. R2 was the other option, but a production R2 bucket needs a custom domain, which Cloudflare only allows when the domain's DNS is on Cloudflare; `r2.dev` is rate-limited and not for production. Moving DNS would touch the live site and Google Workspace mail. A Hostinger folder needs no extra service, bill or key, and is covered by the account's backups. Cost: the plan's shared disk and inode quota.
+- **Email:** Nodemailer over SMTP with a Hostinger Email sending mailbox (`SMTP_*`, `EMAIL_FROM`) replaces Resend's API. Same reasoning: one provider fewer; the domain's SPF already authorises Hostinger (WordPress sends through it). Inboxes stay on Google Workspace. Needs Hostinger's DKIM record on the domain.
+- **Removed:** R2 (`aws4fetch`, `MEDIA_STORAGE`, `R2_*`) and Resend (`EMAIL_API_KEY`). One way per job (docs/06 → One tool per job).
+- **Not yet verified on the server** (no redeploy until the site is finished): that the app may write to `/home/u217069425/ke-media/…`, that an upload survives a redeploy, and that outbound SMTP on 465 is open. docs/06 lists the checks for the first deploy.
+- Supersedes the R2 part of the 2026-10-22 media entry below.
+
 ## 2026-10-24 — Staging deploys by archive upload, from `main`
 
 - **Why:** GitHub can't be linked to this Hostinger account, so staging (`staging.kitchenengineering.com.pk`) is a Node.js app built from an uploaded zip. The account also hosts the client's live WordPress site: staging has its own website folder, database and user, and nothing touches the live site.
@@ -146,6 +155,7 @@ Choices that would be painful to rediscover. Newest first. Format: date — deci
 
 ## 2026-10-22 — Media storage: R2 via aws4fetch; local folder in development
 
+- _Superseded (2026-10-24): media now lives in `MEDIA_DIR` on the Hostinger account; R2 and aws4fetch were removed._
 - **Why aws4fetch:** R2 needs only signed PUT/DELETE; aws4fetch (~10 KB, no deps) does SigV4 signing instead of the multi-MB AWS SDK.
 - **Local:** `MEDIA_STORAGE=local` writes to `./.uploads` (gitignored), served by `/media-local/[...key]` with a locked-down CSP; the route 404s when storage is R2.
 - **Keys:** `media/YYYY/MM/<random>.<ext>`; a replace writes new keys and then deletes old objects, so objects can be cached immutably for a year.
@@ -236,6 +246,7 @@ _Superseded 2026-10-23: MariaDB on Hostinger, MySQL 8.4 locally (entry at the to
 
 ## 2026-10-22 — Uploads go to Cloudflare R2 (S3-compatible)
 
+- _Superseded (2026-10-24): media now lives in `MEDIA_DIR` on the Hostinger account; R2 and aws4fetch were removed._
 - **Why:** Hostinger redeploys replace the app directory, so local disk is not durable for user uploads. `media.storage_key` holds the object key; public URL is derived from a configured base URL.
 
 ## 2026-10-22 — Product pricing: optional PKR price range instead of single price

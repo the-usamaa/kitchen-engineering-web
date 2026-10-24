@@ -99,7 +99,7 @@ describe("redirectLookupPaths", () => {
       "/admin/pages",
       "/api/leads/click",
       "/_next/x",
-      "/media-local/a",
+      "/media/a",
     ]) {
       expect(redirectLookupPaths(path), path).toEqual([]);
     }

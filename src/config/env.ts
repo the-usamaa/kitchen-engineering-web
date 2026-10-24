@@ -5,6 +5,10 @@ const booleanFlag = z
   .default("false")
   .transform((value) => value === "true" || value === "1");
 
+/** hPanel stores cleared variables as "": treat that as unset. */
+const optional = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((value) => (value === "" ? undefined : value), schema.optional());
+
 /**
  * The only place process.env is read. Parsed once at import, so a missing or
  * malformed variable fails at boot instead of on the first request that needs it.
@@ -27,30 +31,30 @@ const envSchema = z
     AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 characters"),
     // Bearer token for /api/cron/* (scheduled publishing, cleanup). Unset: those routes 404.
     CRON_SECRET: z.string().min(32, "CRON_SECRET must be at least 32 characters").optional(),
-    // Resend. Without a key, emails are printed to the server log (development only).
-    EMAIL_API_KEY: z.string().min(1).optional(),
-    EMAIL_FROM: z.string().min(3).optional(),
+    // Outgoing email over SMTP (Hostinger Email: smtp.hostinger.com, 465, a sending mailbox,
+    // docs/06). Unset: emails are printed to the server log (development only).
+    SMTP_HOST: optional(z.string().min(1)),
+    // 465 = TLS from the start; 587 = STARTTLS (required).
+    SMTP_PORT: z.preprocess(
+      (value) => (value === "" ? undefined : value),
+      z.coerce.number().int().min(1).max(65535).default(465),
+    ),
+    SMTP_USER: optional(z.string().min(1)),
+    SMTP_PASSWORD: optional(z.string().min(1)),
+    // Sender, e.g. "Kitchen Engineering <noreply@kitchenengineering.com.pk>" (the SMTP mailbox).
+    EMAIL_FROM: optional(z.string().min(3)),
     // Where new-enquiry notifications go; falls back to Settings → Contact → email.
     ENQUIRY_NOTIFY_TO: z.email().optional(),
-    // Uploads: "local" writes to ./.uploads (development only); "r2" uses Cloudflare R2.
-    MEDIA_STORAGE: z.enum(["local", "r2"]).default("local"),
-    R2_ACCOUNT_ID: z.string().min(1).optional(),
-    R2_ACCESS_KEY_ID: z.string().min(1).optional(),
-    R2_SECRET_ACCESS_KEY: z.string().min(1).optional(),
-    R2_BUCKET: z.string().min(1).optional(),
-    // Public base URL of the bucket (custom domain or r2.dev), no trailing slash.
-    R2_PUBLIC_URL: z.url({ protocol: /^https$/ }).optional(),
+    // Media folder. Required on Hostinger: an absolute path outside the deployed app, e.g.
+    // /home/u217069425/ke-media/production (docs/06). Unset: ./.uploads (development).
+    MEDIA_DIR: optional(
+      z.string().refine((dir) => dir.startsWith("/"), "MEDIA_DIR must be an absolute path"),
+    ),
   })
-  .refine(
-    (env) =>
-      env.MEDIA_STORAGE !== "r2" ||
-      (env.R2_ACCOUNT_ID &&
-        env.R2_ACCESS_KEY_ID &&
-        env.R2_SECRET_ACCESS_KEY &&
-        env.R2_BUCKET &&
-        env.R2_PUBLIC_URL),
-    { message: "MEDIA_STORAGE=r2 needs all R2_* variables", path: ["MEDIA_STORAGE"] },
-  );
+  .refine((env) => !env.SMTP_HOST || (env.SMTP_USER && env.SMTP_PASSWORD && env.EMAIL_FROM), {
+    message: "SMTP_HOST needs SMTP_USER, SMTP_PASSWORD and EMAIL_FROM",
+    path: ["SMTP_HOST"],
+  });
 
 const parsed = envSchema.safeParse(process.env);
 

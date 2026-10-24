@@ -17,7 +17,7 @@ describe("buildMetadata", () => {
       seo: {},
       path: "/products/deck-ovens",
       descriptionFallbacks: [null, "Stone-deck ovens for bakeries."],
-      image: { url: "/media-local/a.jpg", width: 1200, height: 630, alt: "Oven" },
+      image: { url: "/media/a.jpg", width: 1200, height: 630, alt: "Oven" },
       site,
     });
     expect(meta.title).toEqual({ absolute: "Deck ovens | Kitchen Engineering" });
@@ -27,7 +27,7 @@ describe("buildMetadata", () => {
     );
     expect(meta.openGraph).toMatchObject({
       title: "Deck ovens | Kitchen Engineering",
-      images: [{ url: "https://kitchenengineering.com.pk/media-local/a.jpg", width: 1200 }],
+      images: [{ url: "https://kitchenengineering.com.pk/media/a.jpg", width: 1200 }],
     });
     expect(meta.robots).toEqual({ index: true, follow: true });
   });

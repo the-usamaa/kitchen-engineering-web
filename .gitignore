@@ -45,7 +45,7 @@ next-env.d.ts
 .vscode/*
 !.vscode/extensions.json
 
-# local media uploads (MEDIA_STORAGE=local)
+# local media uploads (MEDIA_DIR unset)
 /.uploads/
 
 # local test logins (never commit)

@@ -51,7 +51,7 @@ What the first deployment showed. Trust these over guesses; re-check if Hostinge
 
 **What passed on staging:** HTTPS home, noindex (meta + `X-Robots-Tag`), `robots.txt` `Disallow: /`, staging-host sitemap, admin login, a dashboard edit showing on the public product page, a media upload (Origin/Host survive the proxy), and 404s for `/CLAUDE.md`, `/docs/…`, `/package.json`, `/ke-app.zip`.
 
-**One tool per job** (recommended; see DECISIONS.md once agreed):
+**One tool per job** (agreed 2026-10-24, DECISIONS.md):
 
 | Job                                            | Use                                                                                                                                                                  | Don't add                                                                                                                               |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -60,12 +60,13 @@ What the first deployment showed. Trust these over guesses; re-check if Hostinge
 | Page and data caching                          | Next.js (Cache Components, cache tags, `revalidateTag` on save). Dynamic HTML is `private, no-store`, so the CDN only caches `/_next/static` (`immutable`) and media | Hostinger's LiteSpeed server cache for this site: Next sends no LiteSpeed cache headers, so it adds nothing but a second place to purge |
 | Security headers, rate limits, auth, CSP, HSTS | the app (`next.config.ts`, docs/04). HSTS is not sent yet: add it with the CSP in Phase 7, production only                                                           | duplicate headers in hPanel                                                                                                             |
 | Bot protection on forms                        | Cloudflare Turnstile (no DNS change needed)                                                                                                                          | a second captcha                                                                                                                        |
+| Outgoing email                                 | Hostinger Email mailbox over SMTP, see Email                                                                                                                         | Resend or another sending service                                                                                                       |
 | Backups                                        | Hostinger daily backups (files + databases); verify one restore before launch                                                                                        |                                                                                                                                         |
-| Media storage                                  | to be decided, see Uploads                                                                                                                                           |                                                                                                                                         |
+| Media storage                                  | folder on the Hostinger account (`MEDIA_DIR`), see Uploads                                                                                                           | Cloudflare R2 (needs DNS on Cloudflare)                                                                                                 |
 
 ## Environment variables (example names)
 
-`NEXT_PUBLIC_SITE_URL`, `DATABASE_URL`, `DATABASE_POOL_SIZE` (optional), `AUTH_SECRET`, `EMAIL_API_KEY`, `EMAIL_FROM`, `ENQUIRY_NOTIFY_TO`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, storage keys if using R2/S3, `NEXT_PUBLIC_NOINDEX` (true on staging).
+`NEXT_PUBLIC_SITE_URL`, `DATABASE_URL`, `DATABASE_POOL_SIZE` (optional), `AUTH_SECRET`, `CRON_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`, `ENQUIRY_NOTIFY_TO`, `MEDIA_DIR`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_NOINDEX` (true on staging). Full list with comments: `.env.example`.
 
 ## Environments
 
@@ -171,12 +172,26 @@ TEST_DATABASE_URL=mysql://ke:ke-local-dev@127.0.0.1:3307/
 
 and `npm run db:reset`. `docker compose down` stops it; the data stays in the `ke-mariadb` volume.
 
-## Uploads
+## Uploads (media folder on the Hostinger account)
 
-Confirmed on staging: `MEDIA_STORAGE=local` writes to `./.uploads` inside the current build's folder, which every deploy replaces, so uploads made there disappear at the next deploy. Production needs storage outside the deploy. The two options (decision pending, record it in DECISIONS.md):
+Decision: DECISIONS.md, 2026-10-24. Uploads go to `MEDIA_DIR`, a folder on the account **outside** the deployed app. The app's own folder is replaced by every deploy (seen on staging: files in `./.uploads` were gone after the next build), so it must never hold uploads.
 
-- **Cloudflare R2** (already built: set `MEDIA_STORAGE=r2` and the `R2_*` variables). Catch: production needs a custom domain on the bucket, and Cloudflare only allows that for domains whose DNS is on Cloudflare; the `r2.dev` URL is rate-limited and meant for testing. With DNS staying at Hostinger, R2 is only fit for staging.
-- **A persistent folder on the Hostinger account, outside the deploy** (e.g. `/home/u217069425/ke-media/<env>`): needs a small change (configurable folder, allowed in production), served by `/media-local/…` with `immutable` caching, so the Hostinger CDN caches it. Backed up with the account; uses the plan's disk quota. Check first that the app may write there.
+- One folder per environment, never shared: `/home/u217069425/ke-media/staging` and `/home/u217069425/ke-media/production`. Never inside `public_html` (Hostinger regenerates it on deploy) or `domains/…`.
+- Set `MEDIA_DIR` in the app's environment variables. In production the server checks at start-up that it is set and writable (`src/instrumentation-node.ts`); if not, every request answers 500 and the runtime log says why (`MEDIA_DIR is not set` / `… is not writable`). A relative path is rejected when the environment is parsed.
+- Files are served by the app at `/media/<key>` with `Cache-Control: public, max-age=31536000, immutable` (keys are random and never reused), so the Hostinger CDN caches them in production. WebP sizes are made once at upload; nothing is resized per request.
+- Disk space and the file-count (inode) limit are shared with the live WordPress site and the other sites on the account; every image is an original plus a few WebP files. Check usage in hPanel now and then.
+- Backups: the folder is in the account's home directory, so Hostinger's backups include it. Verify one restore before launch.
+- **First deploy with this code (not yet verified on the server):** set `MEDIA_DIR`, deploy, upload an image, redeploy, and check the image still loads. If the app can't write there, the site answers 500 and the runtime log says so.
+
+## Email (Hostinger Email over SMTP)
+
+Decision: DECISIONS.md, 2026-10-24. The domain's inboxes are on Google Workspace (MX `smtp.google.com`); Hostinger only sends.
+
+- Create one sending mailbox in hPanel → Emails, e.g. `noreply@kitchenengineering.com.pk` (Business hosting includes mailboxes). Sending works although incoming mail for the domain goes to Google. Leave the MX records alone.
+- App variables: `SMTP_HOST=smtp.hostinger.com`, `SMTP_PORT=465`, `SMTP_USER` / `SMTP_PASSWORD` (the mailbox), `EMAIL_FROM="Kitchen Engineering <noreply@kitchenengineering.com.pk>"` (must be that mailbox). 587 (STARTTLS) also works if 465 is blocked.
+- DNS (managed from the account that owns the domain): SPF already has `include:_spf.mail.hostinger.com`; add Hostinger's DKIM record for the domain (hPanel → Emails → DNS settings shows it), and later move DMARC from `p=none` to `quarantine` once reports look clean. Without DKIM, Gmail is likelier to file the mail as spam.
+- Hostinger caps emails per mailbox per day; enquiry notifications and password resets are far below it.
+- **First deploy (not yet verified on the server):** check that the app can reach `smtp.hostinger.com:465` by sending a password reset; if the runtime log shows a timeout, try 587, then ask Hostinger. Fallback: Google Workspace SMTP relay (needs `include:_spf.google.com` in SPF).
 
 ## Constraints to watch
 
@@ -198,7 +213,7 @@ Use the staging host and staging secret for staging. If the job stops, overdue i
 ## Check on staging (can't be settled by code review)
 
 - Client IP: `X-Forwarded-For` as seen by the app. The code trusts only the right-most entry (`src/lib/auth/request.ts`); if Hostinger adds more than one hop, raise `TRUSTED_PROXY_HOPS`.
-- Origin/Host: an upload in the media library and a WhatsApp click both succeed (they 403 if the proxy rewrites `Host` without `X-Forwarded-Host`).
+- Origin/Host: an upload in the media library (passed on staging 2026-10-24) and a WhatsApp click both succeed (they 403 if the proxy rewrites `Host` without `X-Forwarded-Host`).
 - The cron job above returns `{"ok":true,…}` and a scheduled test page goes live.
 - Public routing (Phase 5): an unknown URL returns a real `404`, a deleted page `410`, an old URL its `301`; `curl -I` shows the status, not a 200. The proxy queries the database on every page request: watch connections per hour under crawler traffic (Server settings above).
 - `robots.txt` says `Disallow: /` on staging (`NEXT_PUBLIC_NOINDEX=true`); `sitemap.xml` lists only published pages.
@@ -218,7 +233,8 @@ Use the staging host and staging secret for staging. If the job stops, overdue i
 - [ ] SSL active, HTTP→HTTPS, one canonical host
 - [ ] Admin user created, default seed data removed
 - [ ] Enquiry form delivers email to the client; spam protection live
-- [ ] Media upload, replace, delete work in production
+- [ ] `MEDIA_DIR` set; media upload, replace, delete work in production, and an upload survives a redeploy
+- [ ] Sending mailbox created, DKIM record added, a password reset email arrives
 - [ ] Sitemap/robots correct; noindex flag OFF
 - [ ] Redirects from old URLs live
 - [ ] Analytics and Search Console connected

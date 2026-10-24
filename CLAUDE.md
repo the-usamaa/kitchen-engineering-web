@@ -15,7 +15,7 @@
 - Catalogue: enquiry-based. Per product either a PKR price range is shown (still with enquiry CTA) or price is "on request". Every product has an enquiry form and a WhatsApp button whose prefilled message identifies the page/product the visitor came from.
 - Sample categories: Coffee Machines, Waffle & Donut Machines, Deck Ovens, Toasters, Panini Grills, Blenders, Slush Machines
 - Branding: new brand guidelines in progress — no design work until they arrive
-- Integrations: Resend (email), GA4, Google Search Console, Microsoft Clarity, Cloudflare Turnstile, Google Maps embed, WhatsApp click-to-chat, Cloudflare R2 (uploads)
+- Integrations: Hostinger Email over SMTP (outgoing email), GA4, Google Search Console, Microsoft Clarity, Cloudflare Turnstile, Google Maps embed, WhatsApp click-to-chat, media in a folder on the Hostinger account (see DECISIONS.md)
 - Contact details (WhatsApp, phone, address, enquiry email): placeholders until the client supplies them
 - GitHub: https://github.com/the-usamaa/kitchen-engineering-web (private)
 

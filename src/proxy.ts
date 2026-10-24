@@ -122,6 +122,6 @@ export const config = {
     "/api/admin/:path*",
     // Every other page request (old-site URLs may have any shape), but not the app's
     // own assets and generated files.
-    "/((?!_next/|api/|media-local/|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$).*)",
+    "/((?!_next/|api/|media/|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$).*)",
   ],
 };

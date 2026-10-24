@@ -13,6 +13,22 @@ Hostinger runs Node.js/Next.js apps only on its **Business/Cloud web hosting pla
 5. Add environment variables in hPanel (never in the repo). Required list lives in `.env.example`.
 6. Attach the domain, enable SSL, force HTTPS, choose one canonical host (www or apex) and redirect the other.
 
+## Archive deployment (staging, no GitHub link)
+
+When GitHub can't be linked, the Node app is built from an uploaded zip. Why and what is excluded: DECISIONS.md, 2026-10-24.
+
+- `npm run deploy:zip` builds `deploy/ke-app.zip` (gitignored) from the **last commit**: commit first, uncommitted changes are not shipped (the script warns).
+- It contains only `package.json`, `package-lock.json`, `.nvmrc`, `next.config.ts`, `tsconfig.json`, `postcss.config.mjs` and `src/` (minus tests, `src/test/` and the DB CLI). Never add `CLAUDE.md`, `docs/`, `.claude/`, `.env*`, test logins or local tooling, and never put such files in `public/`.
+- The script prints PASS/FAIL for excluded names and secret values and refuses to leave a zip behind on FAIL.
+- Migrations and seed run from the Mac against the staging database (Remote MySQL rule for your IP, removed afterwards), not on the server.
+
+Redeploy (one command locally, then three Hostinger steps, done through hPanel or the Hostinger API):
+
+1. `npm run deploy:zip`
+2. Upload `deploy/ke-app.zip` to the staging website's `public_html` (File Manager, or the API's upload URL).
+3. Start a build: Node 24, framework Next.js, build `npm run build`, npm, archive path `ke-app.zip`. Read the build log; a successful build replaces the running app.
+4. After a schema change, run `npm run db:migrate` against the staging database first. `NEXT_PUBLIC_*` changes need a new build, not just a restart.
+
 ## Environment variables (example names)
 
 `NEXT_PUBLIC_SITE_URL`, `DATABASE_URL`, `DATABASE_POOL_SIZE` (optional), `AUTH_SECRET`, `EMAIL_API_KEY`, `EMAIL_FROM`, `ENQUIRY_NOTIFY_TO`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, storage keys if using R2/S3, `NEXT_PUBLIC_NOINDEX` (true on staging).

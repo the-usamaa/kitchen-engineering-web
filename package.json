@@ -20,7 +20,8 @@
     "admin:create": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/create-admin.ts",
     "mysql:setup": "bash scripts/local-mysql/setup.sh",
     "mysql:start": "bash scripts/local-mysql/start.sh",
-    "mysql:stop": "bash scripts/local-mysql/stop.sh"
+    "mysql:stop": "bash scripts/local-mysql/stop.sh",
+    "deploy:zip": "bash scripts/deploy/build-zip.sh"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",

@@ -2,6 +2,14 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-10-24 — Staging deploys by archive upload, from `main`
+
+- **Why:** GitHub can't be linked to this Hostinger account, so staging (`staging.kitchenengineering.com.pk`) is a Node.js app built from an uploaded zip. The account also hosts the client's live WordPress site: staging has its own website folder, database and user, and nothing touches the live site.
+- **Allowlist archive:** `npm run deploy:zip` (`scripts/deploy/build-zip.sh`) copies only what `npm install` + `next build` need (`package.json`, lockfile, `.nvmrc`, Next/TS/PostCSS config, `src/`) from the last commit via `git archive`, so untracked files (`.env.local`, test logins, uploads) can't slip in. Tests, `src/test/` and the database CLI (migrations, seed, reset, create-admin: run from a Mac against the remote DB) are stripped.
+- **Kept off the server on purpose:** AI and project-instruction files (`CLAUDE.md`, `AGENTS.md`, `DECISIONS.md`, `CHANGELOG.md`, `docs/`, `.claude/`, `.agents/`, `skills-lock.json`), `graphify-out/`, local MySQL and Docker tooling. They hold internal notes and process, are useless at runtime, and the code only mentions `docs/` in comments.
+- **Checks in the script:** it fails and deletes the zip if any excluded name, any value from local `.env*` files, or a credential-shaped string (private key, `mysql://user:pass@`, Resend key) is inside.
+- **Alternatives:** GitHub auto-deploy (not possible here); a denylist zip of the working tree (one forgotten pattern ships a secret).
+
 ## 2026-10-24 — Static pages: coded, SEO-only in the dashboard (user's choice)
 
 - **All static pages are coded** (Home, About, B2B, Contact, FAQs, Privacy, Terms): layout and copy live in `src/components/site/pages/` and `src/content/`. The dashboard edits only each page's name, slug, status and SEO. Replaces the per-page field config (`page-fields.ts`), generic pages and the block editor, which were removed (migration `0003`).

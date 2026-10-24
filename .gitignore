@@ -57,3 +57,6 @@ next-env.d.ts
 .playwright-cli/
 # Knowledge graph output from /graphify (generated, rebuildable)
 graphify-out/
+
+# Hostinger deployment archive (npm run deploy:zip)
+/deploy/

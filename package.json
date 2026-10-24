@@ -22,7 +22,7 @@
     "mysql:start": "bash scripts/local-mysql/start.sh",
     "mysql:stop": "bash scripts/local-mysql/stop.sh",
     "deploy:zip": "bash scripts/deploy/build-zip.sh",
-    "build:hostinger": "next build --webpack"
+    "build:hostinger": "NEXT_BUILD_CPUS=1 next build --webpack"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",

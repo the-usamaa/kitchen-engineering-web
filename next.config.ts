@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
   experimental: {
     // The proxy buffers request bodies; the default 10 MB would truncate 20 MB PDF uploads.
     proxyClientMaxBodySize: "21mb",
+    // Build workers. Next starts one per CPU (56 on Hostinger), which the account's process
+    // limits kill with SIGABRT; `build:hostinger` sets NEXT_BUILD_CPUS=1 (docs/06).
+    ...(process.env.NEXT_BUILD_CPUS ? { cpus: Number(process.env.NEXT_BUILD_CPUS) } : {}),
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

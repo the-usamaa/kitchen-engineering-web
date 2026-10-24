@@ -30,6 +30,39 @@ Redeploy (one command locally, then three Hostinger steps, done through hPanel o
    - `build:hostinger` is `NEXT_BUILD_CPUS=1 next build --webpack`. One build worker: Next starts one per CPU (56 on Hostinger's server) and the account's process limits kill them (`build worker exited with code: null and signal: SIGABRT`). Turbopack (the default `build`) fails on Hostinger: its PostCSS worker process for `globals.css` exits before Turbopack can connect ("node process exited before we could connect to it"), most likely Hostinger's per-account process limits. Webpack runs PostCSS in-process. Local `npm run build`/`check` stay on Turbopack.
 4. After a schema change, run `npm run db:migrate` against the staging database first. `NEXT_PUBLIC_*` changes need a new build, not just a restart.
 
+## Hostinger platform notes (verified on staging, 2026-10-24)
+
+What the first deployment showed. Trust these over guesses; re-check if Hostinger changes the product.
+
+**Account and site**
+
+- Account `u217069425` (order 1007734174) also hosts the client's live WordPress site (`kitchenengineering.com.pk`) and other sites. Touch only the staging website, its database and its environment variables.
+- The domain is registered on another customer account: DNS can't be read or changed through this account's API (403), although the nameservers are Hostinger's. `staging.` already had its A record and a Let's Encrypt certificate.
+- `staging.kitchenengineering.com.pk` is an addon website created as a plain website, not through **Add website → Node.js Apps**. The Node.js build, environment and log APIs work on it, but the API's upload URL does not (404): upload the zip in hPanel **File Manager** (`public_html`, don't extract it).
+
+**Build and runtime**
+
+- Node 24 is offered (18/20/22/24). The build runs `npm install` (dev dependencies included), then the build script, on a 56-CPU server with tight per-account process limits: hence `build:hostinger` (webpack, one worker), see Archive deployment.
+- Publishing copies the standalone output into a per-build version folder and switches `current` to it. `public_html` is left with only Hostinger's `.htaccess` (the uploaded zip and `default.php` are removed). Anything the app writes inside its own folder, such as `./.uploads`, is gone after the next deploy.
+- LiteSpeed sits in front of the Node process: HTTP→HTTPS 301 is done for us, responses are gzip-compressed, dotfiles (`/.env`) get 403 from LiteSpeed before reaching the app, and it adds `Content-Security-Policy: upgrade-insecure-requests` to every response (it combines with ours when Phase 7 adds a CSP).
+- Environment variables: the API replaces the whole set at once and only shows masked values, so keep the full list in `.env.staging.local` (gitignored) and send all of it each time.
+- Runtime logs show one `failed to get redirect response TypeError: fetch failed` after login: Next.js could not prefetch the redirect target behind the proxy and fell back to a normal redirect. Login works; harmless.
+- Cron jobs can't be created through this API: add them in hPanel (Scheduled publishing below). None exist yet for staging.
+
+**What passed on staging:** HTTPS home, noindex (meta + `X-Robots-Tag`), `robots.txt` `Disallow: /`, staging-host sitemap, admin login, a dashboard edit showing on the public product page, a media upload (Origin/Host survive the proxy), and 404s for `/CLAUDE.md`, `/docs/…`, `/package.json`, `/ke-app.zip`.
+
+**One tool per job** (recommended; see DECISIONS.md once agreed):
+
+| Job                                            | Use                                                                                                                                                                  | Don't add                                                                                                                               |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| TLS, HTTPS redirect                            | Hostinger SSL + its redirect                                                                                                                                         | app-level redirects                                                                                                                     |
+| CDN, edge DDoS shielding                       | Hostinger CDN (already on for the live domain, `server: hcdn`); turn it on for production at cutover                                                                 | Cloudflare proxying (needs moving DNS and would put two CDNs in front)                                                                  |
+| Page and data caching                          | Next.js (Cache Components, cache tags, `revalidateTag` on save). Dynamic HTML is `private, no-store`, so the CDN only caches `/_next/static` (`immutable`) and media | Hostinger's LiteSpeed server cache for this site: Next sends no LiteSpeed cache headers, so it adds nothing but a second place to purge |
+| Security headers, rate limits, auth, CSP, HSTS | the app (`next.config.ts`, docs/04). HSTS is not sent yet: add it with the CSP in Phase 7, production only                                                           | duplicate headers in hPanel                                                                                                             |
+| Bot protection on forms                        | Cloudflare Turnstile (no DNS change needed)                                                                                                                          | a second captcha                                                                                                                        |
+| Backups                                        | Hostinger daily backups (files + databases); verify one restore before launch                                                                                        |                                                                                                                                         |
+| Media storage                                  | to be decided, see Uploads                                                                                                                                           |                                                                                                                                         |
+
 ## Environment variables (example names)
 
 `NEXT_PUBLIC_SITE_URL`, `DATABASE_URL`, `DATABASE_POOL_SIZE` (optional), `AUTH_SECRET`, `EMAIL_API_KEY`, `EMAIL_FROM`, `ENQUIRY_NOTIFY_TO`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, storage keys if using R2/S3, `NEXT_PUBLIC_NOINDEX` (true on staging).
@@ -140,7 +173,10 @@ and `npm run db:reset`. `docker compose down` stops it; the data stays in the `k
 
 ## Uploads
 
-Local disk may not persist across deployments. Use external object storage for media (docs/01). Record the choice in DECISIONS.md.
+Confirmed on staging: `MEDIA_STORAGE=local` writes to `./.uploads` inside the current build's folder, which every deploy replaces, so uploads made there disappear at the next deploy. Production needs storage outside the deploy. The two options (decision pending, record it in DECISIONS.md):
+
+- **Cloudflare R2** (already built: set `MEDIA_STORAGE=r2` and the `R2_*` variables). Catch: production needs a custom domain on the bucket, and Cloudflare only allows that for domains whose DNS is on Cloudflare; the `r2.dev` URL is rate-limited and meant for testing. With DNS staying at Hostinger, R2 is only fit for staging.
+- **A persistent folder on the Hostinger account, outside the deploy** (e.g. `/home/u217069425/ke-media/<env>`): needs a small change (configurable folder, allowed in production), served by `/media-local/…` with `immutable` caching, so the Hostinger CDN caches it. Backed up with the account; uses the plan's disk quota. Check first that the app may write there.
 
 ## Constraints to watch
 

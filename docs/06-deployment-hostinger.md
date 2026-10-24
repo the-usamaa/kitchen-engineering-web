@@ -26,7 +26,8 @@ Redeploy (one command locally, then three Hostinger steps, done through hPanel o
 
 1. `npm run deploy:zip`
 2. Upload `deploy/ke-app.zip` to the staging website's `public_html` (File Manager, or the API's upload URL).
-3. Start a build: Node 24, framework Next.js, build `npm run build`, npm, archive path `ke-app.zip`. Read the build log; a successful build replaces the running app.
+3. Start a build: Node 24, framework Next.js, build script `build:hostinger`, npm, archive path `ke-app.zip`. Read the build log; a successful build replaces the running app.
+   - `build:hostinger` is `next build --webpack`. Turbopack (the default `build`) fails on Hostinger: its PostCSS worker process for `globals.css` exits before Turbopack can connect ("node process exited before we could connect to it"), most likely Hostinger's per-account process limits. Webpack runs PostCSS in-process. Local `npm run build`/`check` stay on Turbopack.
 4. After a schema change, run `npm run db:migrate` against the staging database first. `NEXT_PUBLIC_*` changes need a new build, not just a restart.
 
 ## Environment variables (example names)

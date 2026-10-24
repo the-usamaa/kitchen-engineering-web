@@ -8,6 +8,7 @@ Choices that would be painful to rediscover. Newest first. Format: date — deci
 - **Allowlist archive:** `npm run deploy:zip` (`scripts/deploy/build-zip.sh`) copies only what `npm install` + `next build` need (`package.json`, lockfile, `.nvmrc`, Next/TS/PostCSS config, `src/`) from the last commit via `git archive`, so untracked files (`.env.local`, test logins, uploads) can't slip in. Tests, `src/test/` and the database CLI (migrations, seed, reset, create-admin: run from a Mac against the remote DB) are stripped.
 - **Kept off the server on purpose:** AI and project-instruction files (`CLAUDE.md`, `AGENTS.md`, `DECISIONS.md`, `CHANGELOG.md`, `docs/`, `.claude/`, `.agents/`, `skills-lock.json`), `graphify-out/`, local MySQL and Docker tooling. They hold internal notes and process, are useless at runtime, and the code only mentions `docs/` in comments.
 - **Checks in the script:** it fails and deletes the zip if any excluded name, any value from local `.env*` files, or a credential-shaped string (private key, `mysql://user:pass@`, Resend key) is inside.
+- **Webpack on Hostinger:** the server builds with `npm run build:hostinger` (`next build --webpack`); Turbopack's separate PostCSS process dies in Hostinger's build sandbox (first staging build, 2026-10-24). Local builds keep Turbopack; both built and served the same pages locally.
 - **Alternatives:** GitHub auto-deploy (not possible here); a denylist zip of the working tree (one forgotten pattern ships a secret).
 
 ## 2026-10-24 — Static pages: coded, SEO-only in the dashboard (user's choice)

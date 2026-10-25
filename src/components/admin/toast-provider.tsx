@@ -29,7 +29,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             role={t.tone === "error" ? "alert" : "status"}
-            className={`pointer-events-auto rounded-md border px-4 py-3 text-sm shadow-md ${
+            className={`pointer-events-auto rounded-lg border px-4 py-3 text-sm shadow-lg transition-[opacity,transform] duration-300 ease-out starting:translate-y-2 starting:opacity-0 ${
               t.tone === "error"
                 ? "border-danger/30 bg-danger-surface text-danger"
                 : "border-success/30 bg-success-surface text-success"

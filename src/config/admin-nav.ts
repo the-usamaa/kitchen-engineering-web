@@ -1,8 +1,10 @@
+import type { IconName } from "@/components/admin/icons";
 import type { UserRole } from "@/config/constants";
 
 export type AdminNavItem = {
   label: string;
   href: string;
+  icon: IconName;
   roles: readonly UserRole[];
 };
 
@@ -11,30 +13,33 @@ const ADMIN: readonly UserRole[] = ["admin"];
 
 /** Sidebar order follows the Phase 4 build order. Editors never see admin-only items. */
 export const ADMIN_NAV: { heading: string; items: AdminNavItem[] }[] = [
-  { heading: "Overview", items: [{ label: "Dashboard", href: "/admin", roles: ALL }] },
+  {
+    heading: "Overview",
+    items: [{ label: "Dashboard", href: "/admin", icon: "dashboard", roles: ALL }],
+  },
   {
     heading: "Content",
     items: [
-      { label: "Pages", href: "/admin/pages", roles: ALL },
-      { label: "Case studies", href: "/admin/case-studies", roles: ALL },
-      { label: "Products", href: "/admin/products", roles: ALL },
-      { label: "Categories", href: "/admin/categories", roles: ALL },
-      { label: "Media", href: "/admin/media", roles: ALL },
+      { label: "Pages", href: "/admin/pages", icon: "pages", roles: ALL },
+      { label: "Case studies", href: "/admin/case-studies", icon: "caseStudies", roles: ALL },
+      { label: "Products", href: "/admin/products", icon: "products", roles: ALL },
+      { label: "Categories", href: "/admin/categories", icon: "categories", roles: ALL },
+      { label: "Media", href: "/admin/media", icon: "media", roles: ALL },
     ],
   },
   {
     heading: "Leads",
     items: [
-      { label: "Enquiries", href: "/admin/enquiries", roles: ALL },
-      { label: "WhatsApp & calls", href: "/admin/lead-events", roles: ALL },
+      { label: "Enquiries", href: "/admin/enquiries", icon: "enquiries", roles: ALL },
+      { label: "WhatsApp & calls", href: "/admin/lead-events", icon: "leadEvents", roles: ALL },
     ],
   },
   {
     heading: "Site",
     items: [
-      { label: "Settings", href: "/admin/settings", roles: ADMIN },
-      { label: "Redirects", href: "/admin/redirects", roles: ADMIN },
-      { label: "Users", href: "/admin/users", roles: ADMIN },
+      { label: "Settings", href: "/admin/settings", icon: "settings", roles: ADMIN },
+      { label: "Redirects", href: "/admin/redirects", icon: "redirects", roles: ADMIN },
+      { label: "Users", href: "/admin/users", icon: "users", roles: ADMIN },
     ],
   },
 ];

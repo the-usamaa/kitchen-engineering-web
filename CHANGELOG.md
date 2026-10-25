@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-10-25 — Dashboard design pass and analytics overview
+
+### Done
+
+- **Design tokens in three layers** (`src/app/globals.css`): placeholder palette (`--orange-*`, `--steel-*`) → semantic tokens (`--primary`, `--surface`, `--sidebar-*`, `--chart-*`…) → motion and type (`--ease-out`, `--font-sans`). Brand guidelines only need to change the palette hex values.
+- **Admin shell:** dark steel sidebar with icons and an orange active marker; sticky breadcrumb bar with "View site"; below `lg` a top bar and a `<dialog>` drawer (focus trap, Escape, closes on navigation).
+- **Shared UI:** buttons with press feedback, badges with status dots, filter bars as a two-column grid on phones, tinted table headers and a readable first column when tables scroll sideways, redesigned sign-in screen.
+- **Overview (`/admin`):** 7/30/90-day range switch (`?range=`), KPI cards with change vs the previous period and sparklines, stacked leads-over-time chart (series toggles, hover/tap/arrow-key tooltip), inbox health (waiting count, oldest unread, status split, response rate), lead sources/pages/enquiry-type tabs, weekday × hour heatmap (Pakistan time), top products by leads, latest enquiries, content counts. All from existing enquiry and lead-event data; no schema change.
+- Aggregation in `src/lib/admin/overview.ts` with 10 unit tests; `npm run db:demo-leads` (local only, `-- --clear` removes them) adds 120 days of sample leads for previewing.
+
+### Next
+
+- Swap palette values (and font) when the brand guidelines arrive.
+
+### Open questions
+
+- Brand colours, font and logo.
+
 ## 2026-10-24 — Static pages coded, SEO-only in the dashboard; branches merged (`main`)
 
 ### Done

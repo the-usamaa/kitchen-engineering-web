@@ -23,7 +23,7 @@ export function Pagination({
   };
 
   const linkClass =
-    "border-border bg-surface rounded-md border px-3 py-2 text-sm hover:bg-surface-muted";
+    "border-border bg-surface inline-flex min-h-9 items-center rounded-md border px-3 text-sm font-medium shadow-xs transition-[background-color,transform] duration-150 hover:bg-surface-muted active:scale-[0.97]";
 
   return (
     <nav aria-label="Pagination" className="flex items-center justify-between gap-4">
@@ -34,7 +34,7 @@ export function Pagination({
       ) : (
         <span />
       )}
-      <span className="text-muted text-sm">
+      <span className="text-muted text-sm tabular-nums">
         Page {page} of {pageCount}
       </span>
       {page < pageCount ? (

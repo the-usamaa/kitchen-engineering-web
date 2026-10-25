@@ -1,29 +1,94 @@
 @import "tailwindcss";
 
 /*
- * Placeholder tokens. The public palette and type scale arrive with the brand
- * guidelines (Phase 6); the admin keeps this neutral set. Components use these
- * token utilities only (bg-surface, text-muted, border-border…), never raw hex.
+ * Design tokens. Three layers, so the brand guidelines only touch layer 1:
+ *
+ *   1. Palette   — raw brand scales (--orange-*, --steel-*). PLACEHOLDER values until the
+ *                  brand guidelines arrive; swap the hex values here and nothing else.
+ *   2. Semantic  — what a colour is for (--primary, --surface, --sidebar…), mapped to the
+ *                  palette. Components use these through Tailwind utilities
+ *                  (bg-surface, text-muted, border-border, bg-chart-1…), never raw hex.
+ *   3. Motion and type — easing curves, durations and the font stack.
+ *
+ * Contrast notes: --primary (orange-600) passes WCAG AA for white text and for links on
+ * white. orange-500 is brighter but only for marks (chart bars, indicators), not text.
  */
 :root {
-  --background: #f6f7f8;
-  --foreground: #16181d;
+  /* 1. Palette (placeholder) */
+  --orange-50: #fff6ed;
+  --orange-100: #ffead5;
+  --orange-200: #fdd1aa;
+  --orange-300: #fbb074;
+  --orange-400: #f8873d;
+  --orange-500: #ef6a1a;
+  --orange-600: #c94a0c;
+  --orange-700: #a33b0c;
+  --orange-800: #812f10;
+  --orange-900: #682811;
+
+  --steel-50: #f6f7f9;
+  --steel-100: #eceff2;
+  --steel-200: #d6dbe1;
+  --steel-300: #b4bdc7;
+  --steel-400: #8a96a3;
+  --steel-500: #6b7785;
+  --steel-600: #56616d;
+  --steel-700: #464f59;
+  --steel-800: #353c44;
+  --steel-900: #23282e;
+  --steel-950: #171a1e;
+
+  /* 2. Semantic */
+  --background: var(--steel-50);
+  --foreground: var(--steel-950);
   --surface: #ffffff;
-  --surface-muted: #eef0f3;
-  --border: #d9dde3;
-  --muted: #5b6270;
-  --primary: #1f4fd1;
-  --primary-hover: #183fa8;
+  --surface-muted: var(--steel-100);
+  --border: var(--steel-200);
+  --border-strong: var(--steel-300);
+  --muted: var(--steel-600);
+  --subtle: var(--steel-400);
+  --primary: var(--orange-600);
+  --primary-hover: var(--orange-700);
   --primary-foreground: #ffffff;
+  --primary-surface: var(--orange-50);
+  --accent: var(--orange-500);
   --danger: #b42318;
   --danger-surface: #fef3f2;
   --success: #067647;
   --success-surface: #ecfdf3;
-  --focus: #1f4fd1;
+  --warning: #b54708;
+  --warning-surface: #fffaeb;
+  --focus: var(--orange-600);
+
+  /* Admin sidebar: dark steel with an orange active marker. */
+  --sidebar: var(--steel-950);
+  --sidebar-foreground: #ffffff;
+  --sidebar-muted: var(--steel-300);
+  --sidebar-subtle: var(--steel-500);
+  --sidebar-hover: rgb(255 255 255 / 0.06);
+  --sidebar-active: rgb(255 255 255 / 0.09);
+  --sidebar-border: rgb(255 255 255 / 0.08);
+
+  /* Charts: categorical series in brand order, plus the empty/track colour. */
+  --chart-1: var(--orange-500);
+  --chart-2: var(--steel-700);
+  --chart-3: var(--steel-400);
+  --chart-4: var(--orange-300);
+  --chart-track: var(--steel-100);
+  --chart-grid: var(--steel-200);
+
   /* Google result preview in the SEO panel mimics Google's own colours. */
   --serp-url: #202124;
   --serp-title: #1a0dab;
   --serp-text: #4d5156;
+
+  /* 3. Motion and type */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 @theme inline {
@@ -32,22 +97,113 @@
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-surface: var(--primary-surface);
+  --color-accent: var(--accent);
   --color-danger: var(--danger);
   --color-danger-surface: var(--danger-surface);
   --color-success: var(--success);
   --color-success-surface: var(--success-surface);
+  --color-warning: var(--warning);
+  --color-warning-surface: var(--warning-surface);
   --color-focus: var(--focus);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-subtle: var(--sidebar-subtle);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-track: var(--chart-track);
+  --color-chart-grid: var(--chart-grid);
   --color-serp-url: var(--serp-url);
   --color-serp-title: var(--serp-title);
   --color-serp-text: var(--serp-text);
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+  --ease-drawer: var(--ease-drawer);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--orange-200);
+  color: var(--steel-950);
+}
+
+/*
+ * Admin data tables share one look without repeating classes on every <table>:
+ * a tinted header row and a slightly tighter type scale on small screens.
+ */
+@layer components {
+  .admin-main table thead {
+    background: var(--steel-50);
+    letter-spacing: 0.04em;
+  }
+  .admin-main table thead th {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .admin-main table tbody tr {
+    transition: background-color 120ms ease;
+  }
+  /* Tables scroll sideways on phones; keep the first (name) column readable. */
+  .admin-main table :is(th, td):first-child {
+    min-width: 12rem;
+  }
+}
+
+/* Mobile navigation drawer (<dialog>): slides in from the left, backdrop fades. */
+.nav-drawer {
+  transform: translateX(-100%);
+  transition:
+    transform 280ms var(--ease-drawer),
+    overlay 280ms allow-discrete,
+    display 280ms allow-discrete;
+}
+.nav-drawer[open] {
+  transform: translateX(0);
+}
+@starting-style {
+  .nav-drawer[open] {
+    transform: translateX(-100%);
+  }
+}
+.nav-drawer::backdrop {
+  background: rgb(23 26 30 / 0);
+  transition:
+    background-color 280ms ease,
+    overlay 280ms allow-discrete,
+    display 280ms allow-discrete;
+}
+.nav-drawer[open]::backdrop {
+  background: rgb(23 26 30 / 0.5);
+}
+@starting-style {
+  .nav-drawer[open]::backdrop {
+    background: rgb(23 26 30 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-drawer {
+    transition-duration: 0ms;
+  }
 }

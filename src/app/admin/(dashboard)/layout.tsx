@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 
 import { Breadcrumbs } from "@/components/admin/breadcrumbs";
-import { Sidebar } from "@/components/admin/sidebar";
+import { Icon } from "@/components/admin/icons";
+import { MobileNav } from "@/components/admin/mobile-nav";
+import { BrandMark, Sidebar } from "@/components/admin/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { countNewEnquiries } from "@/db/queries/leads";
 import { requireUser } from "@/lib/auth/session";
@@ -23,36 +25,43 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
   const badges = { "/admin/enquiries": await countNewEnquiries() };
 
   return (
-    <div className="flex min-h-full flex-1 flex-col md:flex-row">
-      <aside className="border-border bg-surface md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:border-r">
-        <details className="group md:hidden">
-          <summary className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-medium">
-            Menu
-            <span aria-hidden className="text-muted group-open:rotate-180">
-              ▾
-            </span>
-          </summary>
-          <div className="border-border border-t">
-            <Sidebar user={user} badges={badges} />
-          </div>
-        </details>
-        <div className="hidden h-full md:block">
-          <Sidebar user={user} badges={badges} />
-        </div>
+    <div className="flex min-h-full flex-1 flex-col lg:flex-row">
+      <MobileNav brand={<BrandMark className="size-7" />}>
+        <Sidebar user={user} badges={badges} />
+      </MobileNav>
+      <aside className="hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:w-64 lg:shrink-0">
+        <Sidebar user={user} badges={badges} />
       </aside>
-      <main id="main" className="flex min-w-0 flex-1 flex-col gap-6 px-4 py-6 sm:px-8">
-        <Breadcrumbs />
-        {children}
-      </main>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="border-border bg-surface/80 sticky top-14 z-20 flex min-h-12 items-center justify-between gap-4 border-b px-4 backdrop-blur-sm sm:px-6 lg:top-0 lg:min-h-14 lg:px-8">
+          <Breadcrumbs />
+          <a
+            href="/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-muted hover:text-foreground hidden shrink-0 items-center gap-1.5 text-sm transition-colors sm:inline-flex"
+          >
+            View site
+            <Icon name="external" className="size-4" />
+          </a>
+        </div>
+        <main
+          id="main"
+          className="admin-main mx-auto flex w-full max-w-[90rem] min-w-0 flex-1 flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
+        >
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
 
 function ShellSkeleton() {
   return (
-    <div className="flex flex-1">
-      <Skeleton className="hidden h-screen w-64 rounded-none md:block" />
-      <div className="flex flex-1 flex-col gap-4 p-8">
+    <div className="flex flex-1 flex-col lg:flex-row">
+      <div className="bg-sidebar h-14 lg:hidden" />
+      <div className="bg-sidebar hidden h-screen w-64 lg:block" />
+      <div className="flex flex-1 flex-col gap-4 p-4 sm:p-8">
         <Skeleton className="h-5 w-40" />
         <Skeleton className="h-8 w-64" />
         <Skeleton className="h-40" />

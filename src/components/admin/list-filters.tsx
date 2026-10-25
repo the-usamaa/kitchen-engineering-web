@@ -25,8 +25,12 @@ export function ListFilters({
 }) {
   const active = Boolean(q || selects.some((s) => s.value) || dateRange?.from || dateRange?.to);
   return (
-    <form method="get" role="search" className="flex flex-wrap items-end gap-3">
-      <div className="flex min-w-56 flex-1 flex-col gap-1.5">
+    <form
+      method="get"
+      role="search"
+      className="border-border bg-surface grid grid-cols-2 items-end gap-3 rounded-xl border p-3 shadow-xs sm:flex sm:flex-wrap sm:p-4"
+    >
+      <div className="col-span-2 flex flex-col gap-1.5 sm:min-w-56 sm:flex-1">
         <label htmlFor="list-q" className="text-sm font-medium">
           Search
         </label>
@@ -39,7 +43,7 @@ export function ListFilters({
         />
       </div>
       {selects.map((select) => (
-        <div key={select.name} className="flex flex-col gap-1.5">
+        <div key={select.name} className="flex min-w-0 flex-col gap-1.5 sm:min-w-36">
           <label htmlFor={`list-${select.name}`} className="text-sm font-medium">
             {select.label}
           </label>
@@ -60,7 +64,7 @@ export function ListFilters({
       ))}
       {dateRange &&
         (["from", "to"] as const).map((name) => (
-          <div key={name} className="flex flex-col gap-1.5">
+          <div key={name} className="flex min-w-0 flex-col gap-1.5">
             <label htmlFor={`list-${name}`} className="text-sm font-medium">
               {name === "from" ? "From" : "To"}
             </label>
@@ -73,17 +77,19 @@ export function ListFilters({
             />
           </div>
         ))}
-      <Button type="submit" variant="secondary">
-        Apply
-      </Button>
-      {active && (
-        <Link
-          href={clearHref}
-          className="text-primary min-h-10 content-center text-sm hover:underline"
-        >
-          Clear
-        </Link>
-      )}
+      <div className="col-span-2 flex items-center gap-3">
+        <Button type="submit" variant="secondary" className="flex-1 sm:flex-none">
+          Apply
+        </Button>
+        {active && (
+          <Link
+            href={clearHref}
+            className="text-primary min-h-10 content-center px-1 text-sm font-medium hover:underline"
+          >
+            Clear
+          </Link>
+        )}
+      </div>
     </form>
   );
 }

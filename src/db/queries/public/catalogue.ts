@@ -107,6 +107,8 @@ export type ProductCard = {
   path: string;
   shortDescription: string | null;
   imageId: number | null;
+  /** Second product image, shown on hover (an in-use shot); null when there is none. */
+  hoverImageId: number | null;
   priceDisplay: (typeof products.$inferSelect)["priceDisplay"];
   priceMin: number | null;
   priceMax: number | null;
@@ -137,6 +139,7 @@ function toCard(row: CardRow): ProductCard {
   return {
     ...rest,
     imageId: imageIds[0] ?? null,
+    hoverImageId: imageIds[1] ?? null,
     path: productPath(categorySlug, row.slug),
     category: { name: categoryName, slug: categorySlug },
   };

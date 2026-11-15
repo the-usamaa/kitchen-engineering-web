@@ -189,6 +189,16 @@ describe("catalogue", () => {
     expect(ovens).not.toHaveProperty("authorId");
   });
 
+  it("gives product cards the second image as their hover image", async () => {
+    await db.update(schema.products).set({ imageIds: [101, 102] }).where(eq(schema.products.id, ids.deckPro));
+    await db.update(schema.products).set({ imageIds: [201] }).where(eq(schema.products.id, ids.espresso));
+    const [deck, espresso] = await catalogueQ.listProductCards([ids.deckPro, ids.espresso]);
+    expect(deck).toMatchObject({ imageId: 101, hoverImageId: 102 });
+    expect(espresso).toMatchObject({ imageId: 201, hoverImageId: null });
+    const featured = await catalogueQ.listFeaturedProducts(8);
+    expect(featured.map((p) => p.hoverImageId)).toEqual([102]);
+  });
+
   it("lists a category's live products, including ones filed there as an extra category", async () => {
     const result = await catalogueQ.listCategoryProducts(ids.deck);
     expect(result.items.map((p) => p.slug)).toEqual(["deck-pro", "espresso-one"]);

@@ -9,17 +9,11 @@ import { PageHeader } from "@/components/admin/page-header";
 import { Card } from "@/components/ui/card";
 import { getEnquiry } from "@/db/queries/leads";
 import { requireUser } from "@/lib/auth/session";
+import { whatsappDigits as whatsappNumber } from "@/lib/site/whatsapp";
 import { formatDateTime } from "@/lib/utils/format";
 import { ENQUIRY_TYPE_LABELS } from "@/lib/validation/enquiries";
 
 export const metadata: Metadata = { title: "Enquiry" };
-
-/** Pakistani numbers for wa.me: digits only, leading 0 → 92. */
-function whatsappNumber(phone: string | null): string | null {
-  const digits = phone?.replace(/\D/g, "") ?? "";
-  if (digits.length < 10) return null;
-  return digits.startsWith("0") ? `92${digits.slice(1)}` : digits;
-}
 
 export default async function EnquiryPage({ params }: PageProps<"/admin/enquiries/[id]">) {
   await requireUser();

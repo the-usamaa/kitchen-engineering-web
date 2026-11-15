@@ -2,11 +2,13 @@ import { Hero } from "@/components/site/home/hero";
 import { HeroReveal } from "@/components/site/home/hero-reveal";
 import { CategoryRail, type RailItem } from "@/components/site/home/category-rail";
 import { FeaturedProducts, type ProductItem } from "@/components/site/home/featured-products";
+import { ClientStrip } from "@/components/site/home/client-strip";
 import { KitchensBand } from "@/components/site/home/kitchens-band";
 import { ProjectsIndex, type ProjectItem } from "@/components/site/home/projects-index";
 import { StartHere } from "@/components/site/home/start-here";
 import "@/components/site/home/home.css";
 import {
+  clientLogos,
   homeCopy,
   placeholderCategories,
   placeholderProducts,
@@ -85,6 +87,7 @@ async function HomePage({ jsonLd }: CodedPageProps) {
         shopHref={PRODUCTS_BASE}
         buildHref={BUILD_PATH}
       />
+      <ClientStrip label={c.clients.label} items={clientLogos} />
       <CategoryRail
         items={cats}
         label={c.categories.label}

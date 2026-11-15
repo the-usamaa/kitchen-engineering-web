@@ -1,6 +1,7 @@
 /** Homepage copy and placeholder catalogue content (static page: coded, not dashboard fields). */
 export const homeCopy = {
   hero: { line: "From one machine to the whole kitchen.", shop: "Shop equipment", build: "Build a kitchen" },
+  clients: { label: "Trusted by kitchens across Pakistan" },
   categories: { label: "Equipment", heading: "Shop by category.", all: "View all products", allMeta: "Full catalogue" },
   featured: {
     label: "Featured",
@@ -93,3 +94,24 @@ export const placeholderProjects: PlaceholderProject[] = [
   { title: "Coffee bar and pastry counter", meta: "Café · Karachi" },
   { title: "Four brands from one cloud kitchen", meta: "Cloud kitchen · Karachi" },
 ].map((p, i) => ({ ...p, href: "/case-studies", image: `/home/projects/p${i + 1}.jpg` }));
+
+/** Client logos from the company catalogue (public/brand/clients). */
+export const clientLogos = [
+  ["Mövenpick Hotel Karachi", "movenpick"],
+  ["Meezan Bank", "meezan-bank"],
+  ["Costa Coffee", "costa-coffee"],
+  ["Mashreq", "mashreq"],
+  ["Engro", "engro"],
+  ["The Modern Hospital", "tmh"],
+  ["Avari Towers", "avari-towers"],
+  ["Okra Test Kitchen", "okra-test-kitchen"],
+  ["Mondo Coffee Bar", "mondo"],
+  ["Bob Burger", "bob-burger"],
+  ["Cult", "cult"],
+  ["Speakeasy", "speakeasy"],
+  ["blanq", "blanq"],
+  ["Fusion Fiesta Cafe", "fusion-fiesta"],
+  ["Rehmat-e-Shereen", "rehmat-e-shereen"],
+  ["The Dessert Bakeshop", "the-dessert-bakeshop"],
+  ["Burning Brownie", "burning-brownie"],
+].map(([name, file]) => ({ name, src: `/brand/clients/${file}.webp` }));

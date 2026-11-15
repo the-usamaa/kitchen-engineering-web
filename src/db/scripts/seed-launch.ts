@@ -56,8 +56,7 @@ async function main() {
     );
 
   for (const key of SETTINGS_KEYS) settingsSchemas[key].parse(seedSettings[key]);
-  for (const p of launch.products)
-    productPricingSchema.parse({ priceDisplay: "on_request", currency: "PKR" });
+  productPricingSchema.parse({ priceDisplay: "on_request", currency: "PKR" });
 
   const now = new Date();
   const published = { status: "published" as const, publishedAt: now };

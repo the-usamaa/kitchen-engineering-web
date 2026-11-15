@@ -1,21 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export type SiteButtonVariant = "primary" | "light" | "ghost" | "ink";
+export type ButtonVariant = "primary" | "light" | "ghost" | "ink";
 
-type SiteButtonProps = {
-  href: string;
-  variant?: SiteButtonVariant;
-  size?: "md" | "sm";
-  icon?: ReactNode;
-  /** Icon-only square button; `label` becomes the accessible name. */
-  iconOnly?: boolean;
-  className?: string;
-  children: string;
-};
-
-/** The label inside a button, doubled in CSS (data-t) so it can roll on hover without JS. */
-export function ButtonLabel({ children }: { children: string }) {
+/** Label that rolls up on hover with no JS: the duplicate sits below and slides in. */
+export function BtnLabel({ children }: { children: string }) {
   return (
     <span className="btn-t" data-t={children}>
       <span>{children}</span>
@@ -23,29 +12,31 @@ export function ButtonLabel({ children }: { children: string }) {
   );
 }
 
-export function buttonClass(variant: SiteButtonVariant = "primary", size: "md" | "sm" = "md", iconOnly = false) {
-  return ["btn", `btn-${variant}`, size === "sm" && "btn-sm", iconOnly && "btn-icon"].filter(Boolean).join(" ");
+export function btnClass(variant: ButtonVariant, size?: "sm", iconOnly?: boolean, extra?: string) {
+  return ["btn", `btn-${variant}`, size === "sm" && "btn-sm", iconOnly && "btn-icon", extra]
+    .filter(Boolean)
+    .join(" ");
 }
 
-export function SiteButton({ href, variant = "primary", size = "md", icon, iconOnly = false, className = "", children }: SiteButtonProps) {
-  const external = /^https?:\/\//.test(href);
-  const cls = `${buttonClass(variant, size, iconOnly)} ${className}`.trim();
-  const inner = iconOnly ? icon : (
-    <>
-      <ButtonLabel>{children}</ButtonLabel>
-      {icon}
-    </>
-  );
-  if (external) {
-    return (
-      <a href={href} className={cls} aria-label={iconOnly ? children : undefined} target="_blank" rel="noopener">
-        {inner}
-      </a>
-    );
-  }
+export function SiteButton({
+  href,
+  variant,
+  size,
+  icon,
+  children,
+  className,
+}: {
+  href: string;
+  variant: ButtonVariant;
+  size?: "sm";
+  icon?: ReactNode;
+  children: string;
+  className?: string;
+}) {
   return (
-    <Link href={href} className={cls} aria-label={iconOnly ? children : undefined}>
-      {inner}
+    <Link href={href} className={btnClass(variant, size, false, className)}>
+      <BtnLabel>{children}</BtnLabel>
+      {icon}
     </Link>
   );
 }

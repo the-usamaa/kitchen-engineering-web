@@ -1,41 +1,60 @@
 "use client";
 
-import { type ElementType, type ReactNode, useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 let observer: IntersectionObserver | null = null;
-function observe(el: Element) {
-  if (!("IntersectionObserver" in window)) {
-    el.classList.add("in");
-    return () => {};
+
+function getObserver() {
+  if (!observer) {
+    observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            observer?.unobserve(e.target);
+          }
+        }),
+      { rootMargin: "0px 0px -80px 0px" },
+    );
   }
-  observer ??= new IntersectionObserver(
-    (entries) =>
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("in");
-        observer?.unobserve(entry.target);
-      }),
-    { rootMargin: "0px 0px -80px 0px" },
-  );
-  observer.observe(el);
-  return () => observer?.unobserve(el);
+  return observer;
 }
 
-type RevealProps = {
-  as?: ElementType;
-  /** Stagger delay in ms. */
-  delay?: number;
-  className?: string;
+/** Fades its content up once when scrolled into view. Visible without JS or IntersectionObserver. */
+export function Reveal({
+  children,
+  className,
+  style,
+  delay,
+  as: Tag = "div",
+}: {
   children: ReactNode;
-} & Record<string, unknown>;
-
-/** Fades and lifts its content in once, the first time it scrolls into view. */
-export function Reveal({ as: Tag = "div", delay, className, children, ...rest }: RevealProps) {
+  className?: string;
+  style?: CSSProperties;
+  delay?: number;
+  as?: "div" | "ol" | "section";
+}) {
   const ref = useRef<HTMLElement>(null);
-  useEffect(() => (ref.current ? observe(ref.current) : undefined), []);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      el.classList.add("in");
+      return;
+    }
+    const io = getObserver();
+    io.observe(el);
+    return () => io.unobserve(el);
+  }, []);
+  const Component = Tag as "div";
   return (
-    <Tag ref={ref} data-reveal="" className={className} style={delay ? { "--d": `${delay}ms` } : undefined} {...rest}>
+    <Component
+      ref={ref as React.RefObject<HTMLDivElement>}
+      data-reveal=""
+      className={className}
+      style={{ ...style, ...(delay ? ({ "--d": `${delay}ms` } as CSSProperties) : {}) }}
+    >
       {children}
-    </Tag>
+    </Component>
   );
 }

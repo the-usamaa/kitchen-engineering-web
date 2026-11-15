@@ -1,42 +1,60 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { buildWhatsAppUrl } from "@/lib/site/whatsapp";
 
-type WhatsAppLinkProps = {
+/**
+ * Click-to-chat link with a prefilled message. Falls back to a plain link (default /contact)
+ * when no usable number is set, and logs the click through the lead beacon.
+ */
+export function WhatsAppLink({
+  number,
+  message,
+  productId,
+  fallbackHref = "/contact",
+  className,
+  ariaLabel,
+  id,
+  children,
+}: {
   number: string | null | undefined;
   message: string;
   productId?: number;
-  /** Used when no WhatsApp number is set in Settings. */
   fallbackHref?: string;
   className?: string;
-  "aria-label"?: string;
+  ariaLabel?: string;
+  id?: string;
   children: ReactNode;
-};
-
-/** Records the click with the lead beacon (no personal data; see /api/leads/click). */
-function sendClick(productId?: number) {
-  try {
-    const body = JSON.stringify({ type: "whatsapp_click", path: location.pathname, productId });
-    navigator.sendBeacon("/api/leads/click", new Blob([body], { type: "application/json" }));
-  } catch {
-    // Tracking never blocks the chat.
-  }
-}
-
-export function WhatsAppLink({ number, message, productId, fallbackHref = "/contact", className, children, ...rest }: WhatsAppLinkProps) {
+}) {
+  const path = usePathname();
   const url = buildWhatsAppUrl(number, message);
   if (!url) {
     return (
-      <Link href={fallbackHref} className={className} aria-label={rest["aria-label"]}>
+      <Link id={id} href={fallbackHref} className={className} aria-label={ariaLabel}>
         {children}
       </Link>
     );
   }
   return (
-    <a href={url} target="_blank" rel="noopener" className={className} aria-label={rest["aria-label"]} onClick={() => sendClick(productId)}>
+    <a
+      id={id}
+      href={url}
+      target="_blank"
+      rel="noopener"
+      className={className}
+      aria-label={ariaLabel}
+      onClick={() => {
+        try {
+          const body = JSON.stringify({ type: "whatsapp_click", path, ...(productId ? { productId } : {}) });
+          navigator.sendBeacon?.("/api/leads/click", new Blob([body], { type: "application/json" }));
+        } catch {
+          /* tracking must never block the chat opening */
+        }
+      }}
+    >
       {children}
     </a>
   );

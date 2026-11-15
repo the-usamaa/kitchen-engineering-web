@@ -25,7 +25,7 @@ export function StubPage({
   children?: ReactNode;
 }) {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-10">
+    <main id="main" className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-10">
       {breadcrumbs && breadcrumbs.length > 1 && (
         <nav aria-label="Breadcrumb" className="text-muted text-sm">
           <ol className="flex flex-wrap gap-1">

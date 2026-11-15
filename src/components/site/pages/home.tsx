@@ -1,16 +1,118 @@
-import { StubPage } from "@/components/site/stub-page";
+import { Hero } from "@/components/site/home/hero";
+import { Intro } from "@/components/site/home/intro";
+import { CategoryRail, type RailItem } from "@/components/site/home/category-rail";
+import { FeaturedProducts, type ProductItem } from "@/components/site/home/featured-products";
+import { KitchensBand } from "@/components/site/home/kitchens-band";
+import { ProjectsIndex, type ProjectItem } from "@/components/site/home/projects-index";
+import { StartHere } from "@/components/site/home/start-here";
+import "@/components/site/home/home.css";
+import { homeCopy, placeholderCategories, placeholderProducts, placeholderProjects } from "@/content/home";
+import { PRODUCTS_BASE, CASE_STUDIES_BASE } from "@/lib/content/paths";
+import { formatPriceRange } from "@/lib/content/price";
+import { resolveContact } from "@/lib/site/contact";
+import { getHomeData } from "@/lib/site/home-data";
+import { JsonLd } from "../json-ld";
 import type { CodedPage, CodedPageProps } from "./types";
 
-// Coded page: layout and copy live here; the dashboard edits only URL, status and SEO.
-// Bare stub until its Phase 6 design.
-function HomePage({ breadcrumbs, jsonLd }: CodedPageProps) {
+// Coded page: layout and copy live here and in src/content/home.ts; the dashboard edits
+// only URL, status and SEO. Sections fall back to the approved placeholder content until the
+// catalogue and case studies have published entries with images.
+const BUILD_PATH = "/b2b";
+
+async function HomePage({ jsonLd }: CodedPageProps) {
+  const { categories, products, projects, media, settings } = await getHomeData();
+  const contact = resolveContact(settings.contact);
+  const url = (id: number | null | undefined) => (id ? (media[id]?.url ?? null) : null);
+
+  const liveCats: RailItem[] = categories
+    .filter((c) => url(c.imageId))
+    .map((c) => ({ name: c.name, href: c.path, image: url(c.imageId), alt: media[c.imageId!]?.alt ?? "" }));
+  const cats: RailItem[] = liveCats.length >= 3
+    ? liveCats
+    : placeholderCategories.map((c) => ({ name: c.name, href: c.href, image: c.image, alt: "" }));
+
+  const liveProducts: ProductItem[] = products
+    .filter((p) => url(p.imageId))
+    .map((p) => ({
+      title: p.title,
+      href: p.path,
+      image: url(p.imageId),
+      hover: url(p.hoverImageId),
+      price:
+        (p.priceDisplay === "range" ? formatPriceRange(p.priceMin, p.priceMax, p.currency) : null) ??
+        homeCopy.featured.priceOnRequest,
+    }));
+  const prods: ProductItem[] = liveProducts.length >= 4
+    ? liveProducts
+    : placeholderProducts.map((p) => ({ ...p, price: p.price ?? homeCopy.featured.priceOnRequest }));
+
+  const liveProjects: ProjectItem[] = projects
+    .filter((p) => url(p.featuredImageId))
+    .map((p) => ({
+      title: p.title,
+      href: p.path,
+      image: url(p.featuredImageId),
+      alt: media[p.featuredImageId!]?.alt ?? "",
+      meta: [p.industry, p.location].filter(Boolean).join(" · "),
+    }));
+  const projs: ProjectItem[] = liveProjects.length >= 2
+    ? liveProjects
+    : placeholderProjects.map((p) => ({ ...p, alt: "" }));
+
+  const c = homeCopy;
   return (
-    <StubPage
-      heading="Kitchen Engineering"
-      intro="Commercial kitchen equipment and complete kitchen builds, delivered across Pakistan."
-      breadcrumbs={breadcrumbs}
-      jsonLd={jsonLd}
-    />
+    <main id="main">
+      <Intro />
+      <Hero
+        line={c.hero.line}
+        shop={c.hero.shop}
+        build={c.hero.build}
+        shopHref={PRODUCTS_BASE}
+        buildHref={BUILD_PATH}
+      />
+      <CategoryRail
+        items={cats}
+        label={c.categories.label}
+        heading={c.categories.heading}
+        allLabel={c.categories.all}
+        allMeta={c.categories.allMeta}
+        allHref={PRODUCTS_BASE}
+      />
+      <FeaturedProducts
+        items={prods}
+        label={c.featured.label}
+        heading={c.featured.heading}
+        viewAll={c.featured.viewAll}
+        viewAllHref={PRODUCTS_BASE}
+        view={c.featured.view}
+      />
+      <KitchensBand
+        label={c.kitchens.label}
+        heading={c.kitchens.heading}
+        body={c.kitchens.body}
+        steps={c.kitchens.steps}
+        cta={c.kitchens.cta}
+        href={BUILD_PATH}
+        imageAlt={c.kitchens.imageAlt}
+      />
+      <ProjectsIndex
+        items={projs}
+        label={c.projects.label}
+        heading={c.projects.heading}
+        allLabel={c.projects.all}
+        allHref={CASE_STUDIES_BASE}
+      />
+      <StartHere
+        label={c.start.label}
+        heading={c.start.heading}
+        body={c.start.body}
+        callLabel={c.start.call}
+        phoneDisplay={contact.phoneDisplay}
+        phoneTel={contact.phoneTel}
+        whatsappNumber={contact.whatsappNumber}
+      />
+      <JsonLd nodes={jsonLd} />
+    </main>
   );
 }
 

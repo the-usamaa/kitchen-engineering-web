@@ -37,6 +37,14 @@ trap 'rm -rf "$STAGE"' EXIT
 git -C "$ROOT" archive --format=tar HEAD -- "${INCLUDE[@]}" | tar -x -C "$STAGE"
 (cd "$STAGE" && find . \( "${STRIP_FIND[@]}" \) -prune -exec rm -rf {} +)
 
+# Hostinger's build form only offers `npm run build`, and Turbopack's PostCSS worker dies in its
+# sandbox (docs/06). In the archive only, `build` runs the one-worker webpack build; the repo's
+# own scripts are untouched.
+(cd "$STAGE" && node -e '
+const fs=require("fs");const p=JSON.parse(fs.readFileSync("package.json","utf8"));
+p.scripts.build=p.scripts["build:hostinger"];
+fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n");')
+
 mkdir -p "$OUT_DIR"
 rm -f "$ZIP"
 (cd "$STAGE" && zip -qrX "$ZIP" .)

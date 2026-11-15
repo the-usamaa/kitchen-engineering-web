@@ -6,9 +6,18 @@
  * Nothing touches the database at build time, so a deploy never depends on reaching it.
  */
 import { siteFonts } from "@/app/fonts";
+import "@/components/site/ui/site.css";
 
 export const instant = false;
 
+/** Lets CSS hide scroll-reveal content only when JavaScript runs (it reveals it again). */
+const markJs = "document.documentElement.classList.add('js')";
+
 export default function PublicLayout({ children }: LayoutProps<"/">) {
-  return <div className={`${siteFonts} flex min-h-full flex-1 flex-col`}>{children}</div>;
+  return (
+    <div className={`${siteFonts} site flex min-h-full flex-1 flex-col`}>
+      <script dangerouslySetInnerHTML={{ __html: markJs }} />
+      {children}
+    </div>
+  );
 }

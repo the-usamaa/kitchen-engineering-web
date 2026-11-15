@@ -3,28 +3,34 @@
 /*
  * Design tokens. Three layers, so the brand guidelines only touch layer 1:
  *
- *   1. Palette   — raw brand scales (--orange-*, --steel-*). PLACEHOLDER values until the
- *                  brand guidelines arrive; swap the hex values here and nothing else.
+ *   1. Palette   — brand colours from docs/07-brand.md §4 (crimson, ash, hound, greys) plus
+ *                  the neutral --steel-* scale the dashboard uses.
  *   2. Semantic  — what a colour is for (--primary, --surface, --sidebar…), mapped to the
  *                  palette. Components use these through Tailwind utilities
  *                  (bg-surface, text-muted, border-border, bg-chart-1…), never raw hex.
  *   3. Motion and type — easing curves, durations and the font stack.
  *
- * Contrast notes: --primary (orange-600) passes WCAG AA for white text and for links on
- * white. orange-500 is brighter but only for marks (chart bars, indicators), not text.
+ * Contrast notes: --primary (crimson-600, #d40000) passes WCAG AA for white text and for
+ * links on white (5.5:1). Brand red --crimson (#fe0000) is 4.0:1, so it is for marks, the
+ * logo and large type only, never small text or button labels.
  */
 :root {
-  /* 1. Palette (placeholder) */
-  --orange-50: #fff6ed;
-  --orange-100: #ffead5;
-  --orange-200: #fdd1aa;
-  --orange-300: #fbb074;
-  --orange-400: #f8873d;
-  --orange-500: #ef6a1a;
-  --orange-600: #c94a0c;
-  --orange-700: #a33b0c;
-  --orange-800: #812f10;
-  --orange-900: #682811;
+  /* 1. Palette */
+  --crimson: #fe0000;
+  --crimson-50: #fff1f1;
+  --crimson-100: #ffdfdf;
+  --crimson-200: #ffc5c5;
+  --crimson-300: #ff9d9d;
+  --crimson-600: #d40000;
+  --crimson-700: #a80000;
+  --amber: #ffb332;
+  --ash: #161515;
+  --ash-deep: #0e0d0d;
+  --ash-raised: #1c1b1b;
+  --ash-line: #2a2929;
+  --hound: #464646;
+  --grey-300: #d9d9d9;
+  --grey-100: #f3f3f2;
 
   --steel-50: #f6f7f9;
   --steel-100: #eceff2;
@@ -47,21 +53,21 @@
   --border-strong: var(--steel-300);
   --muted: var(--steel-600);
   --subtle: var(--steel-400);
-  --primary: var(--orange-600);
-  --primary-hover: var(--orange-700);
+  --primary: var(--crimson-600);
+  --primary-hover: var(--crimson-700);
   --primary-foreground: #ffffff;
-  --primary-surface: var(--orange-50);
-  --accent: var(--orange-500);
+  --primary-surface: var(--crimson-50);
+  --accent: var(--crimson);
   --danger: #b42318;
   --danger-surface: #fef3f2;
   --success: #067647;
   --success-surface: #ecfdf3;
   --warning: #b54708;
   --warning-surface: #fffaeb;
-  --focus: var(--orange-600);
+  --focus: var(--crimson-600);
 
-  /* Admin sidebar: dark steel with an orange active marker. */
-  --sidebar: var(--steel-950);
+  /* Admin sidebar: ash with a crimson active marker. */
+  --sidebar: var(--ash);
   --sidebar-foreground: #ffffff;
   --sidebar-muted: var(--steel-300);
   --sidebar-subtle: var(--steel-500);
@@ -70,10 +76,10 @@
   --sidebar-border: rgb(255 255 255 / 0.08);
 
   /* Charts: categorical series in brand order, plus the empty/track colour. */
-  --chart-1: var(--orange-500);
+  --chart-1: var(--crimson-600);
   --chart-2: var(--steel-700);
   --chart-3: var(--steel-400);
-  --chart-4: var(--orange-300);
+  --chart-4: var(--crimson-300);
   --chart-track: var(--steel-100);
   --chart-grid: var(--steel-200);
 
@@ -89,9 +95,32 @@
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Public site type (next/font sets the real families on the public layout). */
+  --font-head: system-ui, sans-serif;
+  --font-label: ui-monospace, monospace;
+  --font-body: system-ui, sans-serif;
+
+  /* 4. Public site layout */
+  --site-max: 1600px;
+  --site-gutter: clamp(20px, 3.6vw, 56px);
+  --site-gap: 24px;
+  --header-h: 76px;
 }
 
 @theme inline {
+  --color-crimson: var(--crimson);
+  --color-crimson-600: var(--crimson-600);
+  --color-crimson-700: var(--crimson-700);
+  --color-ash: var(--ash);
+  --color-ash-deep: var(--ash-deep);
+  --color-ash-raised: var(--ash-raised);
+  --color-ash-line: var(--ash-line);
+  --color-hound: var(--hound);
+  --color-grey-300: var(--grey-300);
+  --color-grey-100: var(--grey-100);
+  --font-head: var(--font-head);
+  --font-label: var(--font-label);
+  --font-body: var(--font-body);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
@@ -143,7 +172,7 @@ body {
 }
 
 ::selection {
-  background: var(--orange-200);
+  background: var(--crimson-100);
   color: var(--steel-950);
 }
 

@@ -5,8 +5,10 @@
  * tagged `use cache` entries, so repeat requests are served from memory.
  * Nothing touches the database at build time, so a deploy never depends on reaching it.
  */
+import { siteFonts } from "@/app/fonts";
+
 export const instant = false;
 
 export default function PublicLayout({ children }: LayoutProps<"/">) {
-  return children;
+  return <div className={`${siteFonts} flex min-h-full flex-1 flex-col`}>{children}</div>;
 }

@@ -24,6 +24,10 @@
   --crimson-600: #d40000;
   --crimson-700: #a80000;
   --amber: #ffb332;
+  /* Fire gradient (docs/07 §4): crimson into amber. --fire-base is the resting button fill
+     (crimson to orange, white label stays legible); --fire is the full heat used on hover. */
+  --fire: linear-gradient(100deg, #fe0000 0%, #ff6a00 55%, #ffb332 100%);
+  --fire-base: linear-gradient(100deg, #d40000 0%, #fe0000 55%, #ff4d00 100%);
   --ash: #161515;
   --ash-deep: #0e0d0d;
   --ash-raised: #1c1b1b;

@@ -1,0 +1,114 @@
+{
+  "categories": [
+    {
+      "slug": "coffee-machines",
+      "name": "Coffee Machines",
+      "description": "Espresso machines for cafés, restaurants and hotels, from two to three groups.",
+      "image": "KE-017-espresso-wega-a.jpg"
+    },
+    {
+      "slug": "waffle-donut-machines",
+      "name": "Waffle & Donut Machines",
+      "description": "Waffle, pancake and donut makers for dessert counters, cafés and stalls.",
+      "image": "KE-008-bubble-waffle-maker-a.jpg"
+    },
+    {
+      "slug": "fryers-griddles",
+      "name": "Fryers & Griddles",
+      "description": "Gas fryers, griddles and combination units for fast, high-volume cooking.",
+      "image": "KE-012-flat-griddle-a.jpg"
+    },
+    {
+      "slug": "ovens-bakery",
+      "name": "Ovens & Bakery",
+      "description": "Ovens for baking and reheating, from countertop convection to full bakery lines.",
+      "image": "KE-013-convection-oven-b.jpg"
+    },
+    {
+      "slug": "display-cabinets",
+      "name": "Display Cabinets",
+      "description": "Refrigerated glass displays that show cakes and pastries at their best.",
+      "image": "KE-002-bakery-display-curved-a.jpg"
+    },
+    {
+      "slug": "beverage-dispensers",
+      "name": "Beverage Dispensers",
+      "description": "Hot and cold drink dispensers and vending machines for counters and lobbies.",
+      "image": "KE-014-coffee-vending-machine-a.jpg"
+    }
+  ],
+  "products": [
+    {
+      "sku": "KE-016",
+      "slug": "two-group-espresso-machine",
+      "title": "Two-Group Espresso Machine",
+      "category": "coffee-machines",
+      "shortDescription": "A professional two-group espresso machine in stainless steel, made for the daily volume of a busy cafe.",
+      "images": ["KE-016-espresso-2group-a-a.jpg", "KE-016-espresso-2group-a-b.jpg"],
+      "alt": "Two-Group Espresso Machine"
+    },
+    {
+      "sku": "KE-020",
+      "slug": "three-group-espresso-machine",
+      "title": "Three-Group Espresso Machine",
+      "category": "coffee-machines",
+      "shortDescription": "A three-group espresso machine for high-volume cafes and restaurants, with polished steel and a black body.",
+      "images": ["KE-020-espresso-3group-a.jpg", "KE-020-espresso-3group-b.jpg"],
+      "alt": "Three-Group Espresso Machine"
+    },
+    {
+      "sku": "KE-003",
+      "slug": "square-waffle-maker",
+      "title": "Square Waffle Maker",
+      "category": "waffle-donut-machines",
+      "shortDescription": "A compact electric waffle maker for cafes and dessert counters. Simple to run, with a hinged lid and one control knob.",
+      "images": ["KE-003-waffle-maker-square-a.jpg", "KE-003-waffle-maker-square-b.jpg"],
+      "alt": "Square Waffle Maker"
+    },
+    {
+      "sku": "KE-007",
+      "slug": "donut-maker",
+      "title": "Donut Maker",
+      "category": "waffle-donut-machines",
+      "shortDescription": "A compact electric donut maker with a round-cavity plate. Suits cafes and dessert counters that want fresh donuts in small batches.",
+      "images": ["KE-007-donut-maker-a.jpg", "KE-007-donut-maker-b.jpg"],
+      "alt": "Donut Maker"
+    },
+    {
+      "sku": "KE-009",
+      "slug": "gas-double-fryer",
+      "title": "Gas Double Fryer",
+      "category": "fryers-griddles",
+      "shortDescription": "A countertop gas double fryer with two baskets, so two items can be fried at once. A practical pick for snack bars and small kitchens.",
+      "images": ["KE-009-gas-fryer-double-a.jpg", "KE-009-gas-fryer-double-b.jpg"],
+      "alt": "Gas Double Fryer"
+    },
+    {
+      "sku": "KE-013",
+      "slug": "countertop-convection-oven",
+      "title": "Countertop Convection Oven",
+      "category": "ovens-bakery",
+      "shortDescription": "A countertop convection oven with a glass door, for baking and reheating in cafes and small kitchens.",
+      "images": ["KE-013-convection-oven-a.jpg"],
+      "alt": "Countertop Convection Oven"
+    },
+    {
+      "sku": "KE-001",
+      "slug": "tall-refrigerated-bakery-display",
+      "title": "Tall Refrigerated Bakery Display",
+      "category": "display-cabinets",
+      "shortDescription": "A tall, floor-standing refrigerated display for bakeries and patisseries. Glass on the front and sides shows off cakes and pastries on lit shelves, and castors make it easy to move.",
+      "images": ["KE-001-bakery-display-tall-a.jpg", "KE-001-bakery-display-tall-b.jpg"],
+      "alt": "Tall Refrigerated Bakery Display"
+    },
+    {
+      "sku": "KE-015",
+      "slug": "three-tank-juice-dispenser",
+      "title": "Three-Tank Juice Dispenser",
+      "category": "beverage-dispensers",
+      "shortDescription": "A commercial juice and drinks dispenser with a lit front panel and three nozzles, for cafes, restaurants and buffets.",
+      "images": ["KE-015-juice-dispenser-3-a.jpg", "KE-015-juice-dispenser-3-b.jpg"],
+      "alt": "Three-Tank Juice Dispenser"
+    }
+  ]
+}

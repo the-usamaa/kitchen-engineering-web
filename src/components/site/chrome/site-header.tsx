@@ -36,6 +36,10 @@ export function SiteHeader({
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const lastY = useRef(0);
+  const navEl = useRef<HTMLElement>(null);
+  const [hover, setHover] = useState<HTMLElement | null>(null);
+  // The highlight glides to the hovered link, or rests under the current page.
+  const [ind, setInd] = useState<{ x: number; w: number } | null>(null);
   const locked = useRef(false);
   useEffect(() => {
     locked.current = open;
@@ -60,6 +64,18 @@ export function SiteHeader({
     };
   }, []);
 
+  useEffect(() => {
+    const nav = navEl.current;
+    const target = hover ?? nav?.querySelector<HTMLElement>("a.on") ?? null;
+    if (!nav || !target) return setInd(null);
+    setInd({ x: target.offsetLeft, w: target.offsetWidth });
+  }, [hover, pathname]);
+  const indStyle = {
+    "--x": `${ind?.x ?? 0}px`,
+    "--w": `${ind?.w ?? 0}px`,
+    opacity: ind ? 1 : 0,
+  } as React.CSSProperties;
+
   const close = useCallback(() => setOpen(false), []);
   const cls = ["site-header", glass && "glass", solid && "solid", hidden && !open && "is-hidden"]
     .filter(Boolean)
@@ -70,14 +86,37 @@ export function SiteHeader({
       <header className={cls}>
         <div className="site-wrap">
           <Link href="/" className="logo" aria-label="Kitchen Engineering home">
-            <Image src={logo.src} alt="Kitchen Engineering" width={126} height={32} priority unoptimized />
+            <Image
+              src={logo.src}
+              alt="Kitchen Engineering"
+              width={126}
+              height={32}
+              priority
+              unoptimized
+            />
           </Link>
-          <nav className="nav" aria-label="Main">
-            {nav.map((n) => (
-              <Link key={n.href + n.label} href={n.href}>
-                {n.label}
-              </Link>
-            ))}
+          <nav className="nav" aria-label="Main" ref={navEl} onPointerLeave={() => setHover(null)}>
+            <span className="nav-ind" style={indStyle} aria-hidden="true" />
+            {nav.map((n, i) => {
+              const current =
+                n.href !== "/" && (pathname === n.href || pathname.startsWith(n.href + "/"));
+              return (
+                <Link
+                  key={n.href + n.label}
+                  href={n.href}
+                  aria-current={current ? "page" : undefined}
+                  className={current ? "on" : undefined}
+                  style={{ "--i": i } as React.CSSProperties}
+                  onPointerEnter={(e) => setHover(e.currentTarget)}
+                  onFocus={(e) => setHover(e.currentTarget)}
+                  onBlur={() => setHover(null)}
+                >
+                  <span className="nav-t" data-t={n.label}>
+                    <span>{n.label}</span>
+                  </span>
+                </Link>
+              );
+            })}
           </nav>
           <div className="head-r">
             <WhatsAppLink

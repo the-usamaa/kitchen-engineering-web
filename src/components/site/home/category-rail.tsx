@@ -98,10 +98,16 @@ export function CategoryRail({
           </div>
           <div className="track" ref={track}>
             {items.map((c, i) => (
-              <Link key={c.href + i} href={c.href} className="cat">
+              <Link key={c.href + i} href={c.href} className="cat" data-cursor="">
                 <div className="img">
                   {c.image && (
-                    <Image src={c.image} alt={c.alt} fill sizes="(max-width: 860px) 72vw, 24vw" priority={i < 4} />
+                    <Image
+                      src={c.image}
+                      alt={c.alt}
+                      fill
+                      sizes="(max-width: 860px) 72vw, 24vw"
+                      priority={i < 4}
+                    />
                   )}
                   <span className="idx">{String(i + 1).padStart(2, "0")}</span>
                 </div>
@@ -111,7 +117,7 @@ export function CategoryRail({
                 </div>
               </Link>
             ))}
-            <Link href={allHref} className="cat all">
+            <Link href={allHref} className="cat all" data-cursor="">
               <div className="img">
                 <span className="knobs" aria-hidden="true">
                   <i />

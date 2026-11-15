@@ -21,7 +21,15 @@ export function Hero({
   const words = splitWords(line);
   return (
     <section className="hero on-dark" id="hero" aria-labelledby="hero-h">
-      <video autoPlay muted loop playsInline preload="metadata" poster="/home/hero.jpg" aria-hidden="true">
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/home/hero.jpg"
+        aria-hidden="true"
+      >
         <source src="/home/intro.mp4" type="video/mp4" />
       </video>
       <div className="frame" aria-hidden="true">

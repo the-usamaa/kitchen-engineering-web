@@ -183,6 +183,15 @@ Decision: DECISIONS.md, 2026-10-24. Uploads go to `MEDIA_DIR`, a folder on the a
 - Backups: the folder is in the account's home directory, so Hostinger's backups include it. Verify one restore before launch.
 - **First deploy with this code (not yet verified on the server):** set `MEDIA_DIR`, deploy, upload an image, redeploy, and check the image still loads. If the app can't write there, the site answers 500 and the runtime log says so.
 
+## Launch content (6 categories, 8 products)
+
+Source: `content/launch/` (`catalogue.json` + the renders, 3:4 portrait 1200×1600). Edit there, then rebuild:
+
+1. `npm run db:launch`: recreates the **local** database, migrates, uploads the images through the real pipeline into `./.uploads`, seeds settings, coded pages, categories and products. Then `npm run admin:create -- --email … --name …` for a local admin.
+2. `npm run deploy:content`: writes `deploy/ke-data.sql` (data only: settings, pages, media, categories, products; no users) and `deploy/ke-media.zip` (the media folder). The two belong together: media rows point at keys in the zip.
+3. On Hostinger: `npm run db:migrate` against the empty target database (Remote MySQL), import `ke-data.sql` (phpMyAdmin or `mysql < ke-data.sql`), unzip `ke-media.zip` **inside `MEDIA_DIR`** (so `MEDIA_DIR/media/2026/11/…` exists), create the admin with `npm run admin:create` against that database, set `MEDIA_DIR`, deploy `ke-app.zip`.
+4. Replace the interim renders (KE-001…021 are 4:3 renders extended to 3:4 with dark fill) by editing the images in the dashboard media library; nothing else changes.
+
 ## Email (Hostinger Email over SMTP)
 
 Decision: DECISIONS.md, 2026-10-24. The domain's inboxes are on Google Workspace (MX `smtp.google.com`); Hostinger only sends.

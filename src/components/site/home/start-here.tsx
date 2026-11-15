@@ -62,8 +62,8 @@ export function StartHere({
   const { message } = startChoice(choice);
   return (
     <div className="end end-cta on-dark" id="start">
-      <div className="site-wrap">
-        <section className="cta" ref={cta} aria-labelledby="cta-h">
+      <div>
+        <section className="cta" ref={cta} aria-labelledby="cta-h" data-cursor="">
           <div className="cta-img">
             <Image src="/home/start.jpg" alt="" fill sizes="100vw" />
           </div>
@@ -76,7 +76,13 @@ export function StartHere({
             <p>{body}</p>
             <div className="picks" role="group" aria-label={heading}>
               {START_CHOICES.map((c) => (
-                <button key={c.id} type="button" className="pick" aria-pressed={choice === c.id} onClick={() => pick(c.id)}>
+                <button
+                  key={c.id}
+                  type="button"
+                  className="pick"
+                  aria-pressed={choice === c.id}
+                  onClick={() => pick(c.id)}
+                >
                   {c.label}
                 </button>
               ))}
@@ -85,7 +91,7 @@ export function StartHere({
               id="wa-big"
               number={whatsappNumber}
               message={message}
-              className={`btn btn-primary wa-big${swap ? " swap" : ""}`}
+              className={`btn btn-primary wa-big${swap ? "swap" : ""}`}
             >
               <WhatsAppIcon />
               <span className="btn-t" data-t={button}>

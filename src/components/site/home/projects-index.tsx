@@ -7,7 +7,13 @@ import { useState } from "react";
 import { Reveal } from "../ui/reveal";
 import { ArrowIcon } from "../ui/icons";
 
-export type ProjectItem = { title: string; href: string; image: string | null; meta: string; alt: string };
+export type ProjectItem = {
+  title: string;
+  href: string;
+  image: string | null;
+  meta: string;
+  alt: string;
+};
 
 /** Numbered list with a sticky preview; hovering or focusing a row wipes its photo in. */
 export function ProjectsIndex({
@@ -46,6 +52,7 @@ export function ProjectsIndex({
               <li key={p.href + i}>
                 <Link
                   href={p.href}
+                  data-cursor=""
                   className={i === active ? "on" : undefined}
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
@@ -60,11 +67,18 @@ export function ProjectsIndex({
               </li>
             ))}
           </Reveal>
-          <Reveal className="preview" delay={100} >
+          <Reveal className="preview" delay={100}>
             <div aria-hidden="true" style={{ position: "absolute", inset: 0 }}>
               {items.map((p, i) =>
                 p.image ? (
-                  <Image key={p.href + i} className={i === active ? "on" : undefined} src={p.image} alt="" fill sizes="50vw" />
+                  <Image
+                    key={p.href + i}
+                    className={i === active ? "on" : undefined}
+                    src={p.image}
+                    alt=""
+                    fill
+                    sizes="50vw"
+                  />
                 ) : null,
               )}
               <i className="mk tl" />

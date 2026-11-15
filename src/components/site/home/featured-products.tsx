@@ -44,10 +44,20 @@ export function FeaturedProducts({
         </Reveal>
         <Reveal className="prods">
           {items.map((p) => (
-            <Link key={p.href + p.title} href={p.href} className="prod">
+            <Link key={p.href + p.title} href={p.href} className="prod" data-cursor="">
               <div className="img">
-                {p.image && <Image src={p.image} alt={p.title} fill sizes="(max-width: 1080px) 50vw, 24vw" />}
-                {p.hover && <Image className="alt" src={p.hover} alt="" fill sizes="(max-width: 1080px) 50vw, 24vw" />}
+                {p.image && (
+                  <Image src={p.image} alt={p.title} fill sizes="(max-width: 1080px) 50vw, 24vw" />
+                )}
+                {p.hover && (
+                  <Image
+                    className="alt"
+                    src={p.hover}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1080px) 50vw, 24vw"
+                  />
+                )}
                 <span className="view">
                   {view} <ArrowIcon />
                 </span>

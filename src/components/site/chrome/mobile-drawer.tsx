@@ -42,12 +42,26 @@ export function MobileDrawer({
   }, [open, onClose]);
 
   return (
-    <div className={`drawer${open ? " open" : ""}`} id="drawer" aria-hidden={!open}>
+    <div className={`drawer${open ? "open" : ""}`} id="drawer" aria-hidden={!open}>
       <div className="scrim" onClick={onClose} />
       <div className="panel" role="dialog" aria-modal="true" aria-label="Menu">
         <div className="p-head">
-          <Image src={logo.src} alt="Kitchen Engineering" width={110} height={28} style={{ height: 28, width: "auto" }} unoptimized />
-          <button ref={closeRef} type="button" className="menu-btn" style={{ display: "inline-flex" }} onClick={onClose} aria-label="Close menu">
+          <Image
+            src={logo.src}
+            alt="Kitchen Engineering"
+            width={110}
+            height={28}
+            style={{ height: 28, width: "auto" }}
+            unoptimized
+          />
+          <button
+            ref={closeRef}
+            type="button"
+            className="menu-btn"
+            style={{ display: "inline-flex" }}
+            onClick={onClose}
+            aria-label="Close menu"
+          >
             <CloseIcon size={24} />
           </button>
         </div>
@@ -59,7 +73,11 @@ export function MobileDrawer({
           ))}
         </nav>
         <div className="p-foot">
-          <WhatsAppLink number={whatsappNumber} message={whatsappMessage} className={btnClass("primary")}>
+          <WhatsAppLink
+            number={whatsappNumber}
+            message={whatsappMessage}
+            className={btnClass("primary")}
+          >
             <WhatsAppIcon />
             <BtnLabel>WhatsApp us</BtnLabel>
           </WhatsAppLink>

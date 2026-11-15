@@ -9,6 +9,9 @@ import { connection } from "next/server";
 
 import { siteFonts } from "@/app/fonts";
 import { FloatingWhatsApp } from "@/components/site/chrome/floating-whatsapp";
+import { SiteCursor } from "@/components/site/ui/site-cursor";
+import { Preloader } from "@/components/site/ui/preloader";
+import { PRELOADER_EARLY_SCRIPT } from "@/components/site/ui/preloader-script";
 import { SiteFooter } from "@/components/site/chrome/site-footer";
 import { SiteHeader, type Logo } from "@/components/site/chrome/site-header";
 import "@/components/site/chrome/chrome.css";
@@ -21,8 +24,8 @@ import { resolveContact } from "@/lib/site/contact";
 
 export const instant = false;
 
-// Runs before first paint: marks JS as available (reveals hide only then) and decides the intro.
-const EARLY_SCRIPT = `document.documentElement.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('ke-intro')&&location.pathname==='/')document.documentElement.classList.add('intro')}catch(e){}`;
+// Runs before first paint: marks JS as available (reveals hide only then).
+const EARLY_SCRIPT = `document.documentElement.classList.add('js');${PRELOADER_EARLY_SCRIPT}`;
 
 export default async function PublicLayout({ children }: LayoutProps<"/">) {
   await connection();
@@ -30,7 +33,13 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
   const logoId = settings.general.logoDarkId;
   const media = await getPublicMedia([logoId]);
   const m = logoId ? media[logoId] : undefined;
-  const logo: Logo = m ? { src: m.url, width: m.width ?? FALLBACK_LOGO.width, height: m.height ?? FALLBACK_LOGO.height } : FALLBACK_LOGO;
+  const logo: Logo = m
+    ? {
+        src: m.url,
+        width: m.width ?? FALLBACK_LOGO.width,
+        height: m.height ?? FALLBACK_LOGO.height,
+      }
+    : FALLBACK_LOGO;
   const contact = resolveContact(settings.contact);
   const nav = settings.navigation.header.length
     ? settings.navigation.header.map((n) => ({ label: n.label, href: n.url }))
@@ -42,6 +51,8 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
   return (
     <div className={`${siteFonts} site flex min-h-full flex-1 flex-col`}>
       <script dangerouslySetInnerHTML={{ __html: EARLY_SCRIPT }} />
+      <Preloader />
+      <SiteCursor />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -63,7 +74,11 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
         socials={settings.social.links}
         logo={logo}
       />
-      <FloatingWhatsApp number={contact.whatsappNumber} message={DEFAULT_WHATSAPP_MESSAGE} hideWhen="#wa-big" />
+      <FloatingWhatsApp
+        number={contact.whatsappNumber}
+        message={DEFAULT_WHATSAPP_MESSAGE}
+        hideWhen="#wa-big"
+      />
     </div>
   );
 }

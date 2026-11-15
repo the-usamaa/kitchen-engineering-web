@@ -132,7 +132,7 @@ The whole look comes from one idea: **a kitchen is drawn and measured before it 
 | Red square markers    | Marked points; first spark on cold steel   | 10–12 px squares, sharp corners, no glow, always Crimson (white on the gradient). On the corners/ends of frame lines, **2–4 per section**, never floating |
 | Three dots            | The logo's knobs: "ready to use"           | 10 px dots, 5 px gap. Top-right of a framed panel                    |
 | Technical labels      | Part numbers: everything is tracked        | Montech, 12–13 px, e.g. `KE / CREW / 01`, `HOOD NOTCH`, product SKUs |
-| Fire gradient         | The one emotional moment                   | **One per page section, max one per viewport.** Glow, rising heat, rim light |
+| Fire gradient         | The one emotional moment                   | **One per page section, max one per viewport.** Glow, rising heat, rim light. Decision (Usama, 2026-11-15): buttons use `--fire-base` at rest and `--fire` on hover/sweep, in addition |
 | Dot grid              | Engineer's dotted paper, perforated steel  | 1.5 px dots, 20–24 px spacing, 10–16% opacity, section backgrounds   |
 | Film grain            | Real metal, real light                     | 4–8% monochrome noise, on gradients only                             |
 | Frosted glass panel   | Steam on steel; text over an image         | 16 px radius, 24–40 px backdrop blur, 1 px light edge                |
@@ -209,7 +209,7 @@ Not specified anywhere yet (the playbook lists "a website design system" as not 
 - **Product cards and detail:** machine on a dark studio background with crimson under-glow, clean spec table on light (mirrors the playbook's catalogue rule: machine left, specs right). Technical labels in Montech for model, SKU, category. Price range or "Price on request" plus enquiry and WhatsApp.
 - **Case studies:** real owner photos, before/after (before desaturated), named client with permission, dated.
 - **Footer:** lockup, tagline, address, phone, WhatsApp, email.
-- **Motion:** no guide exists yet. Keep it restrained and precise (lines drawing in, markers appearing); respect `prefers-reduced-motion`; no logo intros.
+- **Motion:** no guide exists yet. Keep it restrained and precise (lines drawing in, markers appearing); respect `prefers-reduced-motion`. Decision (Usama, 2026-11-15): one short logo preloader is allowed (mark rises, wordmark types in, curtain lifts), once per session, skippable, never under reduced motion; it is built from the supplied logo file cropped, not redrawn. A brand cursor (red square marker, framed label on cards) is allowed in chosen sections only.
 - **Colour scheme:** the brand is dark and light by section, not a user-toggled theme. Don't follow OS dark mode on the public site.
 - **Admin dashboard:** may take the palette and fonts, but stays functional; graphic elements are for the public site.
 

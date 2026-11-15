@@ -48,8 +48,15 @@ export function WhatsAppLink({
       aria-label={ariaLabel}
       onClick={() => {
         try {
-          const body = JSON.stringify({ type: "whatsapp_click", path, ...(productId ? { productId } : {}) });
-          navigator.sendBeacon?.("/api/leads/click", new Blob([body], { type: "application/json" }));
+          const body = JSON.stringify({
+            type: "whatsapp_click",
+            path,
+            ...(productId ? { productId } : {}),
+          });
+          navigator.sendBeacon?.(
+            "/api/leads/click",
+            new Blob([body], { type: "application/json" }),
+          );
         } catch {
           /* tracking must never block the chat opening */
         }

@@ -30,16 +30,26 @@ export function SiteFooter({
   socials: Social[];
   logo: Logo;
 }) {
-  const lists = (groups.length ? groups : (homeCopy.footer.groups as unknown as Group[])).slice(0, 2);
+  const lists = (groups.length ? groups : (homeCopy.footer.groups as unknown as Group[])).slice(
+    0,
+    2,
+  );
   const nets = socials.length ? socials : PLACEHOLDER_SOCIALS;
   const [a, b, c] = homeCopy.footer.tagline;
   return (
     <div className="end end-foot on-dark">
-      <div className="site-wrap">
+      <div>
         <footer className="foot">
           <div className="top">
             <div className="brand">
-              <Image src={logo.src} alt="Kitchen Engineering" width={134} height={34} style={{ height: 34, width: "auto" }} unoptimized />
+              <Image
+                src={logo.src}
+                alt="Kitchen Engineering"
+                width={134}
+                height={34}
+                style={{ height: 34, width: "auto" }}
+                unoptimized
+              />
               <p className="tag">
                 {a}
                 <em>{b}</em>
@@ -84,7 +94,13 @@ export function SiteFooter({
             </nav>
             <div className="socials">
               {nets.map((s) => (
-                <a key={s.network} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.network[0].toUpperCase() + s.network.slice(1)}>
+                <a
+                  key={s.network}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.network[0].toUpperCase() + s.network.slice(1)}
+                >
                   <SocialIcon network={s.network} />
                 </a>
               ))}

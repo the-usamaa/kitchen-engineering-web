@@ -159,7 +159,7 @@ button:where(.site *) {
   background: var(--sweep, #fff);
   background-size: 140% 100%;
   background-position: 0 0;
-  clip-path: circle(0 at 0 100%);
+  clip-path: polygon(0 100%, 0 100%, 0 100%);
   transition:
     clip-path 650ms var(--ease-out),
     background-position 800ms var(--ease-out);
@@ -227,7 +227,7 @@ button:where(.site *) {
     border-color: var(--sweep);
   }
   .btn:hover::before {
-    clip-path: circle(150% at 0 100%);
+    clip-path: polygon(0 0, 300% 0, 0 300%);
     background-position: 100% 0;
   }
   .btn:hover .btn-t > span,

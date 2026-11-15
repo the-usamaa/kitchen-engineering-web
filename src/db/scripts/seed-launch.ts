@@ -69,6 +69,18 @@ async function main() {
     null,
     "Kitchen Engineering",
   );
+  const logoOnLight = await uploadMedia(
+    readFileSync(path.join(ROOT, "public/brand/logo-dark.png")),
+    "kitchen-engineering-logo-on-light.png",
+    null,
+    "Kitchen Engineering",
+  );
+  const favicon = await uploadMedia(
+    readFileSync(path.join(ROOT, "src/app/icon.png")),
+    "kitchen-engineering-favicon.png",
+    null,
+    "Kitchen Engineering favicon",
+  );
   const categoryImage = new Map<string, number>();
   for (const c of launch.categories) {
     categoryImage.set(c.slug, (await uploadMedia(image(c.image), c.image, null, c.name)).id);
@@ -81,7 +93,10 @@ async function main() {
   }
 
   await db.transaction(async (tx) => {
-    const general = { ...seedSettings.general, logoDarkId: logo.id };
+    const general = { ...seedSettings.general, logoDarkId: logo.id,
+      logoLightId: logoOnLight.id,
+      faviconId: favicon.id,
+    };
     await tx
       .insert(settings)
       .values(

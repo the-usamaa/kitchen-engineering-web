@@ -109,9 +109,6 @@ html.ke-pre .site-header {
   width: var(--w);
   transform: translateX(var(--x));
   pointer-events: none;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.12);
   transition:
     transform 480ms var(--ease-out),
     width 480ms var(--ease-out),
@@ -122,7 +119,7 @@ html.ke-pre .site-header {
   position: absolute;
   left: 14px;
   right: 14px;
-  bottom: -1px;
+  bottom: 0;
   height: 2px;
   background: var(--fire);
 }

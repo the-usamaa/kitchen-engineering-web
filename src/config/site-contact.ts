@@ -4,10 +4,10 @@
  * fill in Settings; nothing else hard-codes a phone, address or email.
  */
 export const PLACEHOLDER_CONTACT = {
-  phoneDisplay: "+92 300 0000000",
-  phoneTel: "+923000000000",
-  whatsappNumber: "923000000000",
-  email: "sales@kitchenengineering.com.pk",
+  phoneDisplay: "+92 315 3000476",
+  phoneTel: "+923153000476",
+  whatsappNumber: "923153000476",
+  email: "info@kitchenengineering.com.pk",
   location: "Karachi, Pakistan",
 } as const;
 

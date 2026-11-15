@@ -22,7 +22,7 @@ import type { CodedPage, CodedPageProps } from "./types";
 // Coded page: layout and copy live here and in src/content/home.ts; the dashboard edits
 // only URL, status and SEO. Sections fall back to the approved placeholder content until the
 // catalogue and case studies have published entries with images.
-const BUILD_PATH = "/b2b";
+const BUILD_PATH = "/commercial-kitchen-setup";
 
 async function HomePage({ jsonLd }: CodedPageProps) {
   const { categories, products, projects, media, settings } = await getHomeData();

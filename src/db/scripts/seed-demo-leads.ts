@@ -159,7 +159,7 @@ async function main() {
       const product = random() < 0.65 ? weighted(popular) : null;
       const sourcePage = product
         ? `${site}/products/${product.category}/${product.slug}`
-        : `${site}${pick(["/", "/b2b", "/contact", "/products", "/faqs", "/case-studies"])}`;
+        : `${site}${pick(["/", "/commercial-kitchen-setup", "/contact", "/products", "/faqs", "/case-studies"])}`;
       const source = weighted(SOURCES);
       const attribution = {
         productId: product?.id ?? null,

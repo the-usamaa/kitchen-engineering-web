@@ -26,7 +26,7 @@ export const homeCopy = {
   },
   nav: [
     { label: "Equipment", href: "/products" },
-    { label: "Kitchens", href: "/b2b" },
+    { label: "Kitchen Setup", href: "/commercial-kitchen-setup" },
     { label: "Projects", href: "/case-studies" },
     { label: "Contact", href: "/contact" },
   ],
@@ -46,7 +46,7 @@ export const homeCopy = {
       {
         heading: "Company",
         items: [
-          { label: "Kitchens", href: "/b2b" },
+          { label: "Kitchen Setup", href: "/commercial-kitchen-setup" },
           { label: "Projects", href: "/case-studies" },
           { label: "About", href: "/about" },
           { label: "FAQs", href: "/faqs" },

@@ -6,8 +6,8 @@ import type { CodedPage, CodedPageProps } from "./types";
 function B2bPage({ breadcrumbs, jsonLd }: CodedPageProps) {
   return (
     <StubPage
-      heading="Commercial kitchens for business"
-      intro="Equipment supply and complete kitchen builds for restaurants, hotels and other businesses."
+      heading="Commercial kitchen setup"
+      intro="Design, equipment supply and installation for restaurants, cafés, hotels and bakeries, from empty room to opening day."
       breadcrumbs={breadcrumbs}
       jsonLd={jsonLd}
     />

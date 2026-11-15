@@ -208,7 +208,7 @@ async function seed() {
         company: "Sample Restaurant Group",
         city: "Lahore",
         message: "We are opening a 120-seat restaurant and need a full kitchen design and fit-out.",
-        sourcePage: `${site}/b2b`,
+        sourcePage: `${site}/commercial-kitchen-setup`,
         status: "read",
         ipHash: sampleIpHash("2"),
       },

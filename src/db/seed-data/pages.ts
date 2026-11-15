@@ -18,8 +18,8 @@ export const seedCodedPages: Record<
       "Kitchen Engineering supplies, designs and installs commercial kitchens from Karachi for businesses across Pakistan.",
   },
   b2b: {
-    title: "B2B & Turnkey Projects",
-    slug: "b2b",
+    title: "Commercial Kitchen Setup",
+    slug: "commercial-kitchen-setup",
     seoDescription:
       "Turnkey commercial kitchen design, fabrication, equipment supply and installation for restaurants, hotels and institutions in Pakistan.",
   },

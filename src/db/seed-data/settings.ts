@@ -11,9 +11,9 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
     faviconId: null,
   },
   contact: {
-    email: "info@example.com",
-    phone: "+92 21 0000 0000",
-    whatsappNumber: "923000000000",
+    email: "info@kitchenengineering.com.pk",
+    phone: "+92 315 3000476",
+    whatsappNumber: "923153000476",
     addressLines: ["Placeholder address line 1", "Placeholder address line 2"],
     city: "Karachi",
     country: "Pakistan",
@@ -32,7 +32,7 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
     header: [
       { label: "Products", url: "/products" },
       { label: "Case Studies", url: "/case-studies" },
-      { label: "B2B", url: "/b2b" },
+      { label: "Kitchen Setup", url: "/commercial-kitchen-setup" },
       { label: "About", url: "/about" },
       { label: "FAQs", url: "/faqs" },
     ],

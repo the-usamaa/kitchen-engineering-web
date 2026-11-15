@@ -2,6 +2,14 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-11-15 — Homepage direction approved: prototype v3 (user's choice)
+
+- **Approved:** `prototypes/ke-homepage-prototype.html` (gitignored), specified in `docs/superpowers/specs/2026-11-15-homepage-design.md`. Logo-over-blurred-film intro once per session, auto-hiding glass header, full-screen hero with one thin line and two buttons, sideways-scrolling categories, featured products with hover image swap, full-bleed service section, hover-index projects list, interactive "What are you setting up?" WhatsApp CTA, footer as a panel.
+- **Why:** after three rounds (v1 dense and bold; v2 minimal but static, off-brand images; v3), the client wanted minimal text, thin type, more visuals and more interaction, with imagery that follows the brand deck (graphite steel, one crimson light, motion blur, grain).
+- **Also settled:** thin type stand-ins (Sora 200/300, Chakra Petch, Inter) until the brand fonts are licensed; buttons use a bottom-up colour sweep with a rolling label; max width 1600 px; darker crimson `#d40000` for buttons (contrast).
+- **Alternatives:** a catalogue-led or build-led single path (rejected for two equal paths); card grids in every section (rejected as repetitive); warm lifestyle photography (rejected as off-brand).
+- **Still open:** real photography and film, font licences, tagline sign-off, contact details, `/b2b` vs `/services` naming.
+
 ## 2026-10-24 — Media in a folder on the Hostinger account; email over Hostinger SMTP (user's choice)
 
 - **Media:** uploads go to `MEDIA_DIR`, an absolute path on the Hostinger account outside the deployed app (`/home/u217069425/ke-media/<env>`), served by the app at `/media/<key>` with immutable caching, so the Hostinger CDN caches them. In production, if it isn't set or writable, every request answers 500 and the runtime log says why (`src/instrumentation-node.ts`). The route was `/media-local`; URLs are built from stored keys, so nothing in the database changes.

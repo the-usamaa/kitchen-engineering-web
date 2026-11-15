@@ -12,6 +12,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "start", "--", "-p", "3001"],
       "port": 3001
+    },
+    {
+      "name": "prototypes",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["-e", "const h=require('http'),f=require('fs'),p=require('path');const d=p.resolve('prototypes');const T={'.html':'text/html; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.md':'text/plain; charset=utf-8'};h.createServer((q,r)=>{const path=q.url.split('?')[0];const u=decodeURIComponent(path);const fp=p.join(d,u==='/'?'ke-homepage-prototype.html':u);if(!fp.startsWith(d))return r.writeHead(403).end();f.readFile(fp,(e,b)=>{if(e)return r.writeHead(404).end('not found');r.writeHead(200,{'content-type':T[p.extname(fp).toLowerCase()]||'application/octet-stream'}).end(b)})}).listen(+process.env.PORT||4400,'127.0.0.1')"],
+      "port": 4400
     }
   ]
 }

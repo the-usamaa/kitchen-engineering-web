@@ -60,3 +60,6 @@ graphify-out/
 
 # Hostinger deployment archive (npm run deploy:zip)
 /deploy/
+
+# Standalone design prototypes for review (not part of the app)
+/prototypes/

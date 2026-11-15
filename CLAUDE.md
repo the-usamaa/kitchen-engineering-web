@@ -14,7 +14,7 @@
 - Sitemap (approved Phase 0): `/`, `/about`, `/b2b`, `/contact`, `/faqs`, `/products`, `/products/[category]`, `/products/[category]/[slug]`, `/case-studies`, `/case-studies/[slug]`, `/privacy-policy`, `/terms`. Services page deferred; location pages planned later.
 - Catalogue: enquiry-based. Per product either a PKR price range is shown (still with enquiry CTA) or price is "on request". Every product has an enquiry form and a WhatsApp button whose prefilled message identifies the page/product the visitor came from.
 - Sample categories: Coffee Machines, Waffle & Donut Machines, Deck Ovens, Toasters, Panini Grills, Blenders, Slush Machines
-- Branding: new brand guidelines in progress — no design work until they arrive
+- Branding: guidelines received (proposal, not yet client-approved) — see docs/07-brand.md. Tokens still need agreeing before Phase 6 design work
 - Integrations: Hostinger Email over SMTP (outgoing email), GA4, Google Search Console, Microsoft Clarity, Cloudflare Turnstile, Google Maps embed, WhatsApp click-to-chat, media in a folder on the Hostinger account (see DECISIONS.md)
 - Contact details (WhatsApp, phone, address, enquiry email): placeholders until the client supplies them
 - GitHub: https://github.com/the-usamaa/kitchen-engineering-web (private)
@@ -46,6 +46,7 @@
 | Security checklist                              | docs/04-security.md             |
 | Code style, structure, naming, testing          | docs/05-code-standards.md       |
 | Hostinger deployment, env vars, domain, backups | docs/06-deployment-hostinger.md |
+| Brand: logo, colour, type, imagery, voice       | docs/07-brand.md                |
 
 ## NON-NEGOTIABLES
 

@@ -11,8 +11,15 @@ import {
   varchar,
 } from "drizzle-orm/mysql-core";
 
-import { AVAILABILITIES, CTA_MODES, DEFAULT_CURRENCY, PRICE_DISPLAYS } from "@/config/constants";
-import type { Specification } from "@/lib/validation/catalogue";
+import {
+  AVAILABILITIES,
+  type BusinessType,
+  CTA_MODES,
+  DEFAULT_CURRENCY,
+  POWER_SOURCES,
+  PRICE_DISPLAYS,
+} from "@/config/constants";
+import type { ProductFeature, Specification } from "@/lib/validation/catalogue";
 import { contentColumns, enumColumn, id, jsonList, timestamps } from "./columns";
 import { media } from "./media";
 import { seoColumns } from "./seo";
@@ -61,7 +68,16 @@ export const products = mysqlTable(
     // Ordered media ids; the first is the primary image.
     imageIds: jsonList<number>(),
     specifications: jsonList<Specification>(),
-    features: jsonList<string>(),
+    // Feature tiles. Rows saved before 2026-11-15 are plain strings; readers normalize them.
+    features: jsonList<ProductFeature | string>(),
+    overviewHeading: varchar({ length: 120 }),
+    overviewIntro: text(),
+    // Outside dimensions for the drawing on the product page; whole millimetres and kilograms.
+    widthMm: int(),
+    depthMm: int(),
+    heightMm: int(),
+    weightKg: int(),
+    dimensionImageId: int().references(() => media.id, { onDelete: "set null" }),
     documentIds: jsonList<number>(),
     // Whole rupees. A fixed price is stored as min === max.
     priceMin: int(),
@@ -70,6 +86,9 @@ export const products = mysqlTable(
     priceDisplay: enumColumn(PRICE_DISPLAYS).notNull().default("on_request"),
     availability: enumColumn(AVAILABILITIES).notNull().default("in_stock"),
     relatedProductIds: jsonList<number>(),
+    // Catalogue filters.
+    businessTypes: jsonList<BusinessType>(),
+    powerSource: enumColumn(POWER_SOURCES),
     featured: boolean().notNull().default(false),
     sortOrder: int().notNull().default(0),
     ctaMode: enumColumn(CTA_MODES).notNull().default("enquiry_and_whatsapp"),

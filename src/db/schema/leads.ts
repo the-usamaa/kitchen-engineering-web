@@ -1,6 +1,11 @@
 import { index, int, mysqlTable, text, varchar } from "drizzle-orm/mysql-core";
 
-import { ENQUIRY_STATUSES, ENQUIRY_TYPES, LEAD_EVENT_TYPES } from "@/config/constants";
+import {
+  ENQUIRY_NEEDS,
+  ENQUIRY_STATUSES,
+  ENQUIRY_TYPES,
+  LEAD_EVENT_TYPES,
+} from "@/config/constants";
 import { products } from "./catalogue";
 import { enumColumn, hashColumn, id, timestamps } from "./columns";
 
@@ -21,11 +26,14 @@ export const enquiries = mysqlTable(
     id: id(),
     type: enumColumn(ENQUIRY_TYPES).notNull().default("general"),
     name: text().notNull(),
-    email: varchar({ length: 254 }).notNull(),
+    // Optional: the product quote popup asks for a phone number only.
+    email: varchar({ length: 254 }),
     phone: text(),
     company: text(),
     city: text(),
     message: text().notNull(),
+    // What the visitor needs (product quote popup); null for other forms.
+    need: enumColumn(ENQUIRY_NEEDS),
     status: enumColumn(ENQUIRY_STATUSES).notNull().default("new"),
     // Internal staff note; never shown publicly.
     notes: text(),

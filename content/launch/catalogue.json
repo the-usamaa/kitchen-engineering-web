@@ -45,7 +45,111 @@
       "category": "coffee-machines",
       "shortDescription": "A professional two-group espresso machine in stainless steel, made for the daily volume of a busy cafe.",
       "images": ["KE-016-espresso-2group-a-a.jpg", "KE-016-espresso-2group-a-b.jpg"],
-      "alt": "Two-Group Espresso Machine"
+      "alt": "Two-Group Espresso Machine",
+      "overviewHeading": "Two baristas, one machine, no queue.",
+      "overviewIntro": "Two independent groups let two people pull shots at the same time through the morning rush. Volumetric dosing keeps every cup the same, whoever is on shift, and the 11-litre boiler keeps up with back-to-back milk drinks.",
+      "features": [
+        {
+          "title": "Two independent groups",
+          "text": "Brew on both sides at once during peak hours.",
+          "image": "features/KE-016-1.jpg",
+          "alt": "Two espresso group heads with portafilters locked in"
+        },
+        {
+          "title": "Volumetric dosing",
+          "text": "Set each shot once. Every cup comes out the same.",
+          "image": "features/KE-016-2.jpg",
+          "alt": "Volumetric dose buttons on the front panel"
+        },
+        {
+          "title": "Two steam wands",
+          "text": "Steam milk for two drinks without waiting on pressure.",
+          "image": "features/KE-016-3.jpg",
+          "alt": "Stainless steam wand frothing milk in a jug"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Groups",
+          "value": "2",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Semi-automatic, volumetric"
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless steel"
+        },
+        {
+          "group": "General",
+          "label": "Cup warmer",
+          "value": "Yes"
+        },
+        {
+          "group": "Boiler and brewing",
+          "label": "Service boiler",
+          "value": "11",
+          "unit": "L",
+          "highlight": true
+        },
+        {
+          "group": "Boiler and brewing",
+          "label": "Heating",
+          "value": "Heat exchanger per group"
+        },
+        {
+          "group": "Boiler and brewing",
+          "label": "Steam wands",
+          "value": "2"
+        },
+        {
+          "group": "Boiler and brewing",
+          "label": "Hot water outlet",
+          "value": "1"
+        },
+        {
+          "group": "Boiler and brewing",
+          "label": "Gauges",
+          "value": "Boiler and pump pressure"
+        },
+        {
+          "group": "Electrical",
+          "label": "Power",
+          "value": "3.4",
+          "unit": "kW",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
+        },
+        {
+          "group": "Water",
+          "label": "Water supply",
+          "value": "Mains, 3/8\" connection"
+        },
+        {
+          "group": "Water",
+          "label": "Drain",
+          "value": "Required"
+        }
+      ],
+      "dimensions": {
+        "width": 787,
+        "depth": 559,
+        "height": 533,
+        "weight": 72
+      },
+      "description": "<h3>Who it suits</h3><p>Cafés serving around 150 to 300 cups a day, restaurants with a coffee menu, hotel breakfast counters and bakeries adding espresso. Serving more? Look at the <a href=\"/products/coffee-machines/three-group-espresso-machine\">three-group espresso machine</a>.</p><h3>Before it arrives</h3><p>Plan for a 20 A single-phase socket, a mains water point with a softener or filter, and a drain within reach of the counter.</p>",
+      "seoDescription": "Commercial two-group espresso machine with volumetric dosing, an 11 L boiler and two steam wands. Shipped from Karachi to any city in Pakistan.",
+      "businessTypes": ["cafe", "restaurant", "hotel"],
+      "powerSource": "electric"
     },
     {
       "sku": "KE-020",
@@ -54,7 +158,106 @@
       "category": "coffee-machines",
       "shortDescription": "A three-group espresso machine for high-volume cafes and restaurants, with polished steel and a black body.",
       "images": ["KE-020-espresso-3group-a.jpg", "KE-020-espresso-3group-b.jpg"],
-      "alt": "Three-Group Espresso Machine"
+      "alt": "Three-Group Espresso Machine",
+      "overviewHeading": "Built for the busiest counter in town.",
+      "overviewIntro": "Three groups let three baristas work side by side, so long queues move fast. A 15-litre boiler and two steam wands keep milk drinks flowing through breakfast and lunch rushes, every day.",
+      "features": [
+        {
+          "title": "Three groups",
+          "text": "Three shots at once for high-volume service.",
+          "image": "features/KE-020-1.jpg",
+          "alt": "Three espresso group heads in a row"
+        },
+        {
+          "title": "15-litre boiler",
+          "text": "Steady steam and hot water through the rush.",
+          "image": "features/KE-020-2.jpg",
+          "alt": "Pressure gauge on the front of the espresso machine"
+        },
+        {
+          "title": "Programmable doses",
+          "text": "Four doses per group, set once by your head barista.",
+          "image": "features/KE-020-3.jpg",
+          "alt": "Close-up of the dose control keypad"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Groups",
+          "value": "3",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Semi-automatic, volumetric"
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless steel and black side panels"
+        },
+        {
+          "group": "General",
+          "label": "Cup warmer",
+          "value": "Yes"
+        },
+        {
+          "group": "Boiler and brewing",
+          "label": "Service boiler",
+          "value": "15",
+          "unit": "L",
+          "highlight": true
+        },
+        {
+          "group": "Boiler and brewing",
+          "label": "Heating",
+          "value": "Heat exchanger per group"
+        },
+        {
+          "group": "Boiler and brewing",
+          "label": "Steam wands",
+          "value": "2"
+        },
+        {
+          "group": "Boiler and brewing",
+          "label": "Hot water outlet",
+          "value": "1"
+        },
+        {
+          "group": "Electrical",
+          "label": "Power",
+          "value": "5.4",
+          "unit": "kW",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase (380 V three phase on request)"
+        },
+        {
+          "group": "Water",
+          "label": "Water supply",
+          "value": "Mains, 3/8\" connection"
+        },
+        {
+          "group": "Water",
+          "label": "Drain",
+          "value": "Required"
+        }
+      ],
+      "dimensions": {
+        "width": 1016,
+        "depth": 559,
+        "height": 533,
+        "weight": 88
+      },
+      "description": "<h3>Who it suits</h3><p>High-street cafés, hotel lobbies, food courts and restaurants serving 300 cups a day or more. For smaller counters the <a href=\"/products/coffee-machines/two-group-espresso-machine\">two-group espresso machine</a> uses less space and power.</p><h3>Before it arrives</h3><p>A three-group machine draws about 24 A. Ask an electrician for a dedicated circuit, and plan a water softener and drain at the counter.</p>",
+      "seoDescription": "Commercial three-group espresso machine with a 15 L boiler and volumetric dosing for high-volume cafés. Shipped from Karachi across Pakistan.",
+      "businessTypes": ["cafe", "restaurant", "hotel"],
+      "powerSource": "electric"
     },
     {
       "sku": "KE-003",
@@ -63,7 +266,91 @@
       "category": "waffle-donut-machines",
       "shortDescription": "A compact electric waffle maker for cafes and dessert counters. Simple to run, with a hinged lid and one control knob.",
       "images": ["KE-003-waffle-maker-square-a.jpg", "KE-003-waffle-maker-square-b.jpg"],
-      "alt": "Square Waffle Maker"
+      "alt": "Square Waffle Maker",
+      "overviewHeading": "Crisp Belgian waffles, two at a time.",
+      "overviewIntro": "Cast-iron plates hold heat evenly, so waffles come out crisp outside and soft inside from the first batch to the last. A thermostat and timer let any staff member get the same result.",
+      "features": [
+        {
+          "title": "Cast-iron plates",
+          "text": "Even heat for a crisp, golden finish.",
+          "image": "features/KE-003-1.jpg",
+          "alt": "Cast-iron square waffle plates"
+        },
+        {
+          "title": "Thermostat and timer",
+          "text": "Set temperature and time once, then just pour.",
+          "image": "features/KE-003-2.jpg",
+          "alt": "Temperature and timer controls on the waffle maker"
+        },
+        {
+          "title": "Two waffles per batch",
+          "text": "Keep up with dessert orders at busy times.",
+          "image": "features/KE-003-3.jpg",
+          "alt": "Two freshly baked square waffles"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Waffles per batch",
+          "value": "2",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Waffle shape",
+          "value": "Square, Belgian style"
+        },
+        {
+          "group": "General",
+          "label": "Plates",
+          "value": "Cast iron, non-stick"
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless steel"
+        },
+        {
+          "group": "Cooking",
+          "label": "Temperature",
+          "value": "50–300",
+          "unit": "°C",
+          "highlight": true
+        },
+        {
+          "group": "Cooking",
+          "label": "Timer",
+          "value": "0–5 min"
+        },
+        {
+          "group": "Cooking",
+          "label": "Lid",
+          "value": "Hinged, with cool-touch handle"
+        },
+        {
+          "group": "Electrical",
+          "label": "Power",
+          "value": "1.6",
+          "unit": "kW",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
+        }
+      ],
+      "dimensions": {
+        "width": 420,
+        "depth": 300,
+        "height": 270,
+        "weight": 21
+      },
+      "description": "<h3>Who it suits</h3><p>Cafés, dessert bars, hotel breakfast buffets and food kiosks adding fresh waffles to the menu. Pair it with a <a href=\"/products/waffle-donut-machines/donut-maker\">donut maker</a> for a full dessert counter.</p><h3>Good to know</h3><p>It runs from a standard 16 A socket. Season the plates on first use and brush them clean while warm.</p>",
+      "seoDescription": "Commercial square waffle maker with cast-iron non-stick plates, thermostat and timer. Bakes two Belgian waffles per batch. Shipped across Pakistan.",
+      "businessTypes": ["cafe", "bakery", "hotel"],
+      "powerSource": "electric"
     },
     {
       "sku": "KE-007",
@@ -72,7 +359,86 @@
       "category": "waffle-donut-machines",
       "shortDescription": "A compact electric donut maker with a round-cavity plate. Suits cafes and dessert counters that want fresh donuts in small batches.",
       "images": ["KE-007-donut-maker-a.jpg", "KE-007-donut-maker-b.jpg"],
-      "alt": "Donut Maker"
+      "alt": "Donut Maker",
+      "overviewHeading": "Fresh donuts in minutes, no fryer needed.",
+      "overviewIntro": "Heated plates top and bottom bake a full tray of ring donuts in a few minutes, with no oil to manage. Non-stick coating means they lift straight out and the plates wipe clean.",
+      "features": [
+        {
+          "title": "Double-sided heating",
+          "text": "Top and bottom plates bake evenly in minutes.",
+          "image": "features/KE-007-1.jpg",
+          "alt": "Donut maker plates opening with golden donuts"
+        },
+        {
+          "title": "Non-stick plates",
+          "text": "Donuts lift out cleanly; plates wipe clean.",
+          "image": "features/KE-007-2.jpg",
+          "alt": "Close-up of the non-stick donut plate"
+        },
+        {
+          "title": "Simple controls",
+          "text": "Thermostat and timer for the same result every time.",
+          "image": "features/KE-007-3.jpg",
+          "alt": "Thermostat and timer knobs on the donut maker"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Donuts per batch",
+          "value": "5",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Plates",
+          "value": "Cast aluminium, non-stick coated"
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless steel"
+        },
+        {
+          "group": "Cooking",
+          "label": "Heating",
+          "value": "Upper and lower plates"
+        },
+        {
+          "group": "Cooking",
+          "label": "Temperature",
+          "value": "50–300",
+          "unit": "°C",
+          "highlight": true
+        },
+        {
+          "group": "Cooking",
+          "label": "Timer",
+          "value": "0–5 min"
+        },
+        {
+          "group": "Electrical",
+          "label": "Power",
+          "value": "1.55",
+          "unit": "kW",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
+        }
+      ],
+      "dimensions": {
+        "width": 340,
+        "depth": 300,
+        "height": 240,
+        "weight": 7
+      },
+      "description": "<h3>Who it suits</h3><p>Cafés, kids' play areas, school canteens and dessert counters that want fresh donuts made to order, without a fryer. Pair it with the <a href=\"/products/waffle-donut-machines/square-waffle-maker\">square waffle maker</a>.</p><h3>Good to know</h3><p>Plugs into a standard socket. Lightly oil the plates before each session for the best release.</p>",
+      "seoDescription": "Commercial electric donut maker with non-stick plates and double-sided heating. Bakes a batch of ring donuts in minutes. Shipped across Pakistan.",
+      "businessTypes": ["cafe", "bakery", "fastfood"],
+      "powerSource": "electric"
     },
     {
       "sku": "KE-009",
@@ -81,7 +447,86 @@
       "category": "fryers-griddles",
       "shortDescription": "A countertop gas double fryer with two baskets, so two items can be fried at once. A practical pick for snack bars and small kitchens.",
       "images": ["KE-009-gas-fryer-double-a.jpg", "KE-009-gas-fryer-double-b.jpg"],
-      "alt": "Gas Double Fryer"
+      "alt": "Gas Double Fryer",
+      "overviewHeading": "Two tanks, two menus, one counter.",
+      "overviewIntro": "Two separate 6-litre tanks with their own burners let you fry fries in one and chicken or samosas in the other, without mixing flavours. It runs on LPG, so it keeps working through load-shedding.",
+      "features": [
+        {
+          "title": "Two separate tanks",
+          "text": "Fry two foods at once without mixing flavours.",
+          "image": "features/KE-009-1.jpg",
+          "alt": "Two fryer baskets in separate oil tanks"
+        },
+        {
+          "title": "Independent burners",
+          "text": "Each side has its own gas control.",
+          "image": "features/KE-009-2.jpg",
+          "alt": "Gas control knobs on the front of the fryer"
+        },
+        {
+          "title": "Runs on LPG",
+          "text": "Keeps frying through power cuts.",
+          "image": "features/KE-009-3.jpg",
+          "alt": "Blue gas flame under a stainless fryer tank"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Tanks",
+          "value": "2",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Oil capacity",
+          "value": "6 + 6",
+          "unit": "L",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Baskets",
+          "value": "2, with cool-touch handles"
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless steel"
+        },
+        {
+          "group": "Gas",
+          "label": "Fuel",
+          "value": "LPG"
+        },
+        {
+          "group": "Gas",
+          "label": "Heat output",
+          "value": "10.4",
+          "unit": "kW",
+          "highlight": true
+        },
+        {
+          "group": "Gas",
+          "label": "Gas pressure",
+          "value": "2,800 Pa"
+        },
+        {
+          "group": "Gas",
+          "label": "Burners",
+          "value": "2, independently controlled"
+        }
+      ],
+      "dimensions": {
+        "width": 570,
+        "depth": 540,
+        "height": 465,
+        "weight": 16
+      },
+      "description": "<h3>Who it suits</h3><p>Snack bars, fast-food counters, school canteens and small restaurants frying fries, nuggets, samosas and pakoras through the day.</p><h3>Good to know</h3><p>Connect it to an LPG cylinder with the right regulator and place it under an extraction hood. No electricity needed, so it keeps running through load-shedding.</p>",
+      "seoDescription": "Countertop LPG gas double fryer with two 6 L tanks, two baskets and independent burners. Works through load-shedding. Shipped across Pakistan.",
+      "businessTypes": ["restaurant", "fastfood"],
+      "powerSource": "gas"
     },
     {
       "sku": "KE-013",
@@ -89,8 +534,92 @@
       "title": "Countertop Convection Oven",
       "category": "ovens-bakery",
       "shortDescription": "A countertop convection oven with a glass door, for baking and reheating in cafes and small kitchens.",
-      "images": ["KE-013-convection-oven-a.jpg"],
-      "alt": "Countertop Convection Oven"
+      "images": ["KE-013-convection-oven-a.jpg", "KE-013-convection-oven-b.jpg"],
+      "alt": "Countertop Convection Oven",
+      "overviewHeading": "Bake, roast and reheat on four trays.",
+      "overviewIntro": "A fan spreads heat evenly across four trays, so croissants, cookies and pizzas bake the same at the top and the bottom. It sits on a counter and plugs into a standard socket.",
+      "features": [
+        {
+          "title": "Four trays",
+          "text": "Bake four trays at once with even results.",
+          "image": "features/KE-013-1.jpg",
+          "alt": "Four baking trays inside a convection oven"
+        },
+        {
+          "title": "Fan-assisted heat",
+          "text": "Even colour from the top tray to the bottom.",
+          "image": "features/KE-013-2.jpg",
+          "alt": "Convection fan behind the oven chamber wall"
+        },
+        {
+          "title": "Glass door",
+          "text": "Watch the bake without letting heat out.",
+          "image": "features/KE-013-3.jpg",
+          "alt": "Pastries baking behind the oven's glass door"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Trays",
+          "value": "4",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Tray size",
+          "value": "438 × 315 mm"
+        },
+        {
+          "group": "General",
+          "label": "Tray spacing",
+          "value": "70 mm"
+        },
+        {
+          "group": "General",
+          "label": "Door",
+          "value": "Double glass"
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless steel"
+        },
+        {
+          "group": "Cooking",
+          "label": "Temperature",
+          "value": "50–300",
+          "unit": "°C",
+          "highlight": true
+        },
+        {
+          "group": "Cooking",
+          "label": "Timer",
+          "value": "0–120 min"
+        },
+        {
+          "group": "Electrical",
+          "label": "Power",
+          "value": "2.67",
+          "unit": "kW",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
+        }
+      ],
+      "dimensions": {
+        "width": 595,
+        "depth": 530,
+        "height": 570,
+        "weight": 38
+      },
+      "description": "<h3>Who it suits</h3><p>Cafés baking croissants and cookies, pizza counters, bakeries finishing par-baked goods, and kitchens that need fast reheating without a full-size oven.</p><h3>Good to know</h3><p>Runs from a standard 16 A socket. Leave 10 cm around the sides and back for ventilation.</p>",
+      "seoDescription": "Countertop convection oven with four 438 × 315 mm trays, 50–300 °C and a glass door, for cafés and bakeries. Shipped across Pakistan.",
+      "businessTypes": ["cafe", "restaurant", "bakery"],
+      "powerSource": "electric"
     },
     {
       "sku": "KE-001",
@@ -99,7 +628,102 @@
       "category": "display-cabinets",
       "shortDescription": "A tall, floor-standing refrigerated display for bakeries and patisseries. Glass on the front and sides shows off cakes and pastries on lit shelves, and castors make it easy to move.",
       "images": ["KE-001-bakery-display-tall-a.jpg", "KE-001-bakery-display-tall-b.jpg"],
-      "alt": "Tall Refrigerated Bakery Display"
+      "alt": "Tall Refrigerated Bakery Display",
+      "overviewHeading": "Put every cake in the spotlight.",
+      "overviewIntro": "Glass on all four sides and LED lighting on every shelf show cakes and pastries from any angle, while fan-assisted cooling holds them at 2–8 °C. Castors let you move it when you rearrange the shop.",
+      "features": [
+        {
+          "title": "Lit glass shelves",
+          "text": "LED strips light every shelf of cakes.",
+          "image": "features/KE-001-1.jpg",
+          "alt": "Lit glass shelves holding cakes"
+        },
+        {
+          "title": "2–8 °C cooling",
+          "text": "Fan-assisted cooling keeps cream cakes fresh.",
+          "image": "features/KE-001-2.jpg",
+          "alt": "Digital thermostat display on the cabinet"
+        },
+        {
+          "title": "Lockable castors",
+          "text": "Roll it into place, then lock it there.",
+          "image": "features/KE-001-3.jpg",
+          "alt": "Castor wheel with brake under the display cabinet"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Shelves",
+          "value": "4",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Capacity",
+          "value": "400",
+          "unit": "L",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Glass",
+          "value": "Double glazed, four sides"
+        },
+        {
+          "group": "General",
+          "label": "Lighting",
+          "value": "LED on every shelf"
+        },
+        {
+          "group": "General",
+          "label": "Castors",
+          "value": "4, two with brakes"
+        },
+        {
+          "group": "Cooling",
+          "label": "Temperature",
+          "value": "2–8",
+          "unit": "°C",
+          "highlight": true
+        },
+        {
+          "group": "Cooling",
+          "label": "Cooling",
+          "value": "Fan assisted"
+        },
+        {
+          "group": "Cooling",
+          "label": "Refrigerant",
+          "value": "R290"
+        },
+        {
+          "group": "Cooling",
+          "label": "Defrost",
+          "value": "Automatic"
+        },
+        {
+          "group": "Electrical",
+          "label": "Power",
+          "value": "0.65",
+          "unit": "kW"
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
+        }
+      ],
+      "dimensions": {
+        "width": 900,
+        "depth": 650,
+        "height": 1600,
+        "weight": 150
+      },
+      "description": "<h3>Who it suits</h3><p>Bakeries, patisseries, cafés and hotel lobbies that sell cakes, pastries and desserts by the slice and want them seen from every side.</p><h3>Good to know</h3><p>Give it a dedicated socket and keep it out of direct sunlight and away from ovens so the compressor isn't overworked in summer.</p>",
+      "seoDescription": "Tall refrigerated bakery display with four lit glass shelves, 2–8 °C cooling and lockable castors for cakes and pastries. Shipped across Pakistan.",
+      "businessTypes": ["cafe", "bakery", "hotel"],
+      "powerSource": "electric"
     },
     {
       "sku": "KE-015",
@@ -108,7 +732,92 @@
       "category": "beverage-dispensers",
       "shortDescription": "A commercial juice and drinks dispenser with a lit front panel and three nozzles, for cafes, restaurants and buffets.",
       "images": ["KE-015-juice-dispenser-3-a.jpg", "KE-015-juice-dispenser-3-b.jpg"],
-      "alt": "Three-Tank Juice Dispenser"
+      "alt": "Three-Tank Juice Dispenser",
+      "overviewHeading": "Three chilled drinks, ready to pour.",
+      "overviewIntro": "Three separate 18-litre tanks keep juices and iced drinks chilled at 7–12 °C, with a mixer in each tank so pulp doesn't settle. A lit front panel helps sell what's inside.",
+      "features": [
+        {
+          "title": "Three 18-litre tanks",
+          "text": "Serve three flavours side by side.",
+          "image": "features/KE-015-1.jpg",
+          "alt": "Three tanks of coloured juice in a dispenser"
+        },
+        {
+          "title": "Chilled and stirred",
+          "text": "Paddles keep juice mixed and cold.",
+          "image": "features/KE-015-2.jpg",
+          "alt": "Juice being poured from a dispenser tap into a glass"
+        },
+        {
+          "title": "Lit front panel",
+          "text": "Shows off your drinks from across the room.",
+          "image": "features/KE-015-3.jpg",
+          "alt": "Illuminated front panel of a juice dispenser"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Tanks",
+          "value": "3",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Tank capacity",
+          "value": "3 × 18",
+          "unit": "L",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Taps",
+          "value": "3, with drip tray"
+        },
+        {
+          "group": "General",
+          "label": "Front panel",
+          "value": "Illuminated"
+        },
+        {
+          "group": "Cooling",
+          "label": "Temperature",
+          "value": "7–12",
+          "unit": "°C",
+          "highlight": true
+        },
+        {
+          "group": "Cooling",
+          "label": "Mixing",
+          "value": "Paddle stirrer in each tank"
+        },
+        {
+          "group": "Cooling",
+          "label": "Refrigerant",
+          "value": "R290"
+        },
+        {
+          "group": "Electrical",
+          "label": "Power",
+          "value": "0.7",
+          "unit": "kW"
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
+        }
+      ],
+      "dimensions": {
+        "width": 710,
+        "depth": 445,
+        "height": 700,
+        "weight": 42
+      },
+      "description": "<h3>Who it suits</h3><p>Restaurants, buffets, wedding and event caterers, school canteens and cafés serving fresh juice, lemonade or iced tea in volume, especially through Pakistani summers.</p><h3>Good to know</h3><p>Fill the tanks with chilled drinks for a faster start, and clean the taps and paddles daily.</p>",
+      "seoDescription": "Commercial juice dispenser with three 18 L chilled tanks, paddle mixers and a lit front panel for restaurants and buffets. Shipped across Pakistan.",
+      "businessTypes": ["restaurant", "hotel", "fastfood"],
+      "powerSource": "electric"
     }
   ]
 }

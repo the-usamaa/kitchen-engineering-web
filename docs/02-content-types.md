@@ -44,12 +44,16 @@ URLs: `/products` (all), `/products/[category]` (category), `/products/[category
 - `short_description`, `description` (rich text)
 - `images` — ordered media ids, first is primary, alt text required
 - `specifications` — array of `{group, label, value, unit}`
-- `features` — array of short strings
+- `overview_heading`, `overview_intro` — Overview section heading and paragraph
+- `features` — array of `{title, text, imageId}`; the first 3 render as image tiles (legacy plain strings are read as titles)
+- `width_mm`, `depth_mm`, `height_mm`, `weight_kg`, `dimension_image_id` — drive the dimension figure and a "Size and weight" spec group
+- Specification rows may set `highlight` (max 3): shown as big figures in the hero
 - `documents` — array of media ids (datasheets, PDFs)
 - `price_min`, `price_max` (nullable, whole PKR; a fixed price is min = max), `currency` (default `PKR`), `price_display` (`range` | `on_request`), `availability` (`in_stock` | `on_order` | `discontinued`). A shown range still carries the enquiry CTA. (Changed from single `price` at client request — see DECISIONS.md.)
 - `related_product_ids[]`, `featured`, `sort_order`
 - `brand`, `model` (optional)
 - `cta_mode`: `enquiry_and_whatsapp` (default) | `enquiry` | `whatsapp` | `buy_link` (+ `external_url`). The WhatsApp message is prefilled from Settings → WhatsApp template with the product/page title and URL, and each click is logged in `lead_events`.
+- Detail template and field map: `docs/superpowers/specs/2026-11-15-product-page-design.md`. Quote popup posts to `/api/enquiries/quote` (phone required, email not asked; `enquiries.need` = product | several | kitchen).
 - If a price range is shown, emit `Product` + `AggregateOffer` (`lowPrice`/`highPrice`, `priceCurrency`); if not, emit `Product` without `offers`.
 
 ## Settings (single record, not a post type)

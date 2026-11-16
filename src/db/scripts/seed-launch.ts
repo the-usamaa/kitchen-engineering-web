@@ -21,29 +21,14 @@ import { productPricingSchema } from "@/lib/validation/catalogue";
 import { settingsSchemas, SETTINGS_KEYS } from "@/lib/validation/settings";
 import { closeDb, db } from "../client";
 import { pages, productCategories, products, settings } from "../schema";
+import { launchImage, launchTemplateValues, loadLaunch } from "../seed-data/launch";
 import { seedCodedPages } from "../seed-data/pages";
 import { seedSettings } from "../seed-data/settings";
 import { isLocalDatabaseUrl } from "../url";
 
-type Launch = {
-  categories: { slug: string; name: string; description: string; image: string }[];
-  products: {
-    sku: string;
-    slug: string;
-    title: string;
-    category: string;
-    shortDescription: string;
-    images: string[];
-    alt: string;
-  }[];
-};
-
 const ROOT = process.cwd();
-const launch = JSON.parse(
-  readFileSync(path.join(ROOT, "content/launch/catalogue.json"), "utf8"),
-) as Launch;
-
-const image = (file: string) => readFileSync(path.join(ROOT, "content/launch/images", file));
+const launch = loadLaunch();
+const image = launchImage;
 
 async function main() {
   if (!isLocalDatabaseUrl(env.DATABASE_URL) && !process.argv.includes("--allow-remote")) {
@@ -91,20 +76,27 @@ async function main() {
     for (const file of p.images) ids.push((await uploadMedia(image(file), file, null, p.title)).id);
     productImages.set(p.slug, ids);
   }
+  const featureImages = new Map<string, number[]>();
+  for (const p of launch.products) {
+    const ids: number[] = [];
+    for (const f of p.features ?? [])
+      ids.push((await uploadMedia(image(f.image), path.basename(f.image), null, f.alt)).id);
+    featureImages.set(p.slug, ids);
+  }
 
   await db.transaction(async (tx) => {
-    const general = { ...seedSettings.general, logoDarkId: logo.id,
+    const general = {
+      ...seedSettings.general,
+      logoDarkId: logo.id,
       logoLightId: logoOnLight.id,
       faviconId: favicon.id,
     };
-    await tx
-      .insert(settings)
-      .values(
-        SETTINGS_KEYS.map((key) => ({
-          key,
-          value: key === "general" ? general : seedSettings[key],
-        })),
-      );
+    await tx.insert(settings).values(
+      SETTINGS_KEYS.map((key) => ({
+        key,
+        value: key === "general" ? general : seedSettings[key],
+      })),
+    );
     for (const key of CODED_PAGE_KEYS) {
       await tx.insert(pages).values({ key, ...seedCodedPages[key], ...published });
     }
@@ -132,8 +124,7 @@ async function main() {
           slug: p.slug,
           sku: p.sku,
           categoryId: categoryIds.get(p.category)!,
-          shortDescription: p.shortDescription,
-          description: `<p>${p.shortDescription}</p>`,
+          ...launchTemplateValues(p, featureImages.get(p.slug)!),
           imageIds: productImages.get(p.slug)!,
           priceDisplay: "on_request",
           availability: "in_stock",

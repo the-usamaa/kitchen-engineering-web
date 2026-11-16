@@ -4,7 +4,8 @@ export type EnquiryForEmail = {
   id: number;
   type: EnquiryType;
   name: string;
-  email: string;
+  email: string | null;
+  need?: string | null;
   phone: string | null;
   company: string | null;
   city: string | null;
@@ -42,7 +43,8 @@ export function buildEnquiryNotification(e: EnquiryForEmail, adminUrl: string) {
     `${TYPE_LABELS[e.type]} #${e.id}`,
     "",
     `Name:    ${oneLine(e.name)}`,
-    `Email:   ${oneLine(e.email, 254)}`,
+    `Email:   ${e.email ? oneLine(e.email, 254) : "-"}`,
+    ...(e.need ? [`Needs:   ${oneLine(e.need)}`] : []),
     e.phone ? `Phone:   ${oneLine(e.phone, 40)}` : null,
     e.company ? `Company: ${oneLine(e.company)}` : null,
     e.city ? `City:    ${oneLine(e.city)}` : null,

@@ -1,8 +1,9 @@
-import { and, asc, count, desc, eq, exists, inArray, isNull, or, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, exists, inArray, isNull, or, sql, type SQL } from "drizzle-orm";
 import { alias } from "drizzle-orm/mysql-core";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { CACHE_TAGS } from "@/config/cache-tags";
+import type { BusinessType, PowerSource } from "@/config/constants";
 import { db } from "@/db/client";
 import { productCategories, productExtraCategories, products } from "@/db/schema";
 import { categoryPath, productPath } from "@/lib/content/paths";
@@ -116,6 +117,9 @@ export type ProductCard = {
   availability: (typeof products.$inferSelect)["availability"];
   featured: boolean;
   category: { name: string; slug: string };
+  powerSource: PowerSource | null;
+  /** Up to two "Show in hero" specs, e.g. ["2 groups", "11 L"], for the card's key-figure line. */
+  keyFigures: string[];
 };
 
 const cardColumns = {
@@ -130,14 +134,20 @@ const cardColumns = {
   currency: products.currency,
   availability: products.availability,
   featured: products.featured,
+  powerSource: products.powerSource,
+  specifications: products.specifications,
   categoryName: category.name,
   categorySlug: category.slug,
 };
 
 function toCard(row: CardRow): ProductCard {
-  const { imageIds, categoryName, categorySlug, ...rest } = row;
+  const { imageIds, categoryName, categorySlug, specifications, ...rest } = row;
   return {
     ...rest,
+    keyFigures: specifications
+      .filter((s) => s.highlight)
+      .slice(0, 2)
+      .map((s) => (s.unit ? `${s.value} ${s.unit}` : `${s.value} ${s.label.toLowerCase()}`)),
     imageId: imageIds[0] ?? null,
     hoverImageId: imageIds[1] ?? null,
     path: productPath(categorySlug, row.slug),
@@ -200,6 +210,99 @@ export async function listCategoryProducts(categoryId: number, page = 1) {
     page: Math.max(1, page),
     pageCount: Math.max(1, Math.ceil(total / PUBLIC_PRODUCTS_PAGE_SIZE)),
   };
+}
+
+export const CATALOGUE_SORTS = ["featured", "az", "category"] as const;
+export type CatalogueSort = (typeof CATALOGUE_SORTS)[number];
+
+export type CatalogueQuery = {
+  /** A category and its sub-categories; omit for the whole catalogue. */
+  categoryIds?: number[];
+  business?: BusinessType;
+  power?: PowerSource;
+  sort?: CatalogueSort;
+  page?: number;
+};
+
+/** The catalogue grid: live products, filtered and sorted, one page at a time. */
+export async function listCatalogue(query: CatalogueQuery) {
+  "use cache";
+  tagCatalogue();
+
+  const page = Math.max(1, query.page ?? 1);
+  const ids = query.categoryIds ?? [];
+  const inCategories = ids.length
+    ? or(
+        inArray(products.categoryId, ids),
+        exists(
+          db
+            .select({ one: productExtraCategories.productId })
+            .from(productExtraCategories)
+            .where(
+              and(
+                eq(productExtraCategories.productId, products.id),
+                inArray(productExtraCategories.categoryId, ids),
+              ),
+            ),
+        ),
+      )
+    : undefined;
+  const where = and(
+    productLive(),
+    inCategories,
+    // JSON_CONTAINS runs on MariaDB and MySQL alike.
+    query.business
+      ? sql`json_contains(${products.businessTypes}, ${JSON.stringify(query.business)})`
+      : undefined,
+    query.power ? eq(products.powerSource, query.power) : undefined,
+  );
+  const order =
+    query.sort === "az"
+      ? [asc(products.title)]
+      : query.sort === "category"
+        ? [asc(category.sortOrder), asc(category.name), ...productOrder]
+        : productOrder;
+  const [rows, [{ total }]] = await Promise.all([
+    cardQuery()
+      .where(where)
+      .orderBy(...order)
+      .limit(PUBLIC_PRODUCTS_PAGE_SIZE)
+      .offset((page - 1) * PUBLIC_PRODUCTS_PAGE_SIZE),
+    db
+      .select({ total: count() })
+      .from(products)
+      .innerJoin(category, eq(category.id, products.categoryId))
+      .leftJoin(parentCategory, eq(parentCategory.id, category.parentId))
+      .where(where),
+  ]);
+  return {
+    items: rows.map(toCard),
+    total,
+    page,
+    pageCount: Math.max(1, Math.ceil(total / PUBLIC_PRODUCTS_PAGE_SIZE)),
+  };
+}
+
+/** Live products per main category, with each parent also counting its sub-categories. */
+export async function countProductsByCategory(): Promise<Record<number, number>> {
+  "use cache";
+  tagCatalogue();
+
+  const rows = await db
+    .select({ id: products.categoryId, n: count() })
+    .from(products)
+    .innerJoin(category, eq(category.id, products.categoryId))
+    .leftJoin(parentCategory, eq(parentCategory.id, category.parentId))
+    .where(productLive())
+    .groupBy(products.categoryId);
+  const all = await listPublicCategories();
+  const counts: Record<number, number> = {};
+  for (const { id, n } of rows) {
+    counts[id] = (counts[id] ?? 0) + n;
+    const parent = all.find((c) => c.id === id)?.parentId;
+    if (parent) counts[parent] = (counts[parent] ?? 0) + n;
+  }
+  return counts;
 }
 
 export async function listFeaturedProducts(limit: number): Promise<ProductCard[]> {

@@ -45,6 +45,9 @@ const envSchema = z
     EMAIL_FROM: optional(z.string().min(3)),
     // Where new-enquiry notifications go; falls back to Settings → Contact → email.
     ENQUIRY_NOTIFY_TO: z.email().optional(),
+    // Cloudflare Turnstile on public forms. When the secret is set, every submission must pass it.
+    TURNSTILE_SECRET_KEY: optional(z.string().min(10)),
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: optional(z.string().min(10)),
     // Media folder. Required on Hostinger: an absolute path outside the deployed app, e.g.
     // /home/u217069425/ke-media/production (docs/06). Unset: ./.uploads (development).
     MEDIA_DIR: optional(

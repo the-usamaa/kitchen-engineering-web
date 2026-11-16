@@ -57,17 +57,26 @@ export function ProductEditor({
               <CategoryAwareBasics categorySlugs={categorySlugs} />
               {fields("extraCategoryIds", "sku", "brand", "model")}
             </EditorSection>
-            <EditorSection title="Description">
-              {fields("shortDescription", "description", "features")}
-            </EditorSection>
-            <EditorSection title="Images and documents">
-              {fields("imageIds", "documentIds")}
-            </EditorSection>
-            <EditorSection title="Specifications">{fields("specifications")}</EditorSection>
+            {/* Sections follow the product page from top to bottom. */}
+            <EditorSection title="Hero">{fields("imageIds", "shortDescription")}</EditorSection>
             <EditorSection title="Price, availability and buttons">
               <PricingPanel />
             </EditorSection>
-            <EditorSection title="Merchandising">
+            <EditorSection title="Overview">
+              {fields("overviewHeading", "overviewIntro", "features", "description")}
+            </EditorSection>
+            <EditorSection title="Specifications">
+              {fields("specifications")}
+              <div className="grid gap-4 sm:grid-cols-4">
+                {fields("widthMm", "depthMm", "heightMm", "weightKg")}
+              </div>
+              {fields("dimensionImageId")}
+            </EditorSection>
+            <EditorSection title="Documents">{fields("documentIds")}</EditorSection>
+            <EditorSection title="Catalogue filters">
+              {fields("businessTypes", "powerSource")}
+            </EditorSection>
+            <EditorSection title="Related and merchandising">
               {fields("relatedProductIds", "featured", "sortOrder")}
             </EditorSection>
           </div>
@@ -75,8 +84,9 @@ export function ProductEditor({
             <EditorSection title="Publishing">
               <PublishPanel statuses={CONTENT_STATUSES} publishedAt={publishedAt} />
               <p className="text-muted text-xs">
-                To publish: at least one image (with alt text), a short description, and a published
-                primary category.
+                To publish: at least one image (with alt text), a short description, one
+                specification, a photo on each of the first 3 feature tiles, and a published primary
+                category.
               </p>
             </EditorSection>
             <EditorSection title="SEO">

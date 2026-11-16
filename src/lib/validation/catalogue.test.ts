@@ -46,17 +46,25 @@ describe("productContentSchema", () => {
 });
 
 describe("productPublishProblems", () => {
-  it("needs an image and a short description", () => {
+  const ready = {
+    ...base,
+    imageIds: [4],
+    shortDescription: "Two-group espresso machine",
+    specifications: [{ label: "Groups", value: "2" }],
+  };
+  it("needs an image, a short description and a specification", () => {
     expect(Object.keys(productPublishProblems(base)).sort()).toEqual([
       "content.imageIds",
       "content.shortDescription",
+      "content.specifications",
     ]);
-    expect(
-      productPublishProblems({
-        ...base,
-        imageIds: [4],
-        shortDescription: "Two-group espresso machine",
-      }),
-    ).toEqual({});
+    expect(productPublishProblems(ready)).toEqual({});
+  });
+  it("needs a photo on each feature tile that shows", () => {
+    const tile = (imageId: number | null) => ({ title: "Tile", text: "", imageId });
+    const features = [tile(1), tile(null), tile(2), tile(null)];
+    expect(Object.keys(productPublishProblems({ ...ready, features }))).toEqual([
+      "content.features.1.imageId",
+    ]);
   });
 });

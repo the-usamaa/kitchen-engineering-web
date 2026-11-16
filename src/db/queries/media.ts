@@ -148,7 +148,14 @@ export async function findMediaUsage(id: number): Promise<MediaUsage[]> {
       .select({ id: products.id, label: products.title })
       .from(products)
       .where(
-        or(eq(products.ogImageId, id), inArray(products.imageIds), inArray(products.documentIds)),
+        or(
+          eq(products.ogImageId, id),
+          eq(products.dimensionImageId, id),
+          inArray(products.imageIds),
+          inArray(products.documentIds),
+          // Feature tiles: an array of objects, one of which may hold this imageId.
+          sql`json_contains(${products.features}, ${JSON.stringify({ imageId: id })})`,
+        ),
       )
       .orderBy(products.id),
     db

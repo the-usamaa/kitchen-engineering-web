@@ -31,6 +31,10 @@ export type EnquiryStatus = (typeof ENQUIRY_STATUSES)[number];
 export const ENQUIRY_TYPES = ["general", "product", "b2b"] as const;
 export type EnquiryType = (typeof ENQUIRY_TYPES)[number];
 
+/** The choice on the product quote popup: this product, several pieces, or a full kitchen build. */
+export const ENQUIRY_NEEDS = ["product", "several", "kitchen"] as const;
+export type EnquiryNeed = (typeof ENQUIRY_NEEDS)[number];
+
 /** Contact actions that leave the site, so we only learn about them by logging the click. */
 export const LEAD_EVENT_TYPES = ["whatsapp_click", "phone_click", "email_click"] as const;
 export type LeadEventType = (typeof LEAD_EVENT_TYPES)[number];
@@ -44,6 +48,14 @@ export type Availability = (typeof AVAILABILITIES)[number];
 
 export const CTA_MODES = ["enquiry_and_whatsapp", "enquiry", "whatsapp", "buy_link"] as const;
 export type CtaMode = (typeof CTA_MODES)[number];
+
+/** Catalogue filter: which businesses a product suits (one product can suit several). */
+export const BUSINESS_TYPES = ["cafe", "restaurant", "bakery", "hotel", "fastfood"] as const;
+export type BusinessType = (typeof BUSINESS_TYPES)[number];
+
+/** Catalogue filter: how a product is powered. Gas matters in Pakistan because of load-shedding. */
+export const POWER_SOURCES = ["electric", "gas"] as const;
+export type PowerSource = (typeof POWER_SOURCES)[number];
 
 export const DEFAULT_CURRENCY = "PKR";
 

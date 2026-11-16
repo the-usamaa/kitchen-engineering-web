@@ -15,6 +15,12 @@ export const ENQUIRY_TYPE_LABELS = {
   b2b: "B2B / project",
 } as const;
 
+export const ENQUIRY_NEED_LABELS = {
+  product: "This product",
+  several: "Several pieces",
+  kitchen: "Full kitchen build",
+} as const;
+
 export const enquiryAdminSchema = z.object({
   status: z.enum(ENQUIRY_STATUSES).meta(m("Status", { optionLabels: ENQUIRY_STATUS_LABELS })),
   notes: z

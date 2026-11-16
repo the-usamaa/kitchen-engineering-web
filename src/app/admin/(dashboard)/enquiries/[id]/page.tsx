@@ -11,7 +11,7 @@ import { getEnquiry } from "@/db/queries/leads";
 import { requireUser } from "@/lib/auth/session";
 import { whatsappDigits as whatsappNumber } from "@/lib/site/whatsapp";
 import { formatDateTime } from "@/lib/utils/format";
-import { ENQUIRY_TYPE_LABELS } from "@/lib/validation/enquiries";
+import { ENQUIRY_NEED_LABELS, ENQUIRY_TYPE_LABELS } from "@/lib/validation/enquiries";
 
 export const metadata: Metadata = { title: "Enquiry" };
 
@@ -41,8 +41,18 @@ export default async function EnquiryPage({ params }: PageProps<"/admin/enquirie
           <Card>
             <h2 className="mb-3 font-semibold">Contact</h2>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-              <dt className="text-muted">Email</dt>
-              <dd className="break-all">{e.email}</dd>
+              {e.email && (
+                <>
+                  <dt className="text-muted">Email</dt>
+                  <dd className="break-all">{e.email}</dd>
+                </>
+              )}
+              {e.need && (
+                <>
+                  <dt className="text-muted">Needs</dt>
+                  <dd>{ENQUIRY_NEED_LABELS[e.need]}</dd>
+                </>
+              )}
               {e.phone && (
                 <>
                   <dt className="text-muted">Phone</dt>
@@ -63,12 +73,14 @@ export default async function EnquiryPage({ params }: PageProps<"/admin/enquirie
               )}
             </dl>
             <div className="mt-4 flex flex-wrap gap-2">
-              <a
-                href={`mailto:${encodeURIComponent(e.email)}?subject=${encodeURIComponent("Re: your enquiry to Kitchen Engineering")}`}
-                className="bg-primary text-primary-foreground hover:bg-primary-hover inline-flex min-h-10 items-center rounded-md px-4 text-sm font-medium"
-              >
-                Reply by email
-              </a>
+              {e.email && (
+                <a
+                  href={`mailto:${encodeURIComponent(e.email)}?subject=${encodeURIComponent("Re: your enquiry to Kitchen Engineering")}`}
+                  className="bg-primary text-primary-foreground hover:bg-primary-hover inline-flex min-h-10 items-center rounded-md px-4 text-sm font-medium"
+                >
+                  Reply by email
+                </a>
+              )}
               {wa && (
                 <a
                   href={`https://wa.me/${wa}`}

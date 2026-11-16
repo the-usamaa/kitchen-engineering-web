@@ -1,6 +1,13 @@
 import { z } from "zod";
 
-import { AVAILABILITIES, CONTENT_STATUSES, CTA_MODES, PRICE_DISPLAYS } from "@/config/constants";
+import {
+  AVAILABILITIES,
+  BUSINESS_TYPES,
+  CONTENT_STATUSES,
+  CTA_MODES,
+  POWER_SOURCES,
+  PRICE_DISPLAYS,
+} from "@/config/constants";
 import { m } from "@/lib/forms/meta";
 import { mediaIdSchema, seoSchema, slugSchema } from "./common";
 import { scheduleRule } from "./schedule";
@@ -30,11 +37,65 @@ export const specificationSchema = z.object({
     .max(20)
     .optional()
     .meta(m("Unit", { placeholder: "kW" })),
+  highlight: z
+    .boolean()
+    .optional()
+    .meta(m("Show in hero", { help: "Up to 3 rows appear as big figures next to the title." })),
 });
 export type Specification = z.infer<typeof specificationSchema>;
 
-export const specificationsSchema = z.array(specificationSchema).max(80);
-export const featuresSchema = z.array(z.string().trim().min(1).max(160)).max(30);
+export const BUSINESS_TYPE_LABELS = {
+  cafe: "Café",
+  restaurant: "Restaurant",
+  bakery: "Bakery & desserts",
+  hotel: "Hotel & buffet",
+  fastfood: "Fast food",
+} as const;
+export const POWER_SOURCE_LABELS = { electric: "Electric", gas: "Gas (LPG)" } as const;
+
+export const MAX_SPEC_HIGHLIGHTS = 3;
+export const specificationsSchema = z
+  .array(specificationSchema)
+  .max(80)
+  .refine((rows) => rows.filter((r) => r.highlight).length <= MAX_SPEC_HIGHLIGHTS, {
+    message: `Tick "Show in hero" on ${MAX_SPEC_HIGHLIGHTS} rows at most`,
+  });
+
+export const productFeatureSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(1)
+    .max(60)
+    .meta(m("Title", { placeholder: "Volumetric dosing" })),
+  text: z
+    .string()
+    .trim()
+    .max(160)
+    .meta(m("One line", { placeholder: "Set each shot once. Every cup comes out the same." })),
+  imageId: mediaIdSchema.nullable().meta(m("Close-up image", { widget: "image" })),
+});
+export type ProductFeature = z.infer<typeof productFeatureSchema>;
+export const MAX_FEATURE_TILES = 3;
+export const featuresSchema = z.array(productFeatureSchema).max(6);
+
+/** Feature rows saved before tiles existed are plain strings. */
+export function normalizeFeatures(rows: (ProductFeature | string)[]): ProductFeature[] {
+  return rows.map((row) =>
+    typeof row === "string"
+      ? { title: row, text: "", imageId: null }
+      : { title: row.title, text: row.text ?? "", imageId: row.imageId ?? null },
+  );
+}
+
+const dimension = (label: string, unit: string) =>
+  z
+    .number({ error: "Enter a number" })
+    .int("Whole numbers only")
+    .positive()
+    .max(100_000)
+    .nullable()
+    .meta(m(`${label} (${unit})`));
 
 type PricingValue = { priceDisplay: string; priceMin?: number | null; priceMax?: number | null };
 
@@ -126,7 +187,12 @@ export const productContentSchema = z
     description: z
       .string()
       .max(50_000)
-      .meta(m("Full description", { widget: "rich_text" })),
+      .meta(
+        m("More about this product", {
+          widget: "rich_text",
+          help: "Folded on the page under the feature tiles; read by Google. Use H3 headings, e.g. Who it suits.",
+        }),
+      ),
     imageIds: z
       .array(
         z
@@ -142,11 +208,38 @@ export const productContentSchema = z
           help: "The first image is the main one. At least one is required to publish.",
         }),
       ),
-    features: z
-      .array(z.string().trim().min(1).max(160).meta(m("Feature")))
-      .max(30)
-      .meta(m("Key features", { itemLabel: "Feature" })),
+    overviewHeading: z
+      .string()
+      .trim()
+      .max(120)
+      .meta(
+        m("Overview heading", {
+          placeholder: "Two baristas, one machine, no queue.",
+          help: "One line that sums up why someone buys this.",
+        }),
+      ),
+    overviewIntro: z
+      .string()
+      .trim()
+      .max(400)
+      .meta(m("Overview paragraph", { widget: "textarea", help: "Two or three sentences." })),
+    features: featuresSchema.meta(
+      m("Feature tiles", {
+        itemLabel: "Feature",
+        help: `The first ${MAX_FEATURE_TILES} show as image tiles in the Overview.`,
+      }),
+    ),
     specifications: specificationsSchema.meta(m("Specifications", { itemLabel: "Specification" })),
+    widthMm: dimension("Width", "mm"),
+    depthMm: dimension("Depth", "mm"),
+    heightMm: dimension("Height", "mm"),
+    weightKg: dimension("Weight", "kg"),
+    dimensionImageId: mediaIdSchema.nullable().meta(
+      m("Dimension drawing", {
+        widget: "image",
+        help: "Optional. Without it, an outline is drawn from the width, depth and height.",
+      }),
+    ),
     documentIds: z
       .array(
         z
@@ -187,6 +280,24 @@ export const productContentSchema = z
       .url({ protocol: /^https?$/ })
       .nullable()
       .meta(m("Buy link URL")),
+    businessTypes: z
+      .array(z.enum(BUSINESS_TYPES))
+      .max(BUSINESS_TYPES.length)
+      .meta(
+        m("Suits these businesses", {
+          optionLabels: BUSINESS_TYPE_LABELS,
+          help: "Used by the “For your business” filter on the catalogue.",
+        }),
+      ),
+    powerSource: z
+      .enum(POWER_SOURCES)
+      .nullable()
+      .meta(
+        m("Power", {
+          optionLabels: POWER_SOURCE_LABELS,
+          help: "Used by the Power filter. Leave empty for equipment that needs neither.",
+        }),
+      ),
     relatedProductIds: z
       .array(z.number().int().positive())
       .max(8)
@@ -217,13 +328,22 @@ export const productEditSchema = z
   })
   .superRefine(scheduleRule);
 
-/** docs/02 + our rules: a product needs an image and a short description to go live. */
+/**
+ * docs/02 + the product template: a live product needs an image, a short description and
+ * at least one specification, and every feature tile that shows (the first 3) needs a photo.
+ */
 export function productPublishProblems(content: ProductContent): Record<string, string[]> {
   const problems: Record<string, string[]> = {};
   if (content.imageIds.length === 0)
     problems["content.imageIds"] = ["Add at least one image to publish"];
   if (!content.shortDescription.trim())
     problems["content.shortDescription"] = ["Required to publish"];
+  if (content.specifications.length === 0)
+    problems["content.specifications"] = ["Add at least one specification to publish"];
+  content.features.slice(0, MAX_FEATURE_TILES).forEach((feature, n) => {
+    if (feature.imageId == null)
+      problems[`content.features.${n}.imageId`] = ["Shown as a tile: add a close-up image"];
+  });
   return problems;
 }
 

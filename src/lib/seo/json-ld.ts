@@ -153,6 +153,8 @@ export function productNode(
     priceMax: number | null;
     currency: string;
     availability: Availability;
+    /** Specification rows, emitted as additionalProperty. */
+    properties?: { name: string; value: string }[];
   },
 ): Node {
   const url = absoluteUrl(site.url, product.path);
@@ -192,6 +194,9 @@ export function productNode(
       ? product.imageUrls.map((u) => absoluteUrl(site.url, u))
       : undefined,
     category: product.category,
+    additionalProperty: product.properties?.length
+      ? product.properties.map((p) => ({ "@type": "PropertyValue", name: p.name, value: p.value }))
+      : undefined,
     offers,
   });
 }

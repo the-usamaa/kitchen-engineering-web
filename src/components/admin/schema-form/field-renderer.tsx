@@ -8,7 +8,14 @@ import { ImageWidget } from "./image-widget";
 import { ListWidget } from "./list-widget";
 import { RelationWidget } from "./relation-widget";
 import { RichTextWidget } from "./rich-text-widget";
-import { BooleanWidget, NumberWidget, SelectWidget, TextareaWidget, TextWidget } from "./widgets";
+import {
+  BooleanWidget,
+  CheckboxesWidget,
+  NumberWidget,
+  SelectWidget,
+  TextareaWidget,
+  TextWidget,
+} from "./widgets";
 
 export type WidgetProps = {
   name: string;
@@ -69,6 +76,8 @@ export function FieldRenderer({
       return <RelationWidget {...props} />;
     case "list":
       return <ListWidget {...props} />;
+    case "checkboxes":
+      return <CheckboxesWidget {...props} />;
     case "group":
       return <GroupWidget {...props} />;
     default:

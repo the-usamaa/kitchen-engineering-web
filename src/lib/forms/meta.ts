@@ -20,6 +20,7 @@ export const FIELD_WIDGETS = [
   "relation",
   "list",
   "group",
+  "checkboxes",
 ] as const;
 export type FieldWidget = (typeof FIELD_WIDGETS)[number];
 

@@ -29,6 +29,20 @@
       "when": 1792849251901,
       "tag": "0003_static_pages_seo_only",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1794764801460,
+      "tag": "0004_product_template",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1794806797625,
+      "tag": "0005_catalogue_filters",
+      "breakpoints": true
     }
   ]
 }

@@ -58,7 +58,10 @@ export function widgetOf(schema: AnySchema): FieldWidget {
     case "enum":
       return "select";
     case "array":
-      return "list";
+      // A list of fixed choices (z.array(z.enum(...))) is a checkbox group, not a row list.
+      return unwrap((inner as z.ZodArray).element as AnySchema).inner.def.type === "enum"
+        ? "checkboxes"
+        : "list";
     case "object":
       return "group";
     default:

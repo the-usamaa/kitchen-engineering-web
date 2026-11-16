@@ -4,7 +4,7 @@ import { useId } from "react";
 import { get, useController, useFormContext } from "react-hook-form";
 
 import { controlClass, describedBy, FormControl } from "@/components/ui/form-control";
-import { enumOptions, metaOf } from "@/lib/forms/introspect";
+import { arrayElement, enumOptions, metaOf } from "@/lib/forms/introspect";
 import type { WidgetProps } from "./field-renderer";
 
 export function useFieldError(name: string): string | undefined {
@@ -91,7 +91,7 @@ export function NumberWidget({ name, label, help, nullable, hideLabel }: WidgetP
   );
 }
 
-export function SelectWidget({ name, schema, label, help, hideLabel }: WidgetProps) {
+export function SelectWidget({ name, schema, label, help, hideLabel, nullable }: WidgetProps) {
   const id = useId();
   const { field } = useController({ name });
   const error = useFieldError(name);
@@ -104,7 +104,9 @@ export function SelectWidget({ name, schema, label, help, hideLabel }: WidgetPro
         {...describedBy(id, help, error)}
         {...field}
         value={(field.value as string | undefined) ?? ""}
+        onChange={(e) => field.onChange(nullable && e.target.value === "" ? null : e.target.value)}
       >
+        {nullable && <option value="">Not set</option>}
         {enumOptions(schema).map((option) => (
           <option key={option} value={option}>
             {optionLabels[option] ?? option}
@@ -112,6 +114,47 @@ export function SelectWidget({ name, schema, label, help, hideLabel }: WidgetPro
         ))}
       </select>
     </FormControl>
+  );
+}
+
+/** Several fixed choices (an array of an enum) as a row of checkboxes. */
+export function CheckboxesWidget({ name, schema, label, help }: WidgetProps) {
+  const id = useId();
+  const { field } = useController({ name });
+  const error = useFieldError(name);
+  const element = arrayElement(schema);
+  const optionLabels = metaOf(schema)?.optionLabels ?? metaOf(element)?.optionLabels ?? {};
+  const value = (field.value as string[] | undefined) ?? [];
+  const toggle = (option: string, on: boolean) =>
+    field.onChange(enumOptions(element).filter((o) => (o === option ? on : value.includes(o))));
+  return (
+    <fieldset className="flex flex-col gap-2" {...describedBy(id, help, error)}>
+      <legend className="mb-1 text-sm font-medium">{label}</legend>
+      <div className="flex flex-wrap gap-x-5 gap-y-2">
+        {enumOptions(element).map((option) => (
+          <label key={option} className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              className="accent-primary size-4"
+              checked={value.includes(option)}
+              onChange={(e) => toggle(option, e.target.checked)}
+              onBlur={field.onBlur}
+            />
+            {optionLabels[option] ?? option}
+          </label>
+        ))}
+      </div>
+      {help && (
+        <p id={`${id}-help`} className="text-muted text-xs">
+          {help}
+        </p>
+      )}
+      {error && (
+        <p id={`${id}-error`} className="text-danger text-xs">
+          {error}
+        </p>
+      )}
+    </fieldset>
   );
 }
 

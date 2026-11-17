@@ -37,8 +37,8 @@ import { mediaPublishProblem, seoColumnsFrom } from "./publish-rules";
 const FIX = "Please fix the highlighted fields.";
 const slugError = (conflict: "live" | "deleted") =>
   conflict === "live"
-    ? "Another product already uses this URL"
-    : "A deleted product used this URL; choose another";
+    ? "Other equipment already uses this URL"
+    : "Deleted equipment used this URL; choose another";
 
 export async function createProductAction(values: unknown): Promise<ActionResult> {
   const auth = await authorizeAction();
@@ -55,7 +55,7 @@ export async function createProductAction(values: unknown): Promise<ActionResult
   );
   if (!created.ok) return created;
   const id = created.value;
-  if (id === null) return failure("Create a product category first.");
+  if (id === null) return failure("Create an equipment category first.");
   updateTag(CACHE_TAGS.products);
   await recordAudit({
     userId: auth.user.id,
@@ -72,7 +72,7 @@ export async function saveProductAction(id: number, values: unknown): Promise<Ac
   if ("denied" in auth) return auth.denied;
 
   const product = Number.isInteger(id) ? await getProduct(id) : undefined;
-  if (!product) return failure("This product no longer exists.");
+  if (!product) return failure("This equipment no longer exists.");
 
   const parsed = productEditSchema.safeParse(values);
   if (!parsed.success) return failure(FIX, fieldErrorsFromZod(parsed.error));
@@ -86,7 +86,7 @@ export async function saveProductAction(id: number, values: unknown): Promise<Ac
     if (conflict) return failure(FIX, { slug: [slugError(conflict)] });
   }
   if (content.sku && (await isSkuTaken(content.sku, id))) {
-    return failure(FIX, { "content.sku": ["Another product already has this SKU"] });
+    return failure(FIX, { "content.sku": ["Other equipment already has this SKU"] });
   }
 
   // Ids from the client are never trusted: the categories must exist and be live.
@@ -108,7 +108,7 @@ export async function saveProductAction(id: number, values: unknown): Promise<Ac
       problems["content.categoryId"] = ["Publish this category first, or choose a published one"];
     }
     if (Object.keys(problems).length)
-      return failure("This product isn't ready to publish yet.", problems);
+      return failure("This equipment isn't ready to publish yet.", problems);
     const ids = collectMediaIds(productContentSchema, content);
     if (input.seo.ogImageId) ids.add(input.seo.ogImageId);
     const problem = await mediaPublishProblem(ids);
@@ -164,7 +164,7 @@ export async function saveProductAction(id: number, values: unknown): Promise<Ac
   };
   const saved = await withUniqueFields(() => updateProduct(id, next, extraIds, redirects), {
     products_slug_idx: ["slug", slugError("live")],
-    products_sku_unique: ["content.sku", "Another product already has this SKU"],
+    products_sku_unique: ["content.sku", "Other equipment already has this SKU"],
   });
   if (!saved.ok) return saved;
   const released = goesLive(schedule.status) && (await releasePath(newPath));
@@ -201,7 +201,7 @@ export async function deleteProductAction(id: number): Promise<ActionResult> {
   if ("denied" in auth) return auth.denied;
 
   const product = Number.isInteger(id) ? await getProduct(id) : undefined;
-  if (!product) return failure("This product no longer exists.");
+  if (!product) return failure("This equipment no longer exists.");
 
   const category = product.publishedAt ? await getCategory(product.categoryId) : undefined;
   const gonePath = category ? productPath(category.slug, product.slug) : null;

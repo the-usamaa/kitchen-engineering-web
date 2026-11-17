@@ -34,7 +34,7 @@ export function FloatingWhatsApp({
     <WhatsAppLink
       number={number}
       message={message}
-      className={`wa-float${hide ? " hide" : ""}`}
+      className={`wa-float${hide ? "hide" : ""}`}
       ariaLabel="Message us on WhatsApp"
     >
       <i className="mk" />

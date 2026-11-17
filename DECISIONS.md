@@ -2,6 +2,11 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-11-17 — Case study story as `chapters` JSON plus a before/after pair
+
+- **Why:** the approved design is photo-led, with one short line per big photo. Rich text sections do not give per-photo lines or a slider, so `chapters` (`{line, imageId}`, max 4) and `before_image_id` / `after_image_id` were added. Challenge, solution and results stay as rich text, folded at the bottom for search.
+- **Placeholder photos:** the five sample projects use AI-generated images (Flow). They are tagged as samples in the changelog and must be replaced before launch (docs/07).
+
 ## 2026-11-15 — Homepage direction approved: prototype v3 (user's choice)
 
 - **Approved:** `prototypes/ke-homepage-prototype.html` (gitignored), specified in `docs/superpowers/specs/2026-11-15-homepage-design.md`. Logo-over-blurred-film intro once per session, auto-hiding glass header, full-screen hero with one thin line and two buttons, sideways-scrolling categories, featured products with hover image swap, full-bleed service section, hover-index projects list, interactive "What are you setting up?" WhatsApp CTA, footer as a panel.

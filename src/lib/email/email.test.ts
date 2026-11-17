@@ -23,7 +23,7 @@ const enquiry = {
 describe("buildEnquiryNotification", () => {
   it("includes the details, the source and a dashboard link", () => {
     const { subject, text } = buildEnquiryNotification(enquiry, "https://site.example");
-    expect(subject).toBe("New product enquiry from Ayesha Khan – Two-Group Espresso Machine");
+    expect(subject).toBe("New equipment enquiry from Ayesha Khan – Two-Group Espresso Machine");
     expect(text).toContain("Phone:   +92 300 0000001");
     expect(text).toContain("Page:     https://site.example/products/coffee/espresso");
     expect(text).toContain("Campaign: google / cpc");

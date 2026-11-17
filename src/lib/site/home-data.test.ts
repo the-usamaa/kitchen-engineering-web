@@ -9,7 +9,9 @@ const ids = (list: CaseStudyCard[]) => list.map((c) => c.id);
 
 describe("pickProjects", () => {
   it("puts featured first, then fills with the latest, without repeats", () => {
-    expect(ids(pickProjects([card(1), card(2)], [card(2), card(3), card(4)], 4))).toEqual([1, 2, 3, 4]);
+    expect(ids(pickProjects([card(1), card(2)], [card(2), card(3), card(4)], 4))).toEqual([
+      1, 2, 3, 4,
+    ]);
   });
   it("is empty when there are no case studies", () => {
     expect(pickProjects([], [], 4)).toEqual([]);

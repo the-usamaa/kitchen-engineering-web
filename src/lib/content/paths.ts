@@ -12,6 +12,9 @@ export function caseStudyPath(slug: string): string {
 }
 
 export const PRODUCTS_BASE = "/products";
+export const SEARCH_BASE = "/search";
+/** The kitchen-build page, linked from the home band and the catalogue's kitchen card. */
+export const BUILD_PATH = "/commercial-kitchen-setup";
 
 export function categoryPath(slug: string): string {
   return `${PRODUCTS_BASE}/${slug}`;

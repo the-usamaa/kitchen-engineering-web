@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { headerState } from "@/lib/site/motion";
 import { BtnLabel, btnClass } from "../ui/site-button";
-import { MenuIcon, WhatsAppIcon } from "../ui/icons";
+import { MenuIcon, SearchIcon, WhatsAppIcon } from "../ui/icons";
 import { WhatsAppLink } from "../ui/whatsapp-link";
 import { MobileDrawer } from "./mobile-drawer";
 
@@ -119,6 +119,13 @@ export function SiteHeader({
             })}
           </nav>
           <div className="head-r">
+            <Link
+              href="/search"
+              className={btnClass("ghost", "sm", true, "wa-head")}
+              aria-label="Search equipment"
+            >
+              <SearchIcon size={16} />
+            </Link>
             <WhatsAppLink
               number={whatsappNumber}
               message={whatsappMessage}

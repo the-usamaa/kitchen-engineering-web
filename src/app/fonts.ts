@@ -10,3 +10,13 @@ const body = Inter({ weight: ["300", "400", "500"], subsets: ["latin"], variable
 
 /** Class names that define the three font variables; put on the public site's root element. */
 export const siteFonts = [head, label, body].map((f) => f.variable).join(" ");
+
+/*
+ * Admin type: same families as the public site, with weights that work at dashboard sizes
+ * (the public Sora is 200/300, too light for dense UI).
+ */
+const adminHead = Sora({ weight: ["500", "600"], subsets: ["latin"], variable: "--font-admin-head", display: "swap" });
+const adminLabel = Chakra_Petch({ weight: ["400", "500"], subsets: ["latin"], variable: "--font-admin-label", display: "swap" });
+const adminBody = Inter({ weight: ["400", "500", "600"], subsets: ["latin"], variable: "--font-admin-body", display: "swap" });
+
+export const adminFonts = [adminHead, adminLabel, adminBody].map((f) => f.variable).join(" ");

@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-import { scrollProgress } from "@/lib/site/motion";
 import { ArrowIcon } from "../ui/icons";
 
 export type RailItem = { name: string; href: string; image: string | null; alt: string };
@@ -30,29 +29,37 @@ export function CategoryRail({
 }) {
   const sec = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const pin = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const s = sec.current;
     const t = track.current;
-    if (!s || !t) return;
+    const box = pin.current;
+    if (!s || !t || !box) return;
     const wide = matchMedia("(min-width: 861px)");
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let shift = 0;
 
+    // The pin is as tall as its content plus equal padding, and parks itself in the middle of
+    // the screen, so the white space above the section and below it is the same padding.
+    let stuckTop = 0;
     const move = () => {
       if (!shift) return;
-      const p = scrollProgress(s.getBoundingClientRect().top, s.offsetHeight, innerHeight);
+      const p = Math.min(1, Math.max(0, (stuckTop - s.getBoundingClientRect().top) / shift));
       t.style.transform = `translate3d(${-p * shift}px,0,0)`;
     };
     const layout = () => {
       if (!wide.matches || motion.matches) {
         s.style.height = "";
+        box.style.removeProperty("top");
         t.style.transform = "";
         shift = 0;
         return;
       }
       shift = Math.max(0, t.scrollWidth - t.clientWidth);
-      s.style.height = `${innerHeight + shift}px`;
+      stuckTop = Math.max(0, (innerHeight - box.offsetHeight) / 2);
+      box.style.top = `${stuckTop}px`;
+      s.style.height = `${box.offsetHeight + shift}px`;
       move();
     };
     let ticking = false;
@@ -79,6 +86,7 @@ export function CategoryRail({
       wide.removeEventListener("change", layout);
       motion.removeEventListener("change", layout);
       s.style.height = "";
+      box.style.removeProperty("top");
       t.style.transform = "";
     };
   }, [items.length]);
@@ -86,7 +94,7 @@ export function CategoryRail({
   if (items.length === 0) return null;
   return (
     <section className="cats-sec" id="products" aria-labelledby="cat-h" ref={sec}>
-      <div className="cats-pin">
+      <div className="cats-pin" ref={pin}>
         <div className="site-wrap" style={{ width: "100%" }}>
           <div className="sec-head">
             <div>
@@ -106,7 +114,7 @@ export function CategoryRail({
                       alt={c.alt}
                       fill
                       sizes="(max-width: 860px) 72vw, 24vw"
-                      priority={i < 4}
+                      loading="eager"
                     />
                   )}
                   <span className="idx">{String(i + 1).padStart(2, "0")}</span>

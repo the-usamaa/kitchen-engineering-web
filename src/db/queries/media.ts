@@ -140,7 +140,11 @@ export async function findMediaUsage(id: number): Promise<MediaUsage[]> {
           eq(caseStudies.clientLogoId, id),
           eq(caseStudies.featuredImageId, id),
           eq(caseStudies.ogImageId, id),
+          eq(caseStudies.beforeImageId, id),
+          eq(caseStudies.afterImageId, id),
           inArray(caseStudies.galleryIds),
+          // Story photos: an array of {line, imageId} objects.
+          sql`json_contains(${caseStudies.chapters}, ${JSON.stringify({ imageId: id })})`,
         ),
       )
       .orderBy(caseStudies.id),

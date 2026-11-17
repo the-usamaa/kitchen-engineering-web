@@ -1,4 +1,9 @@
-type HeaderOptions = { hideAfter?: number; glassAfter?: number; minDelta?: number; locked?: boolean };
+type HeaderOptions = {
+  hideAfter?: number;
+  glassAfter?: number;
+  minDelta?: number;
+  locked?: boolean;
+};
 
 /**
  * Site header on scroll: glass once past the top; hides while scrolling down past
@@ -17,12 +22,19 @@ export function headerState(
 }
 
 /** How far through a pinned section the page has scrolled, 0–1 (0 when it cannot scroll). */
-export function scrollProgress(sectionTop: number, sectionHeight: number, viewport: number): number {
+export function scrollProgress(
+  sectionTop: number,
+  sectionHeight: number,
+  viewport: number,
+): number {
   const range = sectionHeight - viewport;
   if (range <= 0) return 0;
   return Math.min(1, Math.max(0, -sectionTop / range));
 }
 
 export function splitWords(text: string): string[] {
-  return text.split(" ").map((w) => w.trim()).filter(Boolean);
+  return text
+    .split(" ")
+    .map((w) => w.trim())
+    .filter(Boolean);
 }

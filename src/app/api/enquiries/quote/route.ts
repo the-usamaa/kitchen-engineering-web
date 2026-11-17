@@ -4,6 +4,7 @@ import { env } from "@/config/env";
 import { db } from "@/db/client";
 import { consumeRateLimit } from "@/db/queries/rate-limits";
 import { enquiries, products } from "@/db/schema";
+import { readJsonBody } from "@/lib/site/read-body";
 import { isSameOrigin } from "@/lib/auth/guards";
 import { getRequestMeta } from "@/lib/auth/request";
 import { notifyNewEnquiry } from "@/lib/email/notify";
@@ -21,10 +22,8 @@ const json = (status: number, body: Record<string, unknown>) => Response.json(bo
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return json(403, { ok: false, error: "Forbidden." });
 
-  let body: unknown;
-  try {
-    body = JSON.parse((await request.text()).slice(0, 10_000));
-  } catch {
+  const body = await readJsonBody(request, 10_000);
+  if (body === null) {
     return json(400, { ok: false, error: "Something went wrong. Please try again." });
   }
   const parsed = quoteRequestSchema.safeParse(body);
@@ -58,7 +57,7 @@ export async function POST(request: Request) {
       eq(products.status, "published"),
     ),
   });
-  if (!product) return json(404, { ok: false, error: "This product is no longer available." });
+  if (!product) return json(404, { ok: false, error: "This equipment is no longer available." });
 
   const referer = request.headers.get("referer");
   const sourcePage = cleanReferrer(referer ?? undefined) ?? env.NEXT_PUBLIC_SITE_URL;

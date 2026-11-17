@@ -1,5 +1,40 @@
 # Changelog
 
+## 2026-11-18 — Audit pass: fixes
+
+### Done
+
+- **Media safety:** the "in use" check now covers case-study Before/After photos and story photos, so deleting one is blocked instead of silently breaking a live page (test added).
+- **Turnstile fails closed:** in production on a real host, a missing `TURNSTILE_SECRET_KEY` now refuses submissions instead of skipping the check.
+- **Request body cap:** the three public endpoints read at most 10 KB (4 KB for the click beacon) and reject larger bodies.
+- **Cache:** media changes now expire the media tag immediately, so a replaced file never serves a dead URL.
+- **SEO and a11y:** every page has an `og:image` (fallback hero), footer headings are `h2`, the projects archive has an `h2`, small touch targets get a 44px hit area.
+
+### Open (needs a decision)
+
+- Rate-limit IP on Hostinger/Cloudflare: check the real proxy headers on staging, then set the trusted hop count.
+- Login lockout is per account, so someone can keep an admin locked out; consider per account plus IP.
+- CSP and HSTS are still deferred to Phase 7; a strict CSP could go on `/admin` now.
+- Smaller: send enquiry email in `after()`, rate-limit the current-password check, check Turnstile hostname.
+
+## 2026-11-17 — Case Studies: archive and single templates built
+
+### Done
+
+- **Schema (migration `0006_case_study_story`):** `chapters` (JSON, up to 4 `{line, imageId}`), `before_image_id`, `after_image_id`. Validation, publish rules (story photo or a text section; before/after together), admin editor and save action updated; tests added.
+- **Public templates:** `/case-studies` (hero with count, industry chips as `?industry=` links, wide/narrow photo grid, CTA) and `/case-studies/[slug]` (cover, intro with first 3 metrics, story photos, optional testimonial, before/after slider, gallery with lightbox, folded text sections, related, CTA). Components in `src/components/site/case-studies/`, copy in `src/content/case-studies.ts`. Ported from the approved prototype.
+- **Sample data:** `npm run db:case-studies` replaces all case studies with 5 fictional projects (restaurant, café, hotel, bakery, cloud kitchen) and AI-generated placeholder photos from Google Flow (`src/db/seed-data/case-study-images/`, ~21 MB).
+- Public query gained an industry filter and industry list; archive page size is now 24.
+
+### Next
+
+- Real projects, real before photos and consented client quotes replace the samples.
+- Licensed Elegtro Volt / Montech fonts (stand-ins in use).
+
+### Open questions
+
+- Pagination UI is a minimal prev/next; fine until there are more than 24 projects.
+
 ## 2026-10-25 — Dashboard design pass and analytics overview
 
 ### Done

@@ -190,8 +190,14 @@ describe("catalogue", () => {
   });
 
   it("gives product cards the second image as their hover image", async () => {
-    await db.update(schema.products).set({ imageIds: [101, 102] }).where(eq(schema.products.id, ids.deckPro));
-    await db.update(schema.products).set({ imageIds: [201] }).where(eq(schema.products.id, ids.espresso));
+    await db
+      .update(schema.products)
+      .set({ imageIds: [101, 102] })
+      .where(eq(schema.products.id, ids.deckPro));
+    await db
+      .update(schema.products)
+      .set({ imageIds: [201] })
+      .where(eq(schema.products.id, ids.espresso));
     const [deck, espresso] = await catalogueQ.listProductCards([ids.deckPro, ids.espresso]);
     expect(deck).toMatchObject({ imageId: 101, hoverImageId: 102 });
     expect(espresso).toMatchObject({ imageId: 201, hoverImageId: null });

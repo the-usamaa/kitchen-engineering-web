@@ -10,7 +10,7 @@ const empty = emptyValueOf(caseStudyContentSchema) as ReturnType<
 describe("caseStudyPublishProblems", () => {
   it("lists every missing requirement for an empty case study", () => {
     expect(Object.keys(caseStudyPublishProblems({ ...empty, sortOrder: 0 })).sort()).toEqual([
-      "content.challenge",
+      "content.chapters",
       "content.featuredImageId",
       "content.summary",
     ]);
@@ -18,7 +18,26 @@ describe("caseStudyPublishProblems", () => {
 
   it("treats empty editor HTML as empty", () => {
     const problems = caseStudyPublishProblems({ ...empty, sortOrder: 0, challenge: "<p> </p>" });
-    expect(problems["content.challenge"]).toBeDefined();
+    expect(problems["content.chapters"]).toBeDefined();
+  });
+
+  it("accepts a story photo instead of a text section", () => {
+    const ok = {
+      ...empty,
+      sortOrder: 0,
+      summary: "Fit-out",
+      featuredImageId: 3,
+      chapters: [{ line: "Open again by morning.", imageId: 4 }],
+    };
+    expect(caseStudyPublishProblems(ok)).toEqual({});
+  });
+
+  it("needs Before and After together", () => {
+    const base = { ...empty, sortOrder: 0, summary: "x", featuredImageId: 3, results: "<p>x</p>" };
+    expect(caseStudyPublishProblems({ ...base, beforeImageId: 5 })).toHaveProperty(
+      "content.afterImageId",
+    );
+    expect(caseStudyPublishProblems({ ...base, beforeImageId: 5, afterImageId: 6 })).toEqual({});
   });
 
   it("passes with summary, image and one section", () => {

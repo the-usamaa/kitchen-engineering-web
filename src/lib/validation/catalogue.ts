@@ -143,7 +143,7 @@ const price = (label: string) =>
     .nullable()
     .meta(m(label));
 
-export const productTitleSchema = z.string().trim().min(1).max(160).meta(m("Product name"));
+export const productTitleSchema = z.string().trim().min(1).max(160).meta(m("Equipment name"));
 export const newProductSchema = z.object({
   title: productTitleSchema,
   slug: slugSchema.meta(m("URL slug")),
@@ -188,7 +188,7 @@ export const productContentSchema = z
       .string()
       .max(50_000)
       .meta(
-        m("More about this product", {
+        m("More about this equipment", {
           widget: "rich_text",
           help: "Folded on the page under the feature tiles; read by Google. Use H3 headings, e.g. Who it suits.",
         }),
@@ -301,7 +301,7 @@ export const productContentSchema = z
     relatedProductIds: z
       .array(z.number().int().positive())
       .max(8)
-      .meta(m("Related products", { widget: "relation", relation: "products" })),
+      .meta(m("Related equipment", { widget: "relation", relation: "products" })),
     featured: z.boolean().meta(m("Featured", { help: "Shown first and on the home page." })),
     sortOrder: z
       .number({ error: "Enter a number" })

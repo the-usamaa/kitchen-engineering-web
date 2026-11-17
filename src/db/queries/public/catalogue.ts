@@ -3,7 +3,7 @@ import { alias } from "drizzle-orm/mysql-core";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { CACHE_TAGS } from "@/config/cache-tags";
-import type { BusinessType, PowerSource } from "@/config/constants";
+import type { BusinessType, CatalogueSort, PowerSource } from "@/config/constants";
 import { db } from "@/db/client";
 import { productCategories, productExtraCategories, products } from "@/db/schema";
 import { categoryPath, productPath } from "@/lib/content/paths";
@@ -212,42 +212,63 @@ export async function listCategoryProducts(categoryId: number, page = 1) {
   };
 }
 
-export const CATALOGUE_SORTS = ["featured", "az", "category"] as const;
-export type CatalogueSort = (typeof CATALOGUE_SORTS)[number];
-
 export type CatalogueQuery = {
   /** A category and its sub-categories; omit for the whole catalogue. */
   categoryIds?: number[];
+  /** Match the main category only (search chips, whose counts are per main category). */
+  mainCategoryOnly?: boolean;
   business?: BusinessType;
   power?: PowerSource;
+  /** Free text: every word must appear in the title, short description, SKU, category or specs. */
+  text?: string;
   sort?: CatalogueSort;
   page?: number;
 };
 
-/** The catalogue grid: live products, filtered and sorted, one page at a time. */
-export async function listCatalogue(query: CatalogueQuery) {
-  "use cache";
-  tagCatalogue();
+/** Search words from user input: trimmed, lower-cased, a handful at most. */
+export function searchWords(text: string | undefined): string[] {
+  return (text ?? "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s.-]/gu, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 5)
+    .map((w) => w.slice(0, 40));
+}
 
-  const page = Math.max(1, query.page ?? 1);
+/** One word matches when any searchable column contains it (LIKE wildcards escaped). */
+function wordMatch(word: string): SQL {
+  const like = `%${word.replace(/[\\%_]/g, "\\$&")}%`;
+  return or(
+    sql`${products.title} like ${like}`,
+    sql`${products.shortDescription} like ${like}`,
+    sql`${products.sku} like ${like}`,
+    sql`${category.name} like ${like}`,
+    sql`cast(${products.specifications} as char) like ${like}`,
+  )!;
+}
+
+function catalogueWhere(query: CatalogueQuery) {
   const ids = query.categoryIds ?? [];
   const inCategories = ids.length
-    ? or(
-        inArray(products.categoryId, ids),
-        exists(
-          db
-            .select({ one: productExtraCategories.productId })
-            .from(productExtraCategories)
-            .where(
-              and(
-                eq(productExtraCategories.productId, products.id),
-                inArray(productExtraCategories.categoryId, ids),
+    ? query.mainCategoryOnly
+      ? inArray(products.categoryId, ids)
+      : or(
+          inArray(products.categoryId, ids),
+          exists(
+            db
+              .select({ one: productExtraCategories.productId })
+              .from(productExtraCategories)
+              .where(
+                and(
+                  eq(productExtraCategories.productId, products.id),
+                  inArray(productExtraCategories.categoryId, ids),
+                ),
               ),
-            ),
-        ),
-      )
+          ),
+        )
     : undefined;
-  const where = and(
+  return and(
     productLive(),
     inCategories,
     // JSON_CONTAINS runs on MariaDB and MySQL alike.
@@ -255,17 +276,35 @@ export async function listCatalogue(query: CatalogueQuery) {
       ? sql`json_contains(${products.businessTypes}, ${JSON.stringify(query.business)})`
       : undefined,
     query.power ? eq(products.powerSource, query.power) : undefined,
+    ...searchWords(query.text).map(wordMatch),
   );
-  const order =
-    query.sort === "az"
-      ? [asc(products.title)]
-      : query.sort === "category"
-        ? [asc(category.sortOrder), asc(category.name), ...productOrder]
-        : productOrder;
+}
+
+/** Price sorts use the low end of the range; "on request" products always come last. */
+const hasPrice = sql`(${products.priceDisplay} = 'range' and ${products.priceMin} is not null)`;
+
+function catalogueOrder(sort: CatalogueSort | undefined) {
+  switch (sort) {
+    case "az":
+      return [asc(products.title)];
+    case "category":
+      return [asc(category.sortOrder), asc(category.name), ...productOrder];
+    case "price-asc":
+      return [desc(hasPrice), asc(products.priceMin), ...productOrder];
+    case "price-desc":
+      return [desc(hasPrice), desc(products.priceMin), ...productOrder];
+    default:
+      return productOrder;
+  }
+}
+
+async function runCatalogue(query: CatalogueQuery) {
+  const page = Math.max(1, query.page ?? 1);
+  const where = catalogueWhere(query);
   const [rows, [{ total }]] = await Promise.all([
     cardQuery()
       .where(where)
-      .orderBy(...order)
+      .orderBy(...catalogueOrder(query.sort))
       .limit(PUBLIC_PRODUCTS_PAGE_SIZE)
       .offset((page - 1) * PUBLIC_PRODUCTS_PAGE_SIZE),
     db
@@ -280,6 +319,45 @@ export async function listCatalogue(query: CatalogueQuery) {
     total,
     page,
     pageCount: Math.max(1, Math.ceil(total / PUBLIC_PRODUCTS_PAGE_SIZE)),
+  };
+}
+
+/** The catalogue grid: live products, filtered and sorted, one page at a time. */
+export async function listCatalogue(query: Omit<CatalogueQuery, "text">) {
+  "use cache";
+  tagCatalogue();
+  return runCatalogue(query);
+}
+
+/**
+ * Search results. Not cached: every distinct query would otherwise become its own
+ * long-lived cache entry. Callers keep the text short (see `searchWords`).
+ */
+export async function searchCatalogue(query: CatalogueQuery) {
+  const words = searchWords(query.text);
+  const empty = {
+    items: [] as ProductCard[],
+    total: 0,
+    page: 1,
+    pageCount: 1,
+    categoryCounts: {} as Record<number, number>,
+  };
+  if (words.length === 0) return empty;
+  const text = words.join(" ");
+  const [result, rows] = await Promise.all([
+    runCatalogue({ ...query, text, mainCategoryOnly: true }),
+    // Counts ignore the category filter so every chip keeps its number.
+    db
+      .select({ id: products.categoryId, n: count() })
+      .from(products)
+      .innerJoin(category, eq(category.id, products.categoryId))
+      .leftJoin(parentCategory, eq(parentCategory.id, category.parentId))
+      .where(catalogueWhere({ text }))
+      .groupBy(products.categoryId),
+  ]);
+  return {
+    ...result,
+    categoryCounts: Object.fromEntries(rows.map((r) => [r.id, r.n])) as Record<number, number>,
   };
 }
 

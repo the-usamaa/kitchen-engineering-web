@@ -12,7 +12,7 @@ import { requireUser } from "@/lib/auth/session";
 import { dateToPktInput } from "@/lib/utils/datetime";
 import { normalizeFeatures } from "@/lib/validation/catalogue";
 
-export const metadata: Metadata = { title: "Edit product" };
+export const metadata: Metadata = { title: "Edit equipment" };
 
 export default async function EditProductPage({ params }: PageProps<"/admin/products/[id]">) {
   await requireUser();
@@ -29,13 +29,13 @@ export default async function EditProductPage({ params }: PageProps<"/admin/prod
     <>
       <PageHeader
         title={product.title}
-        description={product.sku ? `Product · SKU ${product.sku}` : "Product"}
+        description={product.sku ? `Equipment · SKU ${product.sku}` : "Equipment"}
         actions={
           <>
             <StatusBadge status={product.status} />
             <ConfirmDeleteButton
               action={deleteProductAction.bind(null, product.id)}
-              title="Delete this product?"
+              title="Delete this equipment?"
               description="It disappears from the site and the dashboard, and its SKU becomes free to reuse. Its URL stays reserved so old links report it as gone."
             />
           </>

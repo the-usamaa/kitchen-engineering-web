@@ -205,9 +205,9 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
       <div className="grid gap-4 lg:grid-cols-12">
         <Panel
           className="lg:col-span-7"
-          title="Products driving leads"
-          description="Enquiries and WhatsApp/call clicks from product pages."
-          action={<PanelLink href="/admin/products">Products</PanelLink>}
+          title="Equipment driving leads"
+          description="Enquiries and WhatsApp/call clicks from equipment pages."
+          action={<PanelLink href="/admin/products">Equipment</PanelLink>}
         >
           <TopProducts products={overview.products} />
         </Panel>
@@ -437,7 +437,7 @@ function RecentEnquiries({
 }
 
 const CONTENT: { key: keyof ContentCounts; label: string; href: string }[] = [
-  { key: "products", label: "Products", href: "/admin/products" },
+  { key: "products", label: "Equipment", href: "/admin/products" },
   { key: "caseStudies", label: "Case studies", href: "/admin/case-studies" },
   { key: "pages", label: "Pages", href: "/admin/pages" },
 ];

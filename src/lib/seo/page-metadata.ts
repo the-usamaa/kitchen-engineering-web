@@ -8,6 +8,14 @@ import { getPublicSettings, type PublicSettings } from "@/db/queries/public/sett
 import { buildMetadata, type MetadataInput } from "./metadata";
 
 /** Site-wide values every page's metadata and JSON-LD need. */
+/** Last-resort share image, so every public page carries an og:image (CLAUDE.md non-negotiable). */
+const FALLBACK_OG = {
+  url: "/home/hero.jpg",
+  width: 1376,
+  height: 768,
+  alt: "A cook working in a commercial kitchen",
+} as const;
+
 export function siteContext(settings: PublicSettings) {
   return {
     url: env.NEXT_PUBLIC_SITE_URL,
@@ -33,7 +41,7 @@ export async function pageMetadata(
     ...input,
     image: found
       ? { url: found.url, width: found.width, height: found.height, alt: found.alt }
-      : null,
+      : FALLBACK_OG,
     site: siteContext(settings),
   });
 }

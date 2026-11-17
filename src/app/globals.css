@@ -36,17 +36,17 @@
   --grey-300: #d9d9d9;
   --grey-100: #f3f3f2;
 
-  --steel-50: #f6f7f9;
-  --steel-100: #eceff2;
-  --steel-200: #d6dbe1;
-  --steel-300: #b4bdc7;
-  --steel-400: #8a96a3;
-  --steel-500: #6b7785;
-  --steel-600: #56616d;
-  --steel-700: #464f59;
-  --steel-800: #353c44;
-  --steel-900: #23282e;
-  --steel-950: #171a1e;
+  --steel-50: #f5f5f4;
+  --steel-100: #ebebea;
+  --steel-200: #d9d9d9;
+  --steel-300: #b9b9b8;
+  --steel-400: #8c8c8b;
+  --steel-500: #6e6e6d;
+  --steel-600: #565656;
+  --steel-700: #464646;
+  --steel-800: #2f2e2e;
+  --steel-900: #222121;
+  --steel-950: #161515;
 
   /* 2. Semantic */
   --background: var(--steel-50);
@@ -75,8 +75,8 @@
   --sidebar-foreground: #ffffff;
   --sidebar-muted: var(--steel-300);
   --sidebar-subtle: var(--steel-500);
-  --sidebar-hover: rgb(255 255 255 / 0.06);
-  --sidebar-active: rgb(255 255 255 / 0.09);
+  --sidebar-hover: rgb(255 255 255 / 0.05);
+  --sidebar-active: rgb(255 255 255 / 0.07);
   --sidebar-border: rgb(255 255 255 / 0.08);
 
   /* Charts: categorical series in brand order, plus the empty/track colour. */
@@ -112,6 +112,13 @@
 }
 
 @theme inline {
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --color-fire-base: var(--fire-base);
   --color-crimson: var(--crimson);
   --color-crimson-600: var(--crimson-600);
   --color-crimson-700: var(--crimson-700);
@@ -187,11 +194,13 @@ body {
 @layer components {
   .admin-main table thead {
     background: var(--steel-50);
-    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border-strong);
   }
   .admin-main table thead th {
     font-size: 0.6875rem;
-    font-weight: 600;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     white-space: nowrap;
   }
   .admin-main table tbody tr {
@@ -200,6 +209,54 @@ body {
   /* Tables scroll sideways on phones; keep the first (name) column readable. */
   .admin-main table :is(th, td):first-child {
     min-width: 12rem;
+  }
+
+  /* Brand details (docs/07 §6): technical label, frame line, red square marker. */
+  .tech-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .marker {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--crimson);
+    flex-shrink: 0;
+  }
+  /* next/font puts the --font-admin-* variables on .admin-root (src/app/fonts.ts). */
+  .admin-root {
+    font-family: var(--font-admin-body), var(--font-sans);
+  }
+  .admin-root :is(h1, h2, h3) {
+    font-family: var(--font-admin-head), var(--font-sans);
+  }
+  .admin-root .tech-label,
+  .admin-root .admin-main table thead th {
+    font-family: var(--font-admin-label), var(--font-mono);
+  }
+  .dot-grid {
+    background-image: radial-gradient(rgb(255 255 255 / 0.14) 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .btn-fire {
+    background-image: var(--fire-base);
+    background-size: 160% 100%;
+    background-position: 0% 0;
+    transition: background-position 300ms var(--ease-out), transform 150ms ease-out;
+  }
+  .btn-fire:hover:not(:disabled) {
+    background-position: 100% 0;
   }
 }
 
@@ -220,18 +277,18 @@ body {
   }
 }
 .nav-drawer::backdrop {
-  background: rgb(23 26 30 / 0);
+  background: rgb(22 21 21 / 0);
   transition:
     background-color 280ms ease,
     overlay 280ms allow-discrete,
     display 280ms allow-discrete;
 }
 .nav-drawer[open]::backdrop {
-  background: rgb(23 26 30 / 0.5);
+  background: rgb(22 21 21 / 0.5);
 }
 @starting-style {
   .nav-drawer[open]::backdrop {
-    background: rgb(23 26 30 / 0);
+    background: rgb(22 21 21 / 0);
   }
 }
 

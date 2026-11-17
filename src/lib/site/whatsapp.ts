@@ -6,12 +6,18 @@ export function whatsappDigits(number: string | null | undefined): string | null
 }
 
 /** Fills the Settings → WhatsApp template; `{title}` and `{url}` may appear more than once. */
-export function fillWhatsAppTemplate(template: string, vars: { title: string; url: string }): string {
+export function fillWhatsAppTemplate(
+  template: string,
+  vars: { title: string; url: string },
+): string {
   return template.replaceAll("{title}", vars.title).replaceAll("{url}", vars.url);
 }
 
 /** Click-to-chat link, or null when no usable number is set (callers link to Contact instead). */
-export function buildWhatsAppUrl(number: string | null | undefined, message: string): string | null {
+export function buildWhatsAppUrl(
+  number: string | null | undefined,
+  message: string,
+): string | null {
   const digits = whatsappDigits(number);
   return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null;
 }

@@ -17,9 +17,9 @@ const LABELS: Record<ContentStatus, string> = {
 export function StatusBadge({ status }: { status: ContentStatus }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset ${STYLES[status]}`}
+      className={`inline-flex items-center gap-1.5 tech-label rounded-sm px-2 py-0.5 whitespace-nowrap ring-1 ring-inset ${STYLES[status]}`}
     >
-      <span aria-hidden className="size-1.5 rounded-full bg-current" />
+      <span aria-hidden className="size-1.5 bg-current" />
       {LABELS[status]}
     </span>
   );

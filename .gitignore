@@ -68,3 +68,6 @@ graphify-out/
 
 # Plan execution scratch (superpowers ledgers)
 /.superpowers/
+
+# AI sample photos for the case-study seed (large; copy in locally, see src/db/seed-data/case-study-showcase.ts)
+src/db/seed-data/case-study-images/

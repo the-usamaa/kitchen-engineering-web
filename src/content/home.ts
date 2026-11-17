@@ -1,20 +1,53 @@
 /** Homepage copy and placeholder catalogue content (static page: coded, not dashboard fields). */
 export const homeCopy = {
-  hero: { line: "From one machine to the whole kitchen.", shop: "Shop equipment", build: "Build a kitchen" },
+  hero: {
+    shop: "Shop equipment",
+    build: "Build a kitchen",
+    slides: [
+      {
+        line: "From one machine to the whole kitchen.",
+        image: "/home/hero-1.jpg",
+        alt: "A chef plating food in a professional kitchen",
+      },
+      {
+        line: "Commercial kitchen equipment, delivered across Pakistan.",
+        image: "/home/hero-2.jpg",
+        alt: "An espresso machine, oven, blender, panini grill and waffle makers on a steel counter",
+      },
+      {
+        line: "We design, fabricate and install your whole kitchen.",
+        image: "/home/hero-3.jpg",
+        alt: "A welder fabricating a stainless steel counter in the workshop",
+      },
+    ],
+  },
   clients: { label: "Trusted by kitchens across Pakistan" },
-  categories: { label: "Equipment", heading: "Shop by category.", all: "View all products", allMeta: "Full catalogue" },
+  categories: {
+    label: "Equipment",
+    heading: "Shop by category.",
+    all: "View all equipment",
+    allMeta: "Full catalogue",
+  },
   featured: {
     label: "Featured",
     heading: "Featured equipment.",
     viewAll: "View all",
-    view: "View product",
+    view: "View equipment",
     priceOnRequest: "Price on request",
   },
   kitchens: {
     label: "Commercial kitchens",
     heading: "Need the whole kitchen?",
     body: "We measure the space, draw the layout, make the steelwork in our Karachi workshop and fit everything. After handover, we stay on call.",
-    steps: ["Measure", "Design", "Fabricate", "Install", "Service"],
+    steps: [
+      { t: "Measure", d: "We visit and measure your space." },
+      { t: "Design", d: "A layout drawn to scale, ready for you to approve." },
+      { t: "Fabricate", d: "Steelwork made in our Karachi workshop." },
+      { t: "Install", d: "Every machine fitted, connected and tested." },
+      { t: "Service", d: "We stay on call after handover." },
+    ],
+    play: "Play film",
+    pause: "Pause film",
     cta: "Plan your kitchen",
     imageAlt: "A welder joining a stainless steel counter in the workshop",
   },
@@ -26,7 +59,7 @@ export const homeCopy = {
     call: "Or call",
   },
   nav: [
-    { label: "Equipment", href: "/products" },
+    { label: "Catalogue", href: "/products" },
     { label: "Kitchen Setup", href: "/commercial-kitchen-setup" },
     { label: "Projects", href: "/case-studies" },
     { label: "Contact", href: "/contact" },
@@ -38,7 +71,7 @@ export const homeCopy = {
       {
         heading: "Equipment",
         items: [
-          { label: "All products", href: "/products" },
+          { label: "Full catalogue", href: "/products" },
           { label: "Coffee machines", href: "/products" },
           { label: "Ovens and proofers", href: "/products" },
           { label: "Blenders", href: "/products" },
@@ -58,7 +91,13 @@ export const homeCopy = {
 } as const;
 
 export type PlaceholderCategory = { name: string; href: string; image: string };
-export type PlaceholderProduct = { title: string; href: string; image: string; hover: string; price: string | null };
+export type PlaceholderProduct = {
+  title: string;
+  href: string;
+  image: string;
+  hover: string;
+  price: string | null;
+};
 export type PlaceholderProject = { title: string; href: string; image: string; meta: string };
 
 /** Shown only when the catalogue has nothing published yet; matches the approved prototype. */
@@ -110,8 +149,5 @@ export const clientLogos = [
   ["Cult", "cult"],
   ["Speakeasy", "speakeasy"],
   ["blanq", "blanq"],
-  ["Fusion Fiesta Cafe", "fusion-fiesta"],
   ["Rehmat-e-Shereen", "rehmat-e-shereen"],
-  ["The Dessert Bakeshop", "the-dessert-bakeshop"],
-  ["Burning Brownie", "burning-brownie"],
-].map(([name, file]) => ({ name, src: `/brand/clients/${file}.webp` }));
+].map(([name, file]) => ({ name, src: `/brand/clients/${file}.png` }));

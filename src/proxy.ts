@@ -105,7 +105,7 @@ function gone(request: NextRequest) {
   const body =
     request.method === "HEAD"
       ? null
-      : `<!doctype html><html lang="en-PK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Page removed</title></head><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:4rem auto;padding:0 1rem;line-height:1.5"><h1>This page has been removed</h1><p>The page you were looking for no longer exists.</p><p><a href="/">Go to the home page</a> or <a href="/products">browse our products</a>.</p></body></html>`;
+      : `<!doctype html><html lang="en-PK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Page removed</title></head><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:4rem auto;padding:0 1rem;line-height:1.5"><h1>This page has been removed</h1><p>The page you were looking for no longer exists.</p><p><a href="/">Go to the home page</a> or <a href="/products">browse our catalogue</a>.</p></body></html>`;
   return new NextResponse(body, {
     status: GONE_STATUS_CODE,
     headers: {
@@ -122,6 +122,6 @@ export const config = {
     "/api/admin/:path*",
     // Every other page request (old-site URLs may have any shape), but not the app's
     // own assets and generated files.
-    "/((?!_next/|api/|media/|home/|brand/|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$).*)",
+    "/((?!_next/|api/|media/|home/|brand/|site/|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$).*)",
   ],
 };

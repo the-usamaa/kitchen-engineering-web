@@ -11,12 +11,12 @@ export const ENQUIRY_STATUS_LABELS = {
 } as const;
 export const ENQUIRY_TYPE_LABELS = {
   general: "General",
-  product: "Product",
+  product: "Equipment",
   b2b: "B2B / project",
 } as const;
 
 export const ENQUIRY_NEED_LABELS = {
-  product: "This product",
+  product: "This equipment",
   several: "Several pieces",
   kitchen: "Full kitchen build",
 } as const;

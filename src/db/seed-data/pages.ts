@@ -21,7 +21,7 @@ export const seedCodedPages: Record<
     title: "Commercial Kitchen Setup",
     slug: "commercial-kitchen-setup",
     seoDescription:
-      "Turnkey commercial kitchen design, fabrication, equipment supply and installation for restaurants, hotels and institutions in Pakistan.",
+      "Commercial kitchen setup in Karachi: restaurant kitchen design, stainless steel fabrication, equipment and installation for cafés, restaurants, hotels and bakeries across Pakistan.",
   },
   contact: {
     title: "Contact",

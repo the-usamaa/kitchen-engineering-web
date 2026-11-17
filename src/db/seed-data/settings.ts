@@ -30,7 +30,7 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
   social: { links: [] },
   navigation: {
     header: [
-      { label: "Products", url: "/products" },
+      { label: "Catalogue", url: "/products" },
       { label: "Case Studies", url: "/case-studies" },
       { label: "Kitchen Setup", url: "/commercial-kitchen-setup" },
       { label: "About", url: "/about" },
@@ -49,7 +49,7 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
       {
         heading: "Catalogue",
         items: [
-          { label: "All products", url: "/products" },
+          { label: "All equipment", url: "/products" },
           { label: "Coffee Machines", url: "/products/coffee-machines" },
           { label: "Deck Ovens", url: "/products/deck-ovens" },
         ],

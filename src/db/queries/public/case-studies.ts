@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, isNotNull, ne } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { CACHE_TAGS } from "@/config/cache-tags";
@@ -7,7 +7,7 @@ import { caseStudies } from "@/db/schema";
 import { caseStudyPath } from "@/lib/content/paths";
 import { isLive, withoutPrivate } from "./live";
 
-export const PUBLIC_CASE_STUDIES_PAGE_SIZE = 12;
+export const PUBLIC_CASE_STUDIES_PAGE_SIZE = 24;
 
 export type CaseStudyCard = {
   id: number;
@@ -52,20 +52,36 @@ function tagList() {
   cacheTag(CACHE_TAGS.caseStudies);
 }
 
-export async function listPublicCaseStudies(page = 1) {
+/** Industries of live case studies, for the archive filter chips. */
+export async function listCaseStudyIndustries(): Promise<string[]> {
+  "use cache";
+  tagList();
+
+  const rows = await db
+    .selectDistinct({ industry: caseStudies.industry })
+    .from(caseStudies)
+    .where(and(isLive(caseStudies), isNotNull(caseStudies.industry), ne(caseStudies.industry, "")))
+    .orderBy(asc(caseStudies.industry));
+  return rows.flatMap((r) => r.industry ?? []);
+}
+
+export async function listPublicCaseStudies(page = 1, industry?: string) {
   "use cache";
   tagList();
 
   const current = Math.max(1, page);
+  const where = industry
+    ? and(isLive(caseStudies), eq(caseStudies.industry, industry))
+    : isLive(caseStudies);
   const [rows, [{ total }]] = await Promise.all([
     db
       .select(cardColumns)
       .from(caseStudies)
-      .where(isLive(caseStudies))
+      .where(where)
       .orderBy(...order)
       .limit(PUBLIC_CASE_STUDIES_PAGE_SIZE)
       .offset((current - 1) * PUBLIC_CASE_STUDIES_PAGE_SIZE),
-    db.select({ total: count() }).from(caseStudies).where(isLive(caseStudies)),
+    db.select({ total: count() }).from(caseStudies).where(where),
   ]);
   return {
     items: rows.map(withPath),

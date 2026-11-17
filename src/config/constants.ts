@@ -57,6 +57,10 @@ export type BusinessType = (typeof BUSINESS_TYPES)[number];
 export const POWER_SOURCES = ["electric", "gas"] as const;
 export type PowerSource = (typeof POWER_SOURCES)[number];
 
+/** Sort orders of the public catalogue and search pages; the first is the default. */
+export const CATALOGUE_SORTS = ["featured", "price-asc", "price-desc", "az", "category"] as const;
+export type CatalogueSort = (typeof CATALOGUE_SORTS)[number];
+
 export const DEFAULT_CURRENCY = "PKR";
 
 /** Codes an admin can choose for a redirect. */
@@ -91,6 +95,7 @@ export const ROUTE_RESERVED_SLUGS = [
   "case-studies",
   "products",
   "catalogue",
+  "search",
   "media",
   "page-not-found",
 ] as const;

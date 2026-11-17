@@ -24,6 +24,7 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export async function resolvePublicPath(segments: string[]): Promise<PathResolution> {
   const [first, second, third] = segments;
   if (segments.length === 0) return { kind: "pass" };
+  if (first === "search") return { kind: "pass" };
 
   if (first === "products") {
     if (segments.length === 1) return { kind: "pass" };

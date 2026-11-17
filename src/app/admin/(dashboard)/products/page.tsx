@@ -19,7 +19,7 @@ import { formatPriceRange } from "@/lib/content/price";
 import { formatDate } from "@/lib/utils/format";
 import { pageParam } from "@/lib/utils/search-params";
 
-export const metadata: Metadata = { title: "Products" };
+export const metadata: Metadata = { title: "Equipment" };
 
 const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
 const pick = <T extends string>(allowed: readonly T[], value: string | undefined) =>
@@ -55,8 +55,8 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
   return (
     <>
       <PageHeader
-        title="Products"
-        description="The catalogue. Featured products sort first."
+        title="Equipment"
+        description="The catalogue. Featured equipment sort first."
         actions={
           <Link
             href="/admin/products/new"
@@ -66,7 +66,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
           </Link>
         }
       />
-      {one(params.deleted) === "1" && <Alert tone="success">Product deleted.</Alert>}
+      {one(params.deleted) === "1" && <Alert tone="success">Equipment deleted.</Alert>}
       <ListFilters
         q={q}
         selects={[
@@ -104,7 +104,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
         clearHref="/admin/products"
       />
       {result.items.length === 0 ? (
-        <EmptyState title={filtered ? "No products match these filters" : "No products yet"} />
+        <EmptyState title={filtered ? "No equipment matches these filters" : "No equipment yet"} />
       ) : (
         <>
           <p className="text-muted text-sm">

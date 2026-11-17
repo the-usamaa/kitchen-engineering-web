@@ -46,4 +46,4 @@ export function describedBy(id: string, help?: string, error?: string) {
 }
 
 export const controlClass =
-  "border-border bg-surface hover:border-border-strong focus-visible:border-primary focus-visible:outline-primary/25 aria-invalid:border-danger w-full rounded-md border px-3 text-sm shadow-xs transition-[border-color] duration-150 focus-visible:outline-3 focus-visible:outline-offset-0";
+  "border-border-strong bg-surface hover:border-subtle focus-visible:border-primary focus-visible:outline-primary/20 aria-invalid:border-danger w-full rounded-sm border px-3 text-sm transition-[border-color] duration-150 focus-visible:outline-3 focus-visible:outline-offset-0";

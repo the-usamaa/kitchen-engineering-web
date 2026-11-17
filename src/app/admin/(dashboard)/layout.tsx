@@ -26,7 +26,7 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-full flex-1 flex-col lg:flex-row">
-      <MobileNav brand={<BrandMark className="size-7" />}>
+      <MobileNav brand={<BrandMark className="h-7 w-8" />}>
         <Sidebar user={user} badges={badges} />
       </MobileNav>
       <aside className="hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:w-64 lg:shrink-0">
@@ -39,7 +39,7 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
             href="/"
             target="_blank"
             rel="noreferrer"
-            className="text-muted hover:text-foreground hidden shrink-0 items-center gap-1.5 text-sm transition-colors sm:inline-flex"
+            className="tech-label text-muted hover:text-foreground hidden shrink-0 items-center gap-1.5 transition-colors sm:inline-flex"
           >
             View site
             <Icon name="external" className="size-4" />

@@ -22,6 +22,19 @@ export const metricSchema = z.object({
 });
 export type Metric = z.infer<typeof metricSchema>;
 
+export const chapterSchema = z.object({
+  line: z
+    .string()
+    .trim()
+    .min(1)
+    .max(60)
+    .meta(m("One line", { placeholder: "Drawn first, then welded." })),
+  imageId: mediaIdSchema.meta(m("Photo", { widget: "image" })),
+});
+export type Chapter = z.infer<typeof chapterSchema>;
+export const MAX_CHAPTERS = 4;
+export const chaptersSchema = z.array(chapterSchema).max(MAX_CHAPTERS);
+
 export const metricsSchema = z.array(metricSchema).max(8);
 export const tagsSchema = z.array(z.string().trim().min(1).max(40)).max(20);
 
@@ -93,6 +106,14 @@ export const caseStudyContentSchema = z.object({
     .array(z.string().trim().min(1).max(40).meta(m("Service")))
     .max(20)
     .meta(m("Services provided", { itemLabel: "Service" })),
+  chapters: chaptersSchema.meta(
+    m("Story photos", {
+      itemLabel: "Photo",
+      help: `Up to ${MAX_CHAPTERS} big photos, each with one short line over it (challenge, build, result).`,
+    }),
+  ),
+  beforeImageId: image("Before photo", "Optional. Shown with the After photo as a slider."),
+  afterImageId: image("After photo"),
   galleryIds: z
     .array(
       z
@@ -138,16 +159,24 @@ export type CaseStudyEditInput = z.infer<typeof caseStudyEditSchema>;
 
 const hasText = (html: string) => html.replace(/<[^>]*>/g, "").trim().length > 0;
 
-/** docs/02: publish requires a summary, a featured image, and at least one section. */
+/** docs/02: publish requires a summary, a featured image, and at least one story photo or section. */
 export function caseStudyPublishProblems(
   content: z.infer<typeof caseStudyContentSchema>,
 ): Record<string, string[]> {
   const problems: Record<string, string[]> = {};
   if (!content.summary.trim()) problems["content.summary"] = ["Required to publish"];
   if (!content.featuredImageId) problems["content.featuredImageId"] = ["Required to publish"];
-  if (![content.challenge, content.solution, content.results].some(hasText)) {
-    problems["content.challenge"] = [
-      "Fill in at least one of Challenge, Solution or Results to publish",
+  if (
+    content.chapters.length === 0 &&
+    ![content.challenge, content.solution, content.results].some(hasText)
+  ) {
+    problems["content.chapters"] = [
+      "Add a story photo, or fill in Challenge, Solution or Results, to publish",
+    ];
+  }
+  if (Boolean(content.beforeImageId) !== Boolean(content.afterImageId)) {
+    problems[content.beforeImageId ? "content.afterImageId" : "content.beforeImageId"] = [
+      "Add both Before and After photos, or neither",
     ];
   }
   return problems;

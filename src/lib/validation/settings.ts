@@ -80,7 +80,7 @@ export const settingsSchemas = {
       .meta(
         m("Prefilled WhatsApp message", {
           widget: "textarea",
-          help: "{title} becomes the product or page name and {url} its link, so you can see where each chat came from.",
+          help: "{title} becomes the equipment or page name and {url} its link, so you can see where each chat came from.",
         }),
       ),
   }),
@@ -219,7 +219,7 @@ export const SETTINGS_SECTIONS: Record<SettingsKey, { label: string; description
   navigation: { label: "Navigation", description: "Header and footer menus." },
   listings: {
     label: "Listing pages",
-    description: "Headings and descriptions of the product catalogue and case studies pages.",
+    description: "Headings and descriptions of the equipment catalogue and case studies pages.",
   },
   seoDefaults: { label: "SEO defaults", description: "Fallback description and share image." },
   analytics: { label: "Analytics", description: "GA4, Search Console, Bing and Clarity IDs." },

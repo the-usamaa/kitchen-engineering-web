@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export type ClientLogo = { name: string; src: string };
 
-/** Slow looping strip of client logos straight after the hero. Pauses on hover; static when motion is reduced. */
+/** Slow looping strip of client logos straight after the hero: label on the left, logos in grey that turn to colour on hover. Pauses on hover; static when motion is reduced. */
 export function ClientStrip({ label, items }: { label: string; items: ClientLogo[] }) {
   if (items.length === 0) return null;
   return (
@@ -13,7 +13,14 @@ export function ClientStrip({ label, items }: { label: string; items: ClientLogo
           {[0, 1].map((copy) =>
             items.map((c) => (
               <li key={`${copy}-${c.name}`} aria-hidden={copy === 1 ? true : undefined}>
-                <Image src={c.src} alt={copy === 1 ? "" : c.name} width={128} height={128} unoptimized />
+                <Image
+                  src={c.src}
+                  alt={copy === 1 ? "" : c.name}
+                  width={200}
+                  height={72}
+                  unoptimized
+                  loading="eager"
+                />
               </li>
             )),
           )}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { adminFonts } from "@/app/fonts";
 import { ToastProvider } from "@/components/admin/toast-provider";
 
 export const metadata: Metadata = {
@@ -11,5 +12,9 @@ export const metadata: Metadata = {
 };
 
 export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
-  return <ToastProvider>{children}</ToastProvider>;
+  return (
+    <div className={`${adminFonts} admin-root flex min-h-full flex-1 flex-col`}>
+      <ToastProvider>{children}</ToastProvider>
+    </div>
+  );
 }

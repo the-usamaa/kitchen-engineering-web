@@ -6,6 +6,7 @@ import { insertLeadEvent } from "@/db/queries/leads";
 import { consumeRateLimit } from "@/db/queries/rate-limits";
 import { products } from "@/db/schema";
 import { isSameOrigin } from "@/lib/auth/guards";
+import { readJsonBody } from "@/lib/site/read-body";
 import { getRequestMeta } from "@/lib/auth/request";
 import { cleanReferrer, leadClickSchema } from "@/lib/validation/lead-click";
 
@@ -19,12 +20,8 @@ const noContent = () => new Response(null, { status: 204 });
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return new Response(null, { status: 403 });
 
-  let body: unknown;
-  try {
-    body = JSON.parse((await request.text()).slice(0, 4000));
-  } catch {
-    return new Response(null, { status: 400 });
-  }
+  const body = await readJsonBody(request, 4000);
+  if (body === null) return new Response(null, { status: 400 });
   const parsed = leadClickSchema.safeParse(body);
   if (!parsed.success) return new Response(null, { status: 400 });
 

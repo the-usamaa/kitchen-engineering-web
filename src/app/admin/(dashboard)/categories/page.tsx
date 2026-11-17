@@ -21,7 +21,7 @@ export default async function CategoriesPage({ searchParams }: PageProps<"/admin
     <>
       <PageHeader
         title="Categories"
-        description="Product categories, up to two levels. Sort order controls the order on the site."
+        description="Equipment categories, up to two levels. Sort order controls the order on the site."
         actions={
           <Link
             href="/admin/categories/new"
@@ -35,7 +35,7 @@ export default async function CategoriesPage({ searchParams }: PageProps<"/admin
       {tree.length === 0 ? (
         <EmptyState
           title="No categories yet"
-          description="Create a category before adding products."
+          description="Create a category before adding equipment."
         />
       ) : (
         <div className="border-border bg-surface overflow-x-auto rounded-lg border">

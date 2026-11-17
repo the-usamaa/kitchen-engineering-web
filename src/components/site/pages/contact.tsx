@@ -1,16 +1,90 @@
-import { StubPage } from "@/components/site/stub-page";
+import { env } from "@/config/env";
+import { contactCopy, PAGE_IMAGES } from "@/content/pages";
+import { getPublicSettings } from "@/db/queries/public/settings";
+import { resolveContact } from "@/lib/site/contact";
+import { JsonLd } from "../json-ld";
+import { Reveal } from "../ui/reveal";
+import { WhatsAppLink } from "../ui/whatsapp-link";
+import { Headline, Label, PageHero } from "./blocks";
+import { ContactForm } from "./contact-form";
 import type { CodedPage, CodedPageProps } from "./types";
 
-// Coded page: layout and copy live here; the dashboard edits only URL, status and SEO.
-// Bare stub until its Phase 6 design.
-function ContactPage({ breadcrumbs, jsonLd }: CodedPageProps) {
+const c = contactCopy;
+
+// Coded page: layout and copy live here and in src/content/pages.ts; the dashboard edits
+// only URL, status and SEO. Contact details come from Settings.
+async function ContactPage({ breadcrumbs, jsonLd }: CodedPageProps) {
+  const settings = await getPublicSettings();
+  const contact = resolveContact(settings.contact);
+  const hours = settings.contact.openingHours?.[0];
   return (
-    <StubPage
-      heading="Contact us"
-      intro="Send an enquiry, call or message us on WhatsApp."
-      breadcrumbs={breadcrumbs}
-      jsonLd={jsonLd}
-    />
+    <main id="main" className="pg">
+      <JsonLd nodes={jsonLd} />
+      <PageHero
+        short
+        image={PAGE_IMAGES.contactHero}
+        alt={c.hero.alt}
+        breadcrumbs={breadcrumbs}
+        title={<Headline parts={c.hero.h1} />}
+        lede={c.hero.lede}
+      />
+      <section className="sec pg-silver" style={{ paddingTop: 88 }}>
+        <div className="site-wrap pg-contact">
+          <Reveal>
+            <Label>{c.talk.label}</Label>
+            <div style={{ marginTop: 22 }}>
+              <WhatsAppLink
+                id="wa-big"
+                number={contact.whatsappNumber}
+                message={c.talk.whatsapp}
+                className="pg-wa on-dark"
+              >
+                <span className="site-label">{c.talk.tag}</span>
+                <h2>{c.talk.heading}</h2>
+                <span style={{ color: "var(--grey-300)" }}>{contact.phoneDisplay}</span>
+                <br />
+                <br />
+                <span className="btn btn-primary btn-sm" style={{ pointerEvents: "none" }}>
+                  <span className="btn-t" data-t={c.talk.open}>
+                    <span>{c.talk.open}</span>
+                  </span>
+                </span>
+              </WhatsAppLink>
+            </div>
+            <div className="pg-info">
+              <div>
+                <span className="site-label">Call</span>
+                <div>
+                  <b>
+                    <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a>
+                  </b>
+                  <small>{hours ? `${hours.days}, ${hours.hours}` : c.hours}</small>
+                </div>
+              </div>
+              <div>
+                <span className="site-label">Email</span>
+                <b>
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                </b>
+              </div>
+              <div>
+                <span className="site-label">Visit</span>
+                <div>
+                  <b>{contact.location}</b>
+                  <small>{c.visit}</small>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal>
+            <ContactForm
+              whatsappNumber={contact.whatsappNumber}
+              turnstileSiteKey={env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null}
+            />
+          </Reveal>
+        </div>
+      </section>
+    </main>
   );
 }
 

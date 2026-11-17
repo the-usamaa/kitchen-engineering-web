@@ -14,7 +14,7 @@ import {
   placeholderProducts,
   placeholderProjects,
 } from "@/content/home";
-import { PRODUCTS_BASE, CASE_STUDIES_BASE } from "@/lib/content/paths";
+import { PRODUCTS_BASE, CASE_STUDIES_BASE, BUILD_PATH } from "@/lib/content/paths";
 import { formatPriceRange } from "@/lib/content/price";
 import { resolveContact } from "@/lib/site/contact";
 import { getHomeData } from "@/lib/site/home-data";
@@ -24,8 +24,6 @@ import type { CodedPage, CodedPageProps } from "./types";
 // Coded page: layout and copy live here and in src/content/home.ts; the dashboard edits
 // only URL, status and SEO. Sections fall back to the approved placeholder content until the
 // catalogue and case studies have published entries with images.
-const BUILD_PATH = "/commercial-kitchen-setup";
-
 async function HomePage({ jsonLd }: CodedPageProps) {
   const { categories, products, projects, media, settings } = await getHomeData();
   const contact = resolveContact(settings.contact);
@@ -81,12 +79,19 @@ async function HomePage({ jsonLd }: CodedPageProps) {
     <main id="main">
       <HeroReveal />
       <Hero
-        line={c.hero.line}
-        shop={c.hero.shop}
-        build={c.hero.build}
-        shopHref={PRODUCTS_BASE}
-        buildHref={BUILD_PATH}
+        slides={c.hero.slides.map((slide, i) => ({
+          ...slide,
+          ctas: [
+            { label: c.hero.shop, href: PRODUCTS_BASE, variant: "light" as const },
+            { label: c.hero.build, href: BUILD_PATH, variant: "ghost" as const },
+          ]
+            .filter((_, n) => (i === 0 ? true : i === 1 ? n === 0 : n === 1))
+            .map((cta, _n, all) =>
+              all.length === 1 ? { ...cta, variant: "light" as const } : cta,
+            ),
+        }))}
       />
+
       <ClientStrip label={c.clients.label} items={clientLogos} />
       <CategoryRail
         items={cats}
@@ -111,7 +116,6 @@ async function HomePage({ jsonLd }: CodedPageProps) {
         steps={c.kitchens.steps}
         cta={c.kitchens.cta}
         href={BUILD_PATH}
-        imageAlt={c.kitchens.imageAlt}
       />
       <ProjectsIndex
         items={projs}

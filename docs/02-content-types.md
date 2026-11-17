@@ -25,10 +25,13 @@ URL: `/case-studies/[slug]`
 - `metrics` — array of `{label, value, note}` (e.g. "+142% leads")
 - `services_provided` — tags
 - `project_date`, `duration`
-- `featured_image_id`, `gallery_ids[]`
+- `featured_image_id` (cover and the "after" photo), `gallery_ids[]`
+- `chapters` — up to 4 of `{line, imageId}`: big story photos with one short line each (challenge, build, result)
+- `before_image_id`, `after_image_id` — optional pair; both or neither; drives the before/after slider
 - `testimonial_quote`, `testimonial_author`, `testimonial_role`
 - `related_case_study_ids[]`, `featured` (boolean), `sort_order`
-- Publish requires: title, summary, featured image with alt text, at least one section filled.
+- Publish requires: title, summary, featured image with alt text, and at least one story photo or one of challenge / solution / results.
+- Template: `docs/superpowers/specs/2026-11-17-case-study-design.md`. Archive `/case-studies` supports `?industry=` filtering.
 
 ## Products / Catalogue (enquiry-based unless told otherwise)
 

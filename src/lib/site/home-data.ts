@@ -1,6 +1,11 @@
 import "server-only";
 
-import { listFeaturedProducts, listPublicCategories, type ProductCard, type PublicCategory } from "@/db/queries/public/catalogue";
+import {
+  listFeaturedProducts,
+  listPublicCategories,
+  type ProductCard,
+  type PublicCategory,
+} from "@/db/queries/public/catalogue";
 import { listLatestCaseStudies, type CaseStudyCard } from "@/db/queries/public/case-studies";
 import { getPublicMedia, type PublicMedia } from "@/db/queries/public/media";
 import { getPublicSettings, type PublicSettings } from "@/db/queries/public/settings";
@@ -16,7 +21,11 @@ export type HomeData = {
 };
 
 /** Featured case studies first, then the latest ones not already picked, up to `limit`. */
-export function pickProjects(featured: CaseStudyCard[], latest: CaseStudyCard[], limit: number): CaseStudyCard[] {
+export function pickProjects(
+  featured: CaseStudyCard[],
+  latest: CaseStudyCard[],
+  limit: number,
+): CaseStudyCard[] {
   const seen = new Set<number>();
   const picked: CaseStudyCard[] = [];
   for (const card of [...featured, ...latest]) {

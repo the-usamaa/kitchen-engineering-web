@@ -58,7 +58,7 @@ export function SiteFooter({
             </div>
             {lists.map((g) => (
               <div key={g.heading}>
-                <h4>{g.heading}</h4>
+                <h2>{g.heading}</h2>
                 <ul>
                   {g.items.map((i) => (
                     <li key={i.label + i.href}>
@@ -69,7 +69,7 @@ export function SiteFooter({
               </div>
             ))}
             <div>
-              <h4>Contact</h4>
+              <h2>Contact</h2>
               <ul>
                 <li>
                   <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a>

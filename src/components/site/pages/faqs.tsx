@@ -1,26 +1,41 @@
-import { StubPage } from "@/components/site/stub-page";
 import { FAQS } from "@/content/faqs";
+import { PAGE_IMAGES } from "@/content/pages";
+import { getPublicSettings } from "@/db/queries/public/settings";
+import { resolveContact } from "@/lib/site/contact";
+import { JsonLd } from "../json-ld";
+import { CtaBand, Headline, PageHero } from "./blocks";
+import { FaqBrowser } from "./faq-browser";
 import type { CodedPage, CodedPageProps } from "./types";
 
 // Coded page: layout and copy live here; the dashboard edits only URL, status and SEO.
-// Bare stub until its Phase 6 design.
-function FaqsPage({ breadcrumbs, jsonLd }: CodedPageProps) {
+async function FaqsPage({ breadcrumbs, jsonLd }: CodedPageProps) {
+  const contact = resolveContact((await getPublicSettings()).contact);
   return (
-    <StubPage
-      heading="Frequently asked questions"
-      intro="Answers about our equipment, kitchen builds, pricing and delivery."
-      breadcrumbs={breadcrumbs}
-      jsonLd={jsonLd}
-    >
-      <dl className="flex flex-col gap-4">
-        {FAQS.map((faq) => (
-          <div key={faq.question}>
-            <dt className="font-medium">{faq.question}</dt>
-            <dd className="text-foreground/70">{faq.answer}</dd>
-          </div>
-        ))}
-      </dl>
-    </StubPage>
+    <main id="main" className="pg">
+      <JsonLd nodes={jsonLd} />
+      <PageHero
+        short
+        image={PAGE_IMAGES.faqHero}
+        alt="A busy Karachi restaurant kitchen at dinner service"
+        breadcrumbs={breadcrumbs}
+        title={<Headline parts={["Questions, ", "answered", "."]} />}
+        lede="What owners ask us most, in plain words. Can't find yours? Message us."
+      />
+      <section className="sec" style={{ paddingTop: 72 }}>
+        <div className="site-wrap">
+          <FaqBrowser faqs={FAQS} />
+        </div>
+      </section>
+      <CtaBand
+        image={PAGE_IMAGES.aboutHero}
+        label="Still not sure?"
+        heading="Ask us directly."
+        lede="Message us. A real person answers, usually the same working day."
+        whatsappNumber={contact.whatsappNumber}
+        whatsappMessage="Hi KE, I have a question that isn't on your FAQs page."
+        secondary={{ label: "Send an enquiry", href: "/contact" }}
+      />
+    </main>
   );
 }
 

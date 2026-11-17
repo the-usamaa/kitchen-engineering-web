@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { ADMIN_NAV } from "@/config/admin-nav";
@@ -30,21 +31,26 @@ export function Sidebar({
     <nav aria-label="Admin" className="bg-sidebar flex h-full flex-col">
       <Link
         href="/admin"
-        className="focus-visible:outline-accent flex items-center gap-3 px-5 py-5 focus-visible:outline-2 focus-visible:-outline-offset-2"
+        className="focus-visible:outline-accent border-sidebar-border mx-3 mt-4 mb-2 flex flex-col gap-3 border-b px-2 pb-4 focus-visible:outline-2 focus-visible:-outline-offset-2"
       >
-        <BrandMark />
-        <span className="flex flex-col leading-tight">
-          <span className="text-sidebar-foreground text-sm font-semibold tracking-tight">
-            Kitchen Engineering
-          </span>
-          <span className="text-sidebar-subtle text-xs">Admin console</span>
+        <Image
+          src="/brand/logo-light.png"
+          alt="Kitchen Engineering"
+          width={474}
+          height={120}
+          className="h-9 w-auto self-start"
+          priority
+        />
+        <span className="tech-label text-sidebar-subtle flex items-center gap-2">
+          <span aria-hidden className="marker" />
+          KE / Admin console
         </span>
       </Link>
 
       <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-3 pt-2 pb-4">
         {groups.map((group) => (
           <div key={group.heading} className="flex flex-col gap-0.5">
-            <p className="text-sidebar-subtle px-3 pb-1.5 text-[11px] font-medium tracking-[0.08em] uppercase">
+            <p className="tech-label text-sidebar-subtle px-3 pb-1.5">
               {group.heading}
             </p>
             {group.items.map((item) => (
@@ -64,7 +70,7 @@ export function Sidebar({
         <div className="flex items-center gap-3 px-3 py-2">
           <span
             aria-hidden
-            className="bg-sidebar-active text-sidebar-foreground flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold"
+            className="border-sidebar-border bg-sidebar-active text-sidebar-foreground tech-label flex size-8 shrink-0 items-center justify-center border text-xs"
           >
             {initials || "?"}
           </span>
@@ -92,14 +98,16 @@ export function Sidebar({
   );
 }
 
-/** Placeholder monogram until the brand guidelines supply a logo. */
+/** The logo mark (supplied file, never redrawn): sidebar top bar on mobile, auth screens. */
 export function BrandMark({ className = "size-8" }: { className?: string }) {
   return (
-    <span
+    <Image
       aria-hidden
-      className={`bg-accent flex shrink-0 items-center justify-center rounded-md text-[13px] font-bold tracking-tight text-white ${className}`}
-    >
-      KE
-    </span>
+      alt=""
+      src="/brand/mark.png"
+      width={141}
+      height={120}
+      className={`shrink-0 object-contain ${className}`}
+    />
   );
 }

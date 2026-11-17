@@ -467,3 +467,25 @@ html.has-cursor [data-cursor] * {
     display: none;
   }
 }
+
+/* Touch: text links and small controls get a 44px hit area without changing the layout. */
+@media (pointer: coarse) {
+  .site-link,
+  .back,
+  .pop a,
+  .foot .bottom nav a,
+  .foot .socials a,
+  .hero-dots button {
+    position: relative;
+  }
+  .site-link::before,
+  .back::before,
+  .pop a::before,
+  .foot .bottom nav a::before,
+  .foot .socials a::before,
+  .hero-dots button::before {
+    content: "";
+    position: absolute;
+    inset: -11px -6px;
+  }
+}

@@ -30,8 +30,8 @@ describe("buildWhatsAppUrl", () => {
 
 describe("fillWhatsAppTemplate", () => {
   it("replaces every {title} and {url}", () => {
-    expect(fillWhatsAppTemplate("About {title}: {url} ({title})", { title: "Oven", url: "https://x/p" })).toBe(
-      "About Oven: https://x/p (Oven)",
-    );
+    expect(
+      fillWhatsAppTemplate("About {title}: {url} ({title})", { title: "Oven", url: "https://x/p" }),
+    ).toBe("About Oven: https://x/p (Oven)");
   });
 });

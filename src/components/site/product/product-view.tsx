@@ -299,7 +299,7 @@ export function ProductView(p: ProductViewProps) {
             heading={copy.sections.relatedHeading}
             viewAll={copy.sections.relatedAll(p.category.name)}
             viewAllHref={p.category.path}
-            view="View"
+            view={copy.sections.relatedView}
           />
         </div>
       )}

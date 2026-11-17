@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { StubPage } from "@/components/site/stub-page";
+import { JsonLd } from "@/components/site/json-ld";
+import { StudyView } from "@/components/site/case-studies/study-view";
+import { caseStudyCopy } from "@/content/case-studies";
 import { LISTING_FALLBACK_TITLES } from "@/config/listing-pages";
 import { getCaseStudyBySlug } from "@/db/queries/public/case-studies";
 import { getPublicMedia } from "@/db/queries/public/media";
@@ -10,6 +12,8 @@ import { getPublicSettings } from "@/db/queries/public/settings";
 import { CASE_STUDIES_BASE } from "@/lib/content/paths";
 import { applyOverride, articleNode, breadcrumbNode, webPageNode } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { sanitizeRichText } from "@/lib/content/sanitize";
+import { resolveContact } from "@/lib/site/contact";
 import { getSiteInfo, siteNodes } from "@/lib/seo/site-info";
 
 // Blocks on purpose: see src/app/(public)/layout.tsx.
@@ -33,44 +37,109 @@ export async function generateMetadata({
 export default async function CaseStudyPage({ params }: PageProps<"/case-studies/[slug]">) {
   const study = await getCaseStudyBySlug((await params).slug);
   if (!study) notFound();
-  const [site, home, media, { listings }] = await Promise.all([
+  const [site, home, media, settings] = await Promise.all([
     getSiteInfo(),
     getHomePage(),
-    getPublicMedia([study.featuredImageId, ...study.galleryIds]),
+    getPublicMedia([
+      study.featuredImageId,
+      study.beforeImageId,
+      study.afterImageId,
+      ...study.galleryIds,
+      ...study.chapters.map((c) => c.imageId),
+      ...study.related.map((r) => r.featuredImageId),
+    ]),
     getPublicSettings(),
   ]);
   const crumbs = [
     { name: home?.title ?? site.name, path: "/" },
     {
-      name: listings.caseStudiesHeading || LISTING_FALLBACK_TITLES.caseStudies,
+      name: settings.listings.caseStudiesHeading || LISTING_FALLBACK_TITLES.caseStudies,
       path: CASE_STUDIES_BASE,
     },
     { name: study.title, path: study.path },
   ];
+  const img = (id: number | null | undefined, fallback = study.title) => {
+    const m = id ? media[id] : undefined;
+    return m ? { url: m.url, alt: m.alt || fallback } : null;
+  };
+  const html = (raw: string | null) => (raw ? sanitizeRichText(raw) : "");
+  const sections = [
+    { heading: "Challenge", html: html(study.challenge) },
+    { heading: "Solution", html: html(study.solution) },
+    { heading: "Results", html: html(study.results) },
+  ].filter((s) => s.html.replace(/<[^>]*>/g, "").trim());
+  const before = img(study.beforeImageId);
+  const after = img(study.afterImageId);
   return (
-    <StubPage
-      heading={study.title}
-      intro={study.summary}
-      breadcrumbs={crumbs}
-      links={study.related.map((s) => ({ label: s.title, href: s.path }))}
-      jsonLd={[
-        ...siteNodes(site),
-        webPageNode(site, { path: study.path, name: study.title }),
-        applyOverride(
-          articleNode(site, {
-            path: study.path,
-            headline: study.title,
-            description: study.summary,
-            imageUrls: [study.featuredImageId, ...study.galleryIds].flatMap((id) =>
-              id && media[id] ? media[id].url : [],
-            ),
-            datePublished: study.publishedAt,
-            dateModified: study.updatedAt,
-          }),
-          study.schemaOverride,
-        ),
-        breadcrumbNode(site, crumbs),
-      ]}
-    />
+    <>
+      <JsonLd
+        nodes={[
+          ...siteNodes(site),
+          webPageNode(site, { path: study.path, name: study.title }),
+          applyOverride(
+            articleNode(site, {
+              path: study.path,
+              headline: study.title,
+              description: study.summary,
+              imageUrls: [study.featuredImageId, ...study.galleryIds].flatMap((id) =>
+                id && media[id] ? media[id].url : [],
+              ),
+              datePublished: study.publishedAt,
+              dateModified: study.updatedAt,
+            }),
+            study.schemaOverride,
+          ),
+          breadcrumbNode(site, crumbs),
+        ]}
+      />
+      <StudyView
+        title={study.title}
+        homeName={crumbs[0].name}
+        listName={crumbs[1].name}
+        industry={study.industry}
+        location={study.location}
+        dateLabel={
+          study.projectDate
+            ? new Intl.DateTimeFormat("en-GB", {
+                month: "long",
+                year: "numeric",
+                timeZone: "Asia/Karachi",
+              }).format(study.projectDate)
+            : null
+        }
+        duration={study.duration}
+        summary={study.summary}
+        cover={img(study.featuredImageId)}
+        figures={study.metrics.slice(0, 3).map((m) => ({ value: m.value, label: m.label }))}
+        chapters={study.chapters.flatMap((c) => {
+          const image = img(c.imageId, c.line);
+          return image ? [{ line: c.line, image }] : [];
+        })}
+        before={before && after ? before : null}
+        after={before && after ? after : null}
+        gallery={study.galleryIds.flatMap((id) => img(id) ?? [])}
+        testimonial={
+          study.testimonialQuote
+            ? {
+                quote: study.testimonialQuote,
+                author: study.testimonialAuthor,
+                role: study.testimonialRole,
+              }
+            : null
+        }
+        sections={sections}
+        related={study.related.map((r) => ({
+          href: r.path,
+          title: r.title,
+          industry: r.industry,
+          location: r.location,
+          image: img(r.featuredImageId, r.title),
+        }))}
+        whatsapp={{
+          number: resolveContact(settings.contact).whatsappNumber,
+          message: caseStudyCopy.cta.studyMessage(study.title),
+        }}
+      />
+    </>
   );
 }

@@ -264,7 +264,7 @@ html.ke-pre .site-header .head-r > * {
   font-style: normal;
   color: var(--crimson);
 }
-.foot h4 {
+.foot h2 {
   margin: 0 0 14px;
   font: 400 11.5px var(--font-label);
   letter-spacing: 0.16em;

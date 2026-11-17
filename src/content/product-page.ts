@@ -25,6 +25,7 @@ export const productPageCopy = {
     more: "More about this machine",
     related: "Related",
     relatedHeading: "You may also need.",
+    relatedView: "View equipment",
     relatedAll: (category: string) => `All ${category.toLowerCase()}`,
     sizeGroup: "Size and weight",
     dimsCaption: "Outside dimensions · leave 100 mm behind for water and power",

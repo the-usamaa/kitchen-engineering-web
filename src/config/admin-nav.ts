@@ -22,7 +22,7 @@ export const ADMIN_NAV: { heading: string; items: AdminNavItem[] }[] = [
     items: [
       { label: "Pages", href: "/admin/pages", icon: "pages", roles: ALL },
       { label: "Case studies", href: "/admin/case-studies", icon: "caseStudies", roles: ALL },
-      { label: "Products", href: "/admin/products", icon: "products", roles: ALL },
+      { label: "Equipment", href: "/admin/products", icon: "products", roles: ALL },
       { label: "Categories", href: "/admin/categories", icon: "categories", roles: ALL },
       { label: "Media", href: "/admin/media", icon: "media", roles: ALL },
     ],

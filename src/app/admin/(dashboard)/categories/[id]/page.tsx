@@ -34,7 +34,7 @@ export default async function EditCategoryPage({ params }: PageProps<"/admin/cat
     <>
       <PageHeader
         title={category.name}
-        description="Product category"
+        description="Equipment category"
         actions={
           <>
             <StatusBadge status={category.status} />
@@ -43,7 +43,7 @@ export default async function EditCategoryPage({ params }: PageProps<"/admin/cat
               title="Delete this category?"
               description={
                 blocked
-                  ? "It still has sub-categories or products whose main category it is; you'll be asked to move them first."
+                  ? "It still has sub-categories or equipment whose main category it is; you'll be asked to move them first."
                   : "It disappears from the site and the dashboard. Its URL stays reserved so old links report it as gone."
               }
             />

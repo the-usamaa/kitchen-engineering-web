@@ -100,7 +100,7 @@ export default async function EnquiryPage({ params }: PageProps<"/admin/enquirie
               <dd className="break-all">{e.sourcePage ?? "Unknown"}</dd>
               {row.productTitle && (
                 <>
-                  <dt className="text-muted">Product</dt>
+                  <dt className="text-muted">Equipment</dt>
                   <dd>
                     <Link
                       href={`/admin/products/${e.productId}`}

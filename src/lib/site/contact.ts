@@ -1,7 +1,13 @@
 import { DEFAULT_WHATSAPP_MESSAGE, PLACEHOLDER_CONTACT } from "@/config/site-contact";
 import { whatsappDigits } from "./whatsapp";
 
-type ContactSettings = { email: string; phone: string; whatsappNumber: string; city: string; country: string };
+type ContactSettings = {
+  email: string;
+  phone: string;
+  whatsappNumber: string;
+  city: string;
+  country: string;
+};
 
 /** Contact details for display and links: Settings when filled in, placeholders otherwise. */
 export function resolveContact(contact: Partial<ContactSettings> | null | undefined) {

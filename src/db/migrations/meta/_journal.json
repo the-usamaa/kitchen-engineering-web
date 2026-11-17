@@ -43,6 +43,13 @@
       "when": 1794806797625,
       "tag": "0005_catalogue_filters",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1794939771494,
+      "tag": "0006_case_study_story",
+      "breakpoints": true
     }
   ]
 }

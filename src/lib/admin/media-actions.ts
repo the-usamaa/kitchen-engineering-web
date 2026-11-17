@@ -28,7 +28,7 @@ export async function updateMediaTextAction(id: number, values: unknown): Promis
   const next = { altText: parsed.data.altText || null, caption: parsed.data.caption || null };
   await updateMediaText(id, next);
   // Alt text is rendered wherever the image appears, so every cached page using media refreshes.
-  revalidateTag(CACHE_TAGS.media, "max");
+  revalidateTag(CACHE_TAGS.media, { expire: 0 });
   await recordAudit({
     userId: auth.user.id,
     action: "update",
@@ -50,7 +50,7 @@ export async function deleteMediaAction(
   if (!result.deleted) {
     return { ok: false, error: "This file is in use and can't be deleted.", usage: result.usage };
   }
-  revalidateTag(CACHE_TAGS.media, "max");
+  revalidateTag(CACHE_TAGS.media, { expire: 0 });
   await recordAudit({ userId: auth.user.id, action: "delete", entity: "media", entityId: id });
   redirect("/admin/media?deleted=1");
 }

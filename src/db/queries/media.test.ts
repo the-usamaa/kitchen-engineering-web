@@ -72,6 +72,16 @@ describe("findMediaUsage", () => {
       { title: "Logo study", slug: "c1", clientLogoId: used },
       { title: "Gallery study", slug: "c2", galleryIds: [used] },
       { title: "Unrelated study", slug: "c3", relatedCaseStudyIds: [used] },
+      { title: "Before study", slug: "c4", beforeImageId: used },
+      { title: "After study", slug: "c5", afterImageId: used },
+      {
+        title: "Story study",
+        slug: "c6",
+        chapters: [
+          { line: "Other photo", imageId: other },
+          { line: "Used photo", imageId: used },
+        ],
+      },
     ]);
     await db.insert(settings).values([
       { key: "general", value: { siteName: "KE", logoId: used, faviconId: other } },
@@ -83,6 +93,9 @@ describe("findMediaUsage", () => {
       "page: Share image",
       "case study: Logo study",
       "case study: Gallery study",
+      "case study: Before study",
+      "case study: After study",
+      "case study: Story study",
       "product: Gallery product",
       "product: Brochure product",
       "category: Ovens",
@@ -91,6 +104,7 @@ describe("findMediaUsage", () => {
 
     expect((await q.findMediaUsage(other)).map((u) => u.label)).toEqual([
       "Other image",
+      "Story study",
       "Gallery product",
       "Unrelated product",
       "general",

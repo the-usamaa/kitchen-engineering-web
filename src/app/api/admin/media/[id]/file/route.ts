@@ -28,7 +28,7 @@ export async function POST(
 
   try {
     const row = await replaceMedia(id, Buffer.from(await file.arrayBuffer()), file.name);
-    revalidateTag(CACHE_TAGS.media, "max");
+    revalidateTag(CACHE_TAGS.media, { expire: 0 });
     await recordAudit({
       userId: auth.user.id,
       action: "update",

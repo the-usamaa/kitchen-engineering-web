@@ -91,9 +91,9 @@ export default async function LeadEventsPage({ searchParams }: PageProps<"/admin
           )}
         </Card>
         <Card>
-          <h2 className="text-muted mb-2 text-sm">Top products</h2>
+          <h2 className="text-muted mb-2 text-sm">Top equipment</h2>
           {summary.topProducts.length === 0 ? (
-            <p className="text-muted text-sm">No product clicks yet.</p>
+            <p className="text-muted text-sm">No equipment clicks yet.</p>
           ) : (
             <ol className="flex flex-col gap-1 text-sm">
               {summary.topProducts.map((p) => (

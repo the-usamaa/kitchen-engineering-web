@@ -56,7 +56,7 @@ export async function POST(request: Request) {
       auth.user.id,
       altText,
     );
-    revalidateTag(CACHE_TAGS.media, "max");
+    revalidateTag(CACHE_TAGS.media, { expire: 0 });
     await recordAudit({
       userId: auth.user.id,
       action: "create",

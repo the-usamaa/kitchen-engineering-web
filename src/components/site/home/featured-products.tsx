@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Reveal } from "../ui/reveal";
 import { ArrowIcon } from "../ui/icons";
+import { BtnLabel } from "../ui/site-button";
 
 export type ProductItem = {
   title: string;
@@ -58,8 +59,11 @@ export function FeaturedProducts({
                     sizes="(max-width: 1080px) 50vw, 24vw"
                   />
                 )}
-                <span className="view">
-                  {view} <ArrowIcon />
+                <span className="view" aria-hidden="true">
+                  <span className="btn btn-light">
+                    <BtnLabel>{view}</BtnLabel>
+                    <ArrowIcon />
+                  </span>
                 </span>
               </div>
               <h3>{p.title}</h3>

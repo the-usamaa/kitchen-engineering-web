@@ -20,7 +20,7 @@ export type EnquiryForEmail = {
 
 const TYPE_LABELS: Record<EnquiryType, string> = {
   general: "General enquiry",
-  product: "Product enquiry",
+  product: "Equipment enquiry",
   b2b: "B2B / project enquiry",
 };
 
@@ -48,7 +48,7 @@ export function buildEnquiryNotification(e: EnquiryForEmail, adminUrl: string) {
     e.phone ? `Phone:   ${oneLine(e.phone, 40)}` : null,
     e.company ? `Company: ${oneLine(e.company)}` : null,
     e.city ? `City:    ${oneLine(e.city)}` : null,
-    e.productTitle ? `Product: ${oneLine(e.productTitle, 160)}` : null,
+    e.productTitle ? `Equipment: ${oneLine(e.productTitle, 160)}` : null,
     "",
     "Message:",
     e.message.trim(),

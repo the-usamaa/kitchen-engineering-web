@@ -11,7 +11,7 @@ export default function NotFound() {
           Home page
         </Link>
         <Link href="/products" className="text-primary hover:underline">
-          Products
+          Catalogue
         </Link>
       </p>
     </main>

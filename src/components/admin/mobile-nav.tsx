@@ -20,7 +20,7 @@ export function MobileNav({ brand, children }: { brand: ReactNode; children: Rea
 
   return (
     <>
-      <header className="bg-sidebar sticky top-0 z-30 flex h-14 items-center justify-between gap-3 px-4 lg:hidden">
+      <header className="bg-sidebar border-sidebar-border sticky top-0 z-30 flex h-14 border-b items-center justify-between gap-3 px-4 lg:hidden">
         <Link href="/admin" className="flex items-center gap-2.5">
           {brand}
           <span className="text-sidebar-foreground text-sm font-semibold tracking-tight">

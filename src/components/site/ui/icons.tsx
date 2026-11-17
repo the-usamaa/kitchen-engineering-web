@@ -25,6 +25,24 @@ export const ArrowIcon = (p: P) => (
     <path d="M4 12h15M13 6l6 6-6 6" />
   </Svg>
 );
+export const SearchIcon = (p: P) => (
+  <Svg {...p}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="M20 20l-4-4" />
+  </Svg>
+);
+export const ChevronIcon = ({ dir = "down", ...p }: P & { dir?: "down" | "left" | "right" }) => (
+  <Svg size={14} {...p}>
+    <path
+      d={dir === "down" ? "M6 9l6 6 6-6" : dir === "left" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}
+    />
+  </Svg>
+);
+export const BackIcon = (p: P) => (
+  <Svg size={14} {...p}>
+    <path d="M19 12H5M11 6l-6 6 6 6" />
+  </Svg>
+);
 export const MenuIcon = (p: P) => (
   <Svg size={24} {...p}>
     <path d="M3 7h18M3 12h18M3 17h18" />

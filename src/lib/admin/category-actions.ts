@@ -104,7 +104,7 @@ export async function saveCategoryAction(id: number, values: unknown): Promise<A
     // Published products need a published category page to be reachable (scheduled isn't).
     const live = await countPublishedProductsInCategory(id);
     if (live > 0) {
-      return failure(`Unpublish or move this category's ${live} published product(s) first.`);
+      return failure(`Unpublish or move this category's ${live} published item(s) first.`);
     }
   }
 
@@ -175,7 +175,7 @@ export async function deleteCategoryAction(id: number): Promise<ActionResult> {
   if (subcategories || primaryProducts) {
     const parts = [
       subcategories ? `${subcategories} sub-categor${subcategories === 1 ? "y" : "ies"}` : null,
-      primaryProducts ? `${primaryProducts} product(s) whose main category it is` : null,
+      primaryProducts ? `${primaryProducts} item(s) whose main category it is` : null,
     ].filter(Boolean);
     return failure(`Move or delete its ${parts.join(" and ")} first.`);
   }

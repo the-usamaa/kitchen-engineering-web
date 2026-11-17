@@ -8,7 +8,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/mysql-core";
 
-import type { Metric } from "@/lib/validation/case-study";
+import type { Chapter, Metric } from "@/lib/validation/case-study";
 import { contentColumns, dateTime, id, jsonList, timestamps } from "./columns";
 import { media } from "./media";
 import { seoColumns } from "./seo";
@@ -34,6 +34,9 @@ export const caseStudies = mysqlTable(
     projectDate: dateTime(),
     duration: text(),
     featuredImageId: int().references(() => media.id, { onDelete: "set null" }),
+    chapters: jsonList<Chapter>(),
+    beforeImageId: int().references(() => media.id, { onDelete: "set null" }),
+    afterImageId: int().references(() => media.id, { onDelete: "set null" }),
     galleryIds: jsonList<number>(),
     testimonialQuote: text(),
     testimonialAuthor: text(),

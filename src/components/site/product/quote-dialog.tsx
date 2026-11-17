@@ -7,37 +7,11 @@ import { productPageCopy } from "@/content/product-page";
 import { ENQUIRY_NEEDS, type EnquiryNeed } from "@/config/constants";
 import { isPakistaniMobile } from "@/lib/validation/quote";
 import { ArrowIcon, CloseIcon } from "../ui/icons";
+import { loadTurnstile } from "../ui/turnstile";
 import { BtnLabel } from "../ui/site-button";
 import { WhatsAppLink } from "../ui/whatsapp-link";
 
 const copy = productPageCopy.quote;
-const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-
-type Turnstile = {
-  render: (el: HTMLElement, opts: Record<string, unknown>) => string;
-  reset: (id?: string) => void;
-};
-declare global {
-  interface Window {
-    turnstile?: Turnstile;
-  }
-}
-
-function loadTurnstile(): Promise<Turnstile | null> {
-  if (window.turnstile) return Promise.resolve(window.turnstile);
-  return new Promise((resolve) => {
-    const existing = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SRC}"]`);
-    const script = existing ?? document.createElement("script");
-    script.addEventListener("load", () => resolve(window.turnstile ?? null));
-    script.addEventListener("error", () => resolve(null));
-    if (!existing) {
-      script.src = TURNSTILE_SRC;
-      script.async = true;
-      document.head.appendChild(script);
-    }
-  });
-}
-
 type Sent = { first: string; phone: string };
 
 /**

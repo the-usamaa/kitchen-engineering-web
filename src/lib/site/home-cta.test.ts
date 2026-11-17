@@ -15,6 +15,13 @@ describe("startChoice", () => {
       button: "Talk to us on WhatsApp",
       message: "Hi KE, I'm planning a commercial kitchen and need some advice.",
     });
-    expect(START_CHOICES.map((c) => c.id)).toEqual(["cafe", "restaurant", "bakery", "hotel", "cloud", "other"]);
+    expect(START_CHOICES.map((c) => c.id)).toEqual([
+      "cafe",
+      "restaurant",
+      "bakery",
+      "hotel",
+      "cloud",
+      "other",
+    ]);
   });
 });

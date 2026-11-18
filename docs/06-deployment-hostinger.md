@@ -30,6 +30,34 @@ Redeploy (one command locally, then three Hostinger steps, done through hPanel o
    - `build:hostinger` is `NEXT_BUILD_CPUS=1 next build --webpack`. One build worker: Next starts one per CPU (56 on Hostinger's server) and the account's process limits kill them (`build worker exited with code: null and signal: SIGABRT`). Turbopack (the default `build`) fails on Hostinger: its PostCSS worker process for `globals.css` exits before Turbopack can connect ("node process exited before we could connect to it"), most likely Hostinger's per-account process limits. Webpack runs PostCSS in-process. Local `npm run build`/`check` stay on Turbopack.
 4. After a schema change, run `npm run db:migrate` against the staging database first. `NEXT_PUBLIC_*` changes need a new build, not just a restart.
 
+## Updating a live site safely
+
+Three things live in three places, and an update only ever touches the first:
+
+| What     | Where                                            | How it changes                                                              |
+| -------- | ------------------------------------------------ | --------------------------------------------------------------------------- |
+| Code     | the zip (`ke-app.zip`), replaced on every deploy | `npm run release -- <staging\|production>`                                  |
+| Database | MariaDB                                          | additive migrations only (`db:migrate`); content is edited in the dashboard |
+| Uploads  | `MEDIA_DIR` outside the app                      | the dashboard; never part of a deploy                                       |
+
+`npm run release -- staging` (or `production`) does, in order: preflight (on `main`, clean tree), types + lint + tests, `git push`, **a `mysqldump` backup of the target database** to `deploy/backups/`, `db:migrate`, then builds the zip and prints the three Hostinger steps. `--no-db` skips the backup and migration for code-only changes.
+
+Rules once real content exists on a site:
+
+- **Never** run `db:reset`, `db:seed`, `db:launch` or import `ke-data.sql` / `ke-media.zip` against it. Those replace data and are for the first load only (they already refuse Hostinger-named databases, except the manual SQL import).
+- A schema change must be backwards compatible with the running code for the minutes between migrate and deploy: add columns/tables (nullable or defaulted), never rename or drop in the same release. Drop in a later release once nothing reads the column.
+- New default content (a new category, a sample study) is added in the dashboard on the live site, or by a small idempotent script that only inserts what is missing; never by re-importing everything.
+- Do staging first, check it, then the same commit to production. The release script is identical for both.
+- Roll back code by redeploying the previous commit's zip (`git checkout <sha> && npm run deploy:zip`); roll back data from the backup the release script saved (or Hostinger's daily backup).
+
+## Images, caching and the CDN
+
+- **Upload** (`src/lib/media/process.ts`): the original is re-encoded (EXIF stripped, auto-rotated), then WebP copies are made once at 480, 960 and 1600 px wide (only widths smaller than the original). Nothing is resized per request.
+- **Serving**: `next/image` uses `src/lib/media/image-loader.ts`. For uploaded images it points at the matching WebP copy in `/media/...`; if a copy was never made (small original) the route falls back to the next size up, then the original. Files in `/public` (placeholders, logos) go through Next's optimizer once and are cached for a year (`images.minimumCacheTTL`).
+- **Caching**: `/media/*` is `public, max-age=31536000, immutable` (keys are random and never reused), so browsers and the CDN keep them. `/_next/static` is immutable too. HTML is `private, no-store` on purpose (data is cached server-side by tag).
+- **CDN**: Hostinger's CDN (`server: hcdn`) is on for the live domain; switch it on for production at cutover. It caches the two immutable paths above and nothing else. No Cloudflare in front (DECISIONS.md, 2026-10-24).
+- **Before replacing sample photos**: upload originals at least 1600 px wide, JPG or PNG up to 10 MB; WebP sizes are made for you.
+
 ## Hostinger platform notes (verified on staging, 2026-10-24)
 
 What the first deployment showed. Trust these over guesses; re-check if Hostinger changes the product.

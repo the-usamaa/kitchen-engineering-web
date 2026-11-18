@@ -2,6 +2,12 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-11-18 — Release flow that never resets live data; uploaded images served from their pre-made WebP copies
+
+- **Release:** `npm run release -- <staging|production>` runs checks, pushes, backs the target database up, applies additive migrations only and builds the zip. Code, database and uploads are separate: a deploy replaces only code. Reset, seed and content import are first-load tools and must not be used once a site has real data (docs/06, "Updating a live site safely").
+- **Images:** a custom `next/image` loader (`src/lib/media/image-loader.ts`) maps uploaded images to the WebP copies made at upload (480/960/1600), instead of resizing in Next's optimizer on Hostinger's shared CPU. `/media` falls back to the next size up when a copy was never made. `/public` files use Next's optimizer with a one-year cache. The Hostinger CDN stays the only CDN.
+- **Alternatives:** keep Next's optimizer for everything (request-time CPU, cache wiped on each deploy); an external image CDN (extra service, bill, DNS).
+
 ## 2026-11-17 — Case study story as `chapters` JSON plus a before/after pair
 
 - **Why:** the approved design is photo-led, with one short line per big photo. Rich text sections do not give per-photo lines or a slider, so `chapters` (`{line, imageId}`, max 4) and `before_image_id` / `after_image_id` were added. Challenge, solution and results stay as rich text, folded at the bottom for search.

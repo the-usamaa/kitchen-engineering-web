@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-18 — Homepage sections, header search, release flow, image serving
+
+### Done
+
+- **Homepage:** straight colour logo strip with a "Trusted by" label; new stats band (sample figures), industries grid and testimonial reels (sample quotes, no videos yet); sections reordered for a light/dark rhythm. Hero fixed: a missing space made the slide class `slideactive`, so no slide was ever shown or advanced.
+- **Header:** inline search with live product matches (`/api/search`, rate-limited), Contact link, new link order (`npm run db:header-nav` applies it to an existing database).
+- **Product pages:** the three overview images are also in the gallery; the "more" accordion is open content; photo counters and index numbers removed from image cards.
+- **Release and images:** `npm run release`, image loader using the pre-made WebP copies, one-year cache for optimizer output (docs/06).
+
 ## 2026-11-18 — Audit pass: fixes
 
 ### Done

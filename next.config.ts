@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  images: {
+    loaderFile: "./src/lib/media/image-loader.ts",
+    // Files in /public go through Next's optimizer once and are then kept for a year.
+    minimumCacheTTL: 31_536_000,
+    formats: ["image/webp"],
+  },
   experimental: {
     // The proxy buffers request bodies; the default 10 MB would truncate 20 MB PDF uploads.
     proxyClientMaxBodySize: "21mb",

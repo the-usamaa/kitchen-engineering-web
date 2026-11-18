@@ -951,6 +951,51 @@
           "image": "features/KE-006-3.jpg",
           "alt": "Control dials and indicator lights on the front"
         }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Plates",
+          "value": "2",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Cavity shape",
+          "value": "Round"
+        },
+        {
+          "group": "General",
+          "label": "Format",
+          "value": "Tabletop",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Handles",
+          "value": "Wooden, heat-safe"
+        },
+        {
+          "group": "General",
+          "label": "Controls",
+          "value": "Front dial with indicator lights"
+        },
+        {
+          "group": "Electrical",
+          "label": "Power source",
+          "value": "Electric",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
+        },
+        {
+          "group": "General",
+          "label": "Plate style",
+          "value": "Hinged"
+        }
       ]
     },
     {
@@ -991,6 +1036,56 @@
           "text": "Roll it into place for cleaning and service.",
           "image": "features/KE-047-3.jpg",
           "alt": "Castor wheels under the oven stand"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Decks",
+          "value": "2",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Doors",
+          "value": "Glass fronts, one per deck"
+        },
+        {
+          "group": "General",
+          "label": "Stand",
+          "value": "Castors",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Controls",
+          "value": "Side control panel"
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless steel"
+        },
+        {
+          "group": "Gas",
+          "label": "Fuel",
+          "value": "Gas",
+          "highlight": true
+        },
+        {
+          "group": "Gas",
+          "label": "Flue",
+          "value": "Needs a hood or flue above"
+        },
+        {
+          "group": "General",
+          "label": "Stand detail",
+          "value": "Floor stand with castors"
+        },
+        {
+          "group": "Gas",
+          "label": "Gas type",
+          "value": "LPG or natural gas"
         }
       ]
     },
@@ -1033,6 +1128,46 @@
           "image": "features/KE-022-3.jpg",
           "alt": "A blender jug full of swirling red smoothie"
         }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Cover",
+          "value": "Sound-proof",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Jug",
+          "value": "Clear, with handle"
+        },
+        {
+          "group": "General",
+          "label": "Controls",
+          "value": "Keypad",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Use",
+          "value": "Counter-top smoothies and shakes"
+        },
+        {
+          "group": "Electrical",
+          "label": "Power source",
+          "value": "Electric",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
+        },
+        {
+          "group": "General",
+          "label": "Cover detail",
+          "value": "Sound-reducing enclosure over the jug"
+        }
       ]
     },
     {
@@ -1073,6 +1208,46 @@
           "text": "Set the freeze and keep an eye on the display.",
           "image": "features/KE-023-3.jpg",
           "alt": "The control panel and display on the slush machine"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Bowls",
+          "value": "1",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Dispensing",
+          "value": "Front tap",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Bowl",
+          "value": "Clear, with rotating auger"
+        },
+        {
+          "group": "General",
+          "label": "Controls",
+          "value": "Digital control panel"
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless steel"
+        },
+        {
+          "group": "Electrical",
+          "label": "Power source",
+          "value": "Electric",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
         }
       ]
     },
@@ -1115,6 +1290,51 @@
           "image": "features/KE-028-3.jpg",
           "alt": "A hand turning a control knob on the range"
         }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Burners",
+          "value": "3",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Frame",
+          "value": "Open stainless steel frame"
+        },
+        {
+          "group": "General",
+          "label": "Undershelf",
+          "value": "Yes",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Controls",
+          "value": "Front control knobs"
+        },
+        {
+          "group": "General",
+          "label": "Splashback",
+          "value": "Raised rear splashback"
+        },
+        {
+          "group": "Gas",
+          "label": "Fuel",
+          "value": "Gas",
+          "highlight": true
+        },
+        {
+          "group": "Gas",
+          "label": "Ventilation",
+          "value": "Use under an extraction hood"
+        },
+        {
+          "group": "Gas",
+          "label": "Gas type",
+          "value": "LPG or natural gas"
+        }
       ]
     },
     {
@@ -1155,6 +1375,46 @@
           "text": "Roll it out for cleaning and service.",
           "image": "features/KE-030-3.jpg",
           "alt": "The undershelf and castors of the wok range"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Wok burners",
+          "value": "3",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Splashback",
+          "value": "Raised stainless steel"
+        },
+        {
+          "group": "General",
+          "label": "Frame",
+          "value": "Open frame with undershelf"
+        },
+        {
+          "group": "General",
+          "label": "Mobility",
+          "value": "Castors",
+          "highlight": true
+        },
+        {
+          "group": "Gas",
+          "label": "Fuel",
+          "value": "Gas",
+          "highlight": true
+        },
+        {
+          "group": "Gas",
+          "label": "Ventilation",
+          "value": "Use under an extraction hood"
+        },
+        {
+          "group": "Gas",
+          "label": "Gas type",
+          "value": "LPG or natural gas"
         }
       ]
     },
@@ -1199,6 +1459,46 @@
           "image": "features/KE-039-3.jpg",
           "alt": "The ventilated grille at the base of the chiller"
         }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Glass doors",
+          "value": "2",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Upright display chiller"
+        },
+        {
+          "group": "General",
+          "label": "Shelving",
+          "value": "Interior shelves"
+        },
+        {
+          "group": "General",
+          "label": "Mobility",
+          "value": "On castors"
+        },
+        {
+          "group": "General",
+          "label": "Ventilation",
+          "value": "Base grille",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Power source",
+          "value": "Electric",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
+        }
       ]
     },
     {
@@ -1241,6 +1541,41 @@
           "image": "features/KE-037-3.jpg",
           "alt": "A hand opening a chiller door with cold mist spilling out"
         }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Glass doors",
+          "value": "3",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Upright beverage chiller"
+        },
+        {
+          "group": "General",
+          "label": "Interior light",
+          "value": "Lit",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Shelving",
+          "value": "Interior shelves"
+        },
+        {
+          "group": "Electrical",
+          "label": "Power source",
+          "value": "Electric",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
+        }
       ]
     },
     {
@@ -1281,6 +1616,41 @@
           "text": "Fresh juice pours straight into the glass.",
           "image": "features/KE-044-3.jpg",
           "alt": "Orange juice pouring from the spout into a glass"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Juice extractor",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Feed",
+          "value": "Wide chute for whole fruit and vegetables"
+        },
+        {
+          "group": "General",
+          "label": "Output",
+          "value": "Front juice spout, side pulp outlet"
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless steel",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Power source",
+          "value": "Electric",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
         }
       ]
     },
@@ -1323,6 +1693,56 @@
           "text": "Roll it to where the counter needs it.",
           "image": "features/KE-045-3.jpg",
           "alt": "The stainless steel cabinet and castors under the juicer"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Automatic",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Feed",
+          "value": "Top hopper",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Safety",
+          "value": "Clear cover over the squeezer"
+        },
+        {
+          "group": "General",
+          "label": "Cabinet",
+          "value": "Steel",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Power source",
+          "value": "Electric"
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
+        },
+        {
+          "group": "General",
+          "label": "Machine",
+          "value": "Orange juicer"
+        },
+        {
+          "group": "General",
+          "label": "Hopper",
+          "value": "Holds whole oranges"
+        },
+        {
+          "group": "General",
+          "label": "Cabinet detail",
+          "value": "Stainless steel, on castors"
         }
       ]
     },
@@ -1367,6 +1787,51 @@
           "image": "features/KE-041-3.jpg",
           "alt": "The brushed stainless steel front panel"
         }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Undercounter",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Ice storage",
+          "value": "Built-in bin"
+        },
+        {
+          "group": "General",
+          "label": "Cooling",
+          "value": "Air-cooled",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless steel front"
+        },
+        {
+          "group": "Electrical",
+          "label": "Power source",
+          "value": "Electric",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
+        },
+        {
+          "group": "Water",
+          "label": "Connection",
+          "value": "Mains water supply and drain"
+        },
+        {
+          "group": "General",
+          "label": "Ventilation",
+          "value": "Front grille"
+        }
       ]
     },
     {
@@ -1409,6 +1874,46 @@
           "text": "Lift the lid and scoop from the front.",
           "image": "features/KE-043-3.jpg",
           "alt": "The hinged lid slightly open on the ice maker"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Undercounter",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Display",
+          "value": "Digital",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Ice storage",
+          "value": "Large bin, hinged lid"
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless steel"
+        },
+        {
+          "group": "Electrical",
+          "label": "Power source",
+          "value": "Electric",
+          "highlight": true
+        },
+        {
+          "group": "Electrical",
+          "label": "Supply",
+          "value": "220–240 V, 50 Hz, single phase"
+        },
+        {
+          "group": "Water",
+          "label": "Connection",
+          "value": "Mains water supply and drain"
         }
       ]
     }

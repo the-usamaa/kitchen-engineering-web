@@ -21,7 +21,57 @@ export const homeCopy = {
       },
     ],
   },
-  clients: { label: "Trusted by kitchens across Pakistan" },
+  clients: { label: "Trusted by" },
+  // SAMPLE figures: replace with the client's real numbers before launch.
+  stats: {
+    label: "In numbers",
+    heading: "Years of building kitchens.",
+    items: [
+      { value: 15, suffix: "+", label: "Years of experience" },
+      { value: 500, suffix: "+", label: "Kitchens built" },
+      { value: 120, suffix: "+", label: "Brands we supply" },
+      { value: 30, suffix: "+", label: "Cities served" },
+    ],
+  },
+  industries: {
+    label: "Industries",
+    heading: "Kitchens for every kind of service.",
+    all: "See our projects",
+    items: [
+      {
+        name: "Restaurants",
+        industry: "Restaurant",
+        d: "Hot lines and prep built around your menu.",
+      },
+      {
+        name: "Cafés and coffee bars",
+        industry: "Café",
+        d: "Espresso, pastry and counters at working height.",
+      },
+      {
+        name: "Hotels and banquets",
+        industry: "Hotel",
+        d: "Combi ovens and brigade layouts for large covers.",
+      },
+      { name: "Bakeries", industry: "Bakery", d: "Ovens, proofers and work tables made to fit." },
+      {
+        name: "Cloud kitchens",
+        industry: "Cloud kitchen",
+        d: "Compact lines laid out for delivery speed.",
+      },
+      {
+        name: "Corporate and institutions",
+        industry: "Corporate",
+        d: "Cafeterias and canteens that serve fast.",
+      },
+    ],
+  },
+  reels: {
+    label: "Client stories",
+    heading: "In their words.",
+    play: "Play video",
+    pause: "Pause video",
+  },
   categories: {
     label: "Equipment",
     heading: "Shop by category.",
@@ -133,6 +183,40 @@ export const placeholderProjects: PlaceholderProject[] = [
   { title: "Coffee bar and pastry counter", meta: "Café · Karachi" },
   { title: "Four brands from one cloud kitchen", meta: "Cloud kitchen · Karachi" },
 ].map((p, i) => ({ ...p, href: "/case-studies", image: `/home/projects/p${i + 1}.jpg` }));
+
+/** SAMPLE testimonials. Add `video` (vertical mp4 under /public/home/reels) when real clips arrive. */
+export const placeholderReels: {
+  quote: string;
+  who: string;
+  role: string;
+  poster: string;
+  video?: string;
+}[] = [
+  {
+    quote: "They drew it, built it and had us cooking in nine weeks.",
+    who: "Sample client",
+    role: "Restaurant owner · Karachi",
+    poster: "/home/projects/p1.jpg",
+  },
+  {
+    quote: "The coffee line fits one barista and keeps pace at rush.",
+    who: "Sample client",
+    role: "Café owner · Karachi",
+    poster: "/home/projects/p3.jpg",
+  },
+  {
+    quote: "Our banquet kitchen finally works the way the brigade moves.",
+    who: "Sample client",
+    role: "Hotel executive chef · Lahore",
+    poster: "/home/projects/p2.jpg",
+  },
+  {
+    quote: "One partner for equipment, steelwork and service.",
+    who: "Sample client",
+    role: "Cloud kitchen founder · Karachi",
+    poster: "/home/projects/p4.jpg",
+  },
+];
 
 /** Client logos from the company catalogue (public/brand/clients). */
 export const clientLogos = [

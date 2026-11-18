@@ -21,6 +21,7 @@
     "db:case-studies": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/seed-case-studies.ts",
     "db:launch-products": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/update-launch-products.ts",
     "db:rename-labels": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/rename-settings-labels.ts",
+    "db:header-nav": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/set-header-nav.ts",
     "db:demo-leads": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/seed-demo-leads.ts",
     "admin:create": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/create-admin.ts",
     "mysql:setup": "bash scripts/local-mysql/setup.sh",

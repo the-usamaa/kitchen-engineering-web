@@ -117,7 +117,6 @@ export function CategoryRail({
                       loading="eager"
                     />
                   )}
-                  <span className="idx">{String(i + 1).padStart(2, "0")}</span>
                 </div>
                 <div className="meta">
                   <h3>{c.name}</h3>

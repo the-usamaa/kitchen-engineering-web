@@ -45,7 +45,8 @@ export function KitchenBrief({
     const phone = String(form.get("phone") ?? "").trim();
     const errs: Record<string, string> = {};
     if (name.trim().length < 2) errs.name = "Your name, please.";
-    if (!isPakistaniMobile(phone)) errs.phone = "Please add a Pakistani mobile number, e.g. 0300 1234567.";
+    if (!isPakistaniMobile(phone))
+      errs.phone = "Please add a Pakistani mobile number, e.g. 0300 1234567.";
     setFieldErrors(errs);
     if (errs.name) return nameRef.current?.focus();
     if (errs.phone) return phoneRef.current?.focus();
@@ -106,7 +107,13 @@ export function KitchenBrief({
         <label className="pg-fl" htmlFor="b-city">
           3 · Where?
         </label>
-        <input id="b-city" type="text" value={city} maxLength={80} onChange={(e) => setCity(e.target.value)} />
+        <input
+          id="b-city"
+          type="text"
+          value={city}
+          maxLength={80}
+          onChange={(e) => setCity(e.target.value)}
+        />
       </div>
       {QUESTIONS.slice(2).map((q) => (
         <fieldset key={q.key} className="pg-field">

@@ -8,7 +8,10 @@ import type { Faq } from "@/content/faqs";
 export function FaqBrowser({ faqs }: { faqs: Faq[] }) {
   const [topic, setTopic] = useState("All");
   const [query, setQuery] = useState("");
-  const topics = useMemo(() => ["All", ...new Set(faqs.map((f) => f.category ?? "General"))], [faqs]);
+  const topics = useMemo(
+    () => ["All", ...new Set(faqs.map((f) => f.category ?? "General"))],
+    [faqs],
+  );
   const needle = query.trim().toLowerCase();
   const shown = faqs.filter(
     (f) =>

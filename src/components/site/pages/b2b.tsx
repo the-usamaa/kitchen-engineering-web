@@ -56,7 +56,12 @@ async function B2bPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
           <div className="pg-cards c4">
             {c.who.tiles.map((t, i) => (
               <Reveal key={t.title} className="pg-tile">
-                <Image src={t.img} alt="" fill sizes="(max-width: 620px) 100vw, (max-width: 900px) 50vw, 25vw" />
+                <Image
+                  src={t.img}
+                  alt=""
+                  fill
+                  sizes="(max-width: 620px) 100vw, (max-width: 900px) 50vw, 25vw"
+                />
                 <div>
                   <span className="site-label">KE / {String(i + 1).padStart(2, "0")}</span>
                   <h3>{t.title}</h3>
@@ -83,7 +88,13 @@ async function B2bPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
             {c.process.photos.map((p) => (
               <Reveal key={p.caption}>
                 <figure className="pg-fig">
-                  <Image src={p.img} alt={p.alt} width={1400} height={782} sizes="(max-width: 620px) 100vw, 33vw" />
+                  <Image
+                    src={p.img}
+                    alt={p.alt}
+                    width={1400}
+                    height={782}
+                    sizes="(max-width: 620px) 100vw, 33vw"
+                  />
                   <figcaption>{p.caption}</figcaption>
                 </figure>
               </Reveal>

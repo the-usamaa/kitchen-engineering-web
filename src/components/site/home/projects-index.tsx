@@ -83,9 +83,6 @@ export function ProjectsIndex({
               )}
               <i className="mk tl" />
               <i className="mk br" />
-              <span className="cap">
-                {pad(active + 1)} / {pad(items.length)}
-              </span>
             </div>
           </Reveal>
         </div>

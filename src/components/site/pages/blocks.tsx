@@ -89,7 +89,10 @@ export function CtaBand({
       <div className="site-wrap">
         <Reveal>
           <Label>{label}</Label>
-          <h2 className="h2 pg-head" style={{ fontSize: "clamp(30px,3.6vw,54px)", maxWidth: "16ch" }}>
+          <h2
+            className="h2 pg-head"
+            style={{ fontSize: "clamp(30px,3.6vw,54px)", maxWidth: "16ch" }}
+          >
             {heading}
           </h2>
           <p className="pg-lede">{lede}</p>

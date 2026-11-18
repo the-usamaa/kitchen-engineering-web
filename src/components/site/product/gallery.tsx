@@ -5,8 +5,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export type GalleryImage = { url: string; alt: string };
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 /** Zoom is for a mouse or trackpad, and off when the visitor prefers less motion. */
 const canZoom = () =>
   matchMedia("(hover: hover) and (pointer: fine)").matches &&
@@ -143,9 +141,6 @@ export function ProductGallery({
         </div>
         {count > 1 && (
           <div className="g-ui">
-            <span className="g-count" aria-live="polite">
-              <b>{pad(index + 1)}</b> / {pad(count)}
-            </span>
             <span className="g-arrows">
               <button type="button" aria-label="Previous view" onClick={() => go(from() - 1)}>
                 <Chevron d="M15 5l-7 7 7 7" />

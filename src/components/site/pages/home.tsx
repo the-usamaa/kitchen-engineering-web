@@ -5,6 +5,9 @@ import { FeaturedProducts, type ProductItem } from "@/components/site/home/featu
 import { ClientStrip } from "@/components/site/home/client-strip";
 import { KitchensBand } from "@/components/site/home/kitchens-band";
 import { ProjectsIndex, type ProjectItem } from "@/components/site/home/projects-index";
+import { StatsBand } from "@/components/site/home/stats-band";
+import { Industries } from "@/components/site/home/industries";
+import { Reels } from "@/components/site/home/reels";
 import { StartHere } from "@/components/site/home/start-here";
 import "@/components/site/home/home.css";
 import {
@@ -13,6 +16,7 @@ import {
   placeholderCategories,
   placeholderProducts,
   placeholderProjects,
+  placeholderReels,
 } from "@/content/home";
 import { PRODUCTS_BASE, CASE_STUDIES_BASE, BUILD_PATH } from "@/lib/content/paths";
 import { formatPriceRange } from "@/lib/content/price";
@@ -109,6 +113,13 @@ async function HomePage({ jsonLd }: CodedPageProps) {
         viewAllHref={PRODUCTS_BASE}
         view={c.featured.view}
       />
+      <Industries
+        label={c.industries.label}
+        heading={c.industries.heading}
+        allLabel={c.industries.all}
+        allHref={CASE_STUDIES_BASE}
+        items={c.industries.items}
+      />
       <KitchensBand
         label={c.kitchens.label}
         heading={c.kitchens.heading}
@@ -117,12 +128,20 @@ async function HomePage({ jsonLd }: CodedPageProps) {
         cta={c.kitchens.cta}
         href={BUILD_PATH}
       />
+      <StatsBand label={c.stats.label} heading={c.stats.heading} items={c.stats.items} />
       <ProjectsIndex
         items={projs}
         label={c.projects.label}
         heading={c.projects.heading}
         allLabel={c.projects.all}
         allHref={CASE_STUDIES_BASE}
+      />
+      <Reels
+        label={c.reels.label}
+        heading={c.reels.heading}
+        play={c.reels.play}
+        pause={c.reels.pause}
+        items={placeholderReels}
       />
       <StartHere
         label={c.start.label}

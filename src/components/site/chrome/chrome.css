@@ -72,6 +72,7 @@ html.ke-pre .site-header {
   display: inline-flex;
   align-items: center;
   padding: 0 14px;
+  white-space: nowrap;
   font: 400 12px var(--font-label);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -417,4 +418,169 @@ html.ke-pre .site-header .head-r > * {
 }
 .end.end-cta {
   padding-bottom: 0;
+}
+
+/* Header search: a button that opens into an input, with live product matches below. */
+.hs {
+  position: relative;
+}
+.hs form {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  color: #fff;
+  background: transparent;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+.hs.open form {
+  border-color: #fff;
+  background: rgba(14, 13, 13, 0.7);
+}
+.hs input {
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 300 14px var(--font-body);
+  outline: none;
+  opacity: 0;
+  transition:
+    width 300ms var(--ease-out),
+    padding 300ms var(--ease-out),
+    opacity 200ms ease;
+}
+.hs.open input {
+  width: clamp(150px, 16vw, 240px);
+  padding: 0 4px 0 14px;
+  opacity: 1;
+}
+.hs input::placeholder {
+  color: var(--muted-on-dark);
+}
+.hs input::-webkit-search-cancel-button {
+  display: none;
+}
+.hs-btn {
+  flex: none;
+  width: 40px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  cursor: pointer;
+}
+.hs-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.hs-list {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 70;
+  width: min(380px, 92vw);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--ash);
+  border: 1px solid var(--line-dark);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  animation: hs-in 200ms var(--ease-out);
+}
+@keyframes hs-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.hs-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  color: #fff;
+  text-align: left;
+  transition: background-color 150ms ease;
+}
+.hs-list a b {
+  display: block;
+  font: 400 14px/1.3 var(--font-body);
+}
+.hs-list a small {
+  display: block;
+  margin-top: 2px;
+  font: 400 11px var(--font-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-on-dark);
+}
+.hs-img {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  background: var(--ash-raised);
+}
+.hs-img img {
+  object-fit: cover;
+}
+.hs-list .hs-all {
+  justify-content: center;
+  margin-top: 4px;
+  border-top: 1px solid var(--line-dark);
+  padding: 14px 8px 10px;
+  font: 400 12px var(--font-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hs-empty {
+  padding: 16px 12px;
+  color: var(--muted-on-dark);
+  font-size: 14px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hs-list a:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .hs:not(.open) form:hover {
+    border-color: #fff;
+  }
+}
+@media (max-width: 560px) {
+  .hs.open {
+    position: static;
+  }
+  .hs.open input {
+    width: min(52vw, 200px);
+  }
+  .hs-list {
+    right: var(--site-gutter);
+    left: var(--site-gutter);
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs input,
+  .hs-list {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (max-width: 1320px) {
+  .nav a {
+    padding: 0 9px;
+    letter-spacing: 0.12em;
+  }
+  .site-header .site-wrap {
+    gap: 16px;
+  }
 }

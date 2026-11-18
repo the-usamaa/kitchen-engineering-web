@@ -104,7 +104,6 @@ export function ArchiveView({
                 <CaseCard
                   key={card.href}
                   card={card}
-                  index={(page - 1) * 24 + i}
                   span={spans[i]}
                   tall={spans[i] === 12}
                   priority={i < 2}

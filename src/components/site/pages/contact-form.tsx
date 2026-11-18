@@ -29,7 +29,8 @@ export function ContactForm({
   const [message, setMessage] = useState("");
 
   const needLabel = copy.needs.find(([k]) => k === need)?.[1] ?? "";
-  const waMessage = `Hi KE, I'm ${name.trim() || "[name]"} (${biz}${city.trim() ? `, ${city.trim()}` : ""}). I need: ${needLabel}. ${message.trim()}`.trim();
+  const waMessage =
+    `Hi KE, I'm ${name.trim() || "[name]"} (${biz}${city.trim() ? `, ${city.trim()}` : ""}). I need: ${needLabel}. ${message.trim()}`.trim();
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -91,7 +92,13 @@ export function ContactForm({
         <div className="pg-chips">
           {ENQUIRY_NEEDS.map((k) => (
             <label key={k} className="pg-chip">
-              <input type="radio" name="need" value={k} checked={need === k} onChange={() => setNeed(k)} />
+              <input
+                type="radio"
+                name="need"
+                value={k}
+                checked={need === k}
+                onChange={() => setNeed(k)}
+              />
               <span>{copy.needs.find(([key]) => key === k)?.[1]}</span>
             </label>
           ))}
@@ -104,7 +111,13 @@ export function ContactForm({
         <div className="pg-chips">
           {copy.biz.map((b) => (
             <label key={b} className="pg-chip">
-              <input type="radio" name="biz" value={b} checked={biz === b} onChange={() => setBiz(b)} />
+              <input
+                type="radio"
+                name="biz"
+                value={b}
+                checked={biz === b}
+                onChange={() => setBiz(b)}
+              />
               <span>{b}</span>
             </label>
           ))}
@@ -214,11 +227,7 @@ export function ContactForm({
         <button type="submit" className={btnClass("ink")} disabled={busy}>
           <BtnLabel>{busy ? "Sending…" : "Send enquiry"}</BtnLabel>
         </button>
-        <WhatsAppLink
-          number={whatsappNumber}
-          message={waMessage}
-          className="site-link"
-        >
+        <WhatsAppLink number={whatsappNumber} message={waMessage} className="site-link">
           Or send it on WhatsApp
         </WhatsAppLink>
       </div>

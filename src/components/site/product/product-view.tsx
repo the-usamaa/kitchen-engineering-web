@@ -51,12 +51,19 @@ export type ProductViewProps = {
 
 /** The product detail template: hero, Overview, Specifications, related products. */
 export function ProductView(p: ProductViewProps) {
+  const tiles = p.features.slice(0, 3);
+  // The gallery also carries the overview images, so every photo can be browsed up top.
+  const images: GalleryImage[] = [...p.images];
+  for (const f of tiles) {
+    if (f.image && !images.some((i) => i.url === f.image!.url)) {
+      images.push({ url: f.image.url, alt: f.image.alt || f.title });
+    }
+  }
   const main = p.images[0]?.url ?? null;
   const priceLine = p.price ?? copy.price.onRequest;
   const quote = p.ctaMode !== "whatsapp" && p.ctaMode !== "buy_link";
   const whatsapp = p.ctaMode === "enquiry_and_whatsapp" || p.ctaMode === "whatsapp";
   const highlights = p.specifications.filter((s) => s.highlight).slice(0, 3);
-  const tiles = p.features.slice(0, 3);
   const groups = specGroups(p.specifications, p.dims);
   const hasDims = Boolean(p.dimsDrawing || p.dims.width || p.dims.height || p.dims.depth);
   const hasOverview = Boolean(
@@ -84,7 +91,7 @@ export function ProductView(p: ProductViewProps) {
       <section className="pd-hero on-dark" aria-labelledby="pd-h">
         <div className="site-wrap">
           <ProductGallery
-            images={p.images}
+            images={images}
             title={p.title}
             badge={
               <span className="stock" data-state={p.availability}>
@@ -196,7 +203,6 @@ export function ProductView(p: ProductViewProps) {
                   <li key={f.title + n}>
                     <Reveal className="feat" delay={n * 90}>
                       <div className="ph">
-                        <span className="n">{String(n + 1).padStart(2, "0")}</span>
                         {f.image && (
                           <Image
                             src={f.image.url}
@@ -215,10 +221,7 @@ export function ProductView(p: ProductViewProps) {
             )}
 
             <Reveal>
-              <details className="more">
-                <summary>
-                  {copy.sections.more} <span className="pm" aria-hidden="true" />
-                </summary>
+              <div className="more">
                 <div className="body">
                   {p.descriptionHtml && (
                     <div className="rt" dangerouslySetInnerHTML={{ __html: p.descriptionHtml }} />
@@ -239,7 +242,7 @@ export function ProductView(p: ProductViewProps) {
                     <p>{p.price ? copy.shared.priceRange : copy.shared.priceRequest}</p>
                   </div>
                 </div>
-              </details>
+              </div>
             </Reveal>
           </div>
         </section>

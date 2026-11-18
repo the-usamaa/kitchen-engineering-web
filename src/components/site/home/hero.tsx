@@ -59,7 +59,7 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
         return (
           <div
             key={n}
-            className={`slide${n === active ? "active" : ""}`}
+            className={n === active ? "slide active" : "slide"}
             role="group"
             aria-roledescription="slide"
             aria-label={`${n + 1} of ${count}`}

@@ -31,10 +31,11 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
   navigation: {
     header: [
       { label: "Catalogue", url: "/products" },
-      { label: "Case Studies", url: "/case-studies" },
       { label: "Kitchen Setup", url: "/commercial-kitchen-setup" },
+      { label: "Case Studies", url: "/case-studies" },
       { label: "About", url: "/about" },
       { label: "FAQs", url: "/faqs" },
+      { label: "Contact", url: "/contact" },
     ],
     headerCta: { label: "Get a quote", url: "/contact" },
     footerGroups: [

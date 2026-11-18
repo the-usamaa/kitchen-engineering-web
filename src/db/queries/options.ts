@@ -1,7 +1,7 @@
 import { asc, isNull } from "drizzle-orm";
 
 import { db } from "@/db/client";
-import { caseStudies, productCategories, products } from "@/db/schema";
+import { blogPosts, caseStudies, productCategories, products } from "@/db/schema";
 import type { RelationKind } from "@/lib/forms/meta";
 
 export type RelationOption = { id: number; label: string; status: string };
@@ -21,6 +21,12 @@ export async function listRelationOptions(kind: RelationKind): Promise<RelationO
         .from(caseStudies)
         .where(isNull(caseStudies.deletedAt))
         .orderBy(asc(caseStudies.title));
+    case "blogPosts":
+      return db
+        .select({ id: blogPosts.id, label: blogPosts.title, status: blogPosts.status })
+        .from(blogPosts)
+        .where(isNull(blogPosts.deletedAt))
+        .orderBy(asc(blogPosts.title));
     case "categories":
       return db
         .select({

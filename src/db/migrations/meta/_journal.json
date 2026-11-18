@@ -50,6 +50,20 @@
       "when": 1794939771494,
       "tag": "0006_case_study_story",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1795009285449,
+      "tag": "0007_case_study_testimonial_video",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1795025515637,
+      "tag": "0008_blog_posts",
+      "breakpoints": true
     }
   ]
 }

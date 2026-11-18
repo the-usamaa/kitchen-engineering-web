@@ -1,5 +1,5 @@
 /**
- * Placeholder contact details until the client supplies the real ones. The public site reads
+ * Contact details taken from kitchenengineering.com.pk (Nov 2026). The public site reads
  * Settings → Contact first and falls back to these when a field is empty. Replace here or
  * fill in Settings; nothing else hard-codes a phone, address or email.
  */
@@ -8,7 +8,7 @@ export const PLACEHOLDER_CONTACT = {
   phoneTel: "+923153000476",
   whatsappNumber: "923153000476",
   email: "info@kitchenengineering.com.pk",
-  location: "Karachi, Pakistan",
+  location: "Plot No. 24C, Badar Commercial, Street 5, Phase V, DHA, Karachi",
 } as const;
 
 export const DEFAULT_WHATSAPP_MESSAGE = "Hi KE, I'm on your website.";

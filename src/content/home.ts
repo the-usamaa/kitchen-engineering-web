@@ -1,36 +1,47 @@
 /** Homepage copy and placeholder catalogue content (static page: coded, not dashboard fields). */
 export const homeCopy = {
   hero: {
-    shop: "Shop equipment",
-    build: "Build a kitchen",
     slides: [
       {
-        line: "From one machine to the whole kitchen.",
-        image: "/home/hero-1.jpg",
-        alt: "A chef plating food in a professional kitchen",
+        eyebrow: "Something is heating up",
+        line: "Same name. New identity.",
+        mark: "New",
+        sub: "Kitchen Engineering is unveiling a new look. Same people, same workshop, same standards.",
+        image: "/home/rebrand-1.jpg",
+        alt: "The new Kitchen Engineering ke mark in glass and red light, a red cloth lifting away from it",
+        cta: { label: "See the reveal", href: "/about" },
       },
       {
-        line: "Commercial kitchen equipment, delivered across Pakistan.",
-        image: "/home/hero-2.jpg",
-        alt: "An espresso machine, oven, blender, panini grill and waffle makers on a steel counter",
+        eyebrow: "The catalogue",
+        line: "Every machine. One supplier.",
+        mark: "One",
+        sub: "Ovens, coffee machines, grills, blenders and more, delivered across Pakistan.",
+        image: "/home/hero-equipment.jpg",
+        alt: "An exploded view of a commercial range showing every part",
+        cta: { label: "Shop equipment", href: "/products" },
       },
       {
-        line: "We design, fabricate and install your whole kitchen.",
-        image: "/home/hero-3.jpg",
-        alt: "A welder fabricating a stainless steel counter in the workshop",
+        eyebrow: "Kitchen builds",
+        line: "Your whole kitchen. Built by us.",
+        mark: "Built",
+        sub: "We design, fabricate and install your kitchen, from the first drawing to handover.",
+        image: "/home/hero-build.jpg",
+        alt: "A welder fabricating a stainless steel counter in a commercial kitchen",
+        cta: { label: "Build a kitchen", href: "/commercial-kitchen-setup" },
       },
     ],
   },
   clients: { label: "Trusted by" },
-  // SAMPLE figures: replace with the client's real numbers before launch.
+  // Figures from the About page of kitchenengineering.com.pk. 200+ = the live catalogue's
+  // eight categories added up (203 products).
   stats: {
     label: "In numbers",
-    heading: "Years of building kitchens.",
+    heading: "Steady work, every month.",
     items: [
-      { value: 15, suffix: "+", label: "Years of experience" },
-      { value: 500, suffix: "+", label: "Kitchens built" },
-      { value: 120, suffix: "+", label: "Brands we supply" },
-      { value: 30, suffix: "+", label: "Cities served" },
+      { value: 15, suffix: "+", label: "Projects delivered every month" },
+      { value: 3, suffix: "", label: "Warehouses, grown from one" },
+      { value: 200, suffix: "+", label: "Products across 8 categories" },
+      { value: 24, suffix: "/7", label: "After-sales service" },
     ],
   },
   industries: {
@@ -101,6 +112,7 @@ export const homeCopy = {
     cta: "Plan your kitchen",
     imageAlt: "A welder joining a stainless steel counter in the workshop",
   },
+  process: { src: "/home/process.mp4", poster: "/home/process-poster.jpg" },
   projects: { label: "Projects", heading: "Recent kitchens.", all: "All projects" },
   start: {
     label: "Start here",

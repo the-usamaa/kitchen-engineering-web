@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { CONTENT_STATUSES } from "@/config/constants";
+import { parseVideoUrl } from "@/lib/content/video";
 import { m } from "@/lib/forms/meta";
 import { mediaIdSchema, seoSchema, slugSchema } from "./common";
 import { scheduleRule } from "./schedule";
@@ -30,6 +31,17 @@ export const chapterSchema = z.object({
     .max(60)
     .meta(m("One line", { placeholder: "Drawn first, then welded." })),
   imageId: mediaIdSchema.meta(m("Photo", { widget: "image" })),
+  heading: z
+    .string()
+    .trim()
+    .max(120)
+    .optional()
+    .meta(
+      m("Heading", {
+        placeholder: "The challenge: a 120-seat restaurant kitchen that could not close",
+        help: "Shown as the section title (H2) above that part of the story. Work in what people search for: the kitchen type and the city.",
+      }),
+    ),
 });
 export type Chapter = z.infer<typeof chapterSchema>;
 export const MAX_CHAPTERS = 4;
@@ -109,7 +121,7 @@ export const caseStudyContentSchema = z.object({
   chapters: chaptersSchema.meta(
     m("Story photos", {
       itemLabel: "Photo",
-      help: `Up to ${MAX_CHAPTERS} big photos, each with one short line over it (challenge, build, result).`,
+      help: `Up to ${MAX_CHAPTERS} big photos, each with a heading, one short line, and the matching text (Challenge, Solution, Results) beside it.`,
     }),
   ),
   beforeImageId: image("Before photo", "Optional. Shown with the After photo as a slider."),
@@ -131,6 +143,23 @@ export const caseStudyContentSchema = z.object({
     .meta(m("Testimonial quote", { widget: "textarea" })),
   testimonialAuthor: z.string().trim().max(120).meta(m("Testimonial author")),
   testimonialRole: z.string().trim().max(120).meta(m("Author's role")),
+  testimonialVideoUrl: z
+    .string()
+    .trim()
+    .max(300)
+    .refine((v) => v === "" || parseVideoUrl(v) !== null, {
+      message: "Use a YouTube or Vimeo link, or a direct https link to an .mp4 file",
+    })
+    .meta(
+      m("Testimonial video link", {
+        placeholder: "https://www.youtube.com/watch?v=…",
+        help: "Optional. With a link the testimonial shows as a video, and the quote above sits beside it as text.",
+      }),
+    ),
+  testimonialImageId: image(
+    "Testimonial photo",
+    "Optional. Cover frame for the video, or a portrait of the person quoted.",
+  ),
   relatedCaseStudyIds: z
     .array(z.number().int().positive())
     .max(6)

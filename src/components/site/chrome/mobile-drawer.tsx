@@ -42,7 +42,7 @@ export function MobileDrawer({
   }, [open, onClose]);
 
   return (
-    <div className={`drawer${open ? "open" : ""}`} id="drawer" aria-hidden={!open}>
+    <div className={`drawer${open ? " open" : ""}`} id="drawer" aria-hidden={!open}>
       <div className="scrim" onClick={onClose} />
       <div className="panel" role="dialog" aria-modal="true" aria-label="Menu">
         <div className="p-head">

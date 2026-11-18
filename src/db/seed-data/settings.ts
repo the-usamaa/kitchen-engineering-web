@@ -1,6 +1,6 @@
 import { type SettingsKey, type SettingsValue } from "@/lib/validation/settings";
 
-/** Contact details are placeholders until the client supplies real ones. */
+/** Contact details are from the live site, kitchenengineering.com.pk (checked Nov 18 2026). */
 export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
   general: {
     siteName: "Kitchen Engineering",
@@ -14,7 +14,7 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
     email: "info@kitchenengineering.com.pk",
     phone: "+92 315 3000476",
     whatsappNumber: "923153000476",
-    addressLines: ["Placeholder address line 1", "Placeholder address line 2"],
+    addressLines: ["Plot No. 24C, Badar Commercial, Street 5", "Phase V, DHA"],
     city: "Karachi",
     country: "Pakistan",
     mapEmbedUrl: null,
@@ -27,12 +27,20 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
     messageTemplate:
       "Hi Kitchen Engineering, I'm interested in {title}. I found it on your website: {url}",
   },
-  social: { links: [] },
+  social: {
+    links: [
+      { network: "facebook", url: "https://www.facebook.com/profile.php?id=61581473608923" },
+      { network: "instagram", url: "https://www.instagram.com/kitchenengineering.pk" },
+      { network: "linkedin", url: "https://www.linkedin.com/in/kitchen-engineering-72b566389" },
+      { network: "youtube", url: "https://youtube.com/@kitchen.engineering" },
+    ],
+  },
   navigation: {
     header: [
       { label: "Catalogue", url: "/products" },
       { label: "Kitchen Setup", url: "/commercial-kitchen-setup" },
       { label: "Case Studies", url: "/case-studies" },
+      { label: "Blog", url: "/blog" },
       { label: "About", url: "/about" },
       { label: "FAQs", url: "/faqs" },
       { label: "Contact", url: "/contact" },
@@ -44,6 +52,7 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
         items: [
           { label: "About", url: "/about" },
           { label: "Case Studies", url: "/case-studies" },
+          { label: "Blog", url: "/blog" },
           { label: "Contact", url: "/contact" },
         ],
       },
@@ -52,7 +61,7 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
         items: [
           { label: "All equipment", url: "/products" },
           { label: "Coffee Machines", url: "/products/coffee-machines" },
-          { label: "Deck Ovens", url: "/products/deck-ovens" },
+          { label: "Waffle & Donut Machines", url: "/products/waffle-donut-machines" },
         ],
       },
       {

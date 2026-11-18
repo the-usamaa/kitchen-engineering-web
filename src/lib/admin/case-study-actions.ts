@@ -120,6 +120,8 @@ export async function saveCaseStudyAction(id: number, values: unknown): Promise<
     testimonialQuote: clean.testimonialQuote || null,
     testimonialAuthor: clean.testimonialAuthor || null,
     testimonialRole: clean.testimonialRole || null,
+    testimonialVideoUrl: clean.testimonialVideoUrl || null,
+    testimonialImageId: clean.testimonialImageId,
     // A case study is never related to itself.
     relatedCaseStudyIds: clean.relatedCaseStudyIds.filter((rid) => rid !== id),
     featured: clean.featured,

@@ -2,7 +2,7 @@ import { and, eq, isNull, ne, or } from "drizzle-orm";
 import { alias } from "drizzle-orm/mysql-core";
 
 import { db } from "@/db/client";
-import { caseStudies, pages, productCategories, products } from "@/db/schema";
+import { blogPosts, caseStudies, pages, productCategories, products } from "@/db/schema";
 import { productPath } from "@/lib/content/paths";
 import { isLive } from "./live";
 
@@ -31,6 +31,11 @@ export async function resolvePublicPath(segments: string[]): Promise<PathResolut
     if (segments.length === 2) return liveIf(SLUG.test(second) && (await categoryIsLive(second)));
     if (segments.length === 3) return productResolution(second, third);
     return { kind: "pass" };
+  }
+  if (first === "blog") {
+    if (segments.length === 1) return { kind: "pass" };
+    if (segments.length !== 2) return { kind: "pass" };
+    return liveIf(SLUG.test(second) && (await blogPostIsLive(second)));
   }
   if (first === "case-studies") {
     if (segments.length !== 2) return { kind: "pass" };
@@ -77,6 +82,15 @@ async function caseStudyIsLive(slug: string) {
     .select({ id: caseStudies.id })
     .from(caseStudies)
     .where(and(eq(caseStudies.slug, slug), isLive(caseStudies)))
+    .limit(1);
+  return Boolean(row);
+}
+
+async function blogPostIsLive(slug: string) {
+  const [row] = await db
+    .select({ id: blogPosts.id })
+    .from(blogPosts)
+    .where(and(eq(blogPosts.slug, slug), isLive(blogPosts)))
     .limit(1);
   return Boolean(row);
 }

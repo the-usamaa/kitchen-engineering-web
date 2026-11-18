@@ -439,6 +439,7 @@ function RecentEnquiries({
 const CONTENT: { key: keyof ContentCounts; label: string; href: string }[] = [
   { key: "products", label: "Equipment", href: "/admin/products" },
   { key: "caseStudies", label: "Case studies", href: "/admin/case-studies" },
+  { key: "blogPosts", label: "Blog posts", href: "/admin/blog" },
   { key: "pages", label: "Pages", href: "/admin/pages" },
 ];
 
@@ -450,7 +451,7 @@ const CONTENT_STATUS: { status: ContentStatus; label: string; className: string 
 
 function ContentStrip({ counts }: { counts: ContentCounts }) {
   return (
-    <section aria-label="Content" className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+    <section aria-label="Content" className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
       {CONTENT.map(({ key, label, href }) => {
         const c = counts[key];
         const total = c.published + c.scheduled + c.draft;

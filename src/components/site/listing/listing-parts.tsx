@@ -39,7 +39,7 @@ export function CatalogueHero({
 }) {
   const stats = listingCopy.stats;
   return (
-    <section className="ct-hero on-dark" aria-labelledby="ct-h">
+    <section className="ct-hero ct-index on-dark" aria-labelledby="ct-h">
       <div className="site-wrap">
         <div className="ct-top">
           <div>
@@ -54,10 +54,6 @@ export function CatalogueHero({
                 {intro}
               </p>
             )}
-            <div {...rise(3)}>
-              <SearchBox />
-              <Popular />
-            </div>
           </div>
           <dl className="ct-count rise" style={rise(3).style}>
             <div>
@@ -69,15 +65,6 @@ export function CatalogueHero({
               <dd>{rail.tiles.length}</dd>
             </div>
           </dl>
-        </div>
-        <div {...rise(4)}>
-          <CategoryTiles
-            label={listingCopy.rail.shop}
-            tiles={rail.tiles}
-            total={rail.total}
-            mosaic={rail.mosaic}
-            current="*"
-          />
         </div>
       </div>
     </section>

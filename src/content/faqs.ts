@@ -96,4 +96,47 @@ export const FAQS: Faq[] = [
       "Yes. We test every machine on site and show your team how to use and clean it before we leave.",
     category: "After sale",
   },
+  // From the FAQ page of kitchenengineering.com.pk.
+  {
+    question: "What are ventilation solutions and why do they matter for my kitchen?",
+    answer:
+      "Ventilation ensures a safe kitchen by circulating air and removing excess heat, smoke and odours. It keeps the workspace comfortable and healthy.",
+    category: "Services",
+  },
+  {
+    question: "How can a POS system streamline my kitchen operations?",
+    answer:
+      "A POS system gives you an easy interface for order processing, inventory management and sales tracking, which improves workflow and customer service.",
+    category: "Services",
+  },
+  {
+    question: "What do exhaust and fresh air fans do?",
+    answer:
+      "They improve air quality by removing stale air and bringing fresh air into the kitchen, which keeps the space pleasant and reduces airborne contaminants.",
+    category: "Services",
+  },
+  {
+    question: "How does consulting and layout design help my workflow?",
+    answer:
+      "Our expert 2D and 3D designs optimise how your kitchen works, so the layout is efficient, ergonomic and fits your needs.",
+    category: "Services",
+  },
+  {
+    question: "How can I improve energy efficiency in my kitchen?",
+    answer:
+      "We offer eco-friendly kitchen appliances and systems that reduce energy use and lower running costs.",
+    category: "Services",
+  },
+  {
+    question: "How does fire suppression protect my kitchen?",
+    answer:
+      "Advanced fire suppression technology detects and extinguishes fires quickly, limiting damage and keeping your kitchen and staff safe.",
+    category: "Services",
+  },
+  {
+    question: "What does your maintenance and repair service include?",
+    answer:
+      "Regular inspections, troubleshooting and repairs of kitchen equipment, to keep operations smooth and prevent unexpected breakdowns. Our after-sales service is available 24/7.",
+    category: "Services",
+  },
 ];

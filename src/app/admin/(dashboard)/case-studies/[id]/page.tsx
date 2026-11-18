@@ -58,6 +58,8 @@ export default async function EditCaseStudyPage({ params }: PageProps<"/admin/ca
       testimonialQuote: study.testimonialQuote ?? "",
       testimonialAuthor: study.testimonialAuthor ?? "",
       testimonialRole: study.testimonialRole ?? "",
+      testimonialVideoUrl: study.testimonialVideoUrl ?? "",
+      testimonialImageId: study.testimonialImageId,
       relatedCaseStudyIds: study.relatedCaseStudyIds,
       featured: study.featured,
       sortOrder: study.sortOrder,

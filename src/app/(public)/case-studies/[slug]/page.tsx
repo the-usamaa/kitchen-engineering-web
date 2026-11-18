@@ -12,6 +12,7 @@ import { getPublicSettings } from "@/db/queries/public/settings";
 import { CASE_STUDIES_BASE } from "@/lib/content/paths";
 import { applyOverride, articleNode, breadcrumbNode, webPageNode } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { parseVideoUrl } from "@/lib/content/video";
 import { sanitizeRichText } from "@/lib/content/sanitize";
 import { resolveContact } from "@/lib/site/contact";
 import { getSiteInfo, siteNodes } from "@/lib/seo/site-info";
@@ -44,6 +45,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
       study.featuredImageId,
       study.beforeImageId,
       study.afterImageId,
+      study.testimonialImageId,
       ...study.galleryIds,
       ...study.chapters.map((c) => c.imageId),
       ...study.related.map((r) => r.featuredImageId),
@@ -63,11 +65,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
     return m ? { url: m.url, alt: m.alt || fallback } : null;
   };
   const html = (raw: string | null) => (raw ? sanitizeRichText(raw) : "");
-  const sections = [
+  // Challenge, Solution, Results sit beside the story photos in that order; only text with no
+  // photo row to sit in stays in the folded section.
+  const bodies = [
     { heading: "Challenge", html: html(study.challenge) },
     { heading: "Solution", html: html(study.solution) },
     { heading: "Results", html: html(study.results) },
-  ].filter((s) => s.html.replace(/<[^>]*>/g, "").trim());
+  ];
+  const hasText = (h: string) => h.replace(/<[^>]*>/g, "").trim().length > 0;
+  const sections = bodies.slice(study.chapters.length).filter((s) => hasText(s.html));
   const before = img(study.beforeImageId);
   const after = img(study.afterImageId);
   return (
@@ -111,19 +117,23 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
         summary={study.summary}
         cover={img(study.featuredImageId)}
         figures={study.metrics.slice(0, 3).map((m) => ({ value: m.value, label: m.label }))}
-        chapters={study.chapters.flatMap((c) => {
-          const image = img(c.imageId, c.line);
-          return image ? [{ line: c.line, image }] : [];
-        })}
+        chapters={study.chapters.map((c, i) => ({
+          line: c.line,
+          heading: c.heading || null,
+          html: hasText(bodies[i]?.html ?? "") ? bodies[i].html : "",
+          image: img(c.imageId, c.line),
+        }))}
         before={before && after ? before : null}
         after={before && after ? after : null}
         gallery={study.galleryIds.flatMap((id) => img(id) ?? [])}
         testimonial={
-          study.testimonialQuote
+          study.testimonialQuote || study.testimonialVideoUrl
             ? {
-                quote: study.testimonialQuote,
+                quote: study.testimonialQuote ?? "",
                 author: study.testimonialAuthor,
                 role: study.testimonialRole,
+                video: study.testimonialVideoUrl ? parseVideoUrl(study.testimonialVideoUrl) : null,
+                image: img(study.testimonialImageId, study.testimonialAuthor || study.title),
               }
             : null
         }

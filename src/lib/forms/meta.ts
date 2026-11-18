@@ -38,7 +38,7 @@ export type FieldMeta = {
   relation?: RelationKind;
 };
 
-export const RELATION_KINDS = ["products", "caseStudies", "categories"] as const;
+export const RELATION_KINDS = ["products", "caseStudies", "categories", "blogPosts"] as const;
 export type RelationKind = (typeof RELATION_KINDS)[number];
 
 /** Shorthand: `.meta(m("Site name", { help: "…" }))`. */

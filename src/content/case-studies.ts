@@ -18,6 +18,11 @@ export const caseStudyCopy = {
       last: "The result",
       only: "The project",
     },
+    testimonial: {
+      heading: "In their words",
+      play: "Play the client video",
+      videoTitle: "Client testimonial:",
+    },
     beforeAfter: {
       label: "Before and after",
       before: "Before",

@@ -12,7 +12,25 @@
   overflow: hidden;
   background: var(--ash-deep);
   color: #fff;
-  padding: clamp(28px, 4vw, 56px) 0 0;
+  padding: clamp(28px, 4vw, 56px) 0 clamp(36px, 5vw, 64px);
+}
+.ct-index {
+  min-height: clamp(380px, 56vh, 620px);
+  display: flex;
+  align-items: flex-end;
+}
+.ct-index > .site-wrap {
+  width: 100%;
+}
+.ct-index::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(14, 13, 13, 0.92) 0%, rgba(14, 13, 13, 0.5) 60%, rgba(14, 13, 13, 0.25) 100%),
+    url("/site/catalogue-hero.jpg") center / cover no-repeat;
 }
 .ct-hero::before {
   content: "";

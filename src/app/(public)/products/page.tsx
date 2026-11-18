@@ -86,7 +86,12 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
         intro={intro || listingCopy.catalogue.fallbackIntro}
         rail={{ ...rail, total: rail.total || result.total }}
       />
-      <FilterBar base={PRODUCTS_BASE} state={{ sort }} total={result.total} />
+      <FilterBar
+        base={PRODUCTS_BASE}
+        state={{ sort }}
+        total={result.total}
+        categories={rail.tiles.map((t) => ({ name: t.name, href: t.href, count: t.count }))}
+      />
       <ProductGrid
         cards={cards}
         whatsappNumber={whatsappNumber}

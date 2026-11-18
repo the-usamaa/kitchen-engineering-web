@@ -3,7 +3,7 @@ import { HeroReveal } from "@/components/site/home/hero-reveal";
 import { CategoryRail, type RailItem } from "@/components/site/home/category-rail";
 import { FeaturedProducts, type ProductItem } from "@/components/site/home/featured-products";
 import { ClientStrip } from "@/components/site/home/client-strip";
-import { KitchensBand } from "@/components/site/home/kitchens-band";
+import { ProcessFilm } from "@/components/site/home/process-film";
 import { ProjectsIndex, type ProjectItem } from "@/components/site/home/projects-index";
 import { StatsBand } from "@/components/site/home/stats-band";
 import { Industries } from "@/components/site/home/industries";
@@ -18,7 +18,7 @@ import {
   placeholderProjects,
   placeholderReels,
 } from "@/content/home";
-import { PRODUCTS_BASE, CASE_STUDIES_BASE, BUILD_PATH } from "@/lib/content/paths";
+import { PRODUCTS_BASE, CASE_STUDIES_BASE } from "@/lib/content/paths";
 import { formatPriceRange } from "@/lib/content/price";
 import { resolveContact } from "@/lib/site/contact";
 import { getHomeData } from "@/lib/site/home-data";
@@ -83,16 +83,9 @@ async function HomePage({ jsonLd }: CodedPageProps) {
     <main id="main">
       <HeroReveal />
       <Hero
-        slides={c.hero.slides.map((slide, i) => ({
+        slides={c.hero.slides.map((slide) => ({
           ...slide,
-          ctas: [
-            { label: c.hero.shop, href: PRODUCTS_BASE, variant: "light" as const },
-            { label: c.hero.build, href: BUILD_PATH, variant: "ghost" as const },
-          ]
-            .filter((_, n) => (i === 0 ? true : i === 1 ? n === 0 : n === 1))
-            .map((cta, _n, all) =>
-              all.length === 1 ? { ...cta, variant: "light" as const } : cta,
-            ),
+          ctas: [{ ...slide.cta, variant: "light" as const }],
         }))}
       />
 
@@ -120,14 +113,9 @@ async function HomePage({ jsonLd }: CodedPageProps) {
         allHref={CASE_STUDIES_BASE}
         items={c.industries.items}
       />
-      <KitchensBand
-        label={c.kitchens.label}
-        heading={c.kitchens.heading}
-        body={c.kitchens.body}
-        steps={c.kitchens.steps}
-        cta={c.kitchens.cta}
-        href={BUILD_PATH}
-      />
+      {/* The "Need the whole kitchen?" band (KitchensBand) is kept in the codebase but hidden for
+          now: the process film below tells the same story. */}
+      <ProcessFilm src={c.process.src} poster={c.process.poster} />
       <StatsBand label={c.stats.label} heading={c.stats.heading} items={c.stats.items} />
       <ProjectsIndex
         items={projs}

@@ -2,7 +2,7 @@ import { asc, count, desc, eq, gte, isNull } from "drizzle-orm";
 
 import type { ContentStatus } from "@/config/constants";
 import { db } from "@/db/client";
-import { caseStudies, enquiries, leadEvents, pages, products } from "@/db/schema";
+import { blogPosts, caseStudies, enquiries, leadEvents, pages, products } from "@/db/schema";
 import { overviewWindows, type OverviewLeadRow, type OverviewRange } from "@/lib/admin/overview";
 
 // Leads are low-volume B2B traffic; the cap only guards memory if tracking is ever flooded.
@@ -73,13 +73,13 @@ export async function getInboxSnapshot() {
 }
 
 export type ContentCounts = Record<
-  "products" | "caseStudies" | "pages",
+  "products" | "caseStudies" | "blogPosts" | "pages",
   Record<ContentStatus, number>
 >;
 
 /** Live (not deleted) records per content type and status. */
 export async function getContentCounts(): Promise<ContentCounts> {
-  const tables = { products, caseStudies, pages } as const;
+  const tables = { products, caseStudies, blogPosts, pages } as const;
   const entries = await Promise.all(
     Object.entries(tables).map(async ([key, table]) => {
       const rows = await db

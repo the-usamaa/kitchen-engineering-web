@@ -2,7 +2,7 @@ import { and, eq, isNull, ne } from "drizzle-orm";
 
 import { CODED_PAGE_KEYS, type ContentStatus } from "@/config/constants";
 import { db } from "@/db/client";
-import { caseStudies, pages, productCategories, products } from "@/db/schema";
+import { blogPosts, caseStudies, pages, productCategories, products } from "@/db/schema";
 import { addSlugRedirect } from "./redirects";
 
 export type Page = typeof pages.$inferSelect;
@@ -42,11 +42,11 @@ export async function isPageSlugTaken(slug: string, exceptId: number): Promise<b
  * title warning. Raw titles are returned; the caller applies the title template.
  */
 export async function listOtherTitles(except: {
-  entity: "page" | "caseStudy" | "product" | "category";
+  entity: "page" | "caseStudy" | "product" | "category" | "blogPost";
   id: number;
 }) {
   const skip = (entity: typeof except.entity) => (except.entity === entity ? except.id : -1);
-  const [pageRows, caseRows, productRows, categoryRows] = await Promise.all([
+  const [pageRows, caseRows, productRows, categoryRows, blogRows] = await Promise.all([
     db
       .select({ title: pages.title, seoTitle: pages.seoTitle })
       .from(pages)
@@ -63,8 +63,12 @@ export async function listOtherTitles(except: {
       .select({ title: productCategories.name, seoTitle: productCategories.seoTitle })
       .from(productCategories)
       .where(and(isNull(productCategories.deletedAt), ne(productCategories.id, skip("category")))),
+    db
+      .select({ title: blogPosts.title, seoTitle: blogPosts.seoTitle })
+      .from(blogPosts)
+      .where(and(isNull(blogPosts.deletedAt), ne(blogPosts.id, skip("blogPost")))),
   ]);
-  return [...pageRows, ...caseRows, ...productRows, ...categoryRows];
+  return [...pageRows, ...caseRows, ...productRows, ...categoryRows, ...blogRows];
 }
 
 export type CodedPageUpdate = {

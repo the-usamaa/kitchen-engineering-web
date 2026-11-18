@@ -56,7 +56,7 @@ async function main() {
   const ids = new Map<string, number>();
   for (const [index, s] of showcaseStudies.entries()) {
     const im = images.get(s.slug)!;
-    const { lines, alts: _alts, projectDate, ...fields } = s;
+    const { lines, headings, alts: _alts, projectDate, ...fields } = s;
     void _alts;
     const [row] = await db
       .insert(caseStudies)
@@ -65,14 +65,14 @@ async function main() {
         projectDate: new Date(`${projectDate}T00:00:00+05:00`),
         featuredImageId: im.cover,
         beforeImageId: im.before,
-        afterImageId: im.cover,
-        // Challenge, build, result: the before photo opens the story.
+        afterImageId: im.result,
+        // Challenge, build, result. Each of the five photos is used once: cover, before/after, detail, build.
         chapters: [
-          { line: lines[0], imageId: im.before },
-          { line: lines[1], imageId: im.build },
-          { line: lines[2], imageId: im.result },
+          { line: lines[0], heading: headings[0], imageId: im.before },
+          { line: lines[1], heading: headings[1], imageId: im.build },
+          { line: lines[2], heading: headings[2], imageId: im.detail },
         ],
-        galleryIds: [im.cover, im.detail, im.build, im.result],
+        galleryIds: [],
         sortOrder: index,
         status: "published",
         publishedAt: now,

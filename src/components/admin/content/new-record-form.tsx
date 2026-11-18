@@ -7,9 +7,11 @@ import type { z } from "zod";
 import { EditorForm } from "@/components/admin/schema-form/editor-form";
 import { FieldRenderer } from "@/components/admin/schema-form/field-renderer";
 import { slugify } from "@/lib/content/slug";
+import { createBlogPostAction } from "@/lib/admin/blog-post-actions";
 import { createCaseStudyAction } from "@/lib/admin/case-study-actions";
 import { createCategoryAction } from "@/lib/admin/category-actions";
 import { createProductAction } from "@/lib/admin/product-actions";
+import { newBlogPostSchema } from "@/lib/validation/blog-post";
 import { newCaseStudySchema } from "@/lib/validation/case-study";
 import { newCategorySchema, newProductSchema } from "@/lib/validation/catalogue";
 
@@ -17,6 +19,7 @@ import { newCategorySchema, newProductSchema } from "@/lib/validation/catalogue"
 // and the client looks up the schema and action here.
 const KINDS = {
   caseStudy: { schema: newCaseStudySchema, onCreate: createCaseStudyAction },
+  blogPost: { schema: newBlogPostSchema, onCreate: createBlogPostAction },
   category: { schema: newCategorySchema, onCreate: createCategoryAction },
   product: { schema: newProductSchema, onCreate: createProductAction },
 } as const;

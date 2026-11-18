@@ -20,17 +20,20 @@ function authorized(request: Request): boolean {
 const LIST_TAG: Record<DueKind, string> = {
   pages: CACHE_TAGS.pages,
   caseStudies: CACHE_TAGS.caseStudies,
+  blogPosts: CACHE_TAGS.blogPosts,
   productCategories: CACHE_TAGS.categories,
   products: CACHE_TAGS.products,
 };
 const ITEM_TAG: Partial<Record<DueKind, (slug: string) => string>> = {
   pages: CACHE_TAGS.page,
   caseStudies: CACHE_TAGS.caseStudy,
+  blogPosts: CACHE_TAGS.blogPost,
   products: CACHE_TAGS.product,
 };
 const AUDIT_ENTITY: Record<DueKind, string> = {
   pages: "page",
   caseStudies: "case_study",
+  blogPosts: "blog_post",
   productCategories: "category",
   products: "product",
 };

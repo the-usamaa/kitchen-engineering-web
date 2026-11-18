@@ -1,9 +1,9 @@
 import { and, eq, inArray, isNull, lte, sql } from "drizzle-orm";
 
 import { db } from "@/db/client";
-import { caseStudies, pages, productCategories, products } from "@/db/schema";
+import { blogPosts, caseStudies, pages, productCategories, products } from "@/db/schema";
 
-const TABLES = { pages, caseStudies, productCategories, products } as const;
+const TABLES = { pages, caseStudies, blogPosts, productCategories, products } as const;
 
 export type DueKind = keyof typeof TABLES;
 export type PublishedDue = Record<DueKind, { id: number; slug: string }[]>;

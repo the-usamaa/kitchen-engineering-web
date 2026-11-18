@@ -3,11 +3,13 @@ import Link from "next/link";
 
 import { caseStudyCopy as copy } from "@/content/case-studies";
 import { CASE_STUDIES_BASE } from "@/lib/content/paths";
+import type { VideoSource } from "@/lib/content/video";
 import { ArrowIcon } from "../ui/icons";
 import { Reveal } from "../ui/reveal";
 import { CaseCta } from "./archive-view";
 import { BeforeAfter } from "./before-after";
 import { CaseCard, type CaseCardData } from "./case-card";
+import { TestimonialVideo } from "./testimonial-video";
 import { GalleryLightbox } from "./gallery-lightbox";
 import { Drift, Figure } from "./story-parts";
 import "./case-studies.css";
@@ -26,11 +28,17 @@ export type StudyViewProps = {
   summary: string | null;
   cover: Img | null;
   figures: { value: string; label: string }[];
-  chapters: { line: string; image: Img }[];
+  chapters: { line: string; heading: string | null; html: string; image: Img | null }[];
   before: Img | null;
   after: Img | null;
   gallery: Img[];
-  testimonial: { quote: string; author: string | null; role: string | null } | null;
+  testimonial: {
+    quote: string;
+    author: string | null;
+    role: string | null;
+    video: VideoSource | null;
+    image: Img | null;
+  } | null;
   /** Sanitized rich text sections, folded under the photos for readers and search. */
   sections: { heading: string; html: string }[];
   related: CaseCardData[];
@@ -54,53 +62,83 @@ function chapterLabel(i: number, n: number) {
   return i === 0 ? l.first : i === n - 1 ? l.last : l.middle;
 }
 
-function Chapters({ items }: { items: StudyViewProps["chapters"] }) {
-  const n = items.length;
-  const out: React.ReactNode[] = [];
-  let i = 0;
-  while (i < n) {
-    const pair = i > 0 && i + 1 < n - 1;
-    if (pair) {
-      const two = [items[i], items[i + 1]];
-      out.push(
-        <Reveal key={i} className="cs-chap half">
-          {two.map((c, k) => (
-            <div key={k}>
-              <Image
-                src={c.image.url}
-                alt={c.image.alt}
-                fill
-                sizes="(max-width: 700px) 100vw, 50vw"
-              />
-              <div className="t">
-                <span className="site-label sq">{chapterLabel(i + k, n)}</span>
-                <p>{c.line}</p>
-              </div>
+type Chapter = {
+  line: string;
+  heading: string | null;
+  html: string;
+  image: Img | null;
+  label: string;
+};
+
+/** Text and photo side by side, alternating; a chapter whose photo is already on the page is a statement row. */
+function Chapters({ items }: { items: Chapter[] }) {
+  let side = 0;
+  return (
+    <section className="cs-chaps">
+      <div className="site-wrap">
+        {items.map((c, i) => {
+          const text = (
+            <div className="t">
+              <span className="site-label sq">{c.label}</span>
+              <h2>{c.heading || c.line}</h2>
+              {c.heading && <p className="lede">{c.line}</p>}
+              {c.html && <div className="rt" dangerouslySetInnerHTML={{ __html: c.html }} />}
             </div>
-          ))}
-        </Reveal>,
-      );
-      i += 2;
-      continue;
-    }
-    const c = items[i];
-    out.push(
-      <Reveal key={i} className="cs-chap">
-        <Drift>
-          <Image src={c.image.url} alt={c.image.alt} fill sizes="100vw" />
-        </Drift>
-        <div className="t">
-          <span className="site-label sq">{chapterLabel(i, n)}</span>
-          <p>{c.line}</p>
-        </div>
-      </Reveal>,
-    );
-    i += 1;
-  }
-  return <div className="cs-chaps">{out}</div>;
+          );
+          if (!c.image) {
+            return (
+              <Reveal key={i} className="cs-row solo">
+                {text}
+              </Reveal>
+            );
+          }
+          const flip = side++ % 2 === 1;
+          return (
+            <Reveal key={i} className={flip ? "cs-row flip" : "cs-row"}>
+              <div className="ph">
+                <Drift>
+                  <Image
+                    src={c.image.url}
+                    alt={c.image.alt}
+                    fill
+                    sizes="(max-width: 900px) 100vw, 58vw"
+                  />
+                </Drift>
+              </div>
+              {text}
+            </Reveal>
+          );
+        })}
+      </div>
+    </section>
+  );
 }
 
 export function StudyView(p: StudyViewProps) {
+  // Every photo appears once: cover, then the before/after pair, then story rows, then the gallery.
+  const seen = new Set<string>();
+  const take = (img: Img | null) => {
+    if (!img || seen.has(img.url)) return null;
+    seen.add(img.url);
+    return img;
+  };
+  take(p.cover);
+  const pair =
+    p.before && p.after && p.before.url !== p.after.url
+      ? { before: p.before, after: p.after }
+      : null;
+  if (pair) {
+    take(pair.before);
+    take(pair.after);
+  }
+  const chapters: Chapter[] = p.chapters.map((c, i) => ({
+    line: c.line,
+    heading: c.heading,
+    html: c.html,
+    image: take(c.image),
+    label: chapterLabel(i, p.chapters.length),
+  }));
+  const gallery = p.gallery.filter((g) => take(g));
   const meta = [p.industry, p.location, p.dateLabel, p.duration].filter(Boolean) as string[];
   return (
     <main id="main" className="cs-page on-dark">
@@ -151,29 +189,50 @@ export function StudyView(p: StudyViewProps) {
           </section>
         )}
 
-        {p.chapters.length > 0 && <Chapters items={p.chapters} />}
+        {chapters.length > 0 && <Chapters items={chapters} />}
 
         {p.testimonial && (
-          <section className="cs-quote">
+          <section className="cs-quote" aria-label={copy.study.testimonial.heading}>
             <div className="site-wrap">
-              <Reveal as="section">
-                <blockquote>{p.testimonial.quote}</blockquote>
-                {(p.testimonial.author || p.testimonial.role) && (
-                  <p className="site-label sq">
-                    {[p.testimonial.author, p.testimonial.role].filter(Boolean).join(", ")}
-                  </p>
+              <Reveal className={p.testimonial.video ? "cs-q has-video" : "cs-q"}>
+                {p.testimonial.video && (
+                  <TestimonialVideo
+                    source={p.testimonial.video}
+                    poster={p.testimonial.image}
+                    title={`${copy.study.testimonial.videoTitle} ${p.title}`}
+                    playLabel={copy.study.testimonial.play}
+                  />
                 )}
+                <figure>
+                  <span className="site-label sq">{copy.study.testimonial.heading}</span>
+                  <blockquote>{p.testimonial.quote}</blockquote>
+                  {(p.testimonial.author || p.testimonial.role) && (
+                    <figcaption>
+                      {!p.testimonial.video && p.testimonial.image && (
+                        <Image
+                          src={p.testimonial.image.url}
+                          alt={p.testimonial.image.alt}
+                          width={64}
+                          height={64}
+                        />
+                      )}
+                      <span className="site-label">
+                        {[p.testimonial.author, p.testimonial.role].filter(Boolean).join(", ")}
+                      </span>
+                    </figcaption>
+                  )}
+                </figure>
               </Reveal>
             </div>
           </section>
         )}
 
-        {p.before && p.after && <BeforeAfter before={p.before} after={p.after} />}
+        {pair && <BeforeAfter before={pair.before} after={pair.after} />}
 
-        {p.gallery.length > 0 && (
+        {gallery.length > 0 && (
           <section className="cs-gal-sec">
             <div className="site-wrap">
-              <GalleryLightbox images={p.gallery} />
+              <GalleryLightbox images={gallery} />
             </div>
           </section>
         )}

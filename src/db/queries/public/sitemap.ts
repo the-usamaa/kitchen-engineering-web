@@ -4,8 +4,8 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import { CACHE_TAGS } from "@/config/cache-tags";
 import { db } from "@/db/client";
-import { caseStudies, pages, productCategories, products } from "@/db/schema";
-import { caseStudyPath, categoryPath, codedPagePath, productPath } from "@/lib/content/paths";
+import { blogPosts, caseStudies, pages, productCategories, products } from "@/db/schema";
+import { blogPostPath, caseStudyPath, categoryPath, codedPagePath, productPath } from "@/lib/content/paths";
 import { isLive } from "./live";
 
 export type SitemapEntry = { path: string; lastModified: Date; canonicalUrl: string | null };
@@ -17,12 +17,12 @@ export type SitemapEntry = { path: string; lastModified: Date; canonicalUrl: str
 export async function listSitemapEntries(): Promise<SitemapEntry[]> {
   "use cache";
   cacheLife("max");
-  cacheTag(CACHE_TAGS.pages, CACHE_TAGS.caseStudies, CACHE_TAGS.categories, CACHE_TAGS.products);
+  cacheTag(CACHE_TAGS.pages, CACHE_TAGS.caseStudies, CACHE_TAGS.blogPosts, CACHE_TAGS.categories, CACHE_TAGS.products);
 
   const category = alias(productCategories, "category");
   const parentCategory = alias(productCategories, "parent_category");
 
-  const [pageRows, studyRows, categoryRows, productRows] = await Promise.all([
+  const [pageRows, studyRows, categoryRows, productRows, blogRows] = await Promise.all([
     db
       .select({
         key: pages.key,
@@ -73,9 +73,25 @@ export async function listSitemapEntries(): Promise<SitemapEntry[]> {
           or(isNull(category.parentId), isLive(parentCategory)),
         ),
       ),
+    db
+      .select({
+        slug: blogPosts.slug,
+        updatedAt: blogPosts.updatedAt,
+        canonicalUrl: blogPosts.canonicalUrl,
+      })
+      .from(blogPosts)
+      .where(and(isLive(blogPosts), eq(blogPosts.robotsIndex, true))),
   ]);
 
   return [
+    ...(blogRows.length
+      ? [{ path: "/blog", lastModified: blogRows[0].updatedAt, canonicalUrl: null }]
+      : []),
+    ...blogRows.map((row) => ({
+      path: blogPostPath(row.slug),
+      lastModified: row.updatedAt,
+      canonicalUrl: row.canonicalUrl,
+    })),
     ...pageRows.map((row) => ({
       path: codedPagePath(row.key, row.slug),
       lastModified: row.updatedAt,

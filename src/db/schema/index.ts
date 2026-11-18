@@ -1,4 +1,5 @@
 export * from "./audit-log";
+export * from "./blog-posts";
 export * from "./case-studies";
 export * from "./catalogue";
 export * from "./leads";

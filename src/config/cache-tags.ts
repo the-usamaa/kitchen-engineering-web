@@ -6,6 +6,8 @@ export const CACHE_TAGS = {
   page: (slug: string) => `page:${slug}`,
   caseStudies: "case-studies",
   caseStudy: (slug: string) => `case-study:${slug}`,
+  blogPosts: "blog-posts",
+  blogPost: (slug: string) => `blog-post:${slug}`,
   products: "products",
   product: (slug: string) => `product:${slug}`,
   categories: "categories",

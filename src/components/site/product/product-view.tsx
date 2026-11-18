@@ -15,6 +15,9 @@ import { DimsFigure } from "./dims-figure";
 import { ProductGallery, type GalleryImage } from "./gallery";
 import { QuoteDialog } from "./quote-dialog";
 
+/** The most views the product gallery shows. */
+const MAX_GALLERY = 6;
+
 type Img = { url: string; alt: string };
 
 const KITCHEN_SETUP_PATH = "/commercial-kitchen-setup";
@@ -53,8 +56,10 @@ export type ProductViewProps = {
 export function ProductView(p: ProductViewProps) {
   const tiles = p.features.slice(0, 3);
   // The gallery also carries the overview images, so every photo can be browsed up top.
-  const images: GalleryImage[] = [...p.images];
+  // At most MAX_GALLERY views in all: the product's own photos first, then overview images.
+  const images: GalleryImage[] = p.images.slice(0, MAX_GALLERY);
   for (const f of tiles) {
+    if (images.length >= MAX_GALLERY) break;
     if (f.image && !images.some((i) => i.url === f.image!.url)) {
       images.push({ url: f.image.url, alt: f.image.alt || f.title });
     }

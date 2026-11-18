@@ -1,20 +1,14 @@
-import { StubPage } from "@/components/site/stub-page";
+import { termsCopy } from "@/content/legal";
+import { LegalPage } from "./legal";
 import type { CodedPage, CodedPageProps } from "./types";
 
-// Coded page: layout and copy live here; the dashboard edits only URL, status and SEO.
-// Bare stub until its Phase 6 design.
+// Coded page: layout and copy live in code; the dashboard edits only URL, status and SEO.
 function TermsPage({ breadcrumbs, jsonLd }: CodedPageProps) {
-  return (
-    <StubPage
-      heading="Terms and conditions"
-      intro="The terms that apply when you use this website."
-      breadcrumbs={breadcrumbs}
-      jsonLd={jsonLd}
-    />
-  );
+  return <LegalPage copy={termsCopy} breadcrumbs={breadcrumbs} jsonLd={jsonLd} />;
 }
 
 export const termsPage: CodedPage = {
   Page: TermsPage,
-  summary: "The terms that apply when you use the Kitchen Engineering website.",
+  summary:
+    "The terms for using the Kitchen Engineering website and for buying equipment or kitchen services from us.",
 };

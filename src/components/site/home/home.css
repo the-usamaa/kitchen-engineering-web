@@ -1359,3 +1359,77 @@
   text-transform: uppercase;
   color: var(--grey-300);
 }
+
+/* Hero slides with an eyebrow and sub-line sit left, over the empty side of the artwork. */
+.hero .slide.left {
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+}
+.hero .slide.left .hero-body {
+  align-items: flex-start;
+  max-width: min(640px, 100%);
+  padding: var(--header-h) var(--site-gutter) 0 calc(var(--site-gutter) + clamp(0px, 3vw, 48px));
+  gap: 22px;
+}
+.hero .eyebrow {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 12px/1 var(--font-head);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+.hero .eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--crimson);
+}
+.hero .slide.left .hl {
+  font-size: clamp(36px, 5vw, 76px);
+  line-height: 1.04;
+}
+.hero .hl .mark {
+  background: var(--crimson);
+  padding: 0 0.14em;
+}
+.hero .sub {
+  margin: 0;
+  max-width: 460px;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+}
+.js .hero .eyebrow,
+.js .hero .sub {
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out) 300ms;
+}
+.js .hero.go .slide.active .eyebrow,
+.js .hero.go .slide.active .sub {
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  .hero .slide.left {
+    align-items: flex-end;
+  }
+  .hero .slide.left .hero-body {
+    padding: 0 var(--site-gutter) clamp(72px, 10vh, 104px);
+  }
+}
+
+/* Full-width process film: the captions are in the video, so nothing sits over it. */
+.process-film {
+  background: var(--ash-deep);
+  line-height: 0;
+}
+.process-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}

@@ -45,6 +45,7 @@ export const listingCopy = {
     sort: "Sort",
     clear: "Clear",
     category: "Filter by category",
+    allCategories: "All categories",
     all: "All",
     count: (n: number) => (n === 1 ? "machine" : "machines"),
     sorts: {

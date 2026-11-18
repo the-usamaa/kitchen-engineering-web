@@ -14,6 +14,7 @@ const HEADER = [
   { label: "Catalogue", url: "/products" },
   { label: "Kitchen Setup", url: "/commercial-kitchen-setup" },
   { label: "Case Studies", url: "/case-studies" },
+  { label: "Blog", url: "/blog" },
   { label: "About", url: "/about" },
   { label: "FAQs", url: "/faqs" },
   { label: "Contact", url: "/contact" },
@@ -25,7 +26,20 @@ async function main() {
   }
   const [row] = await db.select().from(settings).where(eq(settings.key, "navigation"));
   if (!row) return console.log("No saved navigation settings; the seed defaults apply.");
-  const next = { ...(row.value as Record<string, unknown>), header: HEADER };
+  const value = row.value as Record<string, unknown>;
+  type Group = { heading: string; items: { label: string; url: string }[] };
+  // Footer "Company" group gets a Blog link too (once).
+  const footerGroups = ((value.footerGroups as Group[] | undefined) ?? []).map((g) =>
+    g.heading === "Company" && !g.items.some((i) => i.url === "/blog")
+      ? {
+          ...g,
+          items: g.items.flatMap((i) =>
+            i.url === "/case-studies" ? [i, { label: "Blog", url: "/blog" }] : [i],
+          ),
+        }
+      : g,
+  );
+  const next = { ...value, header: HEADER, footerGroups };
   await db.update(settings).set({ value: next }).where(eq(settings.key, "navigation"));
   console.log("Header links updated.");
 }

@@ -93,6 +93,7 @@ export const ROUTE_RESERVED_SLUGS = [
   "robots.txt",
   "_next",
   "case-studies",
+  "blog",
   "products",
   "catalogue",
   "search",

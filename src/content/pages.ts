@@ -10,6 +10,7 @@ export type Parts = readonly [string, string, string];
 export const PAGE_IMAGES = {
   aboutHero: "/site/about-hero.jpg",
   setupHero: "/site/setup-hero.jpg",
+  b2bHero: "/site/b2b-hero.jpg",
   setupMeasure: "/site/setup-measure.jpg",
   setupDrawing: "/site/setup-drawing.jpg",
   setupFabrication: "/site/setup-fabrication.jpg",
@@ -38,7 +39,7 @@ export const aboutCopy = {
   hero: {
     h1: ["Kitchen builders, for ", "kitchen", " people."] as Parts,
     lede: "We design, fabricate, supply and install commercial kitchens from our workshop in Karachi, for owners across Pakistan.",
-    alt: "Fabricators welding a stainless steel kitchen counter in a Karachi workshop",
+    alt: "Three Kitchen Engineering fabricators in red hard hats with welding sparks behind them",
   },
   statement: [
     "Most kitchens are put together by three different businesses. A fabricator, a supplier and an installer. We are all three, so there is ",
@@ -47,12 +48,12 @@ export const aboutCopy = {
   ],
   story: {
     label: "Our story",
-    heading: "Built in Karachi since 1997.",
-    p1: "We started as a small trading business, selling kitchen equipment to the people who cooked on it. Customers kept asking for the counters, hoods and shelving to go with it, so we started making those too.",
-    p2: "Today we build full commercial kitchens for cafés, restaurants, bakeries, hotels and food brands, and we still supply the machines on the line. Same people, same workshop, bigger jobs.",
+    heading: "One window for your whole kitchen.",
+    p1: "Kitchen Engineering & HS Trading Co. is a one-window solution for commercial and home kitchens: POS systems, ventilation, imported and branded equipment, and custom stainless steel fabrication, from one team.",
+    p2: "We grew from one warehouse to three to take on larger, high-end projects, and we deliver over 15 projects every month. Our after-sales service runs 24/7.",
     img: PAGE_IMAGES.setupFabrication,
     alt: "Fabricators working on a stainless steel counter in the KE workshop in Karachi",
-    caption: "KE / Workshop / Karachi",
+    caption: "KE / Karachi",
   },
   jobs: {
     label: "What we do",
@@ -60,28 +61,28 @@ export const aboutCopy = {
     items: [
       {
         title: "We build.",
-        text: "Counters, hoods, shelving, wash-up lines and full layouts, cut and welded in our own workshop to fit your room, not a catalogue size.",
+        text: "Custom stainless steel fabrication, 2D and 3D layouts, ventilation and ducting, and fire suppression, made to fit your room, not a catalogue size.",
       },
       {
         title: "We supply.",
-        text: "Coffee machines, ovens, grills, blenders, mixers and more, delivered across Pakistan. Prices shown where we can, and every machine is labelled as supplied or as made by us.",
+        text: "Imported and branded equipment, from coffee machines and ovens to refrigeration and warewashing, plus POS systems, delivered across Pakistan.",
       },
       {
         title: "We stay.",
-        text: "We fit every machine, connect it, test it and train your team on it. After handover we stay on call, because a kitchen is only as good as its worst day.",
+        text: "We fit every machine, connect it and test it. After handover, maintenance and repair is available 24/7, because a kitchen is only as good as its worst day.",
       },
     ],
   },
   process: { label: "How a build runs", heading: "Measured before it's built." },
   crew: {
     label: "The crew",
-    heading: "The people on your site.",
-    lede: "The same faces measure, build and install. When you call, you will know who is on the other end.",
+    heading: "The people behind your kitchen.",
+    lede: "Led by founder Saifuddin Najmuddin, who has worked in this field for 10 years alongside his father. Specialists cover POS systems, kitchen equipment, ventilation and ducting. Certified by Interface and verified by the Pakistan Engineering Council.",
     // Stand-in portraits and roles until real staff photos are supplied.
     people: [
-      { img: PAGE_IMAGES.crew1, role: "Workshop head", alt: "Workshop head at KE" },
-      { img: PAGE_IMAGES.crew2, role: "Lead installer", alt: "Lead installer at KE" },
-      { img: PAGE_IMAGES.crew3, role: "Kitchen designer", alt: "Kitchen designer at KE" },
+      { img: PAGE_IMAGES.crew1, role: "POS systems", alt: "Kitchen Engineering POS specialist" },
+      { img: PAGE_IMAGES.crew2, role: "Kitchen equipment", alt: "Kitchen Engineering equipment specialist" },
+      { img: PAGE_IMAGES.crew3, role: "Ventilation and ducting", alt: "Kitchen Engineering ventilation specialist" },
     ],
   },
   principles: {
@@ -215,7 +216,7 @@ export const contactCopy = {
   hero: {
     h1: ["Message us. A real ", "person", " answers."] as Parts,
     lede: "Tell us what you're opening or what you need. WhatsApp is fastest. We reply the same working day.",
-    alt: "A Karachi equipment showroom counter with a staff member answering the phone",
+    alt: "The Kitchen Engineering neon sign glowing over the open workshop door at night",
   },
   talk: { label: "Talk to us", tag: "Fastest · WhatsApp", heading: "Message us on WhatsApp.", open: "Open chat", whatsapp: "Hi KE, I'm on your Contact page." },
   hours: "Mon to Sat, 10am to 7pm",

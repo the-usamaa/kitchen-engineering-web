@@ -41,6 +41,10 @@ export const caseStudies = mysqlTable(
     testimonialQuote: text(),
     testimonialAuthor: text(),
     testimonialRole: text(),
+    // Optional video: a YouTube or Vimeo link, or a direct .mp4 link. The quote stays as the text.
+    testimonialVideoUrl: text(),
+    // Poster for the video, or a portrait of the person quoted.
+    testimonialImageId: int().references(() => media.id, { onDelete: "set null" }),
     relatedCaseStudyIds: jsonList<number>(),
     featured: boolean().notNull().default(false),
     sortOrder: int().notNull().default(0),

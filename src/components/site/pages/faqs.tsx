@@ -16,7 +16,7 @@ async function FaqsPage({ breadcrumbs, jsonLd }: CodedPageProps) {
       <PageHero
         short
         image={PAGE_IMAGES.faqHero}
-        alt="A busy Karachi restaurant kitchen at dinner service"
+        alt="A blue gas burner flame glowing against a dark background"
         breadcrumbs={breadcrumbs}
         title={<Headline parts={["Questions, ", "answered", "."]} />}
         lede="What owners ask us most, in plain words. Can't find yours? Message us."

@@ -7,6 +7,10 @@ import { SiteButton } from "../ui/site-button";
 
 export type HeroSlide = {
   line: string;
+  eyebrow?: string;
+  sub?: string;
+  /** Word in `line` shown in the red marked box. */
+  mark?: string;
   image: string;
   alt: string;
   ctas: { label: string; href: string; variant: "light" | "ghost" }[];
@@ -59,7 +63,7 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
         return (
           <div
             key={n}
-            className={n === active ? "slide active" : "slide"}
+            className={n === active ? "slide active left" : "slide left"}
             role="group"
             aria-roledescription="slide"
             aria-label={`${n + 1} of ${count}`}
@@ -77,16 +81,23 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
               />
             </div>
             <div className="hero-body">
+              {s.eyebrow ? <p className="eyebrow">{s.eyebrow}</p> : null}
               <Heading className="hl">
                 {words.map((w, i) => (
                   <span key={i}>
                     <span className="w">
-                      <span style={{ "--i": i } as React.CSSProperties}>{w}</span>
+                      <span
+                        className={s.mark && w === s.mark ? "mark" : undefined}
+                        style={{ "--i": i } as React.CSSProperties}
+                      >
+                        {w}
+                      </span>
                     </span>
                     {i < words.length - 1 ? " " : null}
                   </span>
                 ))}
               </Heading>
+              {s.sub ? <p className="sub">{s.sub}</p> : null}
               <div className="ctas">
                 {s.ctas.map((c) => (
                   <SiteButton key={c.href + c.label} href={c.href} variant={c.variant}>

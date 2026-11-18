@@ -13,6 +13,7 @@ import {
 
 import { db } from "@/db/client";
 import {
+  blogPosts,
   caseStudies,
   media,
   pages,
@@ -123,7 +124,7 @@ export async function findMediaUsage(id: number): Promise<MediaUsage[]> {
   // JSON_CONTAINS (not MEMBER OF) so the same SQL runs on MariaDB and MySQL.
   const inArray = (column: SQLWrapper) => sql`json_contains(${column}, ${String(id)})`;
 
-  const [pageRows, caseRows, productRows, categoryRows, settingRows] = await Promise.all([
+  const [pageRows, caseRows, productRows, categoryRows, settingRows, blogRows] = await Promise.all([
     db
       .select({
         id: pages.id,
@@ -142,6 +143,7 @@ export async function findMediaUsage(id: number): Promise<MediaUsage[]> {
           eq(caseStudies.ogImageId, id),
           eq(caseStudies.beforeImageId, id),
           eq(caseStudies.afterImageId, id),
+          eq(caseStudies.testimonialImageId, id),
           inArray(caseStudies.galleryIds),
           // Story photos: an array of {line, imageId} objects.
           sql`json_contains(${caseStudies.chapters}, ${JSON.stringify({ imageId: id })})`,
@@ -171,6 +173,11 @@ export async function findMediaUsage(id: number): Promise<MediaUsage[]> {
       .select({ id: settings.id, label: settings.key, value: settings.value })
       .from(settings)
       .orderBy(settings.id),
+    db
+      .select({ id: blogPosts.id, label: blogPosts.title })
+      .from(blogPosts)
+      .where(or(eq(blogPosts.featuredImageId, id), eq(blogPosts.ogImageId, id)))
+      .orderBy(blogPosts.id),
   ]);
 
   const usage = (entity: string) => (row: { id: number; label: string }) => ({
@@ -181,6 +188,7 @@ export async function findMediaUsage(id: number): Promise<MediaUsage[]> {
   return [
     ...pageRows.map(usage("page")),
     ...caseRows.map(usage("case study")),
+    ...blogRows.map(usage("blog post")),
     ...productRows.map(usage("product")),
     ...categoryRows.map(usage("category")),
     ...settingRows.filter((s) => jsonReferencesMedia(s.value, id)).map(usage("setting")),

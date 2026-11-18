@@ -30,7 +30,7 @@ async function B2bPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
     <main id="main" className="pg">
       <JsonLd nodes={[...jsonLd, service]} />
       <PageHero
-        image={PAGE_IMAGES.setupHero}
+        image={PAGE_IMAGES.b2bHero}
         alt={c.hero.alt}
         breadcrumbs={breadcrumbs}
         title={<Headline parts={c.hero.h1} />}

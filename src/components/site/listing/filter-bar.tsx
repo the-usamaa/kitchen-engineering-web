@@ -18,6 +18,7 @@ export function FilterBar({
   summary,
   chips,
   chipsAll,
+  categories,
 }: {
   base: string;
   state: ListingState & { sort: CatalogueSort };
@@ -26,6 +27,8 @@ export function FilterBar({
   summary?: string;
   chips?: FilterChip[];
   chipsAll?: number;
+  /** Category dropdown; choosing one opens that category's page. */
+  categories?: { name: string; href: string; count: number }[];
 }) {
   const router = useRouter();
   const copy = listingCopy.bar;
@@ -59,6 +62,24 @@ export function FilterBar({
               </Link>
             ))}
           </nav>
+        )}
+        {categories && categories.length > 0 && (
+          <label className="pill">
+            <span className="sr-only">{copy.category}</span>
+            <select
+              value=""
+              aria-label={copy.category}
+              onChange={(e) => e.target.value && router.push(e.target.value)}
+            >
+              <option value="">{copy.allCategories}</option>
+              {categories.map((c) => (
+                <option key={c.href} value={c.href}>
+                  {c.name} ({c.count})
+                </option>
+              ))}
+            </select>
+            <ChevronIcon className="chev" size={12} />
+          </label>
         )}
         <label className={state.sort !== "featured" ? "pill on" : "pill"}>
           <span className="sr-only">{copy.sort}</span>

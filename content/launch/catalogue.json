@@ -365,8 +365,7 @@
           "group": "Cooking",
           "label": "Temperature",
           "value": "50–300",
-          "unit": "°C",
-          "highlight": true
+          "unit": "°C"
         },
         {
           "group": "Cooking",
@@ -389,6 +388,13 @@
           "group": "Electrical",
           "label": "Supply",
           "value": "220–240 V, 50 Hz, single phase"
+        },
+        {
+          "group": "Cooking",
+          "label": "Max temperature",
+          "value": "300",
+          "unit": "°C",
+          "highlight": true
         }
       ],
       "dimensions": {
@@ -466,8 +472,7 @@
           "group": "Cooking",
           "label": "Temperature",
           "value": "50–300",
-          "unit": "°C",
-          "highlight": true
+          "unit": "°C"
         },
         {
           "group": "Cooking",
@@ -485,6 +490,13 @@
           "group": "Electrical",
           "label": "Supply",
           "value": "220–240 V, 50 Hz, single phase"
+        },
+        {
+          "group": "Cooking",
+          "label": "Max temperature",
+          "value": "300",
+          "unit": "°C",
+          "highlight": true
         }
       ],
       "dimensions": {
@@ -547,8 +559,7 @@
           "group": "General",
           "label": "Oil capacity",
           "value": "6 + 6",
-          "unit": "L",
-          "highlight": true
+          "unit": "L"
         },
         {
           "group": "General",
@@ -581,6 +592,13 @@
           "group": "Gas",
           "label": "Burners",
           "value": "2, independently controlled"
+        },
+        {
+          "group": "General",
+          "label": "Total oil",
+          "value": "12",
+          "unit": "L",
+          "highlight": true
         }
       ],
       "dimensions": {
@@ -662,8 +680,7 @@
           "group": "Cooking",
           "label": "Temperature",
           "value": "50–300",
-          "unit": "°C",
-          "highlight": true
+          "unit": "°C"
         },
         {
           "group": "Cooking",
@@ -681,6 +698,13 @@
           "group": "Electrical",
           "label": "Supply",
           "value": "220–240 V, 50 Hz, single phase"
+        },
+        {
+          "group": "Cooking",
+          "label": "Max temperature",
+          "value": "300",
+          "unit": "°C",
+          "highlight": true
         }
       ],
       "dimensions": {
@@ -855,8 +879,7 @@
           "group": "General",
           "label": "Tank capacity",
           "value": "3 × 18",
-          "unit": "L",
-          "highlight": true
+          "unit": "L"
         },
         {
           "group": "General",
@@ -895,6 +918,13 @@
           "group": "Electrical",
           "label": "Supply",
           "value": "220–240 V, 50 Hz, single phase"
+        },
+        {
+          "group": "General",
+          "label": "Total capacity",
+          "value": "54",
+          "unit": "L",
+          "highlight": true
         }
       ],
       "dimensions": {
@@ -1133,7 +1163,7 @@
         {
           "group": "General",
           "label": "Cover",
-          "value": "Sound-proof",
+          "value": "Enclosed",
           "highlight": true
         },
         {
@@ -1167,6 +1197,11 @@
           "group": "General",
           "label": "Cover detail",
           "value": "Sound-reducing enclosure over the jug"
+        },
+        {
+          "group": "General",
+          "label": "Noise",
+          "value": "Reduces blending noise at the counter"
         }
       ]
     },
@@ -1219,8 +1254,8 @@
         },
         {
           "group": "General",
-          "label": "Dispensing",
-          "value": "Front tap",
+          "label": "Tap",
+          "value": "Front",
           "highlight": true
         },
         {
@@ -1248,6 +1283,11 @@
           "group": "Electrical",
           "label": "Supply",
           "value": "220–240 V, 50 Hz, single phase"
+        },
+        {
+          "group": "General",
+          "label": "Dispensing",
+          "value": "Front tap"
         }
       ]
     },
@@ -1480,12 +1520,7 @@
         {
           "group": "General",
           "label": "Mobility",
-          "value": "On castors"
-        },
-        {
-          "group": "General",
-          "label": "Ventilation",
-          "value": "Base grille",
+          "value": "Castors",
           "highlight": true
         },
         {
@@ -1498,6 +1533,11 @@
           "group": "Electrical",
           "label": "Supply",
           "value": "220–240 V, 50 Hz, single phase"
+        },
+        {
+          "group": "General",
+          "label": "Ventilation",
+          "value": "Grille at the base"
         }
       ]
     },
@@ -1621,14 +1661,9 @@
       "specifications": [
         {
           "group": "General",
-          "label": "Type",
-          "value": "Juice extractor",
-          "highlight": true
-        },
-        {
-          "group": "General",
           "label": "Feed",
-          "value": "Wide chute for whole fruit and vegetables"
+          "value": "Chute",
+          "highlight": true
         },
         {
           "group": "General",
@@ -1638,7 +1673,7 @@
         {
           "group": "General",
           "label": "Body",
-          "value": "Stainless steel",
+          "value": "Steel",
           "highlight": true
         },
         {
@@ -1651,6 +1686,16 @@
           "group": "Electrical",
           "label": "Supply",
           "value": "220–240 V, 50 Hz, single phase"
+        },
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Juice extractor"
+        },
+        {
+          "group": "General",
+          "label": "Body detail",
+          "value": "Stainless steel"
         }
       ]
     },
@@ -1704,8 +1749,8 @@
         },
         {
           "group": "General",
-          "label": "Feed",
-          "value": "Top hopper",
+          "label": "Hopper",
+          "value": "Top",
           "highlight": true
         },
         {
@@ -1736,13 +1781,13 @@
         },
         {
           "group": "General",
-          "label": "Hopper",
-          "value": "Holds whole oranges"
+          "label": "Cabinet detail",
+          "value": "Stainless steel, on castors"
         },
         {
           "group": "General",
-          "label": "Cabinet detail",
-          "value": "Stainless steel, on castors"
+          "label": "Hopper detail",
+          "value": "Top hopper, holds whole oranges"
         }
       ]
     },
@@ -1791,8 +1836,8 @@
       "specifications": [
         {
           "group": "General",
-          "label": "Type",
-          "value": "Undercounter",
+          "label": "Bin",
+          "value": "Built-in",
           "highlight": true
         },
         {
@@ -1803,7 +1848,7 @@
         {
           "group": "General",
           "label": "Cooling",
-          "value": "Air-cooled",
+          "value": "Air",
           "highlight": true
         },
         {
@@ -1831,6 +1876,16 @@
           "group": "General",
           "label": "Ventilation",
           "value": "Front grille"
+        },
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Undercounter ice maker"
+        },
+        {
+          "group": "General",
+          "label": "Cooling detail",
+          "value": "Air-cooled, front ventilation grille"
         }
       ]
     },
@@ -1879,8 +1934,8 @@
       "specifications": [
         {
           "group": "General",
-          "label": "Type",
-          "value": "Undercounter",
+          "label": "Bin",
+          "value": "Large",
           "highlight": true
         },
         {
@@ -1914,6 +1969,11 @@
           "group": "Water",
           "label": "Connection",
           "value": "Mains water supply and drain"
+        },
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Undercounter ice maker"
         }
       ]
     }

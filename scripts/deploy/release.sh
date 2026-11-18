@@ -49,7 +49,7 @@ if [ "$SKIP_DB" -eq 0 ]; then
   MYSQLDUMP="$ROOT/.local-mysql/mysql/bin/mysqldump"; [ -x "$MYSQLDUMP" ] || MYSQLDUMP="$(command -v mysqldump)"
   mkdir -p deploy/backups
   BACKUP="deploy/backups/${ENV_NAME}-$(date +%Y%m%d-%H%M%S).sql"
-  MYSQL_PWD="${!PASS_VAR}" "$MYSQLDUMP" -h "$HOST" -P 3306 -u "${!USER_VAR}" --single-transaction --no-tablespaces "${!NAME_VAR}" > "$BACKUP"
+  MYSQL_PWD="${!PASS_VAR}" "$MYSQLDUMP" -h "$HOST" -P 3306 -u "${!USER_VAR}" --single-transaction --no-tablespaces --column-statistics=0 "${!NAME_VAR}" > "$BACKUP"
   echo "saved $BACKUP ($(wc -c < "$BACKUP" | tr -d ' ') bytes). Restore = import this file into the same database."
 
   step "Apply pending migrations (additive only)"

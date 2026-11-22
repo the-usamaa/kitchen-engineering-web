@@ -7,7 +7,7 @@ import { caseStudies } from "@/db/schema";
 import { caseStudyPath } from "@/lib/content/paths";
 import { isLive, withoutPrivate } from "./live";
 
-export const PUBLIC_CASE_STUDIES_PAGE_SIZE = 24;
+export const PUBLIC_CASE_STUDIES_PAGE_SIZE = 12;
 
 export type CaseStudyCard = {
   id: number;

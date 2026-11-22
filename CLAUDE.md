@@ -14,6 +14,7 @@
 - Sitemap (approved Phase 0): `/`, `/about`, `/b2b`, `/contact`, `/faqs`, `/products`, `/products/[category]`, `/products/[category]/[slug]`, `/case-studies`, `/case-studies/[slug]`, `/privacy-policy`, `/terms`. Services page deferred; location pages planned later.
 - Catalogue: enquiry-based. Per product either a PKR price range is shown (still with enquiry CTA) or price is "on request". Every product has an enquiry form and a WhatsApp button whose prefilled message identifies the page/product the visitor came from.
 - Sample categories: Coffee Machines, Waffle & Donut Machines, Deck Ovens, Toasters, Panini Grills, Blenders, Slush Machines
+- Reference material (client deliverables, Flow renders, prototypes, Motion Pack): `_reference/` in this folder, gitignored.
 - Branding: guidelines received (proposal, not yet client-approved) — see docs/07-brand.md. Tokens still need agreeing before Phase 6 design work
 - Integrations: Hostinger Email over SMTP (outgoing email), GA4, Google Search Console, Microsoft Clarity, Cloudflare Turnstile, Google Maps embed, WhatsApp click-to-chat, media in a folder on the Hostinger account (see DECISIONS.md)
 - Contact details (WhatsApp, phone, address, enquiry email): placeholders until the client supplies them
@@ -47,6 +48,7 @@
 | Code style, structure, naming, testing          | docs/05-code-standards.md       |
 | Hostinger deployment, env vars, domain, backups | docs/06-deployment-hostinger.md |
 | Brand: logo, colour, type, imagery, voice       | docs/07-brand.md                |
+| Motion: KE Motion Pack, where each piece goes   | docs/08-motion.md               |
 
 ## NON-NEGOTIABLES
 
@@ -54,4 +56,5 @@
 - Every public write endpoint (contact/enquiry forms) is validated, rate-limited, and spam-protected.
 - Every public page has unique title, meta description, canonical URL, and OG image.
 - Case Studies, Products/Catalogue, Settings and every page's SEO are editable from the dashboard. Static pages are the one exception: their layout and copy are coded (`src/components/site/pages/`, shared copy in `src/content/`), never dashboard fields.
+- Motion: the KE Motion Pack (docs/08) is used site-wide, on every public page, not only Home. New public UI uses its pieces and curves before inventing animation; reduced motion and no-JS must still show everything.
 - Never mark a phase done until its gate in docs/00 passes.

@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { caseStudyCopy as copy } from "@/content/case-studies";
 import { CASE_STUDIES_BASE } from "@/lib/content/paths";
+import { Pagination } from "../listing/pagination";
 import { Reveal } from "../ui/reveal";
 import { btnClass, BtnLabel } from "../ui/site-button";
 import { WhatsAppLink } from "../ui/whatsapp-link";
@@ -99,7 +100,7 @@ export function ArchiveView({
           {cards.length === 0 ? (
             <p className="cs-empty">{a.empty}</p>
           ) : (
-            <div className="cs-grid">
+            <div className="cs-grid" data-archive="">
               {cards.map((card, i) => (
                 <CaseCard
                   key={card.href}
@@ -116,22 +117,7 @@ export function ArchiveView({
               ))}
             </div>
           )}
-          {pageCount > 1 && (
-            <nav className="cs-pager" aria-label="Pages">
-              {page > 1 ? (
-                <Link href={href(active, page - 1)} rel="prev" className="site-link">
-                  {a.prev}
-                </Link>
-              ) : (
-                <span />
-              )}
-              {page < pageCount && (
-                <Link href={href(active, page + 1)} rel="next" className="site-link">
-                  {a.next}
-                </Link>
-              )}
-            </nav>
-          )}
+          <Pagination hrefFor={(n) => href(active, n)} page={page} pageCount={pageCount} />
         </div>
       </section>
 

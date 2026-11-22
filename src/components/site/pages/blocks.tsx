@@ -44,6 +44,7 @@ export function PageHero({
   return (
     <section className={short ? "pg-hero short on-dark" : "pg-hero on-dark"}>
       <Image className="pg-hero-img" src={image} alt={alt} fill priority sizes="100vw" />
+      <canvas className="ke-grid" aria-hidden="true" />
       <div className="site-wrap">
         <nav aria-label="Breadcrumb" className="pg-crumbs">
           {breadcrumbs.map((c, i) => (
@@ -57,7 +58,9 @@ export function PageHero({
             </span>
           ))}
         </nav>
-        <h1>{title}</h1>
+        <h1 className="ke-words" data-ke-in>
+          {title}
+        </h1>
         <p className="pg-lede">{lede}</p>
         {children}
       </div>
@@ -86,6 +89,7 @@ export function CtaBand({
   return (
     <section className="pg-cta on-dark">
       <Image className="pg-cta-img" src={image} alt="" fill sizes="100vw" />
+      <span className="ke-sweep" aria-hidden="true" />
       <div className="site-wrap">
         <Reveal>
           <Label>{label}</Label>
@@ -120,7 +124,7 @@ export function CtaBand({
 /** Five-step numbered process on a dark band. */
 export function Steps({ items }: { items: readonly { title: string; text: string }[] }) {
   return (
-    <Reveal as="ol" className="pg-steps">
+    <Reveal as="ol" className="pg-steps" data={{ "data-ke-steps": "" }}>
       {items.map((s, i) => (
         <li key={s.title} className="pg-step">
           <div className="n">{String(i + 1).padStart(2, "0")}</div>
@@ -149,7 +153,7 @@ export function MarkedFigure({
   sizes: string;
 }) {
   return (
-    <figure className="pg-fig">
+    <figure className="pg-fig ke-wipe" data-ke-in>
       <i className="mk tl" aria-hidden="true" />
       <i className="mk br" aria-hidden="true" />
       <Image src={src} alt={alt} width={width} height={height} sizes={sizes} />

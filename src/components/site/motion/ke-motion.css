@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Kitchen Engineering · web motion kit            ke-motion.css  (v1.0)
+   Plain CSS, no build step, no libraries. Pair with ke-motion.js.
+   Every class starts with "ke-" so it cannot clash with a theme.
+   Brand parts used throughout: the red SQUARE, the three DOTS, the BAR,
+   thin frame LINES, the plus GRID and the FIRE gradient.
+   ========================================================================== */
+
+:root{
+  --ke-red:var(--crimson,#fe0000); --ke-black:#111111; --ke-grey:#464646; --ke-light:#E1E1E1; --ke-white:#fff;
+  --ke-dim:#3a3a3a; --ke-amber:#FF9D1E; --ke-line:rgba(255,255,255,.16); --ke-mute:#a3a09b;
+  --ke-fire:linear-gradient(100deg,#C1121F 0%,#E31C39 35%,#FF6A1A 70%,#FFB02E 100%);
+  /* The three curves. land = arrive and settle, heavy = big wipes and panels, reveal = lines and bars. */
+  --ke-land:cubic-bezier(.1,.75,.15,1);
+  --ke-heavy:cubic-bezier(.75,0,.18,1);
+  --ke-reveal:cubic-bezier(.22,1,.36,1);
+  --ke-leave:cubic-bezier(.6,0,.9,.35);
+  /* Set these two to the fonts the site already loads. The brand fonts are licensed and must not be put online. */
+  --ke-font-accent:var(--font-label),ui-monospace,monospace;
+  --ke-font:var(--font-body,inherit);
+}
+
+/* ---------- shared keyframes ---------- */
+@keyframes ke-pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes ke-wipe-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ke-slide-in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes ke-cut{to{opacity:1}}
+@keyframes ke-tick{0%{transform:scale(1)}18%{transform:scale(1.4);fill:var(--ke-amber)}100%{transform:scale(1)}}
+@keyframes ke-under{to{background-size:100% .07em}}
+@keyframes ke-open{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+
+/* ==========================================================================
+   01  LOGO   (inline one of web/svg/*.svg and add class "ke-logo")
+   ========================================================================== */
+.ke-logo{display:block;height:44px;width:auto;overflow:visible}
+.ke-logo path{transform-box:fill-box;transform-origin:center}
+.ke-logo--light .t,.ke-logo--light .d{fill:var(--ke-black)}
+/* a) plays once when the page loads: dots pop, bar wipes, name slides in */
+.ke-logo--load .d{animation:ke-pop .5s var(--ke-land) both}
+.ke-logo--load .d2{animation-delay:.09s}.ke-logo--load .d3{animation-delay:.18s}
+.ke-logo--load .bar{transform-origin:left center;animation:ke-wipe-x .5s var(--ke-reveal) .3s both}
+.ke-logo--load .t{animation:ke-slide-in .6s var(--ke-land) both;animation-delay:calc(.35s + var(--i,0)*18ms)}
+/* b) hover on the link around it: the knobs tick like burners */
+a:hover>.ke-logo .d{animation:ke-tick .7s var(--ke-land) both}
+a:hover>.ke-logo .d2{animation-delay:.08s}a:hover>.ke-logo .d3{animation-delay:.16s}
+a:hover>.ke-logo .bar{transform-origin:left center;animation:ke-wipe-x .45s var(--ke-heavy) .2s both}
+/* c) the big reveal: outline is drawn, fills hot, cools to red. Needs data-ke-in (or KE.replay). */
+.ke-js .ke-logo--draw path{fill-opacity:0}
+.ke-js .ke-logo--draw :is(.frame,.k,.e,.foot){stroke:var(--ke-draw,#fff);stroke-width:var(--ke-stroke,1.6);stroke-dasharray:1;stroke-dashoffset:1}
+.ke-logo--draw.ke-logo--light{--ke-draw:#111}
+.ke-logo--draw.ke-in .frame{animation:ke-draw 1.5s var(--ke-heavy) .15s forwards,ke-cool 1.5s linear 1.55s forwards}
+.ke-logo--draw.ke-in .k{animation:ke-draw 1s var(--ke-heavy) .55s forwards,ke-cool 1.5s linear 1.67s forwards}
+.ke-logo--draw.ke-in .e{animation:ke-draw 1.1s var(--ke-heavy) .7s forwards,ke-cool 1.5s linear 1.82s forwards}
+.ke-logo--draw.ke-in .foot{animation:ke-draw .5s var(--ke-heavy) 1.2s forwards,ke-cool 1.5s linear 2s forwards}
+.ke-js .ke-logo--draw .d{transform:scale(0);fill-opacity:1}
+.ke-logo--draw.ke-in .d{animation:ke-pop .45s var(--ke-land) forwards}
+.ke-logo--draw.ke-in .d1{animation-delay:2.05s}.ke-logo--draw.ke-in .d2{animation-delay:2.18s}.ke-logo--draw.ke-in .d3{animation-delay:2.36s}
+.ke-js .ke-logo--draw .bar{transform:scaleX(0);transform-origin:left center;fill-opacity:1}
+.ke-logo--draw.ke-in .bar{animation:ke-wipe-x .55s var(--ke-reveal) 2.5s forwards}
+.ke-js .ke-logo--draw .t{transform:translateX(-14px)}
+.ke-logo--draw.ke-in .t{animation:ke-name .7s var(--ke-land) forwards;animation-delay:calc(2.75s + var(--i,0)*22ms)}
+@keyframes ke-draw{to{stroke-dashoffset:0}}
+@keyframes ke-cool{0%{fill:#FFB02E;fill-opacity:0}18%{fill:#FFB02E;fill-opacity:1;stroke-opacity:1}55%{fill:#FF6A1A}100%{fill-opacity:1;stroke-opacity:0}}
+@keyframes ke-name{0%{fill-opacity:0}1%{fill-opacity:1}100%{fill-opacity:1;transform:none}}
+/* d) the mark as a loader: the mark stays put, the knobs light one by one, the bar fills (use ke-mark.svg) */
+.ke-logo--loading .d{animation:ke-ld-knob 1.5s var(--ke-land) infinite}
+.ke-logo--loading .d2{animation-delay:.18s}.ke-logo--loading .d3{animation-delay:.36s}
+.ke-logo--loading .bar{transform-origin:left center;animation:ke-ld-panel 1.5s var(--ke-heavy) infinite}
+@keyframes ke-ld-knob{0%,6%{fill:var(--ke-dim);transform:scale(1)}7%{fill:#fff;transform:scale(1.3)}22%,82%{fill:var(--ke-light);transform:scale(1)}94%,100%{fill:var(--ke-dim)}}
+@keyframes ke-ld-panel{0%,42%{transform:scaleX(0);opacity:1}74%,82%{transform:scaleX(1);opacity:1}94%,100%{transform:scaleX(1);opacity:0}}
+
+/* ==========================================================================
+   02  NAV LINKS   the bar from the logo wipes in, the current page gets the square
+   ========================================================================== */
+.ke-nav{display:flex;flex-wrap:wrap;gap:26px}
+.ke-nav a{position:relative;color:#b8b5b0;text-decoration:none;font:400 13px var(--ke-font-accent);letter-spacing:.12em;text-transform:uppercase;padding:8px 0;transition:color .2s}
+.ke-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ke-red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ke-reveal)}
+.ke-nav a:hover,.ke-nav a:focus-visible{color:#fff}.ke-nav a:hover::after,.ke-nav a:focus-visible::after{transform:scaleX(1)}
+.ke-nav a[aria-current]{color:#fff;padding-left:14px}
+.ke-nav a[aria-current]::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-4px;background:var(--ke-red)}
+.ke-nav--light a{color:#555}.ke-nav--light a:hover,.ke-nav--light a[aria-current]{color:#111}
+
+/* 03  SCROLL PROGRESS   <div class="ke-progress"></div> anywhere in <body> */
+.ke-progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--ke-fire);transform:scaleX(var(--ke-p,0));transform-origin:left;z-index:9990;pointer-events:none}
+
+/* 04  HEAT GRID   <canvas class="ke-grid"></canvas> inside a position:relative parent */
+canvas.ke-grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* ==========================================================================
+   05  LOADERS
+   ========================================================================== */
+/* A · dots and bar:  <span class="ke-loader"><i></i><i></i><i></i><b></b></span> */
+.ke-loader{display:inline-flex;gap:.36em;align-items:center;font-size:20px;vertical-align:middle}
+.ke-loader i{width:.85em;height:.85em;border-radius:50%;background:var(--ke-dim);animation:ke-ld-dot 1.5s var(--ke-land) infinite}
+.ke-loader i:nth-child(2){animation-delay:.18s}.ke-loader i:nth-child(3){animation-delay:.36s}
+.ke-loader b{width:2.3em;height:.75em;border-radius:.1em;background:var(--ke-dim);position:relative;overflow:hidden;margin-left:.1em}
+.ke-loader b::after{content:"";position:absolute;inset:0;background:var(--ke-red);transform-origin:left;animation:ke-ld-bar 1.5s var(--ke-heavy) infinite}
+@keyframes ke-ld-dot{0%,6%{background:var(--ke-dim);transform:scale(1)}7%{background:#fff;transform:scale(1.35)}22%,82%{background:var(--ke-light);transform:scale(1)}94%,100%{background:var(--ke-dim)}}
+@keyframes ke-ld-bar{0%,42%{transform:scaleX(0)}74%,82%{transform:scaleX(1);opacity:1}94%,100%{transform:scaleX(1);opacity:0}}
+/* B · burner pulse:  <span class="ke-loader ke-loader--pulse"><i></i><i></i><i></i></span> */
+.ke-loader--pulse i{background:var(--ke-light);animation:ke-ld-pulse 1.1s var(--ke-land) infinite}
+.ke-loader--pulse i:nth-child(2){animation-delay:.14s}.ke-loader--pulse i:nth-child(3){animation-delay:.28s}
+@keyframes ke-ld-pulse{0%,60%,100%{transform:scale(.55);background:var(--ke-dim)}25%{transform:scale(1);background:var(--ke-amber)}40%{background:var(--ke-light)}}
+/* C · fire progress bar:  <div class="ke-bar"><i></i><span>Loading catalogue</span></div>   set --ke-v:.6 for a real value */
+.ke-bar{width:220px;max-width:100%}
+.ke-bar i{display:block;height:8px;background:var(--ke-dim);position:relative}
+.ke-bar i::after{content:"";position:absolute;inset:0;background:var(--ke-fire);transform-origin:left;animation:ke-ld-prog 2.6s var(--ke-heavy) infinite}
+.ke-bar[style*="--ke-v"] i::after{animation:none;transform:scaleX(var(--ke-v));transition:transform .6s var(--ke-reveal)}
+.ke-bar span{display:block;margin-top:10px;font:400 11px var(--ke-font-accent);letter-spacing:.16em;text-transform:uppercase;color:var(--ke-mute)}
+@keyframes ke-ld-prog{0%{transform:scaleX(0)}80%,100%{transform:scaleX(1)}}
+/* D · corner squares:  <span class="ke-squares"><i></i><i></i><i></i><i></i></span> */
+.ke-squares{position:relative;display:inline-block;width:54px;height:54px}
+.ke-squares i{position:absolute;width:12px;height:12px;background:var(--ke-red);animation:ke-ld-sq 1.6s var(--ke-heavy) infinite}
+.ke-squares i:nth-child(1){left:0;top:0}.ke-squares i:nth-child(2){right:0;top:0;animation-delay:.4s}.ke-squares i:nth-child(3){right:0;bottom:0;animation-delay:.8s}.ke-squares i:nth-child(4){left:0;bottom:0;animation-delay:1.2s}
+@keyframes ke-ld-sq{0%,100%{transform:scale(.4);background:var(--ke-dim)}25%{transform:scale(1);background:var(--ke-red)}}
+/* E · skeleton block while content loads:  <div class="ke-skeleton" style="height:180px"></div> */
+.ke-skeleton{position:relative;overflow:hidden;background:#1b1b1e}
+.ke-skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(227,28,57,.16) 46%,rgba(255,157,30,.2) 52%,transparent 66%);transform:translateX(-100%);animation:ke-skel 1.8s var(--ke-heavy) infinite}
+@keyframes ke-skel{to{transform:translateX(100%)}}
+/* (kit preloader removed: the site uses motion/page-loader.tsx, built on the same mark loader) */
+
+/* ==========================================================================
+   06  BUTTONS
+   ========================================================================== */
+.ke-btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:15px 24px;font:400 13px var(--ke-font-accent);letter-spacing:.14em;text-transform:uppercase;color:#fff;text-decoration:none;border:0;cursor:pointer;background:none}
+.ke-btn--fire{background:var(--ke-red);overflow:hidden;isolation:isolate}
+.ke-btn--fire::before{content:"";position:absolute;inset:0;background:var(--ke-fire);transform:translateX(-101%);transition:transform .45s var(--ke-heavy);z-index:-1}
+.ke-btn--fire:hover::before,.ke-btn--fire:focus-visible::before{transform:none}
+.ke-btn__dots{display:inline-flex}
+.ke-btn__dots i{width:6px;height:6px;border-radius:50%;background:currentColor;margin-left:3px;transition:transform .3s var(--ke-land)}
+.ke-btn:hover .ke-btn__dots i:nth-child(1){transform:translateX(3px)}
+.ke-btn:hover .ke-btn__dots i:nth-child(2){transform:translateX(7px);transition-delay:.04s}
+.ke-btn:hover .ke-btn__dots i:nth-child(3){transform:translateX(12px);transition-delay:.09s}
+.ke-btn--frame{border:1px solid var(--ke-line);transition:border-color .25s}
+.ke-btn--frame::before,.ke-btn--frame::after{content:"";position:absolute;width:7px;height:7px;background:var(--ke-red);transform:scale(0);transition:transform .3s var(--ke-land)}
+.ke-btn--frame::before{left:-4px;top:-4px}.ke-btn--frame::after{right:-4px;bottom:-4px}
+.ke-btn--frame:hover,.ke-btn--frame:focus-visible{border-color:currentColor}
+.ke-btn--frame:hover::before,.ke-btn--frame:hover::after,.ke-btn--frame:focus-visible::before,.ke-btn--frame:focus-visible::after{transform:scale(1)}
+.ke-btn--light{color:#111}.ke-btn--light.ke-btn--frame{border-color:rgba(0,0,0,.25)}
+/* typing bubble, used in the WhatsApp button and the floating button */
+.ke-typing{display:inline-flex;gap:4px;background:var(--ke-red);border-radius:12px;padding:7px 9px}
+.ke-typing i{width:5px;height:5px;border-radius:50%;background:#fff;animation:ke-typing 1.2s infinite}
+.ke-typing i:nth-child(2){animation-delay:.15s}.ke-typing i:nth-child(3){animation-delay:.3s}
+@keyframes ke-typing{0%,60%,100%{transform:none;opacity:.6}30%{transform:translateY(-4px);opacity:1}}
+.ke-btn--wa{background:#1d1d1f;border:1px solid var(--ke-line);border-radius:999px;padding:11px;gap:0;transition:border-color .25s}.ke-btn--wa:hover,.ke-btn--wa:focus-visible{border-color:#fff}
+/* floating WhatsApp button, bottom right; the label opens on hover */
+.ke-float{position:fixed;right:22px;bottom:22px;z-index:9980;display:inline-flex;align-items:center;gap:0;background:#1d1d1f;border:1px solid var(--ke-line);padding:12px;color:#fff;text-decoration:none;font:400 12px var(--ke-font-accent);letter-spacing:.14em;text-transform:uppercase}
+.ke-float::after{content:"";position:absolute;right:-4px;top:-4px;width:8px;height:8px;background:var(--ke-red);animation:ke-ping 2.4s var(--ke-land) infinite}
+@keyframes ke-ping{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.7)}}
+.ke-float b{font-weight:400;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .5s var(--ke-reveal),margin .5s var(--ke-reveal)}
+.ke-float:hover b,.ke-float:focus-visible b{max-width:16em;margin-left:12px}
+
+/* ==========================================================================
+   07  THINGS THAT PLAY WHEN THEY SCROLL INTO VIEW   (add data-ke-in)
+   ========================================================================== */
+/* headline: words cut on one by one, the <em> word turns red and gets underlined */
+.ke-words em{font-style:normal;color:var(--ke-red);font-family:var(--ke-font-accent);background:linear-gradient(var(--ke-red),var(--ke-red)) left bottom/0 .07em no-repeat}
+.ke-js .ke-words .ke-w{opacity:0;display:inline-block}
+.ke-words.ke-in .ke-w{animation:ke-cut .01s linear forwards;animation-delay:calc(.1s + var(--i)*90ms)}
+.ke-words.ke-in em{animation:ke-under .9s var(--ke-reveal) forwards;animation-delay:calc(.35s + var(--n,3)*90ms)}
+/* small label that types itself on:  <span class="ke-type" data-ke-in>Fabricated in Karachi</span> */
+.ke-type{font:400 12px var(--ke-font-accent);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.ke-type::before{content:"";display:inline-block;width:.6em;height:.6em;background:var(--ke-red);margin-right:.8em}
+.ke-type.ke-typing-on::after{content:"";display:inline-block;width:.5em;height:1em;background:currentColor;vertical-align:-.15em;margin-left:.15em}
+/* framed heading: lines draw, squares land, dots follow.  <div class="ke-framed" data-ke-in><h2>…</h2></div> */
+.ke-framed{position:relative;display:inline-block;padding:22px 30px;margin:14px}
+.ke-framed>:not(i):not(span){margin:0}
+.ke-framed .l{position:absolute;background:currentColor;opacity:.5;transition:transform .8s var(--ke-reveal)}
+.ke-framed .l.t,.ke-framed .l.b{left:-14px;right:-14px;height:1px}.ke-framed .l.t{top:0;transform-origin:left}.ke-framed .l.b{bottom:0;transform-origin:right}
+.ke-framed .l.s,.ke-framed .l.e{top:-14px;bottom:-14px;width:1px;transition-delay:.12s}.ke-framed .l.s{left:0;transform-origin:top}.ke-framed .l.e{right:0;transform-origin:bottom}
+.ke-framed .sq{position:absolute;width:8px;height:8px;background:var(--ke-red);transition:transform .3s var(--ke-land) .55s}.ke-framed .sq.a{left:-4px;top:-4px}.ke-framed .sq.z{right:-4px;bottom:-4px}
+.ke-framed .dots{position:absolute;right:12px;top:10px;display:flex;gap:4px}
+.ke-framed .dots i{width:5px;height:5px;border-radius:50%;background:currentColor;transition:transform .35s var(--ke-land)}
+.ke-framed .dots i:nth-child(1){transition-delay:.7s}.ke-framed .dots i:nth-child(2){transition-delay:.77s}.ke-framed .dots i:nth-child(3){transition-delay:.86s}
+.ke-js .ke-framed:not(.ke-in) :is(.l.t,.l.b){transform:scaleX(0)}
+.ke-js .ke-framed:not(.ke-in) :is(.l.s,.l.e){transform:scaleY(0)}
+.ke-js .ke-framed:not(.ke-in) :is(.sq,.dots i){transform:scale(0)}
+/* divider: a rule draws across and the square rides its tip.  <hr class="ke-rule" data-ke-in> */
+.ke-rule{position:relative;height:1px;border:0;background:currentColor;opacity:.4;transform-origin:left;transition:transform 1.2s var(--ke-reveal);margin:26px 0;overflow:visible}
+.ke-rule::after{content:"";position:absolute;right:-4px;top:-4px;width:9px;height:9px;background:var(--ke-red)}
+.ke-js .ke-rule:not(.ke-in){transform:scaleX(0)}
+/* picture or block wiped open.  <div class="ke-wipe" data-ke-in><img …></div>   add ke-wipe--up for bottom to top */
+.ke-wipe>*{transition:clip-path 1.1s var(--ke-heavy);clip-path:inset(0)}
+.ke-js .ke-wipe:not(.ke-in)>*{clip-path:inset(0 100% 0 0)}.ke-js .ke-wipe--up:not(.ke-in)>*{clip-path:inset(100% 0 0 0)}
+/* fire cover: a band of the fire gradient crosses, the picture is there when it leaves */
+.ke-cover{position:relative;overflow:hidden}
+.ke-cover::after{content:"";position:absolute;inset:0;background:var(--ke-fire);transform:scaleX(0);pointer-events:none}
+.ke-js .ke-cover:not(.ke-in)>*{opacity:0}
+.ke-cover.ke-in>*{animation:ke-cut .01s linear .5s both}
+.ke-cover.ke-in::after{animation:ke-cover 1s var(--ke-heavy) both}
+@keyframes ke-cover{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}50.01%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+/* numbers: count up, three dots light as it goes.  <div class="ke-stat" data-ke-in><b data-ke-count="300" data-ke-suffix="+">0</b><span>label</span></div> */
+.ke-stat b{display:block;font-size:clamp(46px,6vw,78px);letter-spacing:-.04em;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.ke-stat span{color:var(--ke-mute);font-size:14.5px}
+.ke-stat .dots{display:flex;gap:5px;margin-bottom:12px}.ke-stat .dots i{width:8px;height:8px;border-radius:50%;background:var(--ke-dim);transition:background .3s}
+.ke-stat.ke-in .dots i:nth-child(1){background:var(--ke-light);transition-delay:.3s}.ke-stat.ke-in .dots i:nth-child(2){background:var(--ke-light);transition-delay:.7s}.ke-stat.ke-in .dots i:nth-child(3){background:var(--ke-red);transition-delay:1.1s}
+/* process steps: the line fills as you scroll, each square lights when you reach it.  <ol class="ke-steps"><li><h4>…</h4><p>…</p></li>…</ol> */
+.ke-steps{list-style:none;margin:0;padding:0 0 0 34px;position:relative}
+.ke-steps::before,.ke-steps::after{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:var(--ke-line)}
+.ke-steps::after{background:var(--ke-fire);transform:scaleY(var(--ke-p,0));transform-origin:top;width:2px;left:3.5px}
+.ke-steps li{position:relative;padding:0 0 34px}
+.ke-steps li::before{content:"";position:absolute;left:-34px;top:6px;width:9px;height:9px;background:var(--ke-dim);transition:background .2s,transform .4s var(--ke-land);z-index:1}
+.ke-steps li.ke-on::before{background:var(--ke-red);transform:scale(1.25)}
+.ke-steps li>*{transition:opacity .4s linear}.ke-js .ke-steps li:not(.ke-on)>*{opacity:.35}
+.ke-steps h4{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}.ke-steps p{margin:0;color:var(--ke-mute)}
+
+/* ==========================================================================
+   08  HOVER PIECES
+   ========================================================================== */
+/* card: frame line draws round, squares land on two corners, dots point the way */
+.ke-card{position:relative;display:block;background:#17171a;padding:26px;min-height:190px;transition:background .3s;color:inherit;text-decoration:none}
+.ke-card::before{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.55);clip-path:inset(0 100% 100% 0);transition:clip-path .6s var(--ke-reveal);pointer-events:none}
+.ke-card:hover::before,.ke-card:focus-visible::before{clip-path:inset(0)}
+.ke-card .c{position:absolute;width:8px;height:8px;background:var(--ke-red);transform:scale(0);transition:transform .3s var(--ke-land)}
+.ke-card .c.a{left:-4px;top:-4px}.ke-card .c.z{right:-4px;bottom:-4px;transition-delay:.35s}
+.ke-card:hover .c,.ke-card:focus-visible .c{transform:scale(1)}.ke-card:hover{background:#1c1c20}
+.ke-card .go{position:absolute;right:22px;top:24px;display:flex;gap:4px}.ke-card .go i{width:6px;height:6px;border-radius:50%;background:var(--ke-dim);transition:background .2s}
+.ke-card:hover .go i{background:var(--ke-light)}.ke-card:hover .go i:nth-child(2){transition-delay:.07s}.ke-card:hover .go i:nth-child(3){transition-delay:.14s;background:var(--ke-red)}
+.ke-card__n{font:500 12px var(--ke-font-accent);letter-spacing:.14em;color:var(--ke-red)}
+/* photo tile: corner markers close in, the picture lights up, the caption gets its bar */
+.ke-photo{position:relative;margin:0;overflow:hidden;background:#000;display:block}
+.ke-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s var(--ke-reveal),filter .5s;filter:saturate(.85) brightness(.82)}
+.ke-photo:hover img{transform:scale(1.06);filter:none}
+.ke-photo .c{position:absolute;width:10px;height:10px;background:var(--ke-red);transition:transform .45s var(--ke-land)}
+.ke-photo .c:nth-of-type(1){left:0;top:0;transform:translate(-12px,-12px)}.ke-photo .c:nth-of-type(2){right:0;top:0;transform:translate(12px,-12px)}.ke-photo .c:nth-of-type(3){left:0;bottom:0;transform:translate(-12px,12px)}.ke-photo .c:nth-of-type(4){right:0;bottom:0;transform:translate(12px,12px)}
+.ke-photo:hover .c:nth-of-type(1){transform:translate(16px,16px)}.ke-photo:hover .c:nth-of-type(2){transform:translate(-16px,16px)}.ke-photo:hover .c:nth-of-type(3){transform:translate(16px,-16px)}.ke-photo:hover .c:nth-of-type(4){transform:translate(-16px,-16px)}
+.ke-photo figcaption{position:absolute;left:34px;bottom:30px;color:#fff;font:400 13px var(--ke-font-accent);letter-spacing:.14em;text-transform:uppercase;padding-bottom:8px;background:linear-gradient(var(--ke-red),var(--ke-red)) left bottom/0 3px no-repeat;transition:background-size .5s var(--ke-reveal) .1s}
+.ke-photo:hover figcaption{background-size:100% 3px}
+/* product tile: the machine lifts a little, the name gets its bar and square */
+.ke-product{position:relative;display:block;color:inherit;text-decoration:none}
+.ke-product__img{position:relative;overflow:hidden;background:#0c0c0d;aspect-ratio:3/4}
+.ke-product__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ke-land)}
+.ke-product:hover img,.ke-product:focus-visible img{transform:scale(1.045) translateY(-1.2%)}
+.ke-product__name{display:flex;justify-content:space-between;align-items:center;padding:14px 0 10px;font:400 12.5px var(--ke-font-accent);letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(var(--ke-red),var(--ke-red)) left bottom/0 2px no-repeat;transition:background-size .5s var(--ke-reveal)}
+.ke-product:hover .ke-product__name,.ke-product:focus-visible .ke-product__name{background-size:100% 2px}
+.ke-product__name::after{content:"";width:6px;height:6px;background:var(--ke-dim);transition:background .2s .25s,transform .4s var(--ke-land) .25s}
+.ke-product:hover .ke-product__name::after{background:var(--ke-red);transform:scale(1.3)}
+
+/* ==========================================================================
+   09  STRIPS AND BANNERS
+   ========================================================================== */
+/* endless strip. <div class="ke-marquee"><div>Kitchens<b></b><span class="o">POS</span><b></b>…</div></div>   the script makes the second copy */
+.ke-marquee{overflow:hidden;border-block:1px solid var(--ke-line);padding:18px 0;white-space:nowrap}
+.ke-marquee>div{display:inline-flex;gap:34px;align-items:center;padding-right:34px;animation:ke-mq var(--ke-speed,26s) linear infinite;font-size:clamp(22px,3vw,38px);font-weight:700;letter-spacing:-.02em}
+.ke-marquee b{width:11px;height:11px;background:var(--ke-red);display:inline-block;flex:none}
+.ke-marquee .o{color:transparent;-webkit-text-stroke:1px currentColor;-webkit-text-stroke-color:var(--ke-light)}
+.ke-marquee img{height:1.6em;width:auto;display:block}
+.ke-marquee:hover>div{animation-play-state:paused}
+@keyframes ke-mq{to{transform:translateX(-100%)}}
+/* promo banner: a band of fire passes every few seconds */
+.ke-banner{position:relative;overflow:hidden;background:#17171a;padding:34px 36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.ke-banner::after{content:"";position:absolute;top:-20%;height:140%;width:22%;left:-30%;background:var(--ke-fire);transform:skewX(-10deg);animation:ke-band 6s var(--ke-heavy) infinite;mix-blend-mode:screen;opacity:.9;pointer-events:none}
+.ke-banner>*{position:relative;z-index:1}
+@keyframes ke-band{0%,55%{left:-30%}80%,100%{left:112%}}
+
+/* ==========================================================================
+   10  INTERACTIVE PIECES   (the script builds the handles)
+   ========================================================================== */
+/* before / after.  <div class="ke-compare"><img src="after.jpg" alt="After"><img src="before.jpg" alt="Before"></div> */
+@property --ke-x{syntax:'<percentage>';inherits:true;initial-value:50%}
+.ke-compare{position:relative;overflow:hidden;--ke-x:50%;user-select:none;touch-action:pan-y;line-height:0}
+.ke-compare>img{display:block;width:100%;height:auto}
+.ke-compare>img:nth-of-type(2){position:absolute;inset:0;height:100%;object-fit:cover;object-position:top;clip-path:inset(0 calc(100% - var(--ke-x)) 0 0)}
+.ke-compare__bar{position:absolute;top:0;bottom:0;left:var(--ke-x);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.ke-compare__bar::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:34px;height:34px;transform:translate(-50%,-50%);background:var(--ke-red);color:#fff;font:700 15px/34px system-ui,sans-serif;letter-spacing:2px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.ke-compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ke-compare em{position:absolute;top:12px;font:500 10.5px/1 var(--ke-font-accent);font-style:normal;letter-spacing:.16em;text-transform:uppercase;padding:7px 9px;background:#111;color:#fff;pointer-events:none}
+.ke-compare em.l{left:12px}.ke-compare em.r{right:12px;background:var(--ke-red)}
+.ke-compare.ke-in:not(.ke-touched){animation:ke-nudge 2.4s var(--ke-heavy) .5s 1}
+@keyframes ke-nudge{0%,100%{--ke-x:50%}35%{--ke-x:22%}75%{--ke-x:78%}}
+/* picture viewer that wipes between slides.  <div class="ke-viewer" data-ke-auto="4200"><img …><img …></div> */
+.ke-viewer{position:relative;overflow:hidden;aspect-ratio:16/9;background:#000}
+.ke-viewer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 100% 0 0);transition:clip-path 1.1s var(--ke-heavy);z-index:1}
+.ke-viewer>img.ke-cur{clip-path:inset(0);z-index:2}.ke-viewer>img.ke-prev{clip-path:inset(0);z-index:1;transition:none}
+.ke-viewer__ui{position:absolute;left:16px;right:16px;bottom:14px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.ke-viewer__cap{font:500 10.5px/1 var(--ke-font-accent);letter-spacing:.16em;text-transform:uppercase;background:#111;color:#fff;padding:9px 11px}
+.ke-viewer__cap::before{content:"";display:inline-block;width:7px;height:7px;background:var(--ke-red);margin-right:9px}
+.ke-viewer__nav{display:flex;gap:7px}
+.ke-viewer__nav button{all:unset;cursor:pointer;width:22px;height:8px;background:rgba(255,255,255,.4);transition:background .2s,width .4s var(--ke-land)}
+.ke-viewer__nav button[aria-current=true]{background:var(--ke-red);width:44px}
+.ke-viewer__nav button:focus-visible{outline:2px solid var(--ke-amber);outline-offset:3px}
+/* tabs: the bar slides to the chosen tab, the panel wipes open */
+.ke-tabs{position:relative;display:flex;flex-wrap:wrap;gap:26px;border-bottom:1px solid var(--ke-line)}
+.ke-tabs button{all:unset;cursor:pointer;padding:12px 0;font:400 13px var(--ke-font-accent);letter-spacing:.12em;text-transform:uppercase;color:var(--ke-mute);transition:color .2s}
+.ke-tabs button[aria-selected=true],.ke-tabs button:hover{color:inherit}
+.ke-tabs button:focus-visible{outline:2px solid var(--ke-amber);outline-offset:3px}
+.ke-tabs__bar{position:absolute;left:0;bottom:-1px;height:3px;width:var(--ke-w,0);background:var(--ke-red);transform:translateX(var(--ke-l,0));transition:transform .5s var(--ke-heavy),width .5s var(--ke-heavy)}
+[data-ke-panel]:not([hidden]){animation:ke-open .6s var(--ke-reveal)}
+/* questions and answers on <details>: the plus from the grid turns into a minus */
+.ke-faq{border-top:1px solid var(--ke-line)}.ke-faq:last-of-type{border-bottom:1px solid var(--ke-line)}
+.ke-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-size:clamp(17px,1.8vw,22px);font-weight:700;letter-spacing:-.02em;transition:padding .35s var(--ke-land)}
+.ke-faq summary::-webkit-details-marker{display:none}
+.ke-faq summary::after{content:"";flex:none;width:15px;height:15px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transition:transform .45s var(--ke-land),color .2s}
+.ke-faq summary:hover{padding-left:12px}.ke-faq summary:hover::after{color:var(--ke-red)}
+.ke-faq[open] summary::after{transform:rotate(90deg);background:linear-gradient(var(--ke-red),var(--ke-red)) center/2px 100% no-repeat}
+.ke-faq[open]>:not(summary){animation:ke-open .5s var(--ke-reveal);padding-bottom:22px;color:var(--ke-mute);max-width:70ch}
+/* form field: the red line draws under it on focus, the square lands by the label */
+.ke-field{display:block;position:relative;padding-top:6px}
+.ke-field>span{display:flex;align-items:center;gap:8px;font:400 11px var(--ke-font-accent);letter-spacing:.16em;text-transform:uppercase;color:var(--ke-mute);transition:color .2s}
+.ke-field>span::before{content:"";width:6px;height:6px;background:var(--ke-red);transform:scale(0);margin-left:-14px;transition:transform .3s var(--ke-land),margin .3s var(--ke-land)}
+.ke-field:focus-within>span{color:inherit}.ke-field:focus-within>span::before{transform:scale(1);margin-left:0}
+.ke-field :is(input,textarea,select){all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 0 12px;font-size:17px;border-bottom:1px solid var(--ke-line)}
+.ke-field::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ke-fire);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ke-reveal)}
+.ke-field:focus-within::after{transform:scaleX(1)}
+
+/* 11  PAGE TRANSITION   add data-ke-pagewipe to <body>. Two panels cross on the way out and lift on the way in. */
+.ke-pagewipe{position:fixed;inset:0;z-index:9998;pointer-events:none}
+.ke-pagewipe i{position:absolute;inset:0;transform:translateX(-101%)}
+.ke-pagewipe i:nth-child(1){background:var(--ke-fire)}.ke-pagewipe i:nth-child(2){background:var(--ke-black)}
+.ke-pagewipe.ke-out i{transform:none;transition:transform .42s var(--ke-heavy)}.ke-pagewipe.ke-out i:nth-child(2){transition-delay:.09s}
+.ke-pagewipe.ke-hold i{transform:none}
+.ke-pagewipe.ke-back i{transform:translateX(101%);transition:transform .55s var(--ke-heavy)}.ke-pagewipe.ke-back i:nth-child(1){transition-delay:.08s}
+
+/* 12  VIDEO   <video class="ke-video" data-ke-video muted playsinline loop poster="…"> plays only while on screen */
+.ke-video{display:block;width:100%;height:auto;background:#111}
+
+/* Respect people who ask for less motion: everything is simply shown. */
+@media (prefers-reduced-motion:reduce){
+  [class*="ke-"],[class*="ke-"]::before,[class*="ke-"]::after,[class*="ke-"] *{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .ke-banner::after,.ke-skeleton::after{display:none}
+}

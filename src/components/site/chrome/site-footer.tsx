@@ -1,12 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { homeCopy } from "@/content/home";
 import type { ResolvedContact } from "@/lib/site/contact";
 import { DEFAULT_WHATSAPP_MESSAGE } from "@/config/site-contact";
 import { SocialIcon } from "../ui/icons";
 import { WhatsAppLink } from "../ui/whatsapp-link";
-import type { Logo } from "./site-header";
 
 type Group = { heading: string; items: { label: string; href: string }[] };
 type Social = { network: string; url: string };
@@ -23,12 +22,12 @@ export function SiteFooter({
   groups,
   contact,
   socials,
-  logo,
+  logoSlot,
 }: {
   groups: Group[];
   contact: ResolvedContact;
   socials: Social[];
-  logo: Logo;
+  logoSlot: ReactNode;
 }) {
   const lists = (groups.length ? groups : (homeCopy.footer.groups as unknown as Group[])).slice(
     0,
@@ -42,14 +41,7 @@ export function SiteFooter({
         <footer className="foot">
           <div className="top">
             <div className="brand">
-              <Image
-                src={logo.src}
-                alt="Kitchen Engineering"
-                width={134}
-                height={34}
-                style={{ height: 34, width: "auto" }}
-                unoptimized
-              />
+              {logoSlot}
               <p className="tag">
                 {a}
                 <em>{b}</em>

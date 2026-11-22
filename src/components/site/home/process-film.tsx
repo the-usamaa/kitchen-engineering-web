@@ -25,7 +25,10 @@ export function ProcessFilm({ src, poster }: { src: string; poster: string }) {
   }, []);
 
   return (
-    <section className="process-film on-dark" aria-label="How we build a kitchen, from design to handover">
+    <section
+      className="process-film on-dark"
+      aria-label="How we build a kitchen, from design to handover"
+    >
       <video
         ref={ref}
         muted

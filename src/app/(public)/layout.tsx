@@ -5,42 +5,46 @@
  * tagged `use cache` entries, so repeat requests are served from memory.
  * Nothing touches the database at build time, so a deploy never depends on reaching it.
  */
+import Link from "next/link";
 import { connection } from "next/server";
 
 import { siteFonts } from "@/app/fonts";
 import { FloatingWhatsApp } from "@/components/site/chrome/floating-whatsapp";
+import { KeLogo } from "@/components/site/motion/ke-logo";
+import { PageLoader } from "@/components/site/motion/page-loader";
+import { KeMotion } from "@/components/site/motion/ke-motion";
 import { SiteCursor } from "@/components/site/ui/site-cursor";
-import { Preloader } from "@/components/site/ui/preloader";
-import { PRELOADER_EARLY_SCRIPT } from "@/components/site/ui/preloader-script";
 import { SiteFooter } from "@/components/site/chrome/site-footer";
-import { SiteHeader, type Logo } from "@/components/site/chrome/site-header";
+import { SiteHeader } from "@/components/site/chrome/site-header";
 import "@/components/site/chrome/chrome.css";
 import "@/components/site/ui/site.css";
-import { DEFAULT_WHATSAPP_MESSAGE, FALLBACK_LOGO } from "@/config/site-contact";
+import "@/components/site/motion/ke-motion.css";
+import "@/components/site/motion/site-motion.css";
+import { DEFAULT_WHATSAPP_MESSAGE } from "@/config/site-contact";
 import { homeCopy } from "@/content/home";
-import { getPublicMedia } from "@/db/queries/public/media";
+import { getMaintenanceState } from "@/db/queries/public/maintenance";
 import { getPublicSettings } from "@/db/queries/public/settings";
+import { getCurrentSession } from "@/lib/auth/session";
+import { MaintenanceView } from "@/components/site/maintenance/maintenance-view";
 import { resolveContact } from "@/lib/site/contact";
 
 export const instant = false;
 
 // Runs before first paint: marks JS as available (reveals hide only then).
-const EARLY_SCRIPT = `document.documentElement.classList.add('js');${PRELOADER_EARLY_SCRIPT}`;
+const EARLY_SCRIPT = `document.documentElement.classList.add('js');`;
 
 export default async function PublicLayout({ children }: LayoutProps<"/">) {
   await connection();
   const settings = await getPublicSettings();
-  const logoId = settings.general.logoDarkId;
-  const media = await getPublicMedia([logoId]);
-  const m = logoId ? media[logoId] : undefined;
-  const logo: Logo = m
-    ? {
-        src: m.url,
-        width: m.width ?? FALLBACK_LOGO.width,
-        height: m.height ?? FALLBACK_LOGO.height,
-      }
-    : FALLBACK_LOGO;
   const contact = resolveContact(settings.contact);
+  // Maintenance mode: the proxy already served visitors without a session cookie; this checks
+  // the session for real, so a made-up cookie sees the maintenance page too. Admins see the
+  // site with a reminder bar.
+  const maintenance = await getMaintenanceState();
+  const adminSession = maintenance.enabled ? await getCurrentSession() : null;
+  if (maintenance.enabled && !adminSession) {
+    return <MaintenanceView state={maintenance} contact={contact} />;
+  }
   const nav = settings.navigation.header.length
     ? settings.navigation.header.map((n) => ({ label: n.label, href: n.url }))
     : [...homeCopy.nav];
@@ -51,15 +55,24 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
   return (
     <div className={`${siteFonts} site flex min-h-full flex-1 flex-col`}>
       <script dangerouslySetInnerHTML={{ __html: EARLY_SCRIPT }} />
-      <Preloader />
+      {maintenance.enabled && (
+        <div className="mt-bar" role="status">
+          <span>
+            Maintenance mode is ON: visitors see the maintenance page. Only you can see this site.
+          </span>
+          <Link href="/admin/settings/maintenance">Turn off</Link>
+        </div>
+      )}
+      <PageLoader />
       <SiteCursor />
+      <KeMotion />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
       <SiteHeader
         nav={nav}
         cta={cta}
-        logo={logo}
+        logoSlot={<KeLogo className="ke-logo--load" />}
         whatsappNumber={contact.whatsappNumber}
         whatsappMessage={DEFAULT_WHATSAPP_MESSAGE}
         phoneTel={contact.phoneTel}
@@ -72,7 +85,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
         }))}
         contact={contact}
         socials={settings.social.links}
-        logo={logo}
+        logoSlot={<KeLogo />}
       />
       <FloatingWhatsApp
         number={contact.whatsappNumber}

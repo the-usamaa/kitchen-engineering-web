@@ -1,19 +1,18 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import { BtnLabel, btnClass } from "../ui/site-button";
 import { CloseIcon, PhoneIcon, WhatsAppIcon } from "../ui/icons";
 import { WhatsAppLink } from "../ui/whatsapp-link";
-import type { Logo, NavItem } from "./site-header";
+import type { NavItem } from "./site-header";
 
 export function MobileDrawer({
   open,
   onClose,
   nav,
-  logo,
+  logoSlot,
   whatsappNumber,
   whatsappMessage,
   phoneTel,
@@ -21,7 +20,7 @@ export function MobileDrawer({
   open: boolean;
   onClose: () => void;
   nav: NavItem[];
-  logo: Logo;
+  logoSlot: ReactNode;
   whatsappNumber: string;
   whatsappMessage: string;
   phoneTel: string;
@@ -42,18 +41,11 @@ export function MobileDrawer({
   }, [open, onClose]);
 
   return (
-    <div className={`drawer${open ? " open" : ""}`} id="drawer" aria-hidden={!open}>
+    <div className={`drawer${open ? "open" : ""}`} id="drawer" aria-hidden={!open}>
       <div className="scrim" onClick={onClose} />
       <div className="panel" role="dialog" aria-modal="true" aria-label="Menu">
         <div className="p-head">
-          <Image
-            src={logo.src}
-            alt="Kitchen Engineering"
-            width={110}
-            height={28}
-            style={{ height: 28, width: "auto" }}
-            unoptimized
-          />
+          {logoSlot}
           <button
             ref={closeRef}
             type="button"

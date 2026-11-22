@@ -365,6 +365,17 @@ export function QuoteDialog({
                 )}
                 <button type="submit" className="btn btn-primary" disabled={busy}>
                   <BtnLabel>{busy ? copy.sending : copy.submit}</BtnLabel>
+                  {busy && (
+                    <span
+                      className="ke-loader ke-loader--pulse"
+                      style={{ fontSize: 12 }}
+                      aria-hidden="true"
+                    >
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  )}
                   <ArrowIcon />
                 </button>
                 <p className="alt">

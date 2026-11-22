@@ -1,0 +1,87 @@
+/* Numbered pagination (listing, search, case studies, blog). */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: clamp(40px, 5vw, 72px);
+  font: 400 12px var(--font-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pager ol {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pager li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pager .gap {
+  color: var(--muted-on-light);
+}
+.pager ol a {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-light);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+.pager ol a[aria-current="page"] {
+  background: var(--ash);
+  border-color: var(--ash);
+  color: #fff;
+}
+.pager .step {
+  padding: 12px 4px;
+}
+.pager .step.off {
+  opacity: 0.3;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pager ol a:hover {
+    border-color: var(--ash);
+  }
+  .pager a.step:hover {
+    color: var(--crimson-600);
+  }
+}
+
+/* On dark pages (case studies, blog) */
+.on-dark .pager .gap {
+  color: #a9a9a9;
+}
+.on-dark .pager ol a {
+  border-color: rgb(255 255 255 / 0.22);
+}
+.on-dark .pager ol a[aria-current="page"] {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ash);
+}
+@media (hover: hover) and (pointer: fine) {
+  .on-dark .pager ol a:hover {
+    border-color: #fff;
+  }
+  .on-dark .pager a.step:hover {
+    color: #fff;
+  }
+}
+.pager ol a,
+.pager a.step {
+  transition-property: background-color, color, border-color, transform;
+  transition-duration: 200ms, 200ms, 200ms, 160ms;
+  transition-timing-function: ease, ease, ease, var(--ease-out);
+}
+.pager ol a:active {
+  transform: scale(0.97);
+}

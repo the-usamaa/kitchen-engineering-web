@@ -39,26 +39,26 @@ async function AboutPage({ breadcrumbs, jsonLd }: CodedPageProps) {
 
       <section className="sec">
         <div className="site-wrap">
-          <Reveal>
+          <div className="ke-framed" data-ke-in>
             <p className="pg-statement">
               {c.statement[0]}
               <b>{c.statement[1]}</b>
               {c.statement[2]}
             </p>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       <section className="sec pg-silver">
         <div className="site-wrap pg-split">
-          <Reveal>
+          <div>
             <MarkedFigure
               src={c.story.img}
               alt={c.story.alt}
               caption={c.story.caption}
               sizes="(max-width: 900px) 100vw, 50vw"
             />
-          </Reveal>
+          </div>
           <Reveal>
             <Label>{c.story.label}</Label>
             <h2 className="h2" style={{ fontSize: "clamp(30px,3.6vw,54px)" }}>

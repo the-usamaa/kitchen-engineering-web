@@ -10,7 +10,6 @@ import { CaseCta } from "./archive-view";
 import { BeforeAfter } from "./before-after";
 import { CaseCard, type CaseCardData } from "./case-card";
 import { TestimonialVideo } from "./testimonial-video";
-import { GalleryLightbox } from "./gallery-lightbox";
 import { Drift, Figure } from "./story-parts";
 import "./case-studies.css";
 
@@ -232,7 +231,18 @@ export function StudyView(p: StudyViewProps) {
         {gallery.length > 0 && (
           <section className="cs-gal-sec">
             <div className="site-wrap">
-              <GalleryLightbox images={gallery} />
+              <div className="ke-viewer cs-viewer" data-ke-auto="4500">
+                {gallery.map((g, i) => (
+                  <Image
+                    key={g.url}
+                    src={g.url}
+                    alt={g.alt}
+                    fill
+                    sizes="(max-width: 1400px) 100vw, 1400px"
+                    priority={i === 0}
+                  />
+                ))}
+              </div>
             </div>
           </section>
         )}

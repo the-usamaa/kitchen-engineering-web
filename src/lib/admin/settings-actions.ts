@@ -8,6 +8,7 @@ import { saveSetting } from "@/db/queries/settings";
 import { authorizeAction } from "@/lib/auth/guards";
 import { failure, success, type ActionResult } from "@/lib/utils/action-result";
 import { fieldErrorsFromZod } from "@/lib/validation/errors";
+import { resetMaintenanceCache } from "@/db/queries/public/maintenance";
 import { isSettingsKey, settingsSchemas, type SettingsKey } from "@/lib/validation/settings";
 import { shallowDiff } from "./diff";
 
@@ -25,6 +26,7 @@ export async function saveSettingsAction(section: string, values: unknown): Prom
   const key: SettingsKey = section;
   const previous = await saveSetting(key, parsed.data, auth.user.id);
   updateTag(CACHE_TAGS.settings);
+  resetMaintenanceCache();
   await recordAudit({
     userId: auth.user.id,
     action: "update",

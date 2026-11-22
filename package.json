@@ -28,6 +28,7 @@
     "db:header-nav": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/set-header-nav.ts",
     "db:demo-leads": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/seed-demo-leads.ts",
     "admin:create": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/create-admin.ts",
+    "email:check": "tsx --conditions=react-server --env-file-if-exists=.env.local src/lib/email/check.ts",
     "mysql:setup": "bash scripts/local-mysql/setup.sh",
     "mysql:start": "bash scripts/local-mysql/start.sh",
     "mysql:stop": "bash scripts/local-mysql/stop.sh",

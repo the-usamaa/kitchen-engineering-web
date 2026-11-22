@@ -253,7 +253,9 @@ body {
     background-image: var(--fire-base);
     background-size: 160% 100%;
     background-position: 0% 0;
-    transition: background-position 300ms var(--ease-out), transform 150ms ease-out;
+    transition:
+      background-position 300ms var(--ease-out),
+      transform 150ms ease-out;
   }
   .btn-fire:hover:not(:disabled) {
     background-position: 100% 0;

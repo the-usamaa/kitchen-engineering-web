@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { RouteLoader } from "@/components/site/motion/route-loader";
 import { env } from "@/config/env";
 import "./globals.css";
 
@@ -13,7 +14,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-PK" className="h-full antialiased" suppressHydrationWarning>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        <RouteLoader />
+      </body>
     </html>
   );
 }

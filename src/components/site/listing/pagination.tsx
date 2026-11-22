@@ -2,22 +2,27 @@ import Link from "next/link";
 
 import { listingCopy } from "@/content/listing";
 import { listingHref, type ListingState } from "@/lib/site/listing-url";
+import "./pagination.css";
 
 /** Previous / numbered / next links; real URLs so every page is crawlable. Hidden for one page. */
 export function Pagination({
   base,
   state,
+  hrefFor,
   page,
   pageCount,
 }: {
-  base: string;
-  state: ListingState;
+  /** Listing pages: base path and filter state. Archives with their own URLs pass `hrefFor`. */
+  base?: string;
+  state?: ListingState;
+  hrefFor?: (page: number) => string;
   page: number;
   pageCount: number;
 }) {
   if (pageCount <= 1) return null;
   const copy = listingCopy.pagination;
-  const href = (n: number) => listingHref(base, { ...state, page: n });
+  const href = (n: number) =>
+    hrefFor ? hrefFor(n) : listingHref(base ?? "", { ...(state as ListingState), page: n });
   // First, last and the pages around the current one; gaps become an ellipsis.
   const shown = Array.from({ length: pageCount }, (_, i) => i + 1).filter(
     (n) => n === 1 || n === pageCount || Math.abs(n - page) <= 1,

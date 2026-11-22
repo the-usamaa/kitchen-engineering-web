@@ -3,10 +3,12 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { WhatsAppIcon } from "../ui/icons";
 import { WhatsAppLink } from "../ui/whatsapp-link";
 
-/** Fixed WhatsApp button; hides while the element matching `hideWhen` is at least 40% visible. */
+/**
+ * Fixed WhatsApp button, the motion pack's `ke-float` (typing bubble; the label opens on hover or
+ * focus). Hides while the element matching `hideWhen` is at least 40% visible.
+ */
 export function FloatingWhatsApp({
   number,
   message,
@@ -34,11 +36,15 @@ export function FloatingWhatsApp({
     <WhatsAppLink
       number={number}
       message={message}
-      className={`wa-float${hide ? " hide" : ""}`}
+      className={`ke-float${hide ? "hide" : ""}`}
       ariaLabel="Message us on WhatsApp"
     >
-      <i className="mk" />
-      <WhatsAppIcon />
+      <span className="ke-typing" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+      <b>Message us on WhatsApp</b>
     </WhatsAppLink>
   );
 }

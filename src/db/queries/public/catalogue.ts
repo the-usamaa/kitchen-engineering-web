@@ -9,7 +9,7 @@ import { productCategories, productExtraCategories, products } from "@/db/schema
 import { categoryPath, productPath } from "@/lib/content/paths";
 import { isLive, withoutPrivate } from "./live";
 
-export const PUBLIC_PRODUCTS_PAGE_SIZE = 24;
+export const PUBLIC_PRODUCTS_PAGE_SIZE = 16;
 
 /** Product and category reads both depend on category liveness, so they carry both tags. */
 function tagCatalogue(...extra: string[]) {

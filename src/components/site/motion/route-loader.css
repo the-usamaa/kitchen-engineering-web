@@ -1,0 +1,35 @@
+/* Route loader: the logo mark loader from the motion pack (keyframes live in ke-motion.css). */
+.rl {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  z-index: 9995;
+  display: grid;
+  place-items: center;
+  padding: 14px 20px;
+  background: #151515;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  opacity: 0;
+  transform: translate(-50%, -8px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.4s cubic-bezier(0.1, 0.75, 0.15, 1);
+}
+.rl.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 0.25s;
+}
+.rl-mark .ke-logo {
+  display: block;
+  height: 34px;
+  width: auto;
+}
+.rl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

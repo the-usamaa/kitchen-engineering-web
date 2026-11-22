@@ -9,7 +9,16 @@ export function isEmailConfigured(): boolean {
   return Boolean(env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASSWORD && env.EMAIL_FROM);
 }
 
-type Email = { to: string; subject: string; text: string };
+type Email = {
+  to: string;
+  subject: string;
+  text: string;
+  html?: string;
+  /** Overrides EMAIL_FROM. */
+  from?: string;
+  /** Where a reply goes; a validated address, optionally with a display name. */
+  replyTo?: string | { name: string; address: string };
+};
 
 let transport: Transporter | undefined;
 function smtp(): Transporter {
@@ -29,22 +38,39 @@ function smtp(): Transporter {
 }
 
 /**
- * Sends a plain-text transactional email over SMTP (Hostinger Email in production).
+ * Sends a transactional email (plain text, plus HTML when given) over SMTP (Hostinger Email in production).
  * Callers pass fixed subjects; `to` is a validated address, so headers cannot be injected.
  * Without SMTP settings in development the message is logged instead.
  */
-export async function sendEmail({ to, subject, text }: Email): Promise<boolean> {
+export async function sendEmail({
+  to,
+  subject,
+  text,
+  html,
+  from,
+  replyTo,
+}: Email): Promise<boolean> {
   if (!isEmailConfigured()) {
     if (env.NODE_ENV === "production") {
       console.error("Email not sent: SMTP_HOST / SMTP_USER / SMTP_PASSWORD / EMAIL_FROM not set");
       return false;
     }
-    console.info(`[email:dev] to=${to} subject=${subject}\n${text}`);
+    const reply = replyTo
+      ? ` reply-to=${typeof replyTo === "string" ? replyTo : replyTo.address}`
+      : "";
+    console.info(`[email:dev] to=${to}${reply} subject=${subject}\n${text}`);
     return true;
   }
 
   try {
-    const info = await smtp().sendMail({ from: env.EMAIL_FROM, to, subject, text });
+    const info = await smtp().sendMail({
+      from: from ?? env.EMAIL_FROM,
+      to,
+      subject,
+      text,
+      html,
+      replyTo,
+    });
     if (info.rejected?.length) {
       console.error("SMTP server rejected the recipient", info.response);
       return false;
@@ -54,4 +80,9 @@ export async function sendEmail({ to, subject, text }: Email): Promise<boolean> 
     console.error("Email send failed", error);
     return false;
   }
+}
+
+/** Connects and logs in without sending (used by `npm run email:check`). */
+export async function verifySmtp(): Promise<void> {
+  await smtp().verify();
 }

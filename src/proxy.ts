@@ -2,6 +2,7 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server
 
 import { GONE_STATUS_CODE } from "@/config/constants";
 import { resolvePublicPath } from "@/db/queries/public/resolve";
+import { getMaintenanceState } from "@/db/queries/public/maintenance";
 import { findRedirect, recordRedirectHit } from "@/db/queries/redirects";
 import { SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth/cookie";
 import { redirectLookupPaths } from "@/lib/content/redirect-path";
@@ -49,6 +50,9 @@ function adminGate(request: NextRequest) {
   return response;
 }
 
+/** The maintenance / coming-soon page (src/app/maintenance). */
+const MAINTENANCE_ROUTE = "/maintenance";
+
 /** Where URLs without live content are rewritten (src/app/page-not-found): a real 404. */
 const NOT_FOUND_ROUTE = "/page-not-found";
 
@@ -63,6 +67,23 @@ const NOT_FOUND_ROUTE = "/page-not-found";
 async function routePublic(request: NextRequest, event: NextFetchEvent) {
   if (request.method !== "GET" && request.method !== "HEAD") return NextResponse.next();
   const { pathname, search } = request.nextUrl;
+  if (pathname === MAINTENANCE_ROUTE) return NextResponse.next();
+
+  // Maintenance mode: anyone without a session cookie gets the maintenance page with a 503
+  // ("come back later"). A cookie only lets the request through to the layout, which checks the
+  // session against the database and shows the same page if it is not a real admin session.
+  const maintenance = await getMaintenanceState();
+  if (maintenance.enabled && !request.cookies.get(SESSION_COOKIE)) {
+    return NextResponse.rewrite(new URL(MAINTENANCE_ROUTE, request.url), {
+      status: 503,
+      headers: {
+        "Retry-After": "3600",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+
   const paths = redirectLookupPaths(pathname);
   if (paths.length === 0) return NextResponse.next();
 
@@ -122,6 +143,6 @@ export const config = {
     "/api/admin/:path*",
     // Every other page request (old-site URLs may have any shape), but not the app's
     // own assets and generated files.
-    "/((?!_next/|api/|media/|home/|brand/|site/|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$).*)",
+    "/((?!_next/|api/|media/|home/|brand/|site/|motion/|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$).*)",
   ],
 };

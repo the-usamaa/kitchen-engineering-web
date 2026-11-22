@@ -1,0 +1,713 @@
+/*
+ * Motion kit applied to existing site components (docs/08-motion.md).
+ * Only the kit's curves and parts (red square, bar, fire line). No content or layout changes.
+ * Variables come from ke-motion.css.
+ */
+
+/* FAQ: the answer wipes open. */
+.pg-details[open] > :not(summary) {
+  animation: ke-open 0.5s var(--ke-reveal);
+}
+
+/* Process steps: a fire line fills along the top as the block scrolls into view and each
+   square lights in turn (kit script sets --ke-p and .ke-on). Layout is unchanged. */
+.pg-steps[data-ke-steps] {
+  position: relative;
+}
+.pg-steps[data-ke-steps]::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ke-fire);
+  transform: scaleX(var(--ke-p, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+.ke-js .pg-steps[data-ke-steps] .pg-step::before {
+  background: #4a4a4a;
+  transition:
+    background 0.25s linear,
+    transform 0.4s var(--ke-land);
+}
+.ke-js .pg-steps[data-ke-steps] .pg-step.ke-on::before {
+  background: var(--ke-red);
+  transform: scale(1.25);
+}
+.pg-steps[data-ke-steps] .pg-step:nth-child(2)::before {
+  transition-delay: 0.08s;
+}
+.pg-steps[data-ke-steps] .pg-step:nth-child(3)::before {
+  transition-delay: 0.16s;
+}
+.pg-steps[data-ke-steps] .pg-step:nth-child(4)::before {
+  transition-delay: 0.24s;
+}
+.pg-steps[data-ke-steps] .pg-step:nth-child(5)::before {
+  transition-delay: 0.32s;
+}
+@media (max-width: 900px) {
+  .pg-steps[data-ke-steps]::after {
+    top: 0;
+    bottom: 0;
+    left: -1px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    transform: scaleY(var(--ke-p, 0));
+    transform-origin: top;
+  }
+}
+
+/* Case-study gallery: kit wipe viewer. Shows the first picture without JS. */
+.cs-viewer {
+  aspect-ratio: 16 / 9;
+  background: var(--ash);
+}
+html:not(.ke-js) .cs-viewer > img:first-child {
+  clip-path: inset(0);
+}
+.ke-viewer__cap {
+  max-width: min(60ch, 70%);
+}
+
+/* ---------- Logo (inline SVG from the pack, see motion/ke-logo.tsx) ---------- */
+.ke-logo-slot {
+  display: block;
+  line-height: 0;
+}
+.ke-logo-slot .ke-logo {
+  height: var(--ke-logo-h, 32px);
+}
+.drawer .ke-logo-slot .ke-logo {
+  height: 28px;
+}
+.foot .brand .ke-logo-slot .ke-logo {
+  height: 34px;
+}
+/* Hover on the link around it: the knobs tick like burners (the pack's rule, adapted because
+   the svg sits inside a wrapper span). */
+a:hover .ke-logo .d {
+  animation: ke-tick 0.7s var(--ke-land) both;
+}
+a:hover .ke-logo .d2 {
+  animation-delay: 0.08s;
+}
+a:hover .ke-logo .d3 {
+  animation-delay: 0.16s;
+}
+a:hover .ke-logo .bar {
+  transform-origin: left center;
+  animation: ke-wipe-x 0.45s var(--ke-heavy) 0.2s both;
+}
+
+/* ---------- Cards: a frame draws round on hover, squares land on two corners ---------- */
+.pg-card {
+  position: relative;
+}
+.pg-card::before {
+  content: "";
+  position: absolute;
+  inset: -14px -14px -10px;
+  border: 1px solid currentColor;
+  opacity: 0.55;
+  clip-path: inset(0 100% 100% 0);
+  transition: clip-path 0.6s var(--ke-reveal);
+  pointer-events: none;
+}
+.pg-card::after {
+  content: "";
+  position: absolute;
+  inset: -18px -18px -14px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ke-red), var(--ke-red)) 0 0 / 8px 8px no-repeat,
+    linear-gradient(var(--ke-red), var(--ke-red)) 100% 100% / 8px 8px no-repeat;
+  transform: scale(0.6);
+  opacity: 0;
+  transition:
+    opacity 0.2s linear,
+    transform 0.3s var(--ke-land) 0.3s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pg-card:hover::before {
+    clip-path: inset(0);
+  }
+  .pg-card:hover::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Pictures: corner markers close in on hover (the pack's photo tile) ---------- */
+.pg-tile::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ke-red), var(--ke-red)) 0 0 / 10px 10px no-repeat,
+    linear-gradient(var(--ke-red), var(--ke-red)) 100% 0 / 10px 10px no-repeat,
+    linear-gradient(var(--ke-red), var(--ke-red)) 0 100% / 10px 10px no-repeat,
+    linear-gradient(var(--ke-red), var(--ke-red)) 100% 100% / 10px 10px no-repeat;
+  transition: inset 0.45s var(--ke-land);
+}
+.pg-fig .mk,
+.cs-card .mk {
+  transition: transform 0.45s var(--ke-land);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pg-tile:hover::before {
+    inset: 14px;
+  }
+  .pg-fig:hover .mk.tl,
+  .cs-card:hover .mk {
+    transform: translate(10px, 10px);
+  }
+  .pg-fig:hover .mk.br {
+    transform: translate(-10px, -10px);
+  }
+}
+
+/* ---------- Banner: a band of fire passes every few seconds (CtaBand) ---------- */
+.pg-cta .ke-sweep {
+  position: absolute;
+  top: -20%;
+  left: -30%;
+  z-index: 0;
+  width: 22%;
+  height: 140%;
+  background: var(--ke-fire);
+  transform: skewX(-10deg);
+  animation: ke-band 7s var(--ke-heavy) infinite;
+  mix-blend-mode: screen;
+  opacity: 0.22;
+  pointer-events: none;
+}
+.pg-cta > .site-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* =====================================================================================
+   Round 3: follow the pack exactly (index.html in _reference/KE-Motion-Pack)
+   ===================================================================================== */
+
+/* ---------- Buttons: smooth sweep, no stretch, no colour jolt ---------- */
+.site .btn::before {
+  background-size: 100% 100%;
+  background-position: 0 0;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.7s var(--ke-reveal);
+}
+.site .btn {
+  transition:
+    transform 0.2s var(--ke-land),
+    color 0.5s ease,
+    border-color 0.4s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .site .btn:hover::before {
+    clip-path: inset(0);
+    background-position: 0 0;
+  }
+}
+/* Fire stays under white text; light and ink buttons turn white as the fire covers them. */
+.site .btn-primary,
+.site .btn-ink,
+.site .btn-light {
+  --hover-ink: #fff;
+}
+/* The pack's three dots: each glides on its own, a beat apart (3, 7, 12 px). */
+.btn-dots {
+  display: none;
+}
+.site .btn-primary:not(.btn-icon):not(:has(svg)) .btn-dots {
+  display: inline-flex;
+  align-items: center;
+}
+.btn-dots i {
+  width: 5px;
+  height: 5px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.7s var(--ke-reveal);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover .btn-dots i:nth-child(1) {
+    transform: translateX(3px);
+  }
+  .btn:hover .btn-dots i:nth-child(2) {
+    transform: translateX(7px);
+    transition-delay: 0.05s;
+  }
+  .btn:hover .btn-dots i:nth-child(3) {
+    transform: translateX(12px);
+    transition-delay: 0.1s;
+  }
+}
+/* Ghost: corner squares ease in on two corners. */
+.site .btn-ghost:not(.btn-icon)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ke-red), var(--ke-red)) 0 0 / 7px 7px no-repeat,
+    linear-gradient(var(--ke-red), var(--ke-red)) 100% 100% / 7px 7px no-repeat;
+  transform: scale(0.94);
+  opacity: 0;
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s var(--ke-reveal);
+}
+@media (hover: hover) and (pointer: fine) {
+  .site .btn-ghost:not(.btn-icon):hover::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+.site .btn-ghost:not(.btn-icon):focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- WhatsApp float (ke-float): same placement as before; hides near the CTA ---------- */
+.ke-float {
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  color: #fff;
+  transition:
+    opacity 0.3s ease,
+    transform 0.5s var(--ke-land),
+    border-color 0.25s ease;
+}
+.ke-float.hide {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+/* ---------- Form fields: the pack's ke-field (underline, square by the label, fire line) ---------- */
+.site .pg-panel input[type="text"],
+.site .pg-panel input[type="tel"],
+.site .pg-panel input[type="email"],
+.site .pg-panel .pg-input,
+.site .pg-panel textarea,
+.site .qd .f input,
+.site .qd .f textarea {
+  border: 0;
+  border-bottom: 1px solid var(--line-light, rgba(70, 70, 70, 0.3));
+  border-radius: 0;
+  background: transparent;
+  height: auto;
+  padding: 10px 0 12px;
+  font-size: 17px;
+}
+.site .pg-panel input:focus,
+.site .pg-panel textarea:focus,
+.site .qd .f input:focus,
+.site .qd .f textarea:focus {
+  outline: none;
+  border-bottom-color: transparent;
+}
+.site .pg-panel [aria-invalid="true"],
+.site .qd .f input[aria-invalid="true"] {
+  border-bottom-color: var(--crimson-600);
+}
+.qd .fl::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 6px;
+  background: var(--ke-red);
+  transform: scale(0);
+  transition:
+    transform 0.3s var(--ke-land),
+    width 0.3s var(--ke-land),
+    margin 0.3s var(--ke-land);
+}
+.qd .f:focus-within .fl::before {
+  width: 6px;
+  margin-right: 8px;
+  transform: scale(1);
+}
+.pg-field,
+.qd .f {
+  position: relative;
+}
+.pg-field:not(fieldset)::after,
+.qd .f::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ke-fire);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ke-reveal);
+  pointer-events: none;
+}
+.pg-field:not(fieldset):focus-within::after,
+.qd .f:focus-within::after {
+  transform: scaleX(1);
+}
+.pg-fl::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 6px;
+  background: var(--ke-red);
+  transform: scale(0);
+  transition:
+    transform 0.3s var(--ke-land),
+    width 0.3s var(--ke-land),
+    margin 0.3s var(--ke-land);
+}
+.pg-field:focus-within .pg-fl::before {
+  width: 6px;
+  margin-right: 8px;
+  transform: scale(1);
+}
+
+/* ---------- Hero navigation: the pack's viewer UI (caption chip + bars), bottom right ---------- */
+.hero .hero-ui {
+  position: absolute;
+  left: var(--site-gutter);
+  right: auto;
+  bottom: 36px;
+  z-index: 3;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 16px;
+}
+.hero .ke-viewer__cap {
+  background: rgb(14 13 13 / 0.78);
+}
+.hero .ke-viewer__nav button {
+  height: 8px;
+}
+@media (max-width: 700px) {
+  .hero .hero-ui {
+    bottom: 20px;
+  }
+}
+
+/* ---------- Photo hover (the pack's ke-photo): zoom, red underline on the name, corners close in ---------- */
+.cs-card::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ke-red), var(--ke-red)) 0 0 / 10px 10px no-repeat,
+    linear-gradient(var(--ke-red), var(--ke-red)) 100% 0 / 10px 10px no-repeat,
+    linear-gradient(var(--ke-red), var(--ke-red)) 0 100% / 10px 10px no-repeat,
+    linear-gradient(var(--ke-red), var(--ke-red)) 100% 100% / 10px 10px no-repeat;
+  transition: inset 0.6s var(--ke-land);
+}
+.cs-card h3,
+.pg-tile h3 {
+  width: fit-content;
+  max-width: 100%;
+  padding-bottom: 8px;
+  background: linear-gradient(var(--ke-red), var(--ke-red)) left bottom / 0 3px no-repeat;
+  transition: background-size 0.6s var(--ke-reveal);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cs-card:hover::before {
+    inset: 14px;
+  }
+  .cs-card:hover h3,
+  .pg-tile:hover h3 {
+    background-size: 100% 3px;
+  }
+  .cs-card:hover img,
+  .pg-tile:hover img {
+    transform: scale(1.06);
+    transition: transform 1.1s var(--ke-reveal);
+  }
+}
+.pg-tile::before {
+  transition: inset 0.6s var(--ke-land);
+}
+
+/* ---------- Product and category tiles (the pack's ke-product): hairline, grey square -> red, bar grows ---------- */
+.prod h3 {
+  position: relative;
+  padding: 14px 22px 10px 0;
+  border-bottom: 1px solid rgb(14 13 13 / 0.14);
+  background: linear-gradient(var(--ke-red), var(--ke-red)) left bottom / 0 2px no-repeat;
+  transition: background-size 0.6s var(--ke-reveal);
+}
+.prod h3::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  background: #b9b9b9;
+  transition:
+    background 0.25s ease 0.2s,
+    transform 0.5s var(--ke-land) 0.2s;
+}
+.cat .lbl b {
+  position: relative;
+  padding-right: 20px;
+}
+.cat .lbl b::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  background: #8c8c8c;
+  transition:
+    background 0.25s ease 0.2s,
+    transform 0.5s var(--ke-land) 0.2s;
+}
+.cat:not(.all) .lbl {
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+}
+@media (hover: hover) and (pointer: fine) {
+  .prod:hover h3,
+  .prod:focus-visible h3 {
+    background-size: 100% 2px;
+  }
+  .prod:hover h3::after,
+  .prod:focus-visible h3::after,
+  .cat:hover .lbl b::after,
+  .cat:focus-visible .lbl b::after {
+    background: var(--ke-red);
+    transform: scale(1.3);
+  }
+  .site .prod:hover .img img:not(.alt) {
+    transform: scale(1.045) translateY(-1.2%);
+    transition: transform 0.9s var(--ke-land);
+  }
+}
+
+/* ---------- Cards (industries on the home page): the pack's ke-card ---------- */
+.site .ind::before {
+  background: transparent;
+  border: 1px solid currentColor;
+  opacity: 0.55;
+  clip-path: inset(0 100% 100% 0);
+  transition: clip-path 0.6s var(--ke-reveal);
+}
+.ind::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ke-red), var(--ke-red)) 0 0 / 8px 8px no-repeat,
+    linear-gradient(var(--ke-red), var(--ke-red)) 100% 100% / 8px 8px no-repeat;
+  transform: scale(0.97);
+  opacity: 0;
+  transition:
+    opacity 0.3s ease 0.2s,
+    transform 0.5s var(--ke-land) 0.2s;
+}
+.ind .go {
+  position: absolute;
+  top: clamp(20px, 2vw, 32px);
+  right: clamp(20px, 2vw, 32px);
+  display: flex;
+  gap: 4px;
+}
+.ind .go i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b9b9b9;
+  transition: background 0.3s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .site .ind:hover {
+    color: var(--ash);
+  }
+  .site .ind:hover::before {
+    clip-path: inset(0);
+  }
+  .site .ind:hover .n,
+  .site .ind:hover p {
+    color: var(--muted-on-light);
+  }
+  .ind:hover::after {
+    opacity: 1;
+    transform: none;
+  }
+  .ind:hover .go i:nth-child(1) {
+    background: var(--ash);
+  }
+  .ind:hover .go i:nth-child(2) {
+    background: var(--ash);
+    transition-delay: 0.07s;
+  }
+  .ind:hover .go i:nth-child(3) {
+    background: var(--ke-red);
+    transition-delay: 0.14s;
+  }
+}
+
+/* ---------- Archives while the next page or filter loads: cards become skeleton tiles ---------- */
+[data-archive][data-pending] {
+  pointer-events: none;
+}
+[data-archive][data-pending] > * {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(100deg, #ececec 30%, #f7dcd7 46%, #ffe8c8 52%, #ececec 66%) 100% 0 /
+    300% 100%;
+  animation: ke-skel-bg 1.6s linear infinite;
+}
+.on-dark [data-archive][data-pending] > * {
+  background: linear-gradient(100deg, #1b1b1e 30%, #3a2327 46%, #3d3220 52%, #1b1b1e 66%) 100% 0 /
+    300% 100%;
+}
+[data-archive][data-pending] > * > *,
+[data-archive][data-pending] > *::before,
+[data-archive][data-pending] > *::after {
+  opacity: 0 !important;
+}
+@keyframes ke-skel-bg {
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-archive][data-pending] > * {
+    animation: none;
+  }
+}
+
+/* Reminder bar for signed-in admins while maintenance mode is on */
+.mt-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9996;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  background: var(--crimson-600, #d40000);
+  color: #fff;
+  font: 400 11.5px/1.4 var(--font-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.mt-bar a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Hero slider: prev / next squares sit with the chip and bars, bottom left, clear of the copy.
+   Dark squares with a hairline; the pack's red lands on hover. */
+.hero .hero-step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: #fff;
+  background: rgb(14 13 13 / 0.78);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  cursor: pointer;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+.hero .hero-step svg {
+  transition: transform 0.45s var(--ke-land);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero .hero-step:hover {
+    background: var(--ke-red);
+    border-color: var(--ke-red);
+  }
+  .hero .hero-step:first-of-type:hover svg {
+    transform: translateX(-2px);
+  }
+  .hero .hero-step:last-of-type:hover svg {
+    transform: translateX(2px);
+  }
+}
+.hero .hero-step:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.hero .hero-ui {
+  gap: 10px;
+}
+
+/* Floating WhatsApp: the label is as wide as its text (it was cut off at 16em) and never wider
+   than the screen. */
+.ke-float:hover b,
+.ke-float:focus-visible b {
+  max-width: 26em;
+}
+.ke-float b {
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .ke-float {
+    right: 14px;
+    bottom: 14px;
+  }
+  .ke-float:hover b,
+  .ke-float:focus-visible b {
+    max-width: calc(100vw - 110px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Phones: drop the "01 / 03" chip so prev, bars and next stay left of the WhatsApp button. */
+@media (max-width: 560px) {
+  .hero .hero-ui .ke-viewer__cap {
+    display: none;
+  }
+  .hero .hero-ui {
+    bottom: 22px;
+  }
+  .hero .ke-viewer__nav button {
+    width: 18px;
+  }
+  .hero .ke-viewer__nav button[aria-current="true"] {
+    width: 34px;
+  }
+}
+
+/* ---------- Before / after on the setup page: wide, not tall ---------- */
+.pg-compare {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 72vh;
+  cursor: ew-resize;
+}
+.pg-compare > img {
+  object-fit: cover;
+  object-position: center 55%;
+}
+@media (max-width: 700px) {
+  .pg-compare {
+    aspect-ratio: 4 / 3;
+  }
+}

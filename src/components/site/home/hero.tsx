@@ -113,45 +113,49 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
         <i className="mk tl" />
         <i className="mk br" />
       </div>
-      <button type="button" className="hero-arrow prev" aria-label="Previous slide" onClick={prev}>
-        <svg
-          viewBox="0 0 24 24"
-          width="22"
-          height="22"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden="true"
-        >
-          <path d="M15 5l-7 7 7 7" />
-        </svg>
-      </button>
-      <button type="button" className="hero-arrow next" aria-label="Next slide" onClick={next}>
-        <svg
-          viewBox="0 0 24 24"
-          width="22"
-          height="22"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden="true"
-        >
-          <path d="M9 5l7 7-7 7" />
-        </svg>
-      </button>
-      <div className="hero-dots" role="group" aria-label="Choose slide">
-        {slides.map((s, n) => (
-          <button
-            key={n}
-            type="button"
-            className={n === active ? "on" : undefined}
-            aria-label={`Show slide ${n + 1}`}
-            aria-current={n === active ? "true" : undefined}
-            onClick={() => setActive(n)}
+      <div className="ke-viewer__ui hero-ui">
+        <div className="ke-viewer__cap">
+          {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+        </div>
+        <button type="button" className="hero-step" aria-label="Previous slide" onClick={prev}>
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="square"
+            aria-hidden="true"
           >
-            <i style={{ animationDuration: `${INTERVAL_MS}ms` }} />
-          </button>
-        ))}
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <div className="ke-viewer__nav" role="group" aria-label="Choose slide">
+          {slides.map((s, n) => (
+            <button
+              key={n}
+              type="button"
+              aria-label={`Show slide ${n + 1}`}
+              aria-current={n === active ? "true" : "false"}
+              onClick={() => setActive(n)}
+            />
+          ))}
+        </div>
+        <button type="button" className="hero-step" aria-label="Next slide" onClick={next}>
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="square"
+            aria-hidden="true"
+          >
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
     </section>
   );

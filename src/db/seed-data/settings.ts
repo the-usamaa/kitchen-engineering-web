@@ -101,5 +101,6 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
     acceptLabel: "Accept",
     declineLabel: "Decline",
   },
+  maintenance: { enabled: false, mode: "maintenance", heading: "", message: "", showContact: true },
   robots: { allowIndexing: false },
 };

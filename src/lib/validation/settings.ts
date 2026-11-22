@@ -198,6 +198,35 @@ export const settingsSchemas = {
     acceptLabel: z.string().trim().max(30).meta(m("Accept button label")),
     declineLabel: z.string().trim().max(30).meta(m("Decline button label")),
   }),
+  maintenance: z.object({
+    enabled: z.boolean().meta(
+      m("Show the maintenance page to visitors", {
+        help: "Visitors see the maintenance or coming-soon page instead of the site. Signed-in admins and editors still see the whole site, with a reminder bar. Search engines are told to come back later (HTTP 503).",
+      }),
+    ),
+    mode: z.enum(["maintenance", "coming-soon"]).meta(
+      m("Page style", {
+        widget: "select",
+        optionLabels: { maintenance: "Under maintenance", "coming-soon": "Coming soon" },
+      }),
+    ),
+    heading: z
+      .string()
+      .trim()
+      .max(80)
+      .meta(m("Heading", { help: "Leave empty to use the default for the page style." })),
+    message: z
+      .string()
+      .trim()
+      .max(400)
+      .meta(
+        m("Message", {
+          widget: "textarea",
+          help: "Leave empty to use the default for the page style.",
+        }),
+      ),
+    showContact: z.boolean().meta(m("Show WhatsApp and email buttons")),
+  }),
   robots: z.object({
     allowIndexing: z.boolean().meta(
       m("Allow search engines to index the site", {
@@ -225,6 +254,11 @@ export const SETTINGS_SECTIONS: Record<SettingsKey, { label: string; description
   analytics: { label: "Analytics", description: "GA4, Search Console, Bing and Clarity IDs." },
   cookieBanner: { label: "Cookie banner", description: "Consent banner text and buttons." },
   robots: { label: "Search engines", description: "Indexing switch for production." },
+  maintenance: {
+    label: "Maintenance mode",
+    description:
+      "Switch the public site to a maintenance or coming-soon page. Admins can still browse it.",
+  },
 };
 
 export const isSettingsKey = (value: string): value is SettingsKey => value in settingsSchemas;

@@ -43,6 +43,9 @@ const envSchema = z
     SMTP_PASSWORD: optional(z.string().min(1)),
     // Sender, e.g. "Kitchen Engineering <noreply@kitchenengineering.com.pk>" (the SMTP mailbox).
     EMAIL_FROM: optional(z.string().min(3)),
+    // Sender of the alert sent to the business, e.g. "Kitchen Engineering Website <noreply@...>".
+    // Falls back to EMAIL_FROM. Hostinger only lets a mailbox send as itself or its aliases.
+    EMAIL_NOREPLY: optional(z.string().min(3)),
     // Where new-enquiry notifications go; falls back to Settings → Contact → email.
     ENQUIRY_NOTIFY_TO: z.email().optional(),
     // Cloudflare Turnstile on public forms. When the secret is set, every submission must pass it.

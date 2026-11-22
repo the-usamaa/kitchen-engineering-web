@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     ".agents/**",
     ".claude/**",
     "graphify-out/**",
+    "_reference/**",
+    "public/motion/**",
   ]),
 ]);
 

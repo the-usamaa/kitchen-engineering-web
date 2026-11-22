@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { blogCopy as copy } from "@/content/blog";
 import { BLOG_BASE } from "@/lib/content/paths";
+import { Pagination } from "../listing/pagination";
 import { Reveal } from "../ui/reveal";
 import { btnClass, BtnLabel } from "../ui/site-button";
 import { WhatsAppLink } from "../ui/whatsapp-link";
@@ -121,7 +122,7 @@ export function BlogArchiveView({
               {showLead && (
                 <BlogCard card={cards[0]} lead sizes="(max-width: 900px) 100vw, 60vw" priority />
               )}
-              <div className={rest.length === 4 ? "bl-grid quad" : "bl-grid"}>
+              <div className={rest.length === 4 ? "bl-grid quad" : "bl-grid"} data-archive="">
                 {rest.map((card, i) => (
                   <BlogCard
                     key={card.href}
@@ -133,22 +134,7 @@ export function BlogArchiveView({
               </div>
             </>
           )}
-          {pageCount > 1 && (
-            <nav className="cs-pager" aria-label="Pages">
-              {page > 1 ? (
-                <Link href={href(active, page - 1)} rel="prev" className="site-link">
-                  {a.prev}
-                </Link>
-              ) : (
-                <span />
-              )}
-              {page < pageCount && (
-                <Link href={href(active, page + 1)} rel="next" className="site-link">
-                  {a.next}
-                </Link>
-              )}
-            </nav>
-          )}
+          <Pagination hrefFor={(n) => href(active, n)} page={page} pageCount={pageCount} />
         </div>
       </section>
 

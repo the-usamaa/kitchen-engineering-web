@@ -6,9 +6,16 @@ export type ButtonVariant = "primary" | "light" | "ghost" | "ink";
 /** Label that rolls up on hover with no JS: the duplicate sits below and slides in. */
 export function BtnLabel({ children }: { children: string }) {
   return (
-    <span className="btn-t" data-t={children}>
-      <span>{children}</span>
-    </span>
+    <>
+      <span className="btn-t" data-t={children}>
+        <span>{children}</span>
+      </span>
+      <span className="btn-dots" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+    </>
   );
 }
 

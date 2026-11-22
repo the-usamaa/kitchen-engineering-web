@@ -28,8 +28,14 @@ export const PAGE_IMAGES = {
 } as const;
 
 export const PROCESS = [
-  { title: "Measure", text: "We visit, measure the room and check power, gas, water and drainage." },
-  { title: "Design", text: "A layout drawn to scale around your menu. Revised until you're happy." },
+  {
+    title: "Measure",
+    text: "We visit, measure the room and check power, gas, water and drainage.",
+  },
+  {
+    title: "Design",
+    text: "A layout drawn to scale around your menu. Revised until you're happy.",
+  },
   { title: "Fabricate", text: "Counters, hoods and shelving made in our Karachi workshop." },
   { title: "Install", text: "Every machine fitted, connected and tested before we hand over." },
   { title: "Service", text: "We train your team and stay on call after opening day." },
@@ -81,8 +87,16 @@ export const aboutCopy = {
     // Stand-in portraits and roles until real staff photos are supplied.
     people: [
       { img: PAGE_IMAGES.crew1, role: "POS systems", alt: "Kitchen Engineering POS specialist" },
-      { img: PAGE_IMAGES.crew2, role: "Kitchen equipment", alt: "Kitchen Engineering equipment specialist" },
-      { img: PAGE_IMAGES.crew3, role: "Ventilation and ducting", alt: "Kitchen Engineering ventilation specialist" },
+      {
+        img: PAGE_IMAGES.crew2,
+        role: "Kitchen equipment",
+        alt: "Kitchen Engineering equipment specialist",
+      },
+      {
+        img: PAGE_IMAGES.crew3,
+        role: "Ventilation and ducting",
+        alt: "Kitchen Engineering ventilation specialist",
+      },
     ],
   },
   principles: {
@@ -140,10 +154,26 @@ export const setupCopy = {
     lede: "A corner coffee counter or a hotel banquet kitchen. We build to your menu, your space and your budget.",
     note: "First time opening? Start anyway. We'll explain everything in plain words.",
     tiles: [
-      { img: PAGE_IMAGES.bakery, title: "Cafés and bakeries", text: "Coffee bars, ovens, pastry counters and dessert shops." },
-      { img: PAGE_IMAGES.restaurant, title: "Restaurants", text: "Karahi lines, tandoor, prep and wash-up laid out for your busiest night." },
-      { img: PAGE_IMAGES.banquet, title: "Hotels and banquets", text: "Banquet and in-house kitchens built to run all day." },
-      { img: PAGE_IMAGES.handover, title: "Food brands", text: "Cloud kitchens, fast food and central production." },
+      {
+        img: PAGE_IMAGES.bakery,
+        title: "Cafés and bakeries",
+        text: "Coffee bars, ovens, pastry counters and dessert shops.",
+      },
+      {
+        img: PAGE_IMAGES.restaurant,
+        title: "Restaurants",
+        text: "Karahi lines, tandoor, prep and wash-up laid out for your busiest night.",
+      },
+      {
+        img: PAGE_IMAGES.banquet,
+        title: "Hotels and banquets",
+        text: "Banquet and in-house kitchens built to run all day.",
+      },
+      {
+        img: PAGE_IMAGES.handover,
+        title: "Food brands",
+        text: "Cloud kitchens, fast food and central production.",
+      },
     ],
   },
   process: {
@@ -151,10 +181,33 @@ export const setupCopy = {
     heading: "Measured before it's built.",
     lede: "Five steps, one crew. You approve the drawing before any steel is cut.",
     photos: [
-      { img: PAGE_IMAGES.setupMeasure, alt: "A KE site engineer measuring an unfinished commercial kitchen in Karachi", caption: "Site visit and measurement" },
-      { img: PAGE_IMAGES.setupDrawing, alt: "Two engineers reviewing a kitchen floor plan with a scale ruler", caption: "Layout drawn to scale" },
-      { img: PAGE_IMAGES.setupInstall, alt: "Installers fitting a stainless steel exhaust hood and ducting", caption: "Hood and ducting installation" },
+      {
+        img: PAGE_IMAGES.setupMeasure,
+        alt: "A KE site engineer measuring an unfinished commercial kitchen in Karachi",
+        caption: "Site visit and measurement",
+      },
+      {
+        img: PAGE_IMAGES.setupDrawing,
+        alt: "Two engineers reviewing a kitchen floor plan with a scale ruler",
+        caption: "Layout drawn to scale",
+      },
+      {
+        img: PAGE_IMAGES.setupInstall,
+        alt: "Installers fitting a stainless steel exhaust hood and ducting",
+        caption: "Hood and ducting installation",
+      },
     ],
+  },
+  /** Drag-to-compare under "What's included". AI-generated illustration, not a client project. */
+  compare: {
+    before: "Empty room",
+    after: "Opening day",
+    beforeImg: "/site/compare-before.jpg",
+    afterImg: "/site/compare-after.jpg",
+    beforeAlt: "A bare, unfinished restaurant kitchen shell with raw walls and no equipment",
+    afterAlt:
+      "The same room fitted out with stainless steel tables, a range and exhaust hood, and two cooks at work",
+    caption: "Illustration: the same room, before and after a fit-out.",
   },
   included: {
     label: "What's included",
@@ -191,7 +244,8 @@ export const setupCopy = {
     items: [
       {
         question: "How long does a full kitchen take?",
-        answer: "Most builds take 6 to 10 weeks from approved drawing to handover. We give you a firm date once we've measured your space.",
+        answer:
+          "Most builds take 6 to 10 weeks from approved drawing to handover. We give you a firm date once we've measured your space.",
       },
       {
         question: "Can I buy equipment only?",
@@ -199,7 +253,8 @@ export const setupCopy = {
       },
       {
         question: "What does it cost?",
-        answer: "It depends on size and equipment. Send us your brief and we'll give you a written quote after the site visit.",
+        answer:
+          "It depends on size and equipment. Send us your brief and we'll give you a written quote after the site visit.",
       },
     ],
   },
@@ -218,7 +273,13 @@ export const contactCopy = {
     lede: "Tell us what you're opening or what you need. WhatsApp is fastest. We reply the same working day.",
     alt: "The Kitchen Engineering neon sign glowing over the open workshop door at night",
   },
-  talk: { label: "Talk to us", tag: "Fastest · WhatsApp", heading: "Message us on WhatsApp.", open: "Open chat", whatsapp: "Hi KE, I'm on your Contact page." },
+  talk: {
+    label: "Talk to us",
+    tag: "Fastest · WhatsApp",
+    heading: "Message us on WhatsApp.",
+    open: "Open chat",
+    whatsapp: "Hi KE, I'm on your Contact page.",
+  },
   hours: "Mon to Sat, 10am to 7pm",
   visit: "Workshop address to be added. Visits by appointment.",
   form: {
@@ -236,6 +297,7 @@ export const contactCopy = {
     phoneError: "Please add a Pakistani mobile number, e.g. 0300 1234567.",
     failed: "Something went wrong. Please try again or message us on WhatsApp.",
     sentLabel: "Received",
-    sentBody: "We've got your enquiry and will reply within one working day. For something urgent, message us on WhatsApp.",
+    sentBody:
+      "We've got your enquiry and will reply within one working day. For something urgent, message us on WhatsApp.",
   },
 };

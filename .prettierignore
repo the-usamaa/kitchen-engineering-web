@@ -6,3 +6,4 @@ src/db/migrations
 .claude
 next-env.d.ts
 graphify-out
+src/components/site/motion/ke-motion.css

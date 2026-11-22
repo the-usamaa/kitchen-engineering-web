@@ -17,7 +17,7 @@ function ReelCard({ r, play, pause }: { r: Reel; play: string; pause: string }) 
     else v.pause();
   };
   return (
-    <li className={`reel${on ? " playing" : ""}`}>
+    <li className={`reel${on ? "playing" : ""}`}>
       <figure style={{ margin: 0 }}>
         {r.video ? (
           <video

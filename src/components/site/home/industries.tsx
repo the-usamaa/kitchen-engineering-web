@@ -38,6 +38,11 @@ export function Industries({
             <li key={it.industry} style={{ display: "contents" }}>
               <Link href={`${allHref}?industry=${encodeURIComponent(it.industry)}`} className="ind">
                 <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                <span className="go" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
                 <span>
                   <h3>{it.name}</h3>
                   <p>{it.d}</p>

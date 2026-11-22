@@ -27,12 +27,15 @@ export function Reveal({
   style,
   delay,
   as: Tag = "div",
+  data,
 }: {
   children: ReactNode;
   className?: string;
   style?: CSSProperties;
   delay?: number;
   as?: "div" | "ol" | "section";
+  /** Extra data-* attributes, e.g. `{ "data-ke-steps": "" }`. */
+  data?: Record<`data-${string}`, string>;
 }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -51,6 +54,7 @@ export function Reveal({
     <Component
       ref={ref as React.RefObject<HTMLDivElement>}
       data-reveal=""
+      {...data}
       className={className}
       style={{ ...style, ...(delay ? ({ "--d": `${delay}ms` } as CSSProperties) : {}) }}
     >

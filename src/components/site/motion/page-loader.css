@@ -1,0 +1,40 @@
+/* Page loader (see page-loader.tsx). Hidden unless the page is slow to load. */
+.kp {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #111;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.kp.now {
+  transition: none;
+}
+.kp.on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+/* Curtain lift when the page is ready: the pack's page-wipe move (heavy curve). */
+.kp.out {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-101%);
+  transition: transform 0.8s var(--ke-heavy, cubic-bezier(0.75, 0, 0.18, 1));
+}
+.kp.gone {
+  display: none;
+}
+.kp .ke-logo {
+  height: var(--ke-logo-h, 84px);
+  width: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kp.out {
+    transition: none;
+  }
+}

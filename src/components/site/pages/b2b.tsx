@@ -117,14 +117,41 @@ async function B2bPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
               ))}
             </ul>
           </Reveal>
-          <Reveal>
+          <div>
             <MarkedFigure
               src={c.included.img}
               alt={c.included.alt}
               caption={c.included.caption}
               sizes="(max-width: 900px) 100vw, 50vw"
             />
-          </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" aria-label={c.compare.caption}>
+        <div className="site-wrap">
+          <div
+            className="ke-compare pg-compare"
+            data-ke-in
+            data-ke-before={c.compare.before}
+            data-ke-after={c.compare.after}
+          >
+            <Image
+              src={c.compare.afterImg}
+              alt={c.compare.afterAlt}
+              fill
+              sizes="(max-width: 1600px) 100vw, 1600px"
+            />
+            <Image
+              src={c.compare.beforeImg}
+              alt={c.compare.beforeAlt}
+              fill
+              sizes="(max-width: 1600px) 100vw, 1600px"
+            />
+          </div>
+          <p className="pg-muted" style={{ marginTop: 14 }}>
+            {c.compare.caption}
+          </p>
         </div>
       </section>
 

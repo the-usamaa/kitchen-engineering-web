@@ -50,24 +50,29 @@
   bottom: -4px;
   right: -4px;
 }
-/* The incoming slide fades in over the outgoing one, which stays fully opaque beneath it and
-   is hidden only once the fade is done. Fading both at once let the dark hero background show
-   through mid-fade (the "goes black" flash). */
+/* Slide change: the motion pack's wipe (as in ke-viewer). The incoming slide opens left to
+   right over the outgoing one, which stays whole and in place beneath it until the wipe is done
+   and is hidden only then. No zoom, no fade: the picture is shown as it is. */
 .hero .slide {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  z-index: 0;
   opacity: 0;
+  clip-path: inset(0 100% 0 0);
   pointer-events: none;
-  transition: opacity 0s linear 1000ms;
+  transition:
+    opacity 0s linear 1100ms,
+    clip-path 0s linear 1100ms;
 }
 .hero .slide.active {
-  z-index: 1;
+  z-index: 2;
   opacity: 1;
+  clip-path: inset(0);
   pointer-events: auto;
-  transition: opacity 900ms ease;
+  transition: clip-path 1100ms var(--ke-heavy, cubic-bezier(0.75, 0, 0.18, 1));
 }
 /* The outgoing slide's words step aside quickly instead of overlapping the new ones. */
 .hero .slide:not(.active) .hero-body {
@@ -84,13 +89,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1);
-  /* Reset only after the fade-out has finished, so a leaving slide does not jump back. */
-  transition: transform 0s linear 1000ms;
-}
-.hero .slide.active .bg img {
-  transform: scale(1.14);
-  transition: transform 9s linear;
 }
 .hero-arrow {
   position: absolute;
@@ -190,7 +188,7 @@
 }
 .hero .hl {
   margin: 0;
-  font: 200 clamp(28px, 3.4vw, 52px)/1.12 var(--font-head);
+  font: 300 clamp(28px, 3.4vw, 52px)/1.12 var(--font-head);
   letter-spacing: -0.03em;
 }
 .hero .hl .w {
@@ -306,7 +304,7 @@
   transition: background-color 300ms ease;
 }
 .cat.all .img strong {
-  font: 200 clamp(24px, 2.2vw, 34px)/1.12 var(--font-head);
+  font: 300 clamp(24px, 2.2vw, 34px)/1.12 var(--font-head);
   letter-spacing: -0.02em;
 }
 .cat.all .knobs {
@@ -583,7 +581,7 @@
 }
 .steps .t {
   margin-top: 22px;
-  font: 200 clamp(22px, 2.1vw, 30px) / 1.1 var(--font-head);
+  font: 300 clamp(22px, 2.1vw, 30px) / 1.1 var(--font-head);
   letter-spacing: -0.02em;
 }
 .steps .d {
@@ -622,7 +620,7 @@
 }
 .plist h3 {
   margin: 0;
-  font: 200 clamp(22px, 2vw, 32px)/1.15 var(--font-head);
+  font: 300 clamp(22px, 2vw, 32px)/1.15 var(--font-head);
   letter-spacing: -0.02em;
   transition:
     transform 400ms var(--ease-out),
@@ -774,7 +772,7 @@
 }
 .cta h2 {
   margin: 0;
-  font: 200 clamp(30px, 3.6vw, 54px)/1.08 var(--font-head);
+  font: 300 clamp(30px, 3.6vw, 54px)/1.08 var(--font-head);
   letter-spacing: -0.03em;
 }
 .cta p {
@@ -983,9 +981,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero .slide .bg img,
-  .hero .slide.active .bg img {
-    transform: none;
+  .hero .slide,
+  .hero .slide.active {
     transition: none;
   }
   .hero-dots button.on i {
@@ -1140,7 +1137,7 @@
 }
 .stat b {
   display: block;
-  font: 200 clamp(44px, 5.4vw, 88px) / 1 var(--font-head);
+  font: 300 clamp(44px, 5.4vw, 88px) / 1 var(--font-head);
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
@@ -1214,7 +1211,7 @@
 }
 .ind h3 {
   margin: 0;
-  font: 200 clamp(24px, 2.4vw, 38px) / 1.08 var(--font-head);
+  font: 300 clamp(24px, 2.4vw, 38px) / 1.08 var(--font-head);
   letter-spacing: -0.02em;
 }
 .ind p {
@@ -1293,7 +1290,12 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, rgba(14, 13, 13, 0.88), rgba(14, 13, 13, 0.1) 55%);
+  background: linear-gradient(
+    to top,
+    rgba(14, 13, 13, 0.95),
+    rgba(14, 13, 13, 0.6) 35%,
+    rgba(14, 13, 13, 0.1) 70%
+  );
   pointer-events: none;
   transition: opacity 300ms ease;
 }
@@ -1346,7 +1348,7 @@
 }
 .reel blockquote {
   margin: 0;
-  font: 200 clamp(20px, 1.7vw, 26px) / 1.2 var(--font-head);
+  font: 300 clamp(20px, 1.7vw, 26px) / 1.2 var(--font-head);
   letter-spacing: -0.015em;
   text-wrap: balance;
 }

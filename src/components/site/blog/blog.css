@@ -388,7 +388,7 @@
   margin: 2em 0;
   padding: 4px 0 4px 26px;
   border-left: 3px solid var(--crimson);
-  font: 200 clamp(22px, 2vw, 28px) / 1.35 var(--font-head);
+  font: 300 clamp(22px, 2vw, 28px) / 1.35 var(--font-head);
   letter-spacing: -0.02em;
   color: var(--ash);
 }

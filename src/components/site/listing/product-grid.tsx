@@ -46,7 +46,6 @@ function Card({
       <h3>
         <Marked text={card.title} words={words} />
       </h3>
-      {card.meta && <div className="meta">{card.meta}</div>}
       <div className="price">
         {card.price ?? <span className="po">{listingCopy.card.priceOnRequest}</span>}
       </div>
@@ -79,7 +78,7 @@ export function ProductGrid({
   return (
     <section className="ct-grid" aria-label="Equipment">
       <div className="site-wrap">
-        <div className="prods">
+        <div className="prods" data-archive="">
           {cards.flatMap((card, i) => [
             <Card key={card.id} card={card} words={words} priority={i < 4} />,
             ...(i + 1 === kitAt ? [<KitCard key="kit" whatsappNumber={whatsappNumber} />] : []),

@@ -277,3 +277,24 @@ Use the staging host and staging secret for staging. If the job stops, overdue i
 - [ ] Analytics and Search Console connected
 - [ ] Backups verified; rollback path documented
 - [ ] Client handover: admin login, short dashboard guide, who to contact
+
+## Maintenance mode
+
+Dashboard → Settings → **Maintenance mode**. Turn it on and visitors see a maintenance or coming-soon page (HTTP 503 with `Retry-After`, `noindex`) instead of the site; choose the style, edit the heading and message, and show or hide the WhatsApp and email buttons. Signed-in admins and editors still see the whole site with a red reminder bar at the bottom. Saving applies at once (the proxy caches the flag for 5 s at most). The dashboard (`/admin`) and the API are never blocked.
+
+How it works: `src/proxy.ts` rewrites every public page request without a session cookie to `/maintenance`; the public layout also checks the session against the database, so a made-up cookie gets the same page. If the database cannot be read, the flag counts as off (the site stays up). Use it for launch day (coming soon until go-live) and for future changes.
+
+## Email
+
+Two emails go out for every contact and quote enquiry (`src/lib/email/notify.ts`, templates in `templates.ts`):
+
+| Email                                                      | From                                                   | To                                                   | Reply-To                            |
+| ---------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------- | ----------------------------------- |
+| Alert to the business                                      | `EMAIL_NOREPLY` (no-reply, falls back to `EMAIL_FROM`) | `ENQUIRY_NOTIFY_TO`, else the Settings contact email | the visitor (so Reply answers them) |
+| Thank-you copy to the visitor (only if they gave an email) | `EMAIL_FROM` (the admin address)                       | the visitor                                          | the business inbox                  |
+
+Set in the Hostinger environment: `SMTP_HOST=smtp.hostinger.com`, `SMTP_PORT=465`, `SMTP_USER` and `SMTP_PASSWORD` (the admin mailbox), `EMAIL_FROM="Kitchen Engineering <admin@kitchenengineering.com.pk>"`, `EMAIL_NOREPLY="Kitchen Engineering Website <noreply@kitchenengineering.com.pk>"`, `ENQUIRY_NOTIFY_TO=admin@kitchenengineering.com.pk`. Hostinger only lets an account send as its own mailbox or an alias, so create `noreply@` as a mailbox or alias first. Check the setup with `npm run email:check` (connects and logs in, sends nothing) and `npm run email:check -- --to you@example.com` (sends both sample emails). Locally with no SMTP settings the emails are printed in the dev server log.
+
+## Cloudflare Turnstile (spam check on public forms)
+
+Free. In the Cloudflare dashboard: Turnstile → Add site → the staging and production hostnames → widget type Managed → copy the site key and secret key into `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (production must set both; the forms skip the check when they are empty). A Cloudflare account is all that is needed; the client can own it or we can use ours and move it later. For local testing Cloudflare publishes test keys that always pass.

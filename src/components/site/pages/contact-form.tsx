@@ -226,6 +226,17 @@ export function ContactForm({
       <div className="pg-row" style={{ marginTop: 8, alignItems: "center" }}>
         <button type="submit" className={btnClass("ink")} disabled={busy}>
           <BtnLabel>{busy ? "Sending…" : "Send enquiry"}</BtnLabel>
+          {busy && (
+            <span
+              className="ke-loader ke-loader--pulse"
+              style={{ fontSize: 12 }}
+              aria-hidden="true"
+            >
+              <i />
+              <i />
+              <i />
+            </span>
+          )}
         </button>
         <WhatsAppLink number={whatsappNumber} message={waMessage} className="site-link">
           Or send it on WhatsApp

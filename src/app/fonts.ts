@@ -2,11 +2,27 @@ import { Chakra_Petch, Inter, Sora } from "next/font/google";
 
 /*
  * Public site type. Stand-ins until the brand fonts are licensed for the web (docs/07 §5):
- * Sora 200/300 for Elegtro Volt Light/Thin, Chakra Petch for Montech V03, Inter for body.
+ * Chakra Petch 300 to 500 for headings (decision 2026-11-22, replaces Sora) and labels,
+ * Inter for body.
  */
-const head = Sora({ weight: ["200", "300"], subsets: ["latin"], variable: "--font-head", display: "swap" });
-const label = Chakra_Petch({ weight: ["400", "500"], subsets: ["latin"], variable: "--font-label", display: "swap" });
-const body = Inter({ weight: ["300", "400", "500"], subsets: ["latin"], variable: "--font-body", display: "swap" });
+const head = Chakra_Petch({
+  weight: ["300", "400", "500"],
+  subsets: ["latin"],
+  variable: "--font-head",
+  display: "swap",
+});
+const label = Chakra_Petch({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-label",
+  display: "swap",
+});
+const body = Inter({
+  weight: ["300", "400", "500"],
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 /** Class names that define the three font variables; put on the public site's root element. */
 export const siteFonts = [head, label, body].map((f) => f.variable).join(" ");
@@ -15,8 +31,23 @@ export const siteFonts = [head, label, body].map((f) => f.variable).join(" ");
  * Admin type: same families as the public site, with weights that work at dashboard sizes
  * (the public Sora is 200/300, too light for dense UI).
  */
-const adminHead = Sora({ weight: ["500", "600"], subsets: ["latin"], variable: "--font-admin-head", display: "swap" });
-const adminLabel = Chakra_Petch({ weight: ["400", "500"], subsets: ["latin"], variable: "--font-admin-label", display: "swap" });
-const adminBody = Inter({ weight: ["400", "500", "600"], subsets: ["latin"], variable: "--font-admin-body", display: "swap" });
+const adminHead = Sora({
+  weight: ["500", "600"],
+  subsets: ["latin"],
+  variable: "--font-admin-head",
+  display: "swap",
+});
+const adminLabel = Chakra_Petch({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-admin-label",
+  display: "swap",
+});
+const adminBody = Inter({
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  variable: "--font-admin-body",
+  display: "swap",
+});
 
 export const adminFonts = [adminHead, adminLabel, adminBody].map((f) => f.variable).join(" ");

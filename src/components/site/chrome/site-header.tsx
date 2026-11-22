@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { headerState } from "@/lib/site/motion";
 import { BtnLabel, btnClass } from "../ui/site-button";
@@ -19,14 +18,15 @@ export type Logo = { src: string; width: number; height: number };
 export function SiteHeader({
   nav,
   cta,
-  logo,
+  logoSlot,
   whatsappNumber,
   whatsappMessage,
   phoneTel,
 }: {
   nav: NavItem[];
   cta: NavItem;
-  logo: Logo;
+  /** The kit logo, rendered on the server (see KeLogo). */
+  logoSlot: ReactNode;
   whatsappNumber: string;
   whatsappMessage: string;
   phoneTel: string;
@@ -87,14 +87,7 @@ export function SiteHeader({
       <header className={cls}>
         <div className="site-wrap">
           <Link href="/" className="logo" aria-label="Kitchen Engineering home">
-            <Image
-              src={logo.src}
-              alt="Kitchen Engineering"
-              width={126}
-              height={32}
-              priority
-              unoptimized
-            />
+            {logoSlot}
           </Link>
           <nav className="nav" aria-label="Main" ref={navEl} onPointerLeave={() => setHover(null)}>
             <span className="nav-ind" style={indStyle} aria-hidden="true" />
@@ -150,7 +143,7 @@ export function SiteHeader({
         open={open}
         onClose={close}
         nav={nav}
-        logo={logo}
+        logoSlot={logoSlot}
         whatsappNumber={whatsappNumber}
         whatsappMessage={whatsappMessage}
         phoneTel={phoneTel}

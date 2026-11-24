@@ -340,3 +340,19 @@ html.has-cursor [data-cursor] * {
     inset: -11px -6px;
   }
 }
+
+/* Safety net: if scripts are slow (weak mobile connection), show everything the entrance
+   animations still hide. `ke-fb` is added to <html> by the page loader script after a few seconds. */
+html.ke-fb [data-reveal],
+html.ke-fb .hero .ctas,
+html.ke-fb .hero .eyebrow,
+html.ke-fb .hero .sub {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html.ke-fb .hero .hl .w > span {
+  transform: none !important;
+}
+html.ke-fb body {
+  overflow: auto !important;
+}

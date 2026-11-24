@@ -10,7 +10,9 @@ import "./page-loader.css";
  * - every other page is timed to the page, not to a clock: one that finishes loading within
  *   300 ms never shows it; a slower one shows it from 300 ms, keeps it on for at least 500 ms so
  *   it never flashes, and lifts the curtain as soon as the window `load` event fires (or after
- *   8 s at the latest);
+ *   3 s at the latest, 2.5 s on Home, so a slow phone connection never sits behind it);
+ * - after 4.5 s (5 s on Home) the page gets `ke-fb` on <html>: a CSS-only safety net that shows
+ *   any text still waiting for JavaScript to reveal it (slow hydration on a weak connection);
  * - it is plain markup plus a tiny inline script, so it works before React has hydrated, and it is
  *   only ever hidden with a class, never removed (React owns the node).
  * Fires `ke:ready` when it is finished (or was never needed) for the hero and header entrances.
@@ -39,7 +41,8 @@ if(home){
   },300);
 }
 addEventListener('load',end);
-setTimeout(end,8000);
+setTimeout(end,home?2500:3000);
+setTimeout(function(){root.classList.add('ke-fb')},home?5000:4500);
 })();`;
 
 export function PageLoader() {

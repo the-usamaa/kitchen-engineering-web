@@ -17,7 +17,13 @@ export type ContentStatus = (typeof CONTENT_STATUSES)[number];
 export const CODED_PAGE_KEYS = [
   "home",
   "about",
+  "services",
   "b2b",
+  "service-design",
+  "service-fabrication",
+  "service-ventilation",
+  "service-ducting",
+  "service-maintenance",
   "contact",
   "faqs",
   "privacy",

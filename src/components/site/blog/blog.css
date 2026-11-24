@@ -10,7 +10,8 @@
       rgba(14, 13, 13, 0.5) 55%,
       rgba(14, 13, 13, 0.25) 100%
     ),
-    url("/site/setup-hero.jpg") center / cover no-repeat;
+    url("/home/rebrand-1.jpg") center / cover no-repeat;
+  min-height: clamp(440px, 64vh, 700px);
 }
 .bl-a-hero .cs-h1 {
   font-size: clamp(44px, 7vw, 118px);
@@ -454,4 +455,22 @@
   .bl-card .t::before {
     transition: none;
   }
+}
+
+/* Kitchen-build card between parts of an article: one column inside the reading width */
+.bl-main .kit {
+  grid-template-columns: minmax(0, 1fr);
+  margin: clamp(32px, 4vw, 56px) 0;
+  color: #fff;
+}
+/* The floor plan leads, at the full width of the card; the text and buttons follow. */
+.bl-main .kit .plan-wrap {
+  order: -1;
+  max-width: none;
+}
+.bl-main .kit {
+  gap: clamp(20px, 3vw, 32px);
+}
+.bl-main .bl-body + .bl-body > :first-child {
+  margin-top: 0;
 }

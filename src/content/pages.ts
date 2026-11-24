@@ -8,7 +8,7 @@
 export type Parts = readonly [string, string, string];
 
 export const PAGE_IMAGES = {
-  aboutHero: "/site/about-hero.jpg",
+  aboutHero: "/site/about-team.jpg",
   setupHero: "/site/setup-hero.jpg",
   b2bHero: "/site/b2b-hero.jpg",
   setupMeasure: "/site/setup-measure.jpg",
@@ -22,9 +22,28 @@ export const PAGE_IMAGES = {
   bakery: "/site/kitchen-bakery.jpg",
   banquet: "/site/kitchen-banquet.jpg",
   handover: "/site/kitchen-handover.jpg",
+  ownerCafe: "/site/owner-cafe.jpg",
+  ownerRestaurant: "/site/owner-restaurant.jpg",
+  ownerHotel: "/site/owner-hotel.jpg",
+  ownerBrand: "/site/owner-brand.jpg",
   crew1: "/site/crew-1.jpg",
   crew2: "/site/crew-2.jpg",
   crew3: "/site/crew-3.jpg",
+  servicesHero: "/site/services-hero.jpg",
+  serviceDesign: "/site/service-design.jpg",
+  serviceFabrication: "/site/service-fabrication.jpg",
+  serviceVentilation: "/site/service-ventilation.jpg",
+  serviceDucting: "/site/service-ducting.jpg",
+  serviceMaintenance: "/site/service-maintenance.jpg",
+  aboutTeam: "/site/about-team.jpg",
+  aboutWorkshop: "/site/about-workshop.jpg",
+  crewPos: "/site/crew-pos.jpg",
+  crewEquipment: "/site/crew-equipment.jpg",
+  crewVentilation: "/site/crew-ventilation.jpg",
+  aboutRestaurant: "/site/about-restaurant.jpg",
+  aboutBanquet: "/site/about-banquet.jpg",
+  aboutCafe: "/site/about-cafe.jpg",
+  aboutBrand: "/site/about-brand.jpg",
 } as const;
 
 export const PROCESS = [
@@ -36,7 +55,7 @@ export const PROCESS = [
     title: "Design",
     text: "A layout drawn to scale around your menu. Revised until you're happy.",
   },
-  { title: "Fabricate", text: "Counters, hoods and shelving made in our Karachi workshop." },
+  { title: "Fabricate", text: "Counters, hoods and shelving made to your layout." },
   { title: "Install", text: "Every machine fitted, connected and tested before we hand over." },
   { title: "Service", text: "We train your team and stay on call after opening day." },
 ] as const;
@@ -44,8 +63,8 @@ export const PROCESS = [
 export const aboutCopy = {
   hero: {
     h1: ["Kitchen builders, for ", "kitchen", " people."] as Parts,
-    lede: "We design, fabricate, supply and install commercial kitchens from our workshop in Karachi, for owners across Pakistan.",
-    alt: "Three Kitchen Engineering fabricators in red hard hats with welding sparks behind them",
+    lede: "We design, fabricate, supply and install commercial kitchens from Karachi, for restaurants, cafés, hotels and more across Pakistan.",
+    alt: "Three Kitchen Engineering team members in red hard hats standing in a finished commercial kitchen",
   },
   statement: [
     "Most kitchens are put together by three different businesses. A fabricator, a supplier and an installer. We are all three, so there is ",
@@ -57,8 +76,8 @@ export const aboutCopy = {
     heading: "One window for your whole kitchen.",
     p1: "Kitchen Engineering & HS Trading Co. is a one-window solution for commercial and home kitchens: POS systems, ventilation, imported and branded equipment, and custom stainless steel fabrication, from one team.",
     p2: "We grew from one warehouse to three to take on larger, high-end projects, and we deliver over 15 projects every month. Our after-sales service runs 24/7.",
-    img: PAGE_IMAGES.setupFabrication,
-    alt: "Fabricators working on a stainless steel counter in the KE workshop in Karachi",
+    img: PAGE_IMAGES.aboutWorkshop,
+    alt: "A clean stainless steel fabrication workshop with long steel tables and a press brake",
     caption: "KE / Karachi",
   },
   jobs: {
@@ -67,7 +86,7 @@ export const aboutCopy = {
     items: [
       {
         title: "We build.",
-        text: "Custom stainless steel fabrication, 2D and 3D layouts, ventilation and ducting, and fire suppression, made to fit your room, not a catalogue size.",
+        text: "Custom stainless steel fabrication, 2D and 3D layouts, ventilation and ducting, and fire suppression, made to fit your room.",
       },
       {
         title: "We supply.",
@@ -75,8 +94,20 @@ export const aboutCopy = {
       },
       {
         title: "We stay.",
-        text: "We fit every machine, connect it and test it. After handover, maintenance and repair is available 24/7, because a kitchen is only as good as its worst day.",
+        text: "We fit every machine, connect it and test it. After handover, maintenance and repair is available 24/7.",
       },
+    ],
+  },
+  servicesLinks: {
+    label: "What we do",
+    heading: "Every service, in detail.",
+    items: [
+      { name: "Commercial kitchen setup", href: "/commercial-kitchen-setup" },
+      { name: "Design and layouts", href: "/commercial-kitchen-design" },
+      { name: "Stainless steel fabrication", href: "/stainless-steel-fabrication" },
+      { name: "Hoods and ventilation", href: "/kitchen-exhaust-hood" },
+      { name: "Kitchen ducting", href: "/kitchen-ducting" },
+      { name: "Maintenance and repair", href: "/commercial-kitchen-maintenance" },
     ],
   },
   process: { label: "How a build runs", heading: "Measured before it's built." },
@@ -86,14 +117,14 @@ export const aboutCopy = {
     lede: "Led by founder Saifuddin Najmuddin, who has worked in this field for 10 years alongside his father. Specialists cover POS systems, kitchen equipment, ventilation and ducting. Certified by Interface and verified by the Pakistan Engineering Council.",
     // Stand-in portraits and roles until real staff photos are supplied.
     people: [
-      { img: PAGE_IMAGES.crew1, role: "POS systems", alt: "Kitchen Engineering POS specialist" },
+      { img: PAGE_IMAGES.crewPos, role: "POS systems", alt: "Kitchen Engineering POS specialist" },
       {
-        img: PAGE_IMAGES.crew2,
+        img: PAGE_IMAGES.crewEquipment,
         role: "Kitchen equipment",
         alt: "Kitchen Engineering equipment specialist",
       },
       {
-        img: PAGE_IMAGES.crew3,
+        img: PAGE_IMAGES.crewVentilation,
         role: "Ventilation and ducting",
         alt: "Kitchen Engineering ventilation specialist",
       },
@@ -125,10 +156,10 @@ export const aboutCopy = {
     label: "Kitchens",
     heading: "Kitchens that keep up.",
     tiles: [
-      { img: PAGE_IMAGES.restaurant, tag: "Restaurant", title: "Hot line, built to rush" },
-      { img: PAGE_IMAGES.banquet, tag: "Hotel", title: "Banquet kitchen" },
-      { img: PAGE_IMAGES.bakery, tag: "Bakery", title: "Oven, counter and pass" },
-      { img: PAGE_IMAGES.handover, tag: "Restaurant", title: "Tandoor and karahi range" },
+      { img: PAGE_IMAGES.aboutRestaurant, tag: "Restaurant", title: "Hot line, built to rush" },
+      { img: PAGE_IMAGES.aboutBanquet, tag: "Hotel", title: "Banquet kitchen" },
+      { img: PAGE_IMAGES.aboutCafe, tag: "Café", title: "Coffee bar and pastry counter" },
+      { img: PAGE_IMAGES.aboutBrand, tag: "Cloud kitchen", title: "Built for delivery speed" },
     ],
     clientsLabel: "Trusted by kitchens across Pakistan",
   },
@@ -137,15 +168,20 @@ export const aboutCopy = {
     heading: "Got a kitchen in mind?",
     lede: "Tell us what you're opening. We'll tell you what it takes, and what it costs.",
     whatsapp: "Hi KE, I read your About page and I'd like to talk about a kitchen.",
-    img: PAGE_IMAGES.setupHero,
+    img: "/home/hero-build-2.jpg",
   },
 };
 
 export const setupCopy = {
+  /** How this page shows up in the services grid and the related-services rows. */
+  services: {
+    name: "Commercial kitchen setup",
+    card: "Design, steel, equipment and installation from one quote.",
+  },
   hero: {
     tag: "Commercial kitchen setup",
-    h1: ["Commercial kitchen setup in ", "Karachi", "."] as Parts,
-    lede: "Restaurant kitchen design, stainless steel fabrication, equipment and installation for cafés, restaurants, bakeries and hotels across Pakistan. One crew, one quote.",
+    h1: ["One window for your ", "whole", " kitchen."] as Parts,
+    lede: "Design, stainless steel fabrication, ventilation, equipment and after-sales for restaurants, cafés, hotels, schools and hospitals across Pakistan. One crew, one quote.",
     alt: "A half-finished commercial kitchen in Karachi with a new exhaust hood frame being measured",
   },
   who: {
@@ -155,22 +191,22 @@ export const setupCopy = {
     note: "First time opening? Start anyway. We'll explain everything in plain words.",
     tiles: [
       {
-        img: PAGE_IMAGES.bakery,
+        img: PAGE_IMAGES.ownerCafe,
         title: "Cafés and bakeries",
         text: "Coffee bars, ovens, pastry counters and dessert shops.",
       },
       {
-        img: PAGE_IMAGES.restaurant,
+        img: PAGE_IMAGES.ownerRestaurant,
         title: "Restaurants",
         text: "Karahi lines, tandoor, prep and wash-up laid out for your busiest night.",
       },
       {
-        img: PAGE_IMAGES.banquet,
+        img: PAGE_IMAGES.ownerHotel,
         title: "Hotels and banquets",
         text: "Banquet and in-house kitchens built to run all day.",
       },
       {
-        img: PAGE_IMAGES.handover,
+        img: PAGE_IMAGES.ownerBrand,
         title: "Food brands",
         text: "Cloud kitchens, fast food and central production.",
       },
@@ -218,7 +254,7 @@ export const setupCopy = {
       "Layout drawn to scale, with revisions",
       "Custom stainless steel fabrication",
       "Equipment supply, from machines we stock or specify",
-      "Hood, ducting, gas and electrical connection",
+      "Exhaust hood and ducting, with every machine connected and tested",
       "Installation, testing and team training",
       "Support after handover",
     ],
@@ -245,11 +281,21 @@ export const setupCopy = {
       {
         question: "How long does a full kitchen take?",
         answer:
-          "Most builds take 6 to 10 weeks from approved drawing to handover. We give you a firm date once we've measured your space.",
+          "It depends on the size of the room and how much steelwork is custom. We give you a firm date once we've measured your space and you've approved the drawing.",
       },
       {
         question: "Can I buy equipment only?",
         answer: "Yes. Order one machine or twenty. You don't have to commission a full build.",
+      },
+      {
+        question: "Do you build kitchens outside Karachi?",
+        answer:
+          "Yes. Our office is in DHA, Karachi, and we serve businesses across Pakistan. Message us with your city and we'll tell you how we would handle it.",
+      },
+      {
+        question: "What happens after the kitchen is built?",
+        answer:
+          "Our after-sales support runs 24/7. We also offer maintenance contracts, same-day repairs and hood and duct cleaning.",
       },
       {
         question: "What does it cost?",

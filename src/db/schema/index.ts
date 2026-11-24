@@ -7,4 +7,5 @@ export * from "./media";
 export * from "./pages";
 export * from "./redirects";
 export * from "./settings";
+export * from "./testimonials";
 export * from "./users";

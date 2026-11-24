@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { CODED_PAGE_STATUSES, ROUTE_RESERVED_SLUGS } from "@/config/constants";
 import { m } from "@/lib/forms/meta";
-import { seoSchema, slugSchema } from "./common";
+import { mediaIdSchema, seoSchema, slugSchema } from "./common";
 import { scheduleRule } from "./schedule";
 
 export const pageTitleSchema = z
@@ -28,6 +28,12 @@ export const codedPageEditSchema = z
     status: z.enum(CODED_PAGE_STATUSES),
     // "YYYY-MM-DDTHH:mm" in Pakistan time, from a datetime-local input.
     scheduledFor: z.string().nullable(),
+    featuredImageId: mediaIdSchema.nullish().meta(
+      m("Featured image", {
+        widget: "image",
+        help: "Hero and card picture for this page. Leave empty to use the built-in one. 1600×900 or wider.",
+      }),
+    ),
     seo: seoSchema,
   })
   .superRefine(scheduleRule);

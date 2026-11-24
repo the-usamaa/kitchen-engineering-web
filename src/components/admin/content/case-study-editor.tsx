@@ -56,8 +56,8 @@ export function CaseStudyEditor({
             <Section title="Publishing">
               <PublishPanel statuses={CONTENT_STATUSES} publishedAt={publishedAt} />
               <p className="text-muted text-xs">
-                To publish: summary, featured image (with alt text) and at least one story photo or one
-                of Challenge, Solution or Results.
+                To publish: summary, featured image (with alt text) and at least one story photo or
+                one of Challenge, Solution or Results.
               </p>
             </Section>
             <Section title="SEO">

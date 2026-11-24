@@ -3,9 +3,7 @@ import Link from "next/link";
 import { caseStudyCopy as copy } from "@/content/case-studies";
 import { CASE_STUDIES_BASE } from "@/lib/content/paths";
 import { Pagination } from "../listing/pagination";
-import { Reveal } from "../ui/reveal";
-import { btnClass, BtnLabel } from "../ui/site-button";
-import { WhatsAppLink } from "../ui/whatsapp-link";
+import { CtaBox } from "../ui/cta-box";
 import { CaseCard, type CaseCardData } from "./case-card";
 import "./case-studies.css";
 
@@ -127,24 +125,5 @@ export function ArchiveView({
 }
 
 export function CaseCta({ whatsapp }: { whatsapp: { number: string; message: string } }) {
-  const [lead, word, stop] = copy.cta.heading;
-  return (
-    <section className="cs-cta" id="wa-big">
-      <div className="site-wrap">
-        <Reveal className="box">
-          <h2 className="h2">
-            {lead} <b>{word}</b>
-            {stop}
-          </h2>
-          <WhatsAppLink
-            number={whatsapp.number}
-            message={whatsapp.message}
-            className={btnClass("primary")}
-          >
-            <BtnLabel>{copy.cta.button}</BtnLabel>
-          </WhatsAppLink>
-        </Reveal>
-      </div>
-    </section>
-  );
+  return <CtaBox heading={copy.cta.heading} button={copy.cta.button} whatsapp={whatsapp} />;
 }

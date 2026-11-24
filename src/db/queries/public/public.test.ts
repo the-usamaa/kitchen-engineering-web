@@ -166,6 +166,7 @@ describe("pages", () => {
     expect(about).toMatchObject({ key: "about", path: "/about-us" });
     expect(about).not.toHaveProperty("authorId");
     expect(about).not.toHaveProperty("focusKeyword");
+    expect(about).not.toHaveProperty("secondaryKeywords");
   });
 
   it("never returns drafts or deleted pages", async () => {

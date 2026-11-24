@@ -1,3 +1,4 @@
+import type { CodedPageKey } from "@/config/constants";
 import type { ComponentType } from "react";
 
 import type { PublicPage } from "@/db/queries/public/pages";
@@ -18,6 +19,8 @@ export type CodedPage = {
   Page: ComponentType<CodedPageProps>;
   /** Meta description fallback when the page's SEO description is empty. */
   summary: string;
+  /** Service pages sit under /services: breadcrumbs run Home / Services / page. */
+  parentKey?: CodedPageKey;
   /** Questions emitted as FAQPage structured data. */
   faqs?: { question: string; answer: string }[];
 };

@@ -8,6 +8,8 @@ describe("maintenance settings", () => {
     const empty = emptyValueOf(settingsSchemas.maintenance) as Record<string, unknown>;
     expect(empty.enabled).toBe(false);
     expect(["maintenance", "coming-soon"]).toContain(empty.mode);
-    expect(settingsSchemas.maintenance.safeParse({ ...empty, showContact: true }).success).toBe(true);
+    expect(settingsSchemas.maintenance.safeParse({ ...empty, showContact: true }).success).toBe(
+      true,
+    );
   });
 });

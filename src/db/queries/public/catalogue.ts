@@ -72,7 +72,7 @@ export async function listPublicCategories(): Promise<PublicCategory[]> {
 export type PublicCategoryDetail = PublicCategory &
   Omit<
     typeof productCategories.$inferSelect,
-    "authorId" | "focusKeyword" | keyof PublicCategory
+    "authorId" | "focusKeyword" | "secondaryKeywords" | keyof PublicCategory
   > & {
     parent: PublicCategory | null;
     children: PublicCategory[];
@@ -412,7 +412,10 @@ async function loadProductCards(ids: number[]): Promise<ProductCard[]> {
   return ids.flatMap((id) => byId.get(id) ?? []);
 }
 
-export type PublicProduct = Omit<typeof products.$inferSelect, "authorId" | "focusKeyword"> & {
+export type PublicProduct = Omit<
+  typeof products.$inferSelect,
+  "authorId" | "focusKeyword" | "secondaryKeywords"
+> & {
   path: string;
   category: { id: number; name: string; slug: string; path: string };
   extraCategories: PublicCategory[];

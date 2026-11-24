@@ -2,6 +2,12 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-11-24 — Services are coded pages, not a content type; `_reference/` is the only home for source material
+
+- **Decision:** the five service pages and `/services` are coded static pages (copy in `src/content/services.ts`), with only slug, status and SEO in the dashboard, like the other static pages. Testimonials are the new editable content type. Raw Flow output, zips, prototypes and SEO research live in `_reference/` (gitignored) and only compressed, used files go to `public/`.
+- **Why:** services change rarely and carry carefully checked claims, so they stay in code review. Keeping source material out of the repo and out of the repo root avoids duplicates (zips beside extracted folders).
+- **Alternatives:** a Services content type in the dashboard (more editable, more risk of unverified claims); keeping reference folders in the root (cluttered, easy to commit by mistake).
+
 ## 2026-11-18 — Release flow that never resets live data; uploaded images served from their pre-made WebP copies
 
 - **Release:** `npm run release -- <staging|production>` runs checks, pushes, backs the target database up, applies additive migrations only and builds the zip. Code, database and uploads are separate: a deploy replaces only code. Reset, seed and content import are first-load tools and must not be used once a site has real data (docs/06, "Updating a live site safely").

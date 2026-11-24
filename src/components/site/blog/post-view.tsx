@@ -4,12 +4,15 @@ import Link from "next/link";
 import { blogCopy as copy } from "@/content/blog";
 import { BLOG_BASE } from "@/lib/content/paths";
 import type { TocItem } from "@/lib/content/headings";
+import { splitForCta } from "@/lib/content/split-html";
 import { ArrowIcon } from "../ui/icons";
+import { KitCard } from "../listing/kit-card";
 import { Reveal } from "../ui/reveal";
 import { BlogCta } from "./archive-view";
 import { BlogCard, type BlogCardData } from "./blog-card";
 import { ShareLinks } from "./share-links";
 import "../case-studies/case-studies.css";
+import "../listing/listing.css";
 import "./blog.css";
 
 export type PostViewProps = {
@@ -118,7 +121,17 @@ export function PostView(p: PostViewProps) {
                 </aside>
               )}
               <div className="bl-main">
-                <div className="bl-body" dangerouslySetInnerHTML={{ __html: p.html }} />
+                {/* A kitchen-build call to action between the parts of a long article. */}
+                {splitForCta(p.html).flatMap((part, i) => [
+                  ...(i > 0
+                    ? [<KitCard key={`kit-${i}`} whatsappNumber={p.whatsapp.number} />]
+                    : []),
+                  <div
+                    key={`part-${i}`}
+                    className="bl-body"
+                    dangerouslySetInnerHTML={{ __html: part }}
+                  />,
+                ])}
                 {p.tags.length > 0 && (
                   <ul className="bl-tags" aria-label={copy.post.tags}>
                     {p.tags.map((t) => (

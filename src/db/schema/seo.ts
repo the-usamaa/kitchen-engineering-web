@@ -14,5 +14,7 @@ export const seoColumns = () => ({
   robotsIndex: boolean().notNull().default(true),
   robotsFollow: boolean().notNull().default(true),
   focusKeyword: text(),
+  // Comma-separated supporting keywords from the SEO plan; for the editors only.
+  secondaryKeywords: text(),
   schemaOverride: json<Record<string, unknown>>(),
 });

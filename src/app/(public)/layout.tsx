@@ -5,10 +5,12 @@
  * tagged `use cache` entries, so repeat requests are served from memory.
  * Nothing touches the database at build time, so a deploy never depends on reaching it.
  */
+import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 
 import { siteFonts } from "@/app/fonts";
+import { Analytics } from "@/components/site/chrome/analytics";
 import { FloatingWhatsApp } from "@/components/site/chrome/floating-whatsapp";
 import { KeLogo } from "@/components/site/motion/ke-logo";
 import { PageLoader } from "@/components/site/motion/page-loader";
@@ -20,6 +22,7 @@ import "@/components/site/chrome/chrome.css";
 import "@/components/site/ui/site.css";
 import "@/components/site/motion/ke-motion.css";
 import "@/components/site/motion/site-motion.css";
+import { env } from "@/config/env";
 import { DEFAULT_WHATSAPP_MESSAGE } from "@/config/site-contact";
 import { homeCopy } from "@/content/home";
 import { getMaintenanceState } from "@/db/queries/public/maintenance";
@@ -29,6 +32,20 @@ import { MaintenanceView } from "@/components/site/maintenance/maintenance-view"
 import { resolveContact } from "@/lib/site/contact";
 
 export const instant = false;
+
+/** Search Console and Bing site-verification tags (Settings → Analytics), on every public page. */
+export async function generateMetadata(): Promise<Metadata> {
+  const { analytics } = await getPublicSettings();
+  const google = analytics.gscVerification.trim();
+  const bing = analytics.bingVerification.trim();
+  if (!google && !bing) return {};
+  return {
+    verification: {
+      ...(google ? { google } : {}),
+      ...(bing ? { other: { "msvalidate.01": bing } } : {}),
+    },
+  };
+}
 
 // Runs before first paint: marks JS as available (reveals hide only then).
 const EARLY_SCRIPT = `document.documentElement.classList.add('js');`;
@@ -86,6 +103,12 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
         contact={contact}
         socials={settings.social.links}
         logoSlot={<KeLogo />}
+      />
+      <Analytics
+        enabled={!env.NEXT_PUBLIC_NOINDEX}
+        ga4Id={settings.analytics.ga4MeasurementId}
+        clarityId={settings.analytics.clarityProjectId}
+        banner={settings.cookieBanner}
       />
       <FloatingWhatsApp
         number={contact.whatsappNumber}

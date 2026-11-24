@@ -105,7 +105,8 @@ button:where(.site *) {
 .sec-head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  /* Side action (View all, counts) lines up with the middle of the heading block, not its foot. */
+  align-items: center;
   gap: 24px;
   flex-wrap: wrap;
   margin-bottom: clamp(32px, 3.5vw, 48px);

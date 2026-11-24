@@ -7,15 +7,17 @@ import {
   type PublicCategory,
 } from "@/db/queries/public/catalogue";
 import { listLatestCaseStudies, type CaseStudyCard } from "@/db/queries/public/case-studies";
+import { listPublicTestimonials, type PublicTestimonial } from "@/db/queries/public/testimonials";
 import { getPublicMedia, type PublicMedia } from "@/db/queries/public/media";
 import { getPublicSettings, type PublicSettings } from "@/db/queries/public/settings";
 
-export const HOME_LIMITS = { categories: 6, products: 8, projects: 4 } as const;
+export const HOME_LIMITS = { categories: 6, products: 8, projects: 5 } as const;
 
 export type HomeData = {
   categories: PublicCategory[];
   products: ProductCard[];
   projects: CaseStudyCard[];
+  testimonials: PublicTestimonial[];
   media: Record<number, PublicMedia>;
   settings: PublicSettings;
 };
@@ -39,12 +41,13 @@ export function pickProjects(
 
 /** Everything the coded homepage reads, in one round of parallel queries. */
 export async function getHomeData(): Promise<HomeData> {
-  const [allCategories, products, featured, latest, settings] = await Promise.all([
+  const [allCategories, products, featured, latest, settings, testimonials] = await Promise.all([
     listPublicCategories(),
     listFeaturedProducts(HOME_LIMITS.products),
     listLatestCaseStudies(HOME_LIMITS.projects, "featured"),
     listLatestCaseStudies(HOME_LIMITS.projects, "latest"),
     getPublicSettings(),
+    listPublicTestimonials(),
   ]);
   const categories = allCategories
     .filter((c) => c.parentId === null)
@@ -55,8 +58,9 @@ export async function getHomeData(): Promise<HomeData> {
     ...categories.map((c) => c.imageId),
     ...products.flatMap((p) => [p.imageId, p.hoverImageId]),
     ...projects.map((p) => p.featuredImageId),
+    ...testimonials.map((t) => t.imageId),
     settings.general.logoDarkId,
     settings.general.logoLightId,
   ]);
-  return { categories, products, projects, media, settings };
+  return { categories, products, projects, testimonials, media, settings };
 }

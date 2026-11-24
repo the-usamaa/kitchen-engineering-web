@@ -73,7 +73,7 @@ html.ke-pre .site-header {
   align-items: center;
   padding: 0 14px;
   white-space: nowrap;
-  font: 400 12px var(--font-label);
+  font: 400 12px var(--font-nav);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.72);
@@ -220,8 +220,8 @@ html.ke-pre .site-header .head-r > * {
 }
 .drawer nav a {
   padding: 14px 0;
-  font: 300 30px/1.2 var(--font-head);
-  letter-spacing: -0.02em;
+  font: 400 26px/1.2 var(--font-nav);
+  letter-spacing: 0.02em;
   border-bottom: 1px solid var(--ash-line);
 }
 .drawer .p-foot {
@@ -582,5 +582,75 @@ html.ke-pre .site-header .head-r > * {
   }
   .site-header .site-wrap {
     gap: 16px;
+  }
+}
+
+/* Cookie consent bar (analytics.tsx). Bottom-left so the WhatsApp square keeps the right. */
+.cookie-bar {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 45;
+  max-width: 440px;
+  display: grid;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--ash);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cookie-bar p {
+  margin: 0;
+  color: var(--muted-on-dark);
+}
+.cookie-bar__actions {
+  display: flex;
+  gap: 10px;
+}
+.cookie-bar__btn {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ash);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.cookie-bar__btn--ghost {
+  background: transparent;
+  color: #fff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cookie-bar__btn:hover {
+    background: var(--fire);
+    border-color: var(--fire);
+    color: var(--ash);
+  }
+}
+.cookie-bar__btn:focus-visible {
+  outline: 2px solid var(--fire);
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .cookie-bar {
+    left: 12px;
+    right: 12px;
+    bottom: 84px;
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cookie-bar__btn {
+    transition: none;
   }
 }

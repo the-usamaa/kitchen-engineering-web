@@ -45,7 +45,14 @@ export function SiteFooter({
               <p className="tag">
                 {a}
                 <em>{b}</em>
-                {c}
+                {c.startsWith(",") ? (
+                  <>
+                    ,<br />
+                    {c.slice(1).trim()}
+                  </>
+                ) : (
+                  c
+                )}
               </p>
             </div>
             {lists.map((g) => (

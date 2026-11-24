@@ -8,6 +8,7 @@ const PATHS = {
   dashboard: "M3.5 3.5h5.5v7H3.5zM11 3.5h5.5v4H11zM11 9.5h5.5v7H11zM3.5 12.5h5.5v4H3.5z",
   pages: "M5 2.75h6.5L15 6.25v11H5zM11.5 2.75v3.5H15M7.75 10h4.5M7.75 13h4.5",
   caseStudies: "M3 6.5h14v10H3zM7 6.5V4.25h6V6.5M3 10.5h14",
+  testimonials: "M3.5 4h13v9H9l-3.5 3v-3h-2zM7 7.25h6M7 9.75h3.5",
   blog: "M4 3.5h12v13H4zM7 7h6M7 10h6M7 13h3.5",
   products: "M10 2.75 16.5 6v8L10 17.25 3.5 14V6zM3.5 6 10 9.25 16.5 6M10 9.25v8",
   categories: "M3.5 3.5h5v5h-5zM11.5 3.5h5v5h-5zM3.5 11.5h5v5h-5zM11.5 11.5h5v5h-5z",

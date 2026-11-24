@@ -3,9 +3,7 @@ import Link from "next/link";
 import { blogCopy as copy } from "@/content/blog";
 import { BLOG_BASE } from "@/lib/content/paths";
 import { Pagination } from "../listing/pagination";
-import { Reveal } from "../ui/reveal";
-import { btnClass, BtnLabel } from "../ui/site-button";
-import { WhatsAppLink } from "../ui/whatsapp-link";
+import { CtaBox } from "../ui/cta-box";
 import { BlogCard, type BlogCardData } from "./blog-card";
 import "../case-studies/case-studies.css";
 import "./blog.css";
@@ -19,28 +17,13 @@ const href = (category: string | null, page = 1) => {
 };
 
 export function BlogCta({ whatsapp }: { whatsapp: { number: string; message: string } }) {
-  const [lead, word, stop] = copy.cta.heading;
   return (
-    <section className="cs-cta bl-cta" id="wa-big">
-      <div className="site-wrap">
-        <Reveal className="box">
-          <div>
-            <h2 className="h2">
-              {lead} <b>{word}</b>
-              {stop}
-            </h2>
-            <p className="bl-cta-lede">{copy.cta.lede}</p>
-          </div>
-          <WhatsAppLink
-            number={whatsapp.number}
-            message={whatsapp.message}
-            className={btnClass("primary")}
-          >
-            <BtnLabel>{copy.cta.button}</BtnLabel>
-          </WhatsAppLink>
-        </Reveal>
-      </div>
-    </section>
+    <CtaBox
+      heading={copy.cta.heading}
+      lede={copy.cta.lede}
+      button={copy.cta.button}
+      whatsapp={whatsapp}
+    />
   );
 }
 
@@ -79,9 +62,6 @@ export function BlogArchiveView({
                 {lead} <b>{word}</b>
                 {stop}
               </h1>
-              <p className="bl-lede cs-up" style={{ "--d": "160ms" } as React.CSSProperties}>
-                {a.lede}
-              </p>
             </div>
             <p className="count cs-up" style={{ "--d": "200ms" } as React.CSSProperties}>
               {String(total).padStart(2, "0")}

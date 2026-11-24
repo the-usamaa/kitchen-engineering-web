@@ -1,5 +1,6 @@
 "use client";
 
+import { FieldRenderer } from "@/components/admin/schema-form/field-renderer";
 import { EditorForm } from "@/components/admin/schema-form/editor-form";
 import { CODED_PAGE_STATUSES, type CodedPageKey } from "@/config/constants";
 import { saveCodedPageAction } from "@/lib/admin/page-actions";
@@ -48,6 +49,10 @@ export function CodedPageEditor({
                 urlPrefix={pageKey === "home" ? null : "/"}
                 slugLocked={slugLocked}
                 slugLockReason={slugLockReason}
+              />
+              <FieldRenderer
+                name="featuredImageId"
+                schema={codedPageEditSchema.shape.featuredImageId}
               />
             </Section>
           </div>

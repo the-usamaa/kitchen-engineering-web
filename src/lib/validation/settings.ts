@@ -157,6 +157,14 @@ export const settingsSchemas = {
       .max(160)
       .meta(m("Case studies meta description", { widget: "textarea" })),
   }),
+  testimonials: z.object({
+    enabled: z.boolean().meta(
+      m("Show the testimonials section on the home page", {
+        help: "Untick to hide the whole section, for example until real client quotes are in. Entries are kept.",
+      }),
+    ),
+    heading: z.string().trim().max(80).meta(m("Section heading")),
+  }),
   seoDefaults: z.object({
     defaultDescription: z
       .string()
@@ -249,6 +257,10 @@ export const SETTINGS_SECTIONS: Record<SettingsKey, { label: string; description
   listings: {
     label: "Listing pages",
     description: "Headings and descriptions of the equipment catalogue and case studies pages.",
+  },
+  testimonials: {
+    label: "Testimonials",
+    description: "Switch the home page testimonials section on or off.",
   },
   seoDefaults: { label: "SEO defaults", description: "Fallback description and share image." },
   analytics: { label: "Analytics", description: "GA4, Search Console, Bing and Clarity IDs." },

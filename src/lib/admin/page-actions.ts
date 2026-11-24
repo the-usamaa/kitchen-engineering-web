@@ -58,8 +58,11 @@ export async function saveCodedPageAction(id: number, values: unknown): Promise<
     });
   }
 
-  if (goesLive(input.status) && input.seo.ogImageId) {
-    const problem = await mediaPublishProblem(new Set([input.seo.ogImageId]));
+  const imageIds = new Set(
+    [input.seo.ogImageId, input.featuredImageId].filter((v): v is number => typeof v === "number"),
+  );
+  if (goesLive(input.status) && imageIds.size > 0) {
+    const problem = await mediaPublishProblem(imageIds);
     if (problem) return failure(problem);
   }
 
@@ -80,6 +83,7 @@ export async function saveCodedPageAction(id: number, values: unknown): Promise<
           status,
           publishedAt,
           scheduledFor,
+          featuredImageId: input.featuredImageId ?? null,
           seo,
         },
         redirect,
@@ -121,8 +125,17 @@ export async function saveCodedPageAction(id: number, values: unknown): Promise<
         robotsIndex: page.robotsIndex,
         robotsFollow: page.robotsFollow,
         focusKeyword: page.focusKeyword,
+        secondaryKeywords: page.secondaryKeywords,
+        featuredImageId: page.featuredImageId,
       },
-      { title: input.title, slug: input.slug, status, scheduledFor, ...seo },
+      {
+        title: input.title,
+        slug: input.slug,
+        status,
+        scheduledFor,
+        featuredImageId: input.featuredImageId ?? null,
+        ...seo,
+      },
     ),
   });
   return success();

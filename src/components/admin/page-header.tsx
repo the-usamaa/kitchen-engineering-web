@@ -16,7 +16,9 @@ export function PageHeader({
           <span aria-hidden className="marker mt-0.5" />
           {title}
         </h1>
-        {description && <p className="text-muted mt-1.5 text-sm text-pretty sm:pl-5">{description}</p>}
+        {description && (
+          <p className="text-muted mt-1.5 text-sm text-pretty sm:pl-5">{description}</p>
+        )}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>

@@ -22,28 +22,28 @@ Source files (not in the repo, too large): `KE-brand-playbook.pdf` (26 pp, the w
 
 A very well-run workshop where someone looks up, smiles and asks what you need. The design says "these people are serious"; the words and faces say "and I could talk to them".
 
-| We feel  | Which means                                    | Never                                  |
-| -------- | ---------------------------------------------- | -------------------------------------- |
-| Skilled  | Precise lines, clean seams, details right      | Sloppy, or like a template             |
-| Hot      | Energy, the glow of the workshop               | Dangerous, or like a sale poster       |
-| Premium  | Space, restraint, one strong idea per section  | Luxury hotel, "this is not for us"     |
-| Human    | Real names, real faces, real kitchens          | Stock chefs, fake smiles               |
-| Straight | Plain words, clear next steps                  | Corporate, salesy, exclamation marks   |
-| Local    | Karachi, Pakistani owners, roti plants, woks   | Imported, or trying to look foreign    |
+| We feel  | Which means                                   | Never                                |
+| -------- | --------------------------------------------- | ------------------------------------ |
+| Skilled  | Precise lines, clean seams, details right     | Sloppy, or like a template           |
+| Hot      | Energy, the glow of the workshop              | Dangerous, or like a sale poster     |
+| Premium  | Space, restraint, one strong idea per section | Luxury hotel, "this is not for us"   |
+| Human    | Real names, real faces, real kitchens         | Stock chefs, fake smiles             |
+| Straight | Plain words, clear next steps                 | Corporate, salesy, exclamation marks |
+| Local    | Karachi, Pakistani owners, roti plants, woks  | Imported, or trying to look foreign  |
 
 ## 3. Logo
 
 The mark is a kitchen appliance that spells "ke": three knobs and a control panel on top, a hood notch, feet. Wordmark "Kitchen Engineering" is stacked on two lines.
 
-| Version                           | Website use                                                          |
-| --------------------------------- | -------------------------------------------------------------------- |
-| Full lockup (mark + stacked words) | **Default.** Site header, footer, email header, OG image fallback   |
-| Mark alone                        | Favicon, app icon, admin sidebar collapsed, WhatsApp/social avatar   |
-| Wordmark alone                    | Only where the mark is already next to it                            |
-| Red                               | On light or dark backgrounds                                         |
-| White                             | On dark, on photos, on the gradient                                  |
-| Gradient                          | Large hero moments only, never small                                 |
-| 3D glass                          | An image, not the logo: campaign hero / launch banner only           |
+| Version                            | Website use                                                        |
+| ---------------------------------- | ------------------------------------------------------------------ |
+| Full lockup (mark + stacked words) | **Default.** Site header, footer, email header, OG image fallback  |
+| Mark alone                         | Favicon, app icon, admin sidebar collapsed, WhatsApp/social avatar |
+| Wordmark alone                     | Only where the mark is already next to it                          |
+| Red                                | On light or dark backgrounds                                       |
+| White                              | On dark, on photos, on the gradient                                |
+| Gradient                           | Large hero moments only, never small                               |
+| 3D glass                           | An image, not the logo: campaign hero / launch banner only         |
 
 Rules:
 
@@ -58,15 +58,15 @@ Rules:
 
 The colours are the workshop: steel, shadow and the heat between them.
 
-| Name        | Hex                 | Role                                                                        |
-| ----------- | ------------------- | --------------------------------------------------------------------------- |
+| Name        | Hex                 | Role                                                                          |
+| ----------- | ------------------- | ----------------------------------------------------------------------------- |
 | Crimson Red | `#FE0000`           | Accent: markers, one highlighted word, large headlines, logo. Rare on purpose |
-| Ash Black   | `#161515`           | Near-black base: dark sections, body text on light                          |
-| Hound Grey  | `#464646`           | Secondary text on light, frame lines on light, steel                        |
-| White       | `#FFFFFF`           | Light base, text on dark                                                    |
-| Light Grey  | `#D9D9D9` (approx.) | Borders, muted surfaces, text on dark                                       |
-| Amber       | `#FFB332` (approx.) | The warm end of the fire gradient only. Not a UI colour                     |
-| Silver      | grainy gradient     | Steel feel on light surfaces                                                |
+| Ash Black   | `#161515`           | Near-black base: dark sections, body text on light                            |
+| Hound Grey  | `#464646`           | Secondary text on light, frame lines on light, steel                          |
+| White       | `#FFFFFF`           | Light base, text on dark                                                      |
+| Light Grey  | `#D9D9D9` (approx.) | Borders, muted surfaces, text on dark                                         |
+| Amber       | `#FFB332` (approx.) | The warm end of the fire gradient only. Not a UI colour                       |
+| Silver      | grainy gradient     | Steel feel on light surfaces                                                  |
 
 **Fire gradient** (the signature): crimson into amber, like heat rising on steel. Final stops aren't specified (the deck mislabels it `#161515`). `STARTING`: `#FE0000 → #FF6A00 → #FFB332`, used as a glow fading into Ash Black or white, with 4–8% monochrome grain on top.
 
@@ -78,29 +78,29 @@ Don't: peach, cream or beige backgrounds; flat red on black as the default look 
 
 ### 4.1 Contrast (checked, WCAG 2.1)
 
-| Pair                         | Ratio  | Verdict                                                |
-| ---------------------------- | ------ | ------------------------------------------------------ |
-| Ash Black on white           | 18.2:1 | Body text                                              |
-| Hound Grey on white          | 9.4:1  | Secondary text                                         |
-| Light Grey on Ash Black      | 12.9:1 | Secondary text on dark                                 |
-| **Crimson on white**         | 4.0:1  | **Fails AA for normal text.** Large text (≥24 px, or ≥19 px bold) only |
-| **White on Crimson**         | 4.0:1  | **Fails AA for normal-size button labels**             |
-| Crimson on Ash Black         | 4.5:1  | Passes AA barely; playbook says avoid small red on black anyway |
-| Hound Grey on Ash Black      | 1.9:1  | Never for text; lines only                             |
-| Light Grey on white          | 1.4:1  | Never for text; borders only                           |
+| Pair                    | Ratio  | Verdict                                                                |
+| ----------------------- | ------ | ---------------------------------------------------------------------- |
+| Ash Black on white      | 18.2:1 | Body text                                                              |
+| Hound Grey on white     | 9.4:1  | Secondary text                                                         |
+| Light Grey on Ash Black | 12.9:1 | Secondary text on dark                                                 |
+| **Crimson on white**    | 4.0:1  | **Fails AA for normal text.** Large text (≥24 px, or ≥19 px bold) only |
+| **White on Crimson**    | 4.0:1  | **Fails AA for normal-size button labels**                             |
+| Crimson on Ash Black    | 4.5:1  | Passes AA barely; playbook says avoid small red on black anyway        |
+| Hound Grey on Ash Black | 1.9:1  | Never for text; lines only                                             |
+| Light Grey on white     | 1.4:1  | Never for text; borders only                                           |
 
 Consequence: `#FE0000` can't carry links, small labels or normal-size button text on white. Proposal (needs Omar's OK, see § 14): a darker **Crimson Deep `#D40000`** (5.5:1 on white) for text links, focus rings and solid buttons with white labels; `#FE0000` stays for markers, large headlines and the logo.
 
 ### 4.2 Proposed tokens (layer 1 of `globals.css`)
 
 ```css
---crimson-500: #fe0000;  /* brand red: marks, large type, logo */
---crimson-600: #d40000;  /* text, links, solid buttons (AA on white) — proposed */
---crimson-700: #a80000;  /* hover/pressed — proposed */
---amber-400:   #ffb332;  /* gradient end only */
---ash-950:     #161515;
---hound-700:   #464646;
---grey-300:    #d9d9d9;
+--crimson-500: #fe0000; /* brand red: marks, large type, logo */
+--crimson-600: #d40000; /* text, links, solid buttons (AA on white) — proposed */
+--crimson-700: #a80000; /* hover/pressed — proposed */
+--amber-400: #ffb332; /* gradient end only */
+--ash-950: #161515;
+--hound-700: #464646;
+--grey-300: #d9d9d9;
 /* plus an in-between grey scale built between these, for borders and surfaces */
 ```
 
@@ -108,13 +108,13 @@ UI status colours (success green, warning, danger) stay as functional colours fo
 
 ## 5. Typography
 
-| Role                                   | Font (deck)               | Rule                                                                 |
-| -------------------------------------- | ------------------------- | -------------------------------------------------------------------- |
-| Headlines (H1, section titles)          | **Elegtro Volt Bold**     | Tight leading, sentence case, ≤ 7 words, ends with a full stop       |
-| Sub-headings                           | Elegtro Volt Medium       | One step below the headline, never competing                         |
-| Labels, captions, specs, eyebrows      | **Montech V03 Medium**    | Small, slightly letter-spaced, like labels on a drawing             |
-| Short supporting text (a few lines)    | Montech V03 Light         |                                                                      |
-| Long reading text (body, FAQs, legal)  | **To be chosen**          | Test Montech first; if tiring, add a plain readable sans             |
+| Role                                  | Font (deck)            | Rule                                                           |
+| ------------------------------------- | ---------------------- | -------------------------------------------------------------- |
+| Headlines (H1, section titles)        | **Elegtro Volt Bold**  | Tight leading, sentence case, ≤ 7 words, ends with a full stop |
+| Sub-headings                          | Elegtro Volt Medium    | One step below the headline, never competing                   |
+| Labels, captions, specs, eyebrows     | **Montech V03 Medium** | Small, slightly letter-spaced, like labels on a drawing        |
+| Short supporting text (a few lines)   | Montech V03 Light      |                                                                |
+| Long reading text (body, FAQs, legal) | **To be chosen**       | Test Montech first; if tiring, add a plain readable sans       |
 
 Rules: two sizes per section with a clear jump; align text to frame lines; highlight one word only, in crimson; max two weights per layout; no all-caps long headlines; no Thin weights at small sizes or on photos; no font substitution in final work without asking.
 
@@ -126,18 +126,18 @@ Before use on the site: web licences (WOFF2), character coverage (₨, en dash, 
 
 The whole look comes from one idea: **a kitchen is drawn and measured before it is built.** Layouts look like an engineering drawing that has come alive with heat.
 
-| Element               | Meaning                                    | Web spec `STARTING` (scaled from the playbook's slide specs)       |
-| --------------------- | ------------------------------------------ | ------------------------------------------------------------------- |
-| Frame lines           | Border of a drawing: planned and measured  | 1–1.5 px, 40–60% opacity. White on dark, Hound Grey on light. **Never red** |
-| Red square markers    | Marked points; first spark on cold steel   | 10–12 px squares, sharp corners, no glow, always Crimson (white on the gradient). On the corners/ends of frame lines, **2–4 per section**, never floating |
-| Three dots            | The logo's knobs: "ready to use"           | 10 px dots, 5 px gap. Top-right of a framed panel                    |
-| Technical labels      | Part numbers: everything is tracked        | Montech, 12–13 px, e.g. `KE / CREW / 01`, `HOOD NOTCH`, product SKUs |
-| Fire gradient         | The one emotional moment                   | **One per page section, max one per viewport.** Glow, rising heat, rim light. Decision (Usama, 2026-11-15): buttons use `--fire-base` at rest and `--fire` on hover/sweep, in addition |
-| Dot grid              | Engineer's dotted paper, perforated steel  | 1.5 px dots, 20–24 px spacing, 10–16% opacity, section backgrounds   |
-| Film grain            | Real metal, real light                     | 4–8% monochrome noise, on gradients only                             |
-| Frosted glass panel   | Steam on steel; text over an image         | 16 px radius, 24–40 px backdrop blur, 1 px light edge                |
-| Motion blur           | Speed of a kitchen at rush                 | In photography only (behind a sharp subject), 10–25% of frame       |
-| Blueprint drawing     | The kitchen before it exists               | Process steps, "how we build", logo explainer                        |
+| Element             | Meaning                                   | Web spec `STARTING` (scaled from the playbook's slide specs)                                                                                                                           |
+| ------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Frame lines         | Border of a drawing: planned and measured | 1–1.5 px, 40–60% opacity. White on dark, Hound Grey on light. **Never red**                                                                                                            |
+| Red square markers  | Marked points; first spark on cold steel  | 10–12 px squares, sharp corners, no glow, always Crimson (white on the gradient). On the corners/ends of frame lines, **2–4 per section**, never floating                              |
+| Three dots          | The logo's knobs: "ready to use"          | 10 px dots, 5 px gap. Top-right of a framed panel                                                                                                                                      |
+| Technical labels    | Part numbers: everything is tracked       | Montech, 12–13 px, e.g. `KE / CREW / 01`, `HOOD NOTCH`, product SKUs                                                                                                                   |
+| Fire gradient       | The one emotional moment                  | **One per page section, max one per viewport.** Glow, rising heat, rim light. Decision (Usama, 2026-11-15): buttons use `--fire-base` at rest and `--fire` on hover/sweep, in addition |
+| Dot grid            | Engineer's dotted paper, perforated steel | 1.5 px dots, 20–24 px spacing, 10–16% opacity, section backgrounds                                                                                                                     |
+| Film grain          | Real metal, real light                    | 4–8% monochrome noise, on gradients only                                                                                                                                               |
+| Frosted glass panel | Steam on steel; text over an image        | 16 px radius, 24–40 px backdrop blur, 1 px light edge                                                                                                                                  |
+| Motion blur         | Speed of a kitchen at rush                | In photography only (behind a sharp subject), 10–25% of frame                                                                                                                          |
+| Blueprint drawing   | The kitchen before it exists              | Process steps, "how we build", logo explainer                                                                                                                                          |
 
 Rules: use 2–3 elements per section, not all of them (it starts to look like a video game UI). Never decoration without structure. Square corners feel cut and fabricated; the knobs are the only circles. Never ship filler labels such as "Brand Identity Design" or "@2026" from the deck frames.
 
@@ -149,14 +149,14 @@ We show the people, the hands and the finished kitchens. Everyone else shows equ
 - **AI renders are allowed for catalogue/concept images** only if they match the real product exactly.
 - No stock chefs, no luxury-hotel look, no over-graded red skin, no unsafe work, no clients' private details.
 
-| Subject              | Good looks like                                   | Light/framing                                   |
-| -------------------- | ------------------------------------------------- | ----------------------------------------------- |
-| Crew                 | One real, named person with a craft               | Sharp face, rim light, soft workshop behind      |
-| Hands and sparks     | Welding, grinding, measuring, close               | Macro, spark glow, dark surroundings             |
-| Owners in kitchens   | Proud, relaxed, at handover                       | Their real light, shallow depth                  |
-| Finished kitchens    | Wide, true, in use, steam and cooks               | Wide lens, straight lines, clean steel           |
-| Machines (catalogue) | True proportions, clear detail                    | **Dark studio, crimson glow from below**         |
-| Before / after       | Same angle, honest                                | "Before" desaturated, "after" full colour        |
+| Subject              | Good looks like                     | Light/framing                               |
+| -------------------- | ----------------------------------- | ------------------------------------------- |
+| Crew                 | One real, named person with a craft | Sharp face, rim light, soft workshop behind |
+| Hands and sparks     | Welding, grinding, measuring, close | Macro, spark glow, dark surroundings        |
+| Owners in kitchens   | Proud, relaxed, at handover         | Their real light, shallow depth             |
+| Finished kitchens    | Wide, true, in use, steam and cooks | Wide lens, straight lines, clean steel      |
+| Machines (catalogue) | True proportions, clear detail      | **Dark studio, crimson glow from below**    |
+| Before / after       | Same angle, honest                  | "Before" desaturated, "after" full colour   |
 
 **Website rule from the playbook: live text, never text baked into images** (the current site's poster heroes are blurry and hurt SEO/accessibility). Headlines over images are HTML, using a frosted panel or a gradient scrim for contrast.
 
@@ -170,33 +170,33 @@ We show the people, the hands and the finished kitchens. Everyone else shows equ
 - Default CTA: **"Message us on WhatsApp."** Secondary: "Call us", "Ask us".
 - English only for now.
 
-| Don't write                                  | Write                                          |
-| -------------------------------------------- | ---------------------------------------------- |
-| Transforming culinary environments.           | We build commercial kitchens that work.        |
-| World-class, state-of-the-art solutions.      | Here's what we build, and who for.             |
-| Contact our dedicated support team today!     | Message us. A real person answers.             |
-| Top-tier kitchen engineering solutions.       | Kitchens that keep up on your busiest night.   |
+| Don't write                               | Write                                        |
+| ----------------------------------------- | -------------------------------------------- |
+| Transforming culinary environments.       | We build commercial kitchens that work.      |
+| World-class, state-of-the-art solutions.  | Here's what we build, and who for.           |
+| Contact our dedicated support team today! | Message us. A real person answers.           |
+| Top-tier kitchen engineering solutions.   | Kitchens that keep up on your busiest night. |
 
 **Use:** build, weld, fit, measure, fabricate, install · kitchen, workshop, crew, steel · your kitchen, your rush, your team · message us, call us, ask us.
 **Avoid:** solutions, world-class, state-of-the-art, cutting-edge · unmatched, best in Pakistan, number one (unless proven) · culinary, curated, elevate, passionate · menu words: serve, plate, taste.
 
-**Tagline** (not yet approved): *Kitchen builders, for kitchen people.* Exactly that punctuation, sentence case. Use on the home page and in the footer; on dark, "builders" may be crimson (only that word). Never reword, put beside a discount, or use on a page about a machine KE only resold.
-**Supporting line for the website:** *If it's in a kitchen, we build it.*
+**Tagline** (not yet approved): _Kitchen builders, for kitchen people._ Exactly that punctuation, sentence case. Use on the home page and in the footer; on dark, "builders" may be crimson (only that word). Never reword, put beside a discount, or use on a page about a machine KE only resold.
+**Supporting line for the website:** _If it's in a kitchen, we build it._
 **Retire:** "Kitchens, Engineered end to end." (deck, merch, billboard) once the tagline is signed off.
 **Fire:** until § 14 item 1 is resolved, no copy or imagery that makes fire the hero ("Fire is our raw material", "Forged to feed", "Something is heating up").
 
 ## 9. Website requirements from the playbook (§ 12)
 
-| Requirement                                  | Status in this project                                                  |
-| -------------------------------------------- | ----------------------------------------------------------------------- |
-| Live text, not text in images                | Rule above                                                              |
-| Navigation by customer type as well as machine (cafe, restaurant, bakery, hotel, cloud kitchen) | **Not in the approved sitemap.** Needs a decision (§ 14) |
-| WhatsApp button on every page                | Already planned (CLAUDE.md)                                             |
-| A clear process page: visit, design, build, install, support | Services/process page is deferred. Needs a decision (§ 14) |
-| Real proof: real projects, named clients, dated reviews, with permission | Case studies cover projects; no testimonials/reviews content type yet |
-| Remove old defaults ("Rated 0 out of 5", old footer date, "Prepration" typo) | Applies to migrated content and redirects |
-| One domain everywhere (.com.pk, not .org)     | Confirm `.org` is retired; redirect it if the client owns it            |
-| Show prices where possible                   | Already planned (PKR range or "on request")                             |
+| Requirement                                                                                     | Status in this project                                                |
+| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Live text, not text in images                                                                   | Rule above                                                            |
+| Navigation by customer type as well as machine (cafe, restaurant, bakery, hotel, cloud kitchen) | **Not in the approved sitemap.** Needs a decision (§ 14)              |
+| WhatsApp button on every page                                                                   | Already planned (CLAUDE.md)                                           |
+| A clear process page: visit, design, build, install, support                                    | Services/process page is deferred. Needs a decision (§ 14)            |
+| Real proof: real projects, named clients, dated reviews, with permission                        | Case studies cover projects; no testimonials/reviews content type yet |
+| Remove old defaults ("Rated 0 out of 5", old footer date, "Prepration" typo)                    | Applies to migrated content and redirects                             |
+| One domain everywhere (.com.pk, not .org)                                                       | Confirm `.org` is retired; redirect it if the client owns it          |
+| Show prices where possible                                                                      | Already planned (PKR range or "on request")                           |
 
 ## 10. Website layout guidance (derived)
 
@@ -232,11 +232,11 @@ Peach/cream/beige backgrounds · redrawn or distorted logo · AI faces presented
 
 Decisions (client / brand team):
 
-1. **Fire story** (Gul Plaza): is it public, and is a fire-led look right? Affects all heat language and imagery. *(Hatim, Saifuddin)*
-2. **Logo approved?** Old logo is the fallback. *(Hatim, Saifuddin)*
-3. **Tagline approved?** Is "builders" accurate for machines KE supplies but doesn't make? *(Hatim, Saifuddin)*
-4. **Real facts:** years, kitchens delivered, clients, the 1997 / HS Trading story, fabrication location. Needed for About and Home. *(Client via Affan)*
-5. **Is kitchenengineering.org retired?** Do we own it to redirect? *(Client via Affan)*
+1. **Fire story** (Gul Plaza): is it public, and is a fire-led look right? Affects all heat language and imagery. _(Hatim, Saifuddin)_
+2. **Logo approved?** Old logo is the fallback. _(Hatim, Saifuddin)_
+3. **Tagline approved?** Is "builders" accurate for machines KE supplies but doesn't make? _(Hatim, Saifuddin)_
+4. **Real facts:** years, kitchens delivered, clients, the 1997 / HS Trading story, fabrication location. Needed for About and Home. _(Client via Affan)_
+5. **Is kitchenengineering.org retired?** Do we own it to redirect? _(Client via Affan)_
 
 Design values (Omar):
 

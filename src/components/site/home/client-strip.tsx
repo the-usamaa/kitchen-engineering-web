@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export type ClientLogo = { name: string; src: string };
 
-/** Slow looping strip of client logos straight after the hero: label on the left, logos in grey that turn to colour on hover. Pauses on hover; static when motion is reduced. */
+/** Slow looping strip of client logos straight after the hero: label on the left, logos in grey that turn to colour on hover. Keeps moving under the pointer; static when motion is reduced. */
 export function ClientStrip({ label, items }: { label: string; items: ClientLogo[] }) {
   if (items.length === 0) return null;
   return (

@@ -5,6 +5,9 @@ export function codedPagePath(key: CodedPageKey, slug: string): string {
   return key === "home" ? "/" : `/${slug}`;
 }
 
+/** The services parent page; its children link back here in breadcrumbs. */
+export const SERVICES_PATH = "/services";
+
 export const CASE_STUDIES_BASE = "/case-studies";
 
 export function caseStudyPath(slug: string): string {

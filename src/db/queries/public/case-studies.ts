@@ -130,7 +130,10 @@ async function loadCards(ids: number[]): Promise<CaseStudyCard[]> {
   return ids.flatMap((id) => byId.get(id) ?? []);
 }
 
-export type PublicCaseStudy = Omit<typeof caseStudies.$inferSelect, "authorId" | "focusKeyword"> & {
+export type PublicCaseStudy = Omit<
+  typeof caseStudies.$inferSelect,
+  "authorId" | "focusKeyword" | "secondaryKeywords"
+> & {
   path: string;
   related: CaseStudyCard[];
 };

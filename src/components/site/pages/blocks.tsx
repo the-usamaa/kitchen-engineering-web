@@ -77,6 +77,7 @@ export function CtaBand({
   whatsappNumber,
   whatsappMessage,
   secondary,
+  position = "50% 12%",
 }: {
   image: string;
   label: string;
@@ -85,10 +86,19 @@ export function CtaBand({
   whatsappNumber: string;
   whatsappMessage: string;
   secondary?: { label: string; href: string };
+  /** CSS object-position for the photo: keeps heads in frame in the taller band. */
+  position?: string;
 }) {
   return (
     <section className="pg-cta on-dark">
-      <Image className="pg-cta-img" src={image} alt="" fill sizes="100vw" />
+      <Image
+        className="pg-cta-img"
+        src={image}
+        alt=""
+        fill
+        sizes="100vw"
+        style={{ objectPosition: position }}
+      />
       <span className="ke-sweep" aria-hidden="true" />
       <div className="site-wrap">
         <Reveal>

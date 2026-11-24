@@ -46,6 +46,7 @@ export default async function EditPagePage({ params }: PageProps<"/admin/pages/[
     slug: page.slug,
     status: page.status === "archived" ? "draft" : page.status,
     scheduledFor: dateToPktInput(page.scheduledFor),
+    featuredImageId: page.featuredImageId,
     seo: seoValues,
   };
 

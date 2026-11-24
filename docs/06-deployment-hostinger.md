@@ -94,7 +94,7 @@ What the first deployment showed. Trust these over guesses; re-check if Hostinge
 
 ## Environment variables (example names)
 
-`NEXT_PUBLIC_SITE_URL`, `DATABASE_URL`, `DATABASE_POOL_SIZE` (optional), `AUTH_SECRET`, `CRON_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`, `ENQUIRY_NOTIFY_TO`, `MEDIA_DIR`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_NOINDEX` (true on staging). Full list with comments: `.env.example`.
+`NEXT_PUBLIC_SITE_URL`, `DATABASE_URL`, `DATABASE_POOL_SIZE` (optional), `AUTH_SECRET`, `CRON_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`, `ENQUIRY_NOTIFY_TO`, `MEDIA_DIR`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_NOINDEX` (true on staging). Full list with comments: `.env.example`.
 
 ## Environments
 
@@ -298,3 +298,12 @@ Set in the Hostinger environment: `SMTP_HOST=smtp.hostinger.com`, `SMTP_PORT=465
 ## Cloudflare Turnstile (spam check on public forms)
 
 Free. In the Cloudflare dashboard: Turnstile → Add site → the staging and production hostnames → widget type Managed → copy the site key and secret key into `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (production must set both; the forms skip the check when they are empty). A Cloudflare account is all that is needed; the client can own it or we can use ours and move it later. For local testing Cloudflare publishes test keys that always pass.
+
+### Email: what Hostinger and DNS looked like (checked 2026-11-23)
+
+- The Hostinger Business hosting for kitchenengineering.com.pk belongs to the client's account (shared access). That account has **no Hostinger email plan**; hPanel offers one free mailbox (1 GB, 1 forwarding rule, 1 alias) with the hosting plan, not yet claimed.
+- The domain is registered elsewhere (external domain) but its DNS is editable in hPanel. Current records: **MX = `SMTP.GOOGLE.COM`** (incoming mail is on Google: Workspace or Gmail for the domain); a Google DKIM key (`google._domainkey`); Hostinger DKIM CNAMEs (`hostingermail-a/b/c`), autodiscover and autoconfig for Hostinger mail; **SPF = `v=spf1 include:_spf.mail.hostinger.com ~all` (does not include Google)**; DMARC `p=none`.
+- So there are two ways to send from the site, and the choice depends on where `admin@` / `info@` really live:
+  1. **Google (recommended if the mailboxes are on Google):** `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER` = the Google mailbox, `SMTP_PASSWORD` = a Google **app password** (needs 2-step verification on that account). Add `include:_spf.google.com` to the SPF record. A `noreply@` can be an alias of that mailbox plus a "Send mail as" entry.
+  2. **Hostinger mailbox:** claim the free email, create `admin@` and add `noreply@` as its alias. Receiving would still go to Google while the MX points there, so replies would not arrive in the Hostinger mailbox: only do this if mail moves to Hostinger (change MX) or Hostinger is used for sending only.
+- Either way the code needs only the `SMTP_*`, `EMAIL_FROM`, `EMAIL_NOREPLY` and `ENQUIRY_NOTIFY_TO` variables. Preview the templates with `npm run email:preview` (writes `.email-preview/*.html`, nothing sent).

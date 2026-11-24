@@ -64,6 +64,27 @@
       "when": 1795025515637,
       "tag": "0008_blog_posts",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1795357406005,
+      "tag": "0009_seo_keywords_page_image",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1795526075331,
+      "tag": "0010_testimonials",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "5",
+      "when": 1795527716797,
+      "tag": "0011_testimonial_video",
+      "breakpoints": true
     }
   ]
 }

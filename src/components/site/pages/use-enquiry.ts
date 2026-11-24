@@ -15,6 +15,7 @@ export type EnquiryInput = {
   business?: string;
   message: string;
   website?: string;
+  fullContact?: boolean;
 };
 
 /**

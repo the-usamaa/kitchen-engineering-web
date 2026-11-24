@@ -54,7 +54,7 @@ Generate new page imagery in Google Flow (see the flow skill), Pakistani and doc
 
 ## Type and contrast (2026-11-22)
 
-- Headings and labels are Chakra Petch (`--font-head`, `--font-label`), weights 300 to 500. Sora is no longer used on the public site (the admin still loads it). Headings that were Sora 200 are now 300, Chakra Petch's lightest.
+- Headings and labels are Sora (`--font-head`, `--font-label`). Chakra Petch (`--font-nav`) is used only for the header menu and mobile menu.
 - Text that sits on a photo or art needs a scrim or a dark plate: archive project count and catalogue hero count have dark plates; case, category and reel cards have stronger bottom scrims. Counts on a white active chip use `--hound`, not the muted-on-dark grey.
 - Catalogue cards no longer show key figures (specs); they stay on the product page.
 

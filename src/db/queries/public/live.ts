@@ -11,11 +11,12 @@ export function isLive(table: { status: MySqlColumn; deletedAt: MySqlColumn }): 
 }
 
 /** Drops columns the public site must never see: who wrote it, and editor-only notes. */
-export function withoutPrivate<T extends { authorId: unknown; focusKeyword: unknown }>(
-  row: T,
-): Omit<T, "authorId" | "focusKeyword"> {
+export function withoutPrivate<
+  T extends { authorId: unknown; focusKeyword: unknown; secondaryKeywords: unknown },
+>(row: T): Omit<T, "authorId" | "focusKeyword" | "secondaryKeywords"> {
   const copy: Partial<T> = { ...row };
   delete copy.authorId;
   delete copy.focusKeyword;
-  return copy as Omit<T, "authorId" | "focusKeyword">;
+  delete copy.secondaryKeywords;
+  return copy as Omit<T, "authorId" | "focusKeyword" | "secondaryKeywords">;
 }

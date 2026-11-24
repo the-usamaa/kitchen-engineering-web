@@ -9,7 +9,10 @@ import { JsonLd } from "../json-ld";
 import { Reveal } from "../ui/reveal";
 import { BtnLabel, btnClass } from "../ui/site-button";
 import { CtaBand, Headline, Label, MarkedFigure, PageHero, Steps } from "./blocks";
+import { SERVICES, SERVICE_KEYS } from "@/content/services";
+import { heroImage } from "./hero-image";
 import { KitchenBrief } from "./kitchen-brief";
+import { servicePath } from "./service";
 import type { CodedPage, CodedPageProps } from "./types";
 
 const c = setupCopy;
@@ -19,6 +22,7 @@ const h2Style = { fontSize: "clamp(30px,3.6vw,54px)" } as const;
 // only URL, status and SEO.
 async function B2bPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
   const contact = resolveContact((await getPublicSettings()).contact);
+  const hero = await heroImage(page.featuredImageId, { src: PAGE_IMAGES.b2bHero, alt: c.hero.alt });
   const service = {
     "@type": "Service",
     name: "Commercial kitchen setup",
@@ -30,8 +34,8 @@ async function B2bPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
     <main id="main" className="pg">
       <JsonLd nodes={[...jsonLd, service]} />
       <PageHero
-        image={PAGE_IMAGES.b2bHero}
-        alt={c.hero.alt}
+        image={hero.src}
+        alt={hero.alt}
         breadcrumbs={breadcrumbs}
         title={<Headline parts={c.hero.h1} />}
         lede={c.hero.lede}
@@ -177,6 +181,29 @@ async function B2bPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
       </section>
 
       <section className="sec">
+        <div className="site-wrap">
+          <Label>Services in this build</Label>
+          <h2 className="h2 pg-head" style={h2Style}>
+            Each part, in detail.
+          </h2>
+          <p className="pg-lede">
+            A full build brings these together. You can also hire us for any one of them.
+          </p>
+          <div className="pg-cards c3" style={{ marginTop: 48 }}>
+            {SERVICE_KEYS.map((k, i) => (
+              <Reveal key={k} className="pg-card">
+                <Label>{`KE / ${String(i + 1).padStart(2, "0")}`}</Label>
+                <h3>
+                  <Link href={servicePath(k)}>{SERVICES[k].name}</Link>
+                </h3>
+                <p>{SERVICES[k].card}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
         <div className="site-wrap pg-split top">
           <Reveal>
             <Label>{c.faq.label}</Label>
@@ -215,6 +242,7 @@ async function B2bPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
 
 export const b2bPage: CodedPage = {
   Page: B2bPage,
+  parentKey: "services",
   summary:
     "Commercial kitchen design, fabrication, equipment supply and installation in Karachi and across Pakistan.",
   faqs: [...setupCopy.faq.items],

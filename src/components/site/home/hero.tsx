@@ -39,6 +39,38 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
   const next = useCallback(() => setActive((i) => (i + 1) % count), [count]);
   const prev = () => setActive((i) => (i - 1 + count) % count);
 
+  // Drag (mouse, pen or finger) to change slide: left for next, right for previous. A drag that
+  // moves is not a click, so a CTA under the pointer is not followed.
+  const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const swallowClick = useRef(false);
+  const onPointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if ((e.target as HTMLElement).closest(".hero-ui")) return;
+    drag.current = { x: e.clientX, y: e.clientY, moved: false };
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const d = drag.current;
+    if (!d || d.moved) return;
+    if (Math.abs(e.clientX - d.x) > 8 && Math.abs(e.clientX - d.x) > Math.abs(e.clientY - d.y)) {
+      d.moved = true;
+      e.currentTarget.classList.add("dragging");
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+  };
+  const endDrag = (e: React.PointerEvent<HTMLElement>) => {
+    const d = drag.current;
+    drag.current = null;
+    e.currentTarget.classList.remove("dragging");
+    if (!d) return;
+    // Judged from where the press ended, so a fast flick with few move events still counts.
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (Math.abs(dx) <= 50 || Math.abs(dx) <= Math.abs(dy)) return;
+    swallowClick.current = true;
+    window.setTimeout(() => (swallowClick.current = false), 0);
+    (dx < 0 ? next : prev)();
+  };
+
   // `active` is a dependency so any manual change restarts the countdown.
   useEffect(() => {
     if (!started) return;
@@ -56,6 +88,18 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
       aria-label="Kitchen Engineering"
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      onClickCapture={(e) => {
+        // Swallow the click that ends a drag.
+        if (swallowClick.current) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+      onDragStart={(e) => e.preventDefault()}
     >
       {slides.map((s, n) => {
         const Heading = n === 0 ? "h1" : "h2";

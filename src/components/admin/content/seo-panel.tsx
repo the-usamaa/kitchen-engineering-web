@@ -17,6 +17,7 @@ const PANEL_FIELDS = [
   "seoTitle",
   "seoDescription",
   "focusKeyword",
+  "secondaryKeywords",
   "ogTitle",
   "ogDescription",
   "ogImageId",

@@ -6,8 +6,8 @@ export const homeCopy = {
         eyebrow: "Something is heating up",
         line: "Same name. New identity.",
         mark: "New",
-        sub: "Kitchen Engineering is unveiling a new look. Same people, same workshop, same standards.",
-        image: "/home/rebrand-1.jpg",
+        sub: "Kitchen Engineering has a new look. Same people, same standards.",
+        image: "/home/rebrand-2.jpg",
         alt: "The new Kitchen Engineering ke mark in glass and red light, a red cloth lifting away from it",
         cta: { label: "See the reveal", href: "/about" },
       },
@@ -25,7 +25,7 @@ export const homeCopy = {
         line: "Your whole kitchen. Built by us.",
         mark: "Built",
         sub: "We design, fabricate and install your kitchen, from the first drawing to handover.",
-        image: "/home/hero-build.jpg",
+        image: "/home/hero-build-2.jpg",
         alt: "A welder fabricating a stainless steel counter in a commercial kitchen",
         cta: { label: "Build a kitchen", href: "/commercial-kitchen-setup" },
       },
@@ -35,8 +35,8 @@ export const homeCopy = {
   // Figures from the About page of kitchenengineering.com.pk. 200+ = the live catalogue's
   // eight categories added up (203 products).
   stats: {
-    label: "In numbers",
-    heading: "Steady work, every month.",
+    label: "Why Kitchen Engineering",
+    heading: "Equipped, built and serviced by one team.",
     items: [
       { value: 15, suffix: "+", label: "Projects delivered every month" },
       { value: 3, suffix: "", label: "Warehouses, grown from one" },
@@ -83,6 +83,44 @@ export const homeCopy = {
     play: "Play video",
     pause: "Pause video",
   },
+  services: {
+    label: "Services",
+    heading: "Everything a kitchen needs.",
+    lede: "Kitchen Engineering supplies commercial kitchen equipment and builds the kitchen around it: design, stainless steel fabrication, ventilation, ducting and 24/7 repair. One team in Karachi, delivering across Pakistan.",
+    all: "All services",
+    items: [
+      {
+        name: "Commercial kitchen setup",
+        d: "Design, steel, equipment and installation from one quote.",
+        href: "/commercial-kitchen-setup",
+      },
+      {
+        name: "Design and layouts",
+        d: "2D and 3D layouts with ventilation and equipment planned in.",
+        href: "/commercial-kitchen-design",
+      },
+      {
+        name: "Stainless steel fabrication",
+        d: "Tables, racks, cabinets, sinks and hoods made to your layout.",
+        href: "/stainless-steel-fabrication",
+      },
+      {
+        name: "Hoods and ventilation",
+        d: "Exhaust hoods, fans and filters, tested before handover.",
+        href: "/kitchen-exhaust-hood",
+      },
+      {
+        name: "Kitchen ducting",
+        d: "Sealed GI ducting with dampers, measured to your hood.",
+        href: "/kitchen-ducting",
+      },
+      {
+        name: "Maintenance and repair",
+        d: "24/7 repairs, maintenance contracts and hood cleaning.",
+        href: "/commercial-kitchen-maintenance",
+      },
+    ],
+  },
   categories: {
     label: "Equipment",
     heading: "Shop by category.",
@@ -99,11 +137,11 @@ export const homeCopy = {
   kitchens: {
     label: "Commercial kitchens",
     heading: "Need the whole kitchen?",
-    body: "We measure the space, draw the layout, make the steelwork in our Karachi workshop and fit everything. After handover, we stay on call.",
+    body: "We measure the space, draw the layout, make the stainless steel work and fit everything. After handover, we stay on call.",
     steps: [
       { t: "Measure", d: "We visit and measure your space." },
       { t: "Design", d: "A layout drawn to scale, ready for you to approve." },
-      { t: "Fabricate", d: "Steelwork made in our Karachi workshop." },
+      { t: "Fabricate", d: "Stainless steel made to your layout." },
       { t: "Install", d: "Every machine fitted, connected and tested." },
       { t: "Service", d: "We stay on call after handover." },
     ],
@@ -122,7 +160,7 @@ export const homeCopy = {
   },
   nav: [
     { label: "Catalogue", href: "/products" },
-    { label: "Kitchen Setup", href: "/commercial-kitchen-setup" },
+    { label: "Services", href: "/services" },
     { label: "Projects", href: "/case-studies" },
     { label: "Contact", href: "/contact" },
   ],
@@ -142,7 +180,7 @@ export const homeCopy = {
       {
         heading: "Company",
         items: [
-          { label: "Kitchen Setup", href: "/commercial-kitchen-setup" },
+          { label: "Services", href: "/services" },
           { label: "Projects", href: "/case-studies" },
           { label: "About", href: "/about" },
           { label: "FAQs", href: "/faqs" },
@@ -195,40 +233,6 @@ export const placeholderProjects: PlaceholderProject[] = [
   { title: "Coffee bar and pastry counter", meta: "Café · Karachi" },
   { title: "Four brands from one cloud kitchen", meta: "Cloud kitchen · Karachi" },
 ].map((p, i) => ({ ...p, href: "/case-studies", image: `/home/projects/p${i + 1}.jpg` }));
-
-/** SAMPLE testimonials. Add `video` (vertical mp4 under /public/home/reels) when real clips arrive. */
-export const placeholderReels: {
-  quote: string;
-  who: string;
-  role: string;
-  poster: string;
-  video?: string;
-}[] = [
-  {
-    quote: "They drew it, built it and had us cooking in nine weeks.",
-    who: "Sample client",
-    role: "Restaurant owner · Karachi",
-    poster: "/home/projects/p1.jpg",
-  },
-  {
-    quote: "The coffee line fits one barista and keeps pace at rush.",
-    who: "Sample client",
-    role: "Café owner · Karachi",
-    poster: "/home/projects/p3.jpg",
-  },
-  {
-    quote: "Our banquet kitchen finally works the way the brigade moves.",
-    who: "Sample client",
-    role: "Hotel executive chef · Lahore",
-    poster: "/home/projects/p2.jpg",
-  },
-  {
-    quote: "One partner for equipment, steelwork and service.",
-    who: "Sample client",
-    role: "Cloud kitchen founder · Karachi",
-    poster: "/home/projects/p4.jpg",
-  },
-];
 
 /** Client logos from the company catalogue (public/brand/clients). */
 export const clientLogos = [

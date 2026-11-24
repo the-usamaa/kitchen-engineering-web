@@ -42,7 +42,7 @@ export const caseStudyCopy = {
     testimonialBy: "Said by",
   },
   cta: {
-    heading: ["Your kitchen", "next", "."] as const,
+    heading: ["Your Kitchen", "Next", ""] as const,
     button: "Message us on WhatsApp",
     archiveMessage: "Hi KE, I saw your projects and want to plan a kitchen.",
     studyMessage: (title: string) =>

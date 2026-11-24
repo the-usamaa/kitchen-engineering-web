@@ -76,11 +76,15 @@ async function main() {
     for (const file of p.images) ids.push((await uploadMedia(image(file), file, null, p.title)).id);
     productImages.set(p.slug, ids);
   }
-  const featureImages = new Map<string, number[]>();
+  const featureImages = new Map<string, (number | null)[]>();
   for (const p of launch.products) {
-    const ids: number[] = [];
+    const ids: (number | null)[] = [];
     for (const f of p.features ?? [])
-      ids.push((await uploadMedia(image(f.image), path.basename(f.image), null, f.alt)).id);
+      ids.push(
+        f.image
+          ? (await uploadMedia(image(f.image), path.basename(f.image), null, f.alt ?? p.title)).id
+          : null,
+      );
     featureImages.set(p.slug, ids);
   }
 
@@ -108,6 +112,10 @@ async function main() {
           name: c.name,
           slug: c.slug,
           description: c.description,
+          seoTitle: c.seoTitle ?? null,
+          seoDescription: c.seoDescription ?? null,
+          focusKeyword: c.focusKeyword ?? null,
+          secondaryKeywords: c.secondaryKeywords ?? null,
           imageId: categoryImage.get(c.slug)!,
           sortOrder: index,
           ...published,

@@ -35,6 +35,7 @@ export function seoColumnsFrom(seo: {
   robotsIndex: boolean;
   robotsFollow: boolean;
   focusKeyword?: string | null;
+  secondaryKeywords?: string | null;
   schemaOverride?: string | null;
 }) {
   return {
@@ -47,6 +48,7 @@ export function seoColumnsFrom(seo: {
     robotsIndex: seo.robotsIndex,
     robotsFollow: seo.robotsFollow,
     focusKeyword: seo.focusKeyword || null,
+    secondaryKeywords: seo.secondaryKeywords || null,
     schemaOverride: parseSchemaOverride(seo.schemaOverride),
   };
 }

@@ -89,13 +89,20 @@ async function main() {
     console.log(`product ${p.sku} ${p.title}`);
   }
   // Related products: the others in the same category, for every product in a category that grew.
-  const grown = new Set(launch.products.filter((p) => added.includes(p.slug)).map((p) => p.category));
+  const grown = new Set(
+    launch.products.filter((p) => added.includes(p.slug)).map((p) => p.category),
+  );
   for (const category of grown) {
     const inCategory = launch.products.filter((p) => p.category === category);
     const rows = await db
       .select({ id: products.id, slug: products.slug })
       .from(products)
-      .where(inArray(products.slug, inCategory.map((p) => p.slug)));
+      .where(
+        inArray(
+          products.slug,
+          inCategory.map((p) => p.slug),
+        ),
+      );
     for (const row of rows) {
       await db
         .update(products)

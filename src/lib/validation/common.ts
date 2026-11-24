@@ -51,6 +51,16 @@ export const seoSchema = z.object({
     .max(80)
     .nullish()
     .meta(m("Focus keyword", { help: "For your reference only; never shown on the site." })),
+  secondaryKeywords: z
+    .string()
+    .trim()
+    .max(400)
+    .nullish()
+    .meta(
+      m("Secondary keywords", {
+        help: "Comma separated, from the SEO plan. For your reference only; never shown on the site.",
+      }),
+    ),
   ogTitle: z.string().trim().max(95).nullish().meta(m("Social share title")),
   ogDescription: z
     .string()

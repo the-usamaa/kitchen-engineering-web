@@ -14,14 +14,20 @@ export function contentPageMetadata(page: PublicPage): Promise<Metadata> {
     seo: page,
     path: page.path,
     descriptionFallbacks: [CODED_PAGES[page.key].summary],
-    imageIds: [page.ogImageId],
+    imageIds: [page.ogImageId, page.featuredImageId],
   });
 }
 
 /** WebPage (with the editor's override), breadcrumbs, and FAQPage when the page has FAQs. */
-export function contentPageJsonLd(page: PublicPage, site: SiteInfo, homeTitle: string) {
+export function contentPageJsonLd(
+  page: PublicPage,
+  site: SiteInfo,
+  homeTitle: string,
+  parent?: { name: string; path: string } | null,
+) {
   const coded = CODED_PAGES[page.key];
   const crumbs = [{ name: homeTitle, path: "/" }];
+  if (parent) crumbs.push(parent);
   if (page.path !== "/") crumbs.push({ name: page.title, path: page.path });
   return {
     crumbs,

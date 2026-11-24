@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-11-24 — Services, testimonials, motion pack, housekeeping
+
+### Done
+
+- **Motion pack site-wide** (docs/08-motion.md): page and route loaders, hero wipe, pack buttons, fields, cards and before/after; Chakra Petch for headings; pagination on catalogue, categories, search, case studies and blog.
+- **Maintenance mode** in Settings (503 for visitors, admins pass through, reminder bar). **Enquiry emails:** business alert plus visitor copy, HTML and text (`npm run email:check`).
+- **Service pages:** `/services` plus Design, Fabrication, Ventilation, Ducting and Maintenance pages (`src/content/services.ts`, `src/components/site/pages/service.tsx`), with a services row on Home. Plan and keyword targets: `docs/superpowers/specs/2026-11-22-service-pages-seo-plan.md` (waiting for client sign-off; unconfirmed claims stay out and are tracked in `_reference/prototypes/pages/UNCONFIRMED.md`).
+- **Testimonials:** table, admin screen (`/admin/testimonials`, optional video URL), public section on Home. Migrations 0010 and 0011.
+- **SEO:** secondary keywords on pages, products, categories, case studies and posts, and a featured image for coded pages (migration 0009; `db:seed-page-images`).
+- **Imagery:** new about, owner, crew, service, card and tile images in `public/site`, reels in `public/home/reels`, second hero and rebrand images; the old category rail and reels components were removed.
+- **Analytics wiring:** GA4, Microsoft Clarity and the cookie banner now render from Settings → Analytics (nothing loads until the visitor accepts; off on staging via `NEXT_PUBLIC_NOINDEX=true`). Search Console and Bing verification tags are added to every public page. Previously the settings existed but nothing used them.
+- **Slug:** the B2B page is `/commercial-kitchen-setup`; CLAUDE.md updated.
+- **Catalogue, all 52 products:** `content/launch/catalogue.json` now holds the rewritten names, slugs, SEO titles and descriptions, copy, specs and 14 categories from the Nov 2026 SEO workbook. `npm run db:launch-products` applies it to an existing database (renamed slugs and categories get 301s, including the old product URLs; `-- --publish` publishes everything). The first 8 products now use the correct hero and use-case renders. 11 products had a placeholder render (the same chiller image); their hero, use-case and close-ups were regenerated in Flow from the supplier photos. The 32 new products have three Flow close-ups each, matching their three overview features.
+- **Cookie banner** is off by default (Settings, Cookie banner turns it on). With it off, GA4 and Clarity load for all visitors once their IDs are filled in.
+- **Housekeeping:** `_reference/` cleaned (duplicate zips, stale renders, the v1 homepage visuals and every `.DS_Store` removed).
+
+### Open
+
+- Specs for all 52 products come from comparable commercial models (workbook status Typical, confirm on the unit). Check each against the supplier's model data before cut-over.
+- Service-page copy and the five services need client sign-off before cut-over.
+
 ## 2026-11-18 — Homepage sections, header search, release flow, image serving
 
 ### Done

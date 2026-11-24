@@ -5,7 +5,8 @@ import { resolveContact } from "@/lib/site/contact";
 import { JsonLd } from "../json-ld";
 import { Reveal } from "../ui/reveal";
 import { WhatsAppLink } from "../ui/whatsapp-link";
-import { Headline, Label, PageHero } from "./blocks";
+import { Headline, PageHero } from "./blocks";
+import { heroImage } from "./hero-image";
 import { ContactForm } from "./contact-form";
 import type { CodedPage, CodedPageProps } from "./types";
 
@@ -13,8 +14,12 @@ const c = contactCopy;
 
 // Coded page: layout and copy live here and in src/content/pages.ts; the dashboard edits
 // only URL, status and SEO. Contact details come from Settings.
-async function ContactPage({ breadcrumbs, jsonLd }: CodedPageProps) {
+async function ContactPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
   const settings = await getPublicSettings();
+  const hero = await heroImage(page.featuredImageId, {
+    src: PAGE_IMAGES.contactHero,
+    alt: c.hero.alt,
+  });
   const contact = resolveContact(settings.contact);
   const hours = settings.contact.openingHours?.[0];
   return (
@@ -22,8 +27,8 @@ async function ContactPage({ breadcrumbs, jsonLd }: CodedPageProps) {
       <JsonLd nodes={jsonLd} />
       <PageHero
         short
-        image={PAGE_IMAGES.contactHero}
-        alt={c.hero.alt}
+        image={hero.src}
+        alt={hero.alt}
         breadcrumbs={breadcrumbs}
         title={<Headline parts={c.hero.h1} />}
         lede={c.hero.lede}
@@ -31,8 +36,7 @@ async function ContactPage({ breadcrumbs, jsonLd }: CodedPageProps) {
       <section className="sec pg-silver" style={{ paddingTop: 88 }}>
         <div className="site-wrap pg-contact">
           <Reveal>
-            <Label>{c.talk.label}</Label>
-            <div style={{ marginTop: 22 }}>
+            <div>
               <WhatsAppLink
                 id="wa-big"
                 number={contact.whatsappNumber}

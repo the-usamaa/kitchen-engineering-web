@@ -25,7 +25,7 @@ export const blogCopy = {
     copied: "Copied",
   },
   cta: {
-    heading: ["Planning a", "kitchen", "?"] as const,
+    heading: ["Planning a", "Kitchen", "?"] as const,
     lede: "Tell us what you are cooking and how many covers you serve. We reply the same working day.",
     button: "Message us on WhatsApp",
     archiveMessage: "Hi KE, I read your journal and want to talk about a kitchen.",

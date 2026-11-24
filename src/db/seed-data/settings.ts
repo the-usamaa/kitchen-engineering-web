@@ -38,12 +38,10 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
   navigation: {
     header: [
       { label: "Catalogue", url: "/products" },
-      { label: "Kitchen Setup", url: "/commercial-kitchen-setup" },
+      { label: "Services", url: "/services" },
       { label: "Case Studies", url: "/case-studies" },
-      { label: "Blog", url: "/blog" },
       { label: "About", url: "/about" },
-      { label: "FAQs", url: "/faqs" },
-      { label: "Contact", url: "/contact" },
+      { label: "Blog", url: "/blog" },
     ],
     headerCta: { label: "Get a quote", url: "/contact" },
     footerGroups: [
@@ -51,9 +49,22 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
         heading: "Company",
         items: [
           { label: "About", url: "/about" },
+          { label: "Services", url: "/services" },
           { label: "Case Studies", url: "/case-studies" },
           { label: "Blog", url: "/blog" },
+          { label: "FAQs", url: "/faqs" },
           { label: "Contact", url: "/contact" },
+        ],
+      },
+      {
+        heading: "Services",
+        items: [
+          { label: "Commercial kitchen setup", url: "/commercial-kitchen-setup" },
+          { label: "Design and layouts", url: "/commercial-kitchen-design" },
+          { label: "Stainless steel fabrication", url: "/stainless-steel-fabrication" },
+          { label: "Hoods and ventilation", url: "/kitchen-exhaust-hood" },
+          { label: "Kitchen ducting", url: "/kitchen-ducting" },
+          { label: "Maintenance and repair", url: "/commercial-kitchen-maintenance" },
         ],
       },
       {
@@ -84,6 +95,7 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
     caseStudiesSeoDescription:
       "Commercial kitchen projects by Kitchen Engineering for restaurants, hotels and cafés across Pakistan.",
   },
+  testimonials: { enabled: true, heading: "In their words." },
   seoDefaults: {
     defaultDescription:
       "Commercial kitchen equipment, design and installation in Karachi with delivery and service across Pakistan.",
@@ -96,7 +108,7 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
     clarityProjectId: "",
   },
   cookieBanner: {
-    enabled: true,
+    enabled: false,
     text: "We use cookies for analytics to understand how visitors use this site.",
     acceptLabel: "Accept",
     declineLabel: "Decline",

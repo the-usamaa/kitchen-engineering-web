@@ -2,6 +2,7 @@ import { index, int, mysqlTable, text, uniqueIndex } from "drizzle-orm/mysql-cor
 
 import { CODED_PAGE_KEYS } from "@/config/constants";
 import { contentColumns, enumColumn, id, timestamps } from "./columns";
+import { media } from "./media";
 import { seoColumns } from "./seo";
 import { users } from "./users";
 
@@ -16,6 +17,8 @@ export const pages = mysqlTable(
     key: enumColumn(CODED_PAGE_KEYS).notNull().unique(),
     title: text().notNull(),
     ...contentColumns,
+    // Hero and card picture for the page; falls back to the coded one, then the share image.
+    featuredImageId: int().references(() => media.id, { onDelete: "set null" }),
     authorId: int().references(() => users.id, { onDelete: "set null" }),
     ...seoColumns(),
     ...timestamps,

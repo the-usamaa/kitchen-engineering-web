@@ -16,7 +16,7 @@ type PageRow = typeof pages.$inferSelect;
  */
 export type PublicPage<K extends CodedPageKey = CodedPageKey> = Omit<
   PageRow,
-  "authorId" | "focusKeyword" | "key"
+  "authorId" | "focusKeyword" | "secondaryKeywords" | "key"
 > & { key: K; path: string };
 
 function toPublic<K extends CodedPageKey>(row: PageRow, key: K): PublicPage<K> {
@@ -54,4 +54,18 @@ export async function getPageBySlug(slug: string): Promise<PublicPage | null> {
     .where(and(eq(pages.slug, slug), ne(pages.key, "home"), isLive(pages)))
     .limit(1);
   return row ? toPublic(row, row.key) : null;
+}
+
+/** A published page by its key, for parents and cross-links whose slug an editor may change. */
+export async function getPageByKey<K extends CodedPageKey>(key: K): Promise<PublicPage<K> | null> {
+  "use cache";
+  cacheLife("max");
+  cacheTag(CACHE_TAGS.pages);
+
+  const [row] = await db
+    .select()
+    .from(pages)
+    .where(and(eq(pages.key, key), isLive(pages)))
+    .limit(1);
+  return row ? toPublic(row, key) : null;
 }

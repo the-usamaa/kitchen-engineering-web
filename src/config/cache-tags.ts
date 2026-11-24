@@ -12,4 +12,5 @@ export const CACHE_TAGS = {
   product: (slug: string) => `product:${slug}`,
   categories: "categories",
   redirects: "redirects",
+  testimonials: "testimonials",
 } as const;

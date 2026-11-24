@@ -14,21 +14,26 @@ const copy = contactCopy.form;
 export function ContactForm({
   whatsappNumber,
   turnstileSiteKey,
+  service,
 }: {
   whatsappNumber: string;
   turnstileSiteKey: string | null;
+  /** Set on a service page: hides the "what do you need" chips and tags the enquiry with the service. */
+  service?: { name: string; heading: string; lede: string };
 }) {
   const { widgetRef, busy, fieldErrors, setFieldErrors, formError, sent, submit, clearError } =
     useEnquiry(turnstileSiteKey);
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const cityRef = useRef<HTMLInputElement>(null);
   const [need, setNeed] = useState<EnquiryNeed>("product");
   const [biz, setBiz] = useState("Café");
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
   const [message, setMessage] = useState("");
 
-  const needLabel = copy.needs.find(([k]) => k === need)?.[1] ?? "";
+  const needLabel = service?.name ?? copy.needs.find(([k]) => k === need)?.[1] ?? "";
   const waMessage =
     `Hi KE, I'm ${name.trim() || "[name]"} (${biz}${city.trim() ? `, ${city.trim()}` : ""}). I need: ${needLabel}. ${message.trim()}`.trim();
 
@@ -39,19 +44,29 @@ export function ContactForm({
     const errs: Record<string, string> = {};
     if (name.trim().length < 2) errs.name = copy.nameError;
     if (!isPakistaniMobile(phone)) errs.phone = copy.phoneError;
+    const email = String(form.get("email") ?? "").trim();
+    if (!email) errs.email = "Your email, please.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      errs.email = "That email doesn't look right.";
+    if (city.trim().length < 2) errs.city = "Your city, please.";
     setFieldErrors(errs);
     if (errs.name) return nameRef.current?.focus();
     if (errs.phone) return phoneRef.current?.focus();
+    if (errs.email) return emailRef.current?.focus();
+    if (errs.city) return cityRef.current?.focus();
     await submit(
       {
-        kind: need === "kitchen" ? "b2b" : "general",
-        need,
+        kind: service || need === "kitchen" ? "b2b" : "general",
+        need: service ? "kitchen" : need,
         name: name.trim(),
         phone,
-        email: String(form.get("email") ?? ""),
+        email,
+        fullContact: true,
         city: city.trim(),
         business: biz,
-        message: message.trim() || `${needLabel} enquiry from the Contact page.`,
+        message: service
+          ? `Service: ${service.name}. ${message.trim() || "Quote request from the service page."}`
+          : message.trim() || `${needLabel} enquiry from the Contact page.`,
         website: String(form.get("website") ?? ""),
       },
       copy.failed,
@@ -79,31 +94,33 @@ export function ContactForm({
     <form className="pg-panel" onSubmit={onSubmit} noValidate>
       <i className="mk tl" aria-hidden="true" style={{ top: -4, left: -4 }} />
       <h2 className="h2" style={{ fontSize: 34, margin: "0 0 8px" }}>
-        {copy.heading}
+        {service?.heading ?? copy.heading}
       </h2>
       <p className="pg-muted" style={{ margin: "0 0 32px" }}>
-        {copy.lede}
+        {service?.lede ?? copy.lede}
       </p>
 
-      <fieldset className="pg-field">
-        <legend className="pg-fl" style={{ marginBottom: 7 }}>
-          {copy.needLegend}
-        </legend>
-        <div className="pg-chips">
-          {ENQUIRY_NEEDS.map((k) => (
-            <label key={k} className="pg-chip">
-              <input
-                type="radio"
-                name="need"
-                value={k}
-                checked={need === k}
-                onChange={() => setNeed(k)}
-              />
-              <span>{copy.needs.find(([key]) => key === k)?.[1]}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      {!service && (
+        <fieldset className="pg-field">
+          <legend className="pg-fl" style={{ marginBottom: 7 }}>
+            {copy.needLegend}
+          </legend>
+          <div className="pg-chips">
+            {ENQUIRY_NEEDS.map((k) => (
+              <label key={k} className="pg-chip">
+                <input
+                  type="radio"
+                  name="need"
+                  value={k}
+                  checked={need === k}
+                  onChange={() => setNeed(k)}
+                />
+                <span>{copy.needs.find(([key]) => key === k)?.[1]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <fieldset className="pg-field">
         <legend className="pg-fl" style={{ marginBottom: 7 }}>
           {copy.bizLegend}
@@ -178,9 +195,19 @@ export function ContactForm({
       <div className="pg-two">
         <div className="pg-field">
           <label className="pg-fl" htmlFor="c-email">
-            Email (optional)
+            Email
           </label>
-          <input id="c-email" name="email" type="email" autoComplete="email" maxLength={254} />
+          <input
+            ref={emailRef}
+            id="c-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            maxLength={254}
+            onInput={() => fieldErrors.email && clearError("email")}
+            aria-invalid={fieldErrors.email ? true : undefined}
+          />
           {fieldErrors.email && <span className="pg-err">{fieldErrors.email}</span>}
         </div>
         <div className="pg-field">
@@ -188,14 +215,21 @@ export function ContactForm({
             City
           </label>
           <input
+            ref={cityRef}
             id="c-city"
             type="text"
+            required
             autoComplete="address-level2"
             placeholder="Karachi"
             maxLength={80}
             value={city}
-            onChange={(e) => setCity(e.target.value)}
+            onChange={(e) => {
+              setCity(e.target.value);
+              if (fieldErrors.city) clearError("city");
+            }}
+            aria-invalid={fieldErrors.city ? true : undefined}
           />
+          {fieldErrors.city && <span className="pg-err">{fieldErrors.city}</span>}
         </div>
       </div>
       <div className="pg-field">

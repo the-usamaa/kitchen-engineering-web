@@ -5,9 +5,13 @@ import { PAGE_IMAGES, PROCESS, aboutCopy } from "@/content/pages";
 import { clientLogos } from "@/content/home";
 import { getPublicSettings } from "@/db/queries/public/settings";
 import { resolveContact } from "@/lib/site/contact";
+import { ProjectsIndex } from "../home/projects-index";
+import "../home/home.css";
+import { SERVICES, SERVICE_CARD_IMG } from "@/content/services";
 import { JsonLd } from "../json-ld";
 import { Reveal } from "../ui/reveal";
 import { BtnLabel, btnClass } from "../ui/site-button";
+import { heroImage } from "./hero-image";
 import { CtaBand, Headline, Label, MarkedFigure, PageHero, Steps } from "./blocks";
 import type { CodedPage, CodedPageProps } from "./types";
 
@@ -15,14 +19,18 @@ const c = aboutCopy;
 
 // Coded page: layout and copy live here and in src/content/pages.ts; the dashboard edits
 // only URL, status and SEO.
-async function AboutPage({ breadcrumbs, jsonLd }: CodedPageProps) {
+async function AboutPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
   const contact = resolveContact((await getPublicSettings()).contact);
+  const hero = await heroImage(page.featuredImageId, {
+    src: PAGE_IMAGES.aboutHero,
+    alt: c.hero.alt,
+  });
   return (
     <main id="main" className="pg">
       <JsonLd nodes={jsonLd} />
       <PageHero
-        image={PAGE_IMAGES.aboutHero}
-        alt={c.hero.alt}
+        image={hero.src}
+        alt={hero.alt}
         breadcrumbs={breadcrumbs}
         title={<Headline parts={c.hero.h1} />}
         lede={c.hero.lede}
@@ -87,6 +95,28 @@ async function AboutPage({ breadcrumbs, jsonLd }: CodedPageProps) {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="sec pg-silver">
+        <div className="site-wrap">
+          <Label>{c.servicesLinks.label}</Label>
+          <h2 className="h2 pg-head" style={{ fontSize: "clamp(30px,3.6vw,54px)" }}>
+            {c.servicesLinks.heading}
+          </h2>
+          <ProjectsIndex
+            bare
+            items={c.servicesLinks.items.map((s) => {
+              const def = Object.values(SERVICES).find((d) => s.href === `/${d.seo.slug}`);
+              return {
+                title: s.name,
+                href: s.href,
+                image: SERVICE_CARD_IMG[def?.key ?? "setup"],
+                alt: def?.alt ?? "A finished commercial kitchen built by Kitchen Engineering",
+                meta: "",
+              };
+            })}
+          />
         </div>
       </section>
 
@@ -181,6 +211,7 @@ async function AboutPage({ breadcrumbs, jsonLd }: CodedPageProps) {
 
       <CtaBand
         image={c.cta.img}
+        position="75% 40%"
         label={c.cta.label}
         heading={c.cta.heading}
         lede={c.cta.lede}

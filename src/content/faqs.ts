@@ -27,7 +27,7 @@ export const FAQS: Faq[] = [
   {
     question: "How long does a full kitchen take?",
     answer:
-      "Most builds take 6 to 10 weeks from approved drawing to handover, depending on size and how much steelwork is custom. We give you a firm date after the site visit.",
+      "It depends on the size of the room and how much steelwork is custom. We give you a firm date after the site visit and once you have approved the drawing.",
     category: "Projects",
   },
   {
@@ -56,8 +56,7 @@ export const FAQS: Faq[] = [
   },
   {
     question: "Do you deliver outside Karachi?",
-    answer:
-      "Yes. We deliver equipment and provide our services all over Pakistan.",
+    answer: "Yes. We deliver equipment and provide our services all over Pakistan.",
     category: "Delivery",
   },
   {
@@ -81,7 +80,7 @@ export const FAQS: Faq[] = [
   {
     question: "Can you make something that isn't in the catalogue?",
     answer:
-      "Yes. Counters, hoods, shelving, trolleys and wash-up lines are made to size in our workshop. Send us a sketch or a measurement.",
+      "Yes. Counters, hoods, shelving, trolleys and wash-up lines are made to size. Send us a sketch or a measurement.",
     category: "Equipment",
   },
   {

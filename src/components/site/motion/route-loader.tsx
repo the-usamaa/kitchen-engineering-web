@@ -71,7 +71,7 @@ export function RouteLoader() {
   }, []);
 
   return (
-    <div className={`rl${busy ? "on" : ""}`} role="status" aria-live="polite">
+    <div className={busy ? "rl on" : "rl"} role="status" aria-live="polite">
       <span className="rl-mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: MARK }} />
       <span className="rl-sr">{busy ? "Loading" : ""}</span>
     </div>

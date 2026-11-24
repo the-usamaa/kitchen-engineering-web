@@ -30,7 +30,12 @@ async function main() {
     if (row.slug !== "home") {
       await db
         .insert(redirects)
-        .values({ fromPath: `/${row.slug}`, toPath: `/${want.slug}`, statusCode: 301, automatic: true })
+        .values({
+          fromPath: `/${row.slug}`,
+          toPath: `/${want.slug}`,
+          statusCode: 301,
+          automatic: true,
+        })
         .onDuplicateKeyUpdate({ set: { toPath: `/${want.slug}` } });
     }
     console.log(`${key}: /${row.slug} -> /${want.slug}`);

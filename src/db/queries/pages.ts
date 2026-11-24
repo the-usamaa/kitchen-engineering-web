@@ -87,7 +87,9 @@ export type CodedPageUpdate = {
     robotsIndex: boolean;
     robotsFollow: boolean;
     focusKeyword: string | null;
+    secondaryKeywords: string | null;
   };
+  featuredImageId: number | null;
 };
 
 export type PathRedirect = { from: string; to: string };
@@ -107,6 +109,7 @@ export async function updateCodedPage(
         status: values.status,
         publishedAt: values.publishedAt,
         scheduledFor: values.scheduledFor,
+        featuredImageId: values.featuredImageId,
         ...values.seo,
       })
       .where(eq(pages.id, id));

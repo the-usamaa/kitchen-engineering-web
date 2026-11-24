@@ -1,0 +1,1 @@
+ALTER TABLE `testimonials` ADD `video_url` text;

@@ -11,7 +11,7 @@
 - Primary goal of the site: B2B leads and catalogue enquiries first; SEO is the traffic channel
 - Content types needed: Static pages (Home, About, B2B, Contact, FAQs, Privacy Policy, Terms) fully coded, with only URL slug, publish status and SEO managed in the dashboard; Case Studies; Products/Catalogue (see docs/02). Location pages: a separate content type, decided later.
 - Languages / regions: English, Pakistan (PKR)
-- Sitemap (approved Phase 0): `/`, `/about`, `/b2b`, `/contact`, `/faqs`, `/products`, `/products/[category]`, `/products/[category]/[slug]`, `/case-studies`, `/case-studies/[slug]`, `/privacy-policy`, `/terms`. Services page deferred; location pages planned later.
+- Sitemap (approved Phase 0): `/`, `/about`, `/commercial-kitchen-setup` (was `/b2b`), `/contact`, `/faqs`, `/products`, `/products/[category]`, `/products/[category]/[slug]`, `/case-studies`, `/case-studies/[slug]`, `/privacy-policy`, `/terms`. Services page deferred; location pages planned later.
 - Catalogue: enquiry-based. Per product either a PKR price range is shown (still with enquiry CTA) or price is "on request". Every product has an enquiry form and a WhatsApp button whose prefilled message identifies the page/product the visitor came from.
 - Sample categories: Coffee Machines, Waffle & Donut Machines, Deck Ovens, Toasters, Panini Grills, Blenders, Slush Machines
 - Reference material (client deliverables, Flow renders, prototypes, Motion Pack): `_reference/` in this folder, gitignored.

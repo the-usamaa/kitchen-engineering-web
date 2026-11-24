@@ -28,6 +28,7 @@ type SeoRecord = {
   seoTitle: string | null;
   seoDescription: string | null;
   focusKeyword: string | null;
+  secondaryKeywords: string | null;
   ogTitle: string | null;
   ogDescription: string | null;
   ogImageId: number | null;
@@ -43,6 +44,7 @@ export function seoFormValues(r: SeoRecord) {
     seoTitle: r.seoTitle,
     seoDescription: r.seoDescription,
     focusKeyword: r.focusKeyword,
+    secondaryKeywords: r.secondaryKeywords,
     ogTitle: r.ogTitle,
     ogDescription: r.ogDescription,
     ogImageId: r.ogImageId,

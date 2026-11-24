@@ -1,5 +1,5 @@
 /**
- * One-off: sets the saved header links to the approved order (adds Contact). Safe to re-run.
+ * One-off: sets the saved header links to the approved order (five links; Contact is the Get a quote button). Safe to re-run.
  *
  *   npm run db:header-nav
  */
@@ -12,12 +12,10 @@ import { isLocalDatabaseUrl } from "../url";
 
 const HEADER = [
   { label: "Catalogue", url: "/products" },
-  { label: "Kitchen Setup", url: "/commercial-kitchen-setup" },
+  { label: "Services", url: "/services" },
   { label: "Case Studies", url: "/case-studies" },
-  { label: "Blog", url: "/blog" },
   { label: "About", url: "/about" },
-  { label: "FAQs", url: "/faqs" },
-  { label: "Contact", url: "/contact" },
+  { label: "Blog", url: "/blog" },
 ];
 
 async function main() {
@@ -39,6 +37,41 @@ async function main() {
         }
       : g,
   );
+  // Footer "Company" group in the approved order; "All services" leaves the Services group.
+  for (const g of footerGroups) {
+    if (g.heading === "Company") {
+      g.items = [
+        { label: "About", url: "/about" },
+        { label: "Services", url: "/services" },
+        { label: "Case Studies", url: "/case-studies" },
+        { label: "Blog", url: "/blog" },
+        { label: "FAQs", url: "/faqs" },
+        { label: "Contact", url: "/contact" },
+      ];
+    }
+    if (g.heading === "Services") g.items = g.items.filter((i) => i.url !== "/services");
+  }
+  // Footer "Services" group, once, ahead of the catalogue group.
+  if (!footerGroups.some((g) => g.heading === "Services")) {
+    footerGroups.splice(
+      Math.max(
+        0,
+        footerGroups.findIndex((g) => g.heading === "Catalogue"),
+      ),
+      0,
+      {
+        heading: "Services",
+        items: [
+          { label: "Commercial kitchen setup", url: "/commercial-kitchen-setup" },
+          { label: "Design and layouts", url: "/commercial-kitchen-design" },
+          { label: "Stainless steel fabrication", url: "/stainless-steel-fabrication" },
+          { label: "Hoods and ventilation", url: "/kitchen-exhaust-hood" },
+          { label: "Kitchen ducting", url: "/kitchen-ducting" },
+          { label: "Maintenance and repair", url: "/commercial-kitchen-maintenance" },
+        ],
+      },
+    );
+  }
   const next = { ...value, header: HEADER, footerGroups };
   await db.update(settings).set({ value: next }).where(eq(settings.key, "navigation"));
   console.log("Header links updated.");

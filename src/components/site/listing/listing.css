@@ -15,7 +15,7 @@
   padding: clamp(28px, 4vw, 56px) 0 clamp(36px, 5vw, 64px);
 }
 .ct-index {
-  min-height: clamp(380px, 56vh, 620px);
+  min-height: clamp(480px, 72vh, 780px);
   display: flex;
   align-items: flex-end;
 }
@@ -49,7 +49,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 24px 48px;
-  align-items: end;
+  align-items: center;
 }
 .back {
   display: inline-flex;
@@ -633,6 +633,14 @@
 }
 
 /* Category page hero: split, the category's own image on the right */
+.cg-hero {
+  min-height: clamp(460px, 66vh, 720px);
+  display: flex;
+  align-items: center;
+}
+.cg-hero > .site-wrap {
+  width: 100%;
+}
 .cg-hero .ct-top {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;

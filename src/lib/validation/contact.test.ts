@@ -29,8 +29,21 @@ describe("contactRequestSchema", () => {
     expect(contactRequestSchema.safeParse({ ...base, email: "" }).success).toBe(true);
     expect(contactRequestSchema.safeParse({ ...base, email: "not-an-email" }).success).toBe(false);
   });
+  it("requires email and city when fullContact is set", () => {
+    expect(contactRequestSchema.safeParse({ ...base, fullContact: true }).success).toBe(false);
+    expect(
+      contactRequestSchema.safeParse({
+        ...base,
+        fullContact: true,
+        email: "a@b.pk",
+        city: "Karachi",
+      }).success,
+    ).toBe(true);
+  });
   it("only allows the general and b2b kinds", () => {
     expect(contactRequestSchema.safeParse({ ...base, kind: "product" }).success).toBe(false);
-    expect(contactRequestSchema.safeParse({ ...base, kind: "b2b", need: "kitchen" }).success).toBe(true);
+    expect(contactRequestSchema.safeParse({ ...base, kind: "b2b", need: "kitchen" }).success).toBe(
+      true,
+    );
   });
 });

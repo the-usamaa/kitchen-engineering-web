@@ -2,19 +2,24 @@ import { Chakra_Petch, Inter, Sora } from "next/font/google";
 
 /*
  * Public site type. Stand-ins until the brand fonts are licensed for the web (docs/07 §5):
- * Chakra Petch 300 to 500 for headings (decision 2026-11-22, replaces Sora) and labels,
- * Inter for body.
+ * Sora for headings and labels, Chakra Petch for the header menu only, Inter for body.
  */
-const head = Chakra_Petch({
-  weight: ["300", "400", "500"],
+const head = Sora({
+  weight: ["200", "300", "400", "500"],
   subsets: ["latin"],
   variable: "--font-head",
   display: "swap",
 });
-const label = Chakra_Petch({
+const label = Sora({
   weight: ["400", "500"],
   subsets: ["latin"],
   variable: "--font-label",
+  display: "swap",
+});
+const nav = Chakra_Petch({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-nav",
   display: "swap",
 });
 const body = Inter({
@@ -24,8 +29,8 @@ const body = Inter({
   display: "swap",
 });
 
-/** Class names that define the three font variables; put on the public site's root element. */
-export const siteFonts = [head, label, body].map((f) => f.variable).join(" ");
+/** Class names that define the four font variables; put on the public site's root element. */
+export const siteFonts = [head, label, nav, body].map((f) => f.variable).join(" ");
 
 /*
  * Admin type: same families as the public site, with weights that work at dashboard sizes

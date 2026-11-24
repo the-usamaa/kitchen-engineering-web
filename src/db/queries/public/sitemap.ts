@@ -5,7 +5,13 @@ import { cacheLife, cacheTag } from "next/cache";
 import { CACHE_TAGS } from "@/config/cache-tags";
 import { db } from "@/db/client";
 import { blogPosts, caseStudies, pages, productCategories, products } from "@/db/schema";
-import { blogPostPath, caseStudyPath, categoryPath, codedPagePath, productPath } from "@/lib/content/paths";
+import {
+  blogPostPath,
+  caseStudyPath,
+  categoryPath,
+  codedPagePath,
+  productPath,
+} from "@/lib/content/paths";
 import { isLive } from "./live";
 
 export type SitemapEntry = { path: string; lastModified: Date; canonicalUrl: string | null };
@@ -17,7 +23,13 @@ export type SitemapEntry = { path: string; lastModified: Date; canonicalUrl: str
 export async function listSitemapEntries(): Promise<SitemapEntry[]> {
   "use cache";
   cacheLife("max");
-  cacheTag(CACHE_TAGS.pages, CACHE_TAGS.caseStudies, CACHE_TAGS.blogPosts, CACHE_TAGS.categories, CACHE_TAGS.products);
+  cacheTag(
+    CACHE_TAGS.pages,
+    CACHE_TAGS.caseStudies,
+    CACHE_TAGS.blogPosts,
+    CACHE_TAGS.categories,
+    CACHE_TAGS.products,
+  );
 
   const category = alias(productCategories, "category");
   const parentCategory = alias(productCategories, "parent_category");

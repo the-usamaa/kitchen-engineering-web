@@ -8,6 +8,13 @@
   margin: 0;
   text-wrap: balance;
 }
+/* A section label sits one step above its heading, the same gap as on the home page. */
+.pg .site-label + h2 {
+  margin-top: 16px;
+}
+.pg .pg-head + .proj-grid {
+  margin-top: clamp(32px, 3.5vw, 48px);
+}
 .pg h3 {
   font-weight: 300;
   font-size: 22px;
@@ -138,6 +145,29 @@
   height: auto;
   object-fit: cover;
 }
+.pg-fig-tall img {
+  aspect-ratio: 4 / 5;
+}
+.pg-card-img {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.pg-card-img img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pg-card:hover .pg-card-img img {
+  transform: scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-card:hover .pg-card-img img {
+    transform: none;
+  }
+}
 .pg-fig figcaption {
   font: 400 11.5px/1.2 var(--font-label);
   letter-spacing: 0.14em;
@@ -196,25 +226,35 @@
   grid-template-columns: repeat(2, 1fr);
   margin-top: 56px;
 }
-.pg-cards.c3 {
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
+.pg-cards.c3,
 .pg-cards.c4 {
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 64px 24px;
+}
+/* Flex, not grid, so a short last row sits centred instead of leaving empty slots. */
+.pg-cards.c3 > * {
+  flex: 0 0 calc((100% - 48px) / 3);
+  min-width: 0;
+}
+.pg-cards.c4 > * {
+  flex: 0 0 calc((100% - 72px) / 4);
+  min-width: 0;
 }
 @media (max-width: 900px) {
-  .pg-cards.c3,
-  .pg-cards.c4 {
-    grid-template-columns: repeat(2, 1fr);
+  .pg-cards.c3 > *,
+  .pg-cards.c4 > * {
+    flex-basis: calc((100% - 24px) / 2);
   }
 }
 @media (max-width: 620px) {
-  .pg-cards,
-  .pg-cards.c3,
-  .pg-cards.c4 {
+  .pg-cards {
     grid-template-columns: 1fr;
+  }
+  .pg-cards.c3 > *,
+  .pg-cards.c4 > * {
+    flex-basis: 100%;
   }
 }
 .pg-card {
@@ -227,6 +267,20 @@
 .pg-card p {
   margin: 10px 0 0;
   color: var(--muted-on-light);
+}
+
+/* Cards on a dark band: light rule and readable text. */
+.pg-dark .pg-card {
+  border-top-color: var(--line-dark);
+}
+.pg-dark .pg-card h3 {
+  color: #fff;
+}
+.pg-dark .pg-card p {
+  color: #d0d0d0;
+}
+.pg-tile-wrap {
+  display: block;
 }
 
 .pg-tile {
@@ -249,7 +303,13 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgb(14 13 13 / 0.9), transparent 62%);
+  background: linear-gradient(
+    0deg,
+    rgb(14 13 13 / 0.94) 0%,
+    rgb(14 13 13 / 0.8) 28%,
+    rgb(14 13 13 / 0.35) 52%,
+    transparent 72%
+  );
 }
 .pg-tile > div {
   position: absolute;
@@ -345,6 +405,22 @@
   margin-top: 11px;
 }
 
+.pg-list.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 48px;
+}
+@media (max-width: 960px) {
+  .pg-list.cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .pg-list.cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .pg-logos {
   display: flex;
   flex-wrap: wrap;
@@ -369,6 +445,13 @@
   color: #fff;
   background: var(--ash);
   padding: clamp(80px, 9vw, 130px) 0;
+  /* Tall enough that the photo is not cut to a thin strip (it was shaving off heads). */
+  min-height: clamp(560px, 72vh, 780px);
+  display: flex;
+  align-items: center;
+}
+.pg-cta > .site-wrap {
+  width: 100%;
 }
 .pg-cta-img {
   object-fit: cover;

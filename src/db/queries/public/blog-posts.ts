@@ -109,7 +109,10 @@ async function loadMoreCards(exceptId: number, category: string | null, limit: n
   return [...same, ...rest].slice(0, limit).map(withPath);
 }
 
-export type PublicBlogPost = Omit<typeof blogPosts.$inferSelect, "authorId" | "focusKeyword"> & {
+export type PublicBlogPost = Omit<
+  typeof blogPosts.$inferSelect,
+  "authorId" | "focusKeyword" | "secondaryKeywords"
+> & {
   path: string;
   related: BlogCard[];
 };

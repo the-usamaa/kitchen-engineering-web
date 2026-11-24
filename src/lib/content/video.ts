@@ -1,10 +1,15 @@
-/** Testimonial videos are linked, not uploaded: YouTube, Vimeo, or a direct https .mp4/.webm file. */
+/** Testimonial videos are linked, not uploaded: YouTube, Vimeo, a direct https .mp4/.webm file, or an .mp4/.webm in this site's /public folder. */
 export type VideoSource =
   { kind: "youtube" | "vimeo"; embed: string } | { kind: "file"; src: string };
 
 const YOUTUBE_ID = /^[\w-]{11}$/;
 
 export function parseVideoUrl(raw: string): VideoSource | null {
+  // A file kept in this site's own /public folder, e.g. /home/reels/client-1.mp4.
+  const local = raw.trim();
+  if (/^\/(?!\/)[\w./-]+\.(mp4|webm)$/i.test(local) && !local.includes("..")) {
+    return { kind: "file", src: local };
+  }
   let url: URL;
   try {
     url = new URL(raw.trim());

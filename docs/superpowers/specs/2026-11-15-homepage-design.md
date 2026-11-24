@@ -46,14 +46,14 @@ The homepage has two jobs: send equipment buyers into the catalogue, and send pe
 
 ## Content and data
 
-| Section | Source |
-| --- | --- |
-| Hero line, button labels, section labels and headings, service paragraph and steps, CTA copy | Coded, `src/content/home.ts` |
-| Categories (6 + View all) | `listPublicCategories()`; first six by `sort_order`, image from `image_id` |
-| Featured products (8) | `listFeaturedProducts(8)`; hover image = the product's second image if present, else no swap |
-| Projects (4) | `listLatestCaseStudies()` preferring `featured`; title, `industry`, `location`, featured image |
-| Contact, WhatsApp number, socials, logo | `getPublicSettings()` |
-| Intro film and hero poster | Static files in `public/home/` (coded page assets, not dashboard media) |
+| Section                                                                                      | Source                                                                                         |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Hero line, button labels, section labels and headings, service paragraph and steps, CTA copy | Coded, `src/content/home.ts`                                                                   |
+| Categories (6 + View all)                                                                    | `listPublicCategories()`; first six by `sort_order`, image from `image_id`                     |
+| Featured products (8)                                                                        | `listFeaturedProducts(8)`; hover image = the product's second image if present, else no swap   |
+| Projects (4)                                                                                 | `listLatestCaseStudies()` preferring `featured`; title, `industry`, `location`, featured image |
+| Contact, WhatsApp number, socials, logo                                                      | `getPublicSettings()`                                                                          |
+| Intro film and hero poster                                                                   | Static files in `public/home/` (coded page assets, not dashboard media)                        |
 
 WhatsApp links use the existing click-to-chat builder with a message naming the page, product or business type.
 

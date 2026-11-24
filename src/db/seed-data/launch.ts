@@ -17,18 +17,35 @@ export type LaunchProduct = {
   overviewHeading?: string;
   overviewIntro?: string;
   /** Tiles in order; `image` is relative to content/launch/images. */
-  features?: { title: string; text: string; image: string; alt: string }[];
+  features?: { title: string; text: string; image?: string; alt?: string }[];
   specifications?: Specification[];
   dimensions?: { width?: number; depth?: number; height?: number; weight?: number };
   /** Sanitized-on-save rich text for "More about this machine". */
   description?: string;
   seoDescription?: string;
+  seoTitle?: string;
+  focusKeyword?: string;
+  /** Comma-separated supporting keywords (editors only). */
+  secondaryKeywords?: string;
+  /** Slug and category the product had before the SEO rewrite; used to add a 301. */
+  oldSlug?: string;
+  oldCategory?: string;
   businessTypes?: BusinessType[];
   powerSource?: PowerSource;
 };
 
 export type Launch = {
-  categories: { slug: string; name: string; description: string; image: string }[];
+  categories: {
+    slug: string;
+    name: string;
+    description: string;
+    image: string;
+    seoTitle?: string;
+    seoDescription?: string;
+    focusKeyword?: string;
+    secondaryKeywords?: string;
+    oldSlug?: string;
+  }[];
   products: LaunchProduct[];
 };
 
@@ -65,7 +82,10 @@ export function launchTemplateValues(p: LaunchProduct, featureImageIds: (number 
     depthMm: p.dimensions?.depth ?? null,
     heightMm: p.dimensions?.height ?? null,
     weightKg: p.dimensions?.weight ?? null,
+    seoTitle: p.seoTitle ?? null,
     seoDescription: p.seoDescription ?? null,
+    focusKeyword: p.focusKeyword ?? null,
+    secondaryKeywords: p.secondaryKeywords ?? null,
     businessTypes: p.businessTypes ?? [],
     powerSource: p.powerSource ?? null,
   };

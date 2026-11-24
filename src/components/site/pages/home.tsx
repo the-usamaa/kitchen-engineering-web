@@ -1,27 +1,21 @@
 import { Hero } from "@/components/site/home/hero";
 import { HeroReveal } from "@/components/site/home/hero-reveal";
-import { CategoryRail, type RailItem } from "@/components/site/home/category-rail";
 import { FeaturedProducts, type ProductItem } from "@/components/site/home/featured-products";
+import { ServicesRow } from "@/components/site/home/services-row";
 import { ClientStrip } from "@/components/site/home/client-strip";
 import { ProcessFilm } from "@/components/site/home/process-film";
 import { ProjectsIndex, type ProjectItem } from "@/components/site/home/projects-index";
 import { StatsBand } from "@/components/site/home/stats-band";
 import { Industries } from "@/components/site/home/industries";
-import { Reels } from "@/components/site/home/reels";
+import { Testimonials, type TestimonialItem } from "@/components/site/home/testimonials";
 import { StartHere } from "@/components/site/home/start-here";
 import "@/components/site/home/home.css";
-import {
-  clientLogos,
-  homeCopy,
-  placeholderCategories,
-  placeholderProducts,
-  placeholderProjects,
-  placeholderReels,
-} from "@/content/home";
+import { clientLogos, homeCopy, placeholderProducts, placeholderProjects } from "@/content/home";
 import { PRODUCTS_BASE, CASE_STUDIES_BASE } from "@/lib/content/paths";
 import { formatPriceRange } from "@/lib/content/price";
 import { resolveContact } from "@/lib/site/contact";
 import { getHomeData } from "@/lib/site/home-data";
+import { parseVideoUrl } from "@/lib/content/video";
 import { JsonLd } from "../json-ld";
 import type { CodedPage, CodedPageProps } from "./types";
 
@@ -29,22 +23,9 @@ import type { CodedPage, CodedPageProps } from "./types";
 // only URL, status and SEO. Sections fall back to the approved placeholder content until the
 // catalogue and case studies have published entries with images.
 async function HomePage({ jsonLd }: CodedPageProps) {
-  const { categories, products, projects, media, settings } = await getHomeData();
+  const { products, projects, testimonials, media, settings } = await getHomeData();
   const contact = resolveContact(settings.contact);
   const url = (id: number | null | undefined) => (id ? (media[id]?.url ?? null) : null);
-
-  const liveCats: RailItem[] = categories
-    .filter((c) => url(c.imageId))
-    .map((c) => ({
-      name: c.name,
-      href: c.path,
-      image: url(c.imageId),
-      alt: media[c.imageId!]?.alt ?? "",
-    }));
-  const cats: RailItem[] =
-    liveCats.length >= 3
-      ? liveCats
-      : placeholderCategories.map((c) => ({ name: c.name, href: c.href, image: c.image, alt: "" }));
 
   const liveProducts: ProductItem[] = products
     .filter((p) => url(p.imageId))
@@ -78,6 +59,16 @@ async function HomePage({ jsonLd }: CodedPageProps) {
   const projs: ProjectItem[] =
     liveProjects.length >= 2 ? liveProjects : placeholderProjects.map((p) => ({ ...p, alt: "" }));
 
+  const quotes: TestimonialItem[] = settings.testimonials.enabled
+    ? testimonials.map((t) => ({
+        quote: t.quote,
+        name: t.name,
+        role: t.role,
+        image: url(t.imageId),
+        video: t.videoUrl ? parseVideoUrl(t.videoUrl) : null,
+      }))
+    : [];
+
   const c = homeCopy;
   return (
     <main id="main">
@@ -90,13 +81,13 @@ async function HomePage({ jsonLd }: CodedPageProps) {
       />
 
       <ClientStrip label={c.clients.label} items={clientLogos} />
-      <CategoryRail
-        items={cats}
-        label={c.categories.label}
-        heading={c.categories.heading}
-        allLabel={c.categories.all}
-        allMeta={c.categories.allMeta}
-        allHref={PRODUCTS_BASE}
+      <ServicesRow
+        label={c.services.label}
+        heading={c.services.heading}
+        lede={c.services.lede}
+        allLabel={c.services.all}
+        allHref="/services"
+        items={c.services.items}
       />
       <FeaturedProducts
         items={prods}
@@ -124,12 +115,10 @@ async function HomePage({ jsonLd }: CodedPageProps) {
         allLabel={c.projects.all}
         allHref={CASE_STUDIES_BASE}
       />
-      <Reels
+      <Testimonials
         label={c.reels.label}
-        heading={c.reels.heading}
-        play={c.reels.play}
-        pause={c.reels.pause}
-        items={placeholderReels}
+        heading={settings.testimonials.heading || c.reels.heading}
+        items={quotes}
       />
       <StartHere
         label={c.start.label}

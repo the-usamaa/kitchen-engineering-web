@@ -10,6 +10,7 @@
  *   npm run db:launch-products -- --publish         also publish every product and category
  *   npm run db:launch-products -- --allow-remote
  */
+import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { eq, inArray, or } from "drizzle-orm";
@@ -29,6 +30,24 @@ async function main() {
   }
   const publish = process.argv.includes("--publish");
   const launch = loadLaunch();
+
+  // Files renamed for SEO (content/launch/renames.json: old name -> new name). Media uploaded
+  // under an old name is renamed in place, so nothing is uploaded twice.
+  const renames = JSON.parse(
+    readFileSync(path.join(process.cwd(), "content/launch/renames.json"), "utf8"),
+  ) as Record<string, string>;
+  for (const [oldName, newName] of Object.entries(renames)) {
+    const [taken] = await db
+      .select({ id: media.id })
+      .from(media)
+      .where(eq(media.originalFilename, newName));
+    if (!taken) {
+      await db
+        .update(media)
+        .set({ originalFilename: newName })
+        .where(eq(media.originalFilename, oldName));
+    }
+  }
 
   const files = [
     ...launch.categories.map((c) => c.image),
@@ -107,6 +126,18 @@ async function main() {
     const featureIds: (number | null)[] = [];
     for (const f of p.features ?? [])
       featureIds.push(f.image ? await upload(f.image, f.alt ?? p.title) : null);
+    // Descriptive alt text for SEO and screen readers (the upload only knows the product name).
+    const alts: [number, string][] = [
+      ...gallery.map((id, n): [number, string] => [
+        id,
+        n === 0 ? p.title : n === 1 ? `${p.title} in use in a commercial kitchen` : p.title,
+      ]),
+      ...featureIds.flatMap((id, n): [number, string][] =>
+        id ? [[id, p.features?.[n]?.alt ?? p.title]] : [],
+      ),
+    ];
+    for (const [id, alt] of alts)
+      await db.update(media).set({ altText: alt }).where(eq(media.id, id));
     const catId = categoryId.get(p.category);
     if (!catId) throw new Error(`${p.sku}: unknown category ${p.category}`);
     const values = {

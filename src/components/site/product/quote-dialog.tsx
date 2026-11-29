@@ -3,9 +3,11 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 
+import { customiseCopy } from "@/content/customise";
 import { productPageCopy } from "@/content/product-page";
 import { ENQUIRY_NEEDS, type EnquiryNeed } from "@/config/constants";
 import { isPakistaniMobile } from "@/lib/validation/quote";
+import { CustomiseField } from "../ui/customise-field";
 import { ArrowIcon, CloseIcon } from "../ui/icons";
 import { loadTurnstile } from "../ui/turnstile";
 import { BtnLabel } from "../ui/site-button";
@@ -46,6 +48,7 @@ export function QuoteDialog({
   const tsToken = useRef<string | undefined>(undefined);
   const [visible, setVisible] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
+  const [customise, setCustomise] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -88,6 +91,7 @@ export function QuoteDialog({
         if (sent) {
           setSent(null);
           setNoteOpen(false);
+          setCustomise(false);
         }
         opener.current?.focus({ preventScroll: true });
       },
@@ -136,6 +140,8 @@ export function QuoteDialog({
           city: String(form.get("city") ?? ""),
           business: String(form.get("business") ?? ""),
           message: String(form.get("message") ?? ""),
+          customise,
+          customisation: String(form.get("customisation") ?? ""),
           website: String(form.get("website") ?? ""),
           turnstileToken: tsToken.current,
           referrer: document.referrer || undefined,
@@ -330,6 +336,11 @@ export function QuoteDialog({
                     />
                   </div>
                 </div>
+                <CustomiseField
+                  on={customise}
+                  onChange={setCustomise}
+                  title={customiseCopy.product}
+                />
                 {noteOpen ? (
                   <div className="f">
                     <label className="fl" htmlFor="qMsg">

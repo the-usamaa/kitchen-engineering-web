@@ -63,7 +63,7 @@ export const showcasePosts: ShowcasePost[] = [
 <p>Aisles that look generous on a drawing feel tight once there are people in them. Aim for walkways of about 1.1 to 1.2 metres between the main stations, and more where staff pass with hot pans. Keep a clear route to the exit and never block a fire exit with storage.</p>
 <blockquote>If two cooks must pass each other more than a few times a service, the layout needs to change, not the cooks.</blockquote>
 <h2>Plan services before you build</h2>
-<p>Ventilation, gas lines, drainage and power are cheap to place on paper and expensive to move later. Decide where the hood, gas isolation valve, floor drains and electrical panels go at the design stage. See how this works in our <a href="/commercial-kitchen-setup">commercial kitchen setup process</a>.</p>
+<p>Ventilation, gas lines, drainage and power are cheap to place on paper and expensive to move later. Decide where the hood, gas isolation valve, floor drains and electrical panels go at the design stage. See how this works in our <a href="/services/commercial-kitchen-setup">commercial kitchen setup process</a>.</p>
 <h2>Common mistakes we fix</h2>
 <ul>
 <li>A dish area that opens straight onto the pass.</li>
@@ -119,7 +119,7 @@ export const showcasePosts: ShowcasePost[] = [
 <li>Staff complaining of heat that was not there before.</li>
 </ul>
 <h2>Plan it from the start</h2>
-<p>Ventilation is cheapest when it is designed with the kitchen, not added after. Our team surveys the site, designs the hood and duct route, fabricates in our workshop and installs it. Read about our <a href="/commercial-kitchen-setup">complete kitchen setup service</a>, or <a href="/contact">talk to us</a> about an existing kitchen that needs fixing.</p>`,
+<p>Ventilation is cheapest when it is designed with the kitchen, not added after. Our team surveys the site, designs the hood and duct route, fabricates in our workshop and installs it. Read about our <a href="/services/commercial-kitchen-setup">complete kitchen setup service</a>, or <a href="/contact">talk to us</a> about an existing kitchen that needs fixing.</p>`,
   },
   {
     slug: "choosing-equipment-for-a-new-cafe-in-karachi",

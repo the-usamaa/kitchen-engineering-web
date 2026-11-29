@@ -1,3 +1,4 @@
+import { MOBILE_ART } from "@/lib/media/mobile-art";
 import { FAQS } from "@/content/faqs";
 import { PAGE_IMAGES } from "@/content/pages";
 import { getPublicSettings } from "@/db/queries/public/settings";
@@ -21,6 +22,7 @@ async function FaqsPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
       <PageHero
         short
         image={hero.src}
+        mobileImage={MOBILE_ART[PAGE_IMAGES.faqHero]}
         alt={hero.alt}
         breadcrumbs={breadcrumbs}
         title={<Headline parts={["Questions, ", "answered", "."]} />}

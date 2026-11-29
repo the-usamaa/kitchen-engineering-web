@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
+    "images": "node scripts/optimize-public-images.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
@@ -20,6 +21,8 @@
     "db:launch": "tsx --env-file-if-exists=.env.local src/db/scripts/reset-local.ts && npm run db:migrate && tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/seed-launch.ts",
     "db:case-studies": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/seed-case-studies.ts",
     "db:blog": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/seed-blog.ts",
+    "db:redirects": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/import-redirects.ts",
+    "db:replace-image": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/replace-launch-image.ts",
     "db:launch-products": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/sync-catalogue.ts",
     "db:contact": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/set-contact.ts",
     "db:launch-extras": "tsx --conditions=react-server --env-file-if-exists=.env.local src/db/scripts/add-launch-extras.ts",
@@ -83,10 +86,11 @@
     "npm": ">=10"
   },
   "allowScripts": {
-    "esbuild@0.18.20": true,
-    "esbuild@0.25.12": true,
     "esbuild@0.28.2": true,
     "unrs-resolver@1.12.2": true,
     "fsevents": false
+  },
+  "overrides": {
+    "esbuild": "^0.28.2"
   }
 }

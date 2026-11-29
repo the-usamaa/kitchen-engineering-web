@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { EnquiryNeed } from "@/config/constants";
+import type { EnquiryService } from "@/config/constants";
 import { loadTurnstile } from "../ui/turnstile";
 
 export type EnquiryInput = {
   kind: "general" | "b2b";
-  need?: EnquiryNeed;
+  services: EnquiryService[];
   name: string;
   phone: string;
   email?: string;

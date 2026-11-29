@@ -1,3 +1,4 @@
+import { MOBILE_ART } from "@/lib/media/mobile-art";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -35,6 +36,7 @@ async function B2bPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
       <JsonLd nodes={[...jsonLd, service]} />
       <PageHero
         image={hero.src}
+        mobileImage={MOBILE_ART[PAGE_IMAGES.b2bHero]}
         alt={hero.alt}
         breadcrumbs={breadcrumbs}
         title={<Headline parts={c.hero.h1} />}
@@ -189,7 +191,7 @@ async function B2bPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
           <p className="pg-lede">
             A full build brings these together. You can also hire us for any one of them.
           </p>
-          <div className="pg-cards c3" style={{ marginTop: 48 }}>
+          <div className="pg-cards c4" style={{ marginTop: 48 }}>
             {SERVICE_KEYS.map((k, i) => (
               <Reveal key={k} className="pg-card">
                 <Label>{`KE / ${String(i + 1).padStart(2, "0")}`}</Label>

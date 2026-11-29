@@ -417,3 +417,15 @@ These are needed to finish the pages. Each would add search value, but none is o
 7. **Industries:** confirm cloud kitchens and bakeries (new site only) alongside restaurants, cafés, hotels, schools, hospitals and catering (live site).
 8. **Locations:** cities with real installs, which decides the location pages.
 9. **Home kitchens:** About says "commercial and home kitchens". Should home kitchens appear anywhere?
+
+## 10. Update 2026-11-28: cold rooms and POS built
+
+- **Cold rooms** (`/cold-rooms`) is added after a client call about "cold line" services. Built as cold rooms only; what the client means by "cold line" is to be confirmed at the next meeting, and the copy changes with it. This replaces "cold rooms as a service: not in this plan".
+- Primary: cold room. Secondary: cold storage, cold store, freezer room, walk in cooler/freezer/chiller, cold room price in pakistan. Data: DataForSEO, Pakistan, `_reference/seo/dataforseo-coldroom/` ($0.23). "cold storage" has the volume (2,400/mo, KD 18) but much of it is likely warehouse storage; "cold room" is 70/mo (KD 46).
+- **POS** (`/restaurant-pos-system`) is built as in §5.7. "pos machine" 2,400/mo (KD 0), "pos system" 1,300 (KD 27), "pos software" 4,400 (KD 18).
+- Homepage: a cold rooms spotlight band and an eight-tile services grid.
+- A further service page may follow; not decided.
+
+## 11. Update 2026-11-28: service pages live under `/services/`
+
+All eight (kitchen setup and the seven service pages) are at `/services/<slug>`; `/services` is the parent. This replaces the root paths in §3 and §5, and the setup-page-as-hub note in §3. The old root paths 308 to the new ones, and the §7 redirect targets take the `/services/` prefix at cut-over.

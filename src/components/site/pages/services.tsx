@@ -1,8 +1,9 @@
+import { MOBILE_ART } from "@/lib/media/mobile-art";
 import Image from "next/image";
 import Link from "next/link";
 
 import { env } from "@/config/env";
-import { setupCopy } from "@/content/pages";
+import { PAGE_IMAGES, setupCopy } from "@/content/pages";
 import { CLIENTS, SERVICES, SERVICE_KEYS, SERVICE_VISUALS, servicesCopy } from "@/content/services";
 import { getPublicSettings } from "@/db/queries/public/settings";
 import { BUILD_PATH } from "@/lib/content/paths";
@@ -53,6 +54,7 @@ async function ServicesPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
       <JsonLd nodes={[...jsonLd, catalogue]} />
       <PageHero
         image={hero.src}
+        mobileImage={MOBILE_ART[PAGE_IMAGES.servicesHero]}
         alt={hero.alt}
         breadcrumbs={breadcrumbs}
         title={<Headline parts={c.hero.h1} />}
@@ -93,7 +95,7 @@ async function ServicesPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
             {c.grid.heading}
           </h2>
           <p className="pg-lede">{c.grid.lede}</p>
-          <div className="pg-cards c3" style={{ marginTop: 48 }}>
+          <div className="pg-cards c4" style={{ marginTop: 48 }}>
             {tiles.map((t, i) => (
               <Reveal key={t.href} className="pg-tile-wrap">
                 <Link href={t.href} className="pg-tile">

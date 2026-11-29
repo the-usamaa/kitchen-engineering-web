@@ -8,6 +8,7 @@ import { EnquiryStatusBadge } from "@/components/admin/leads/enquiry-status-badg
 import { EmptyState } from "@/components/ui/empty-state";
 import { ENQUIRY_STATUSES, ENQUIRY_TYPES } from "@/config/constants";
 import { listEnquiries } from "@/db/queries/leads";
+import { asksForCustomisation } from "@/lib/validation/customisation";
 import { enquiryFiltersFrom, filterQuery } from "@/lib/admin/lead-filters";
 import { requireUser } from "@/lib/auth/session";
 import { formatDateTime } from "@/lib/utils/format";
@@ -82,6 +83,11 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin/
                         <span className="text-muted font-normal"> · {e.company}</span>
                       ) : null}
                       {e.city ? <span className="text-muted font-normal"> · {e.city}</span> : null}
+                      {asksForCustomisation(e.message) ? (
+                        <span className="border-border ml-2 rounded border px-1.5 py-0.5 text-xs font-semibold">
+                          Customisation
+                        </span>
+                      ) : null}
                     </p>
                     <p className="text-muted truncate text-sm">{e.message}</p>
                     <p className="text-muted mt-0.5 text-xs">

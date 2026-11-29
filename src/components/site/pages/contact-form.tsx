@@ -2,11 +2,12 @@
 
 import { useRef, useState, type FormEvent } from "react";
 
-import { ENQUIRY_NEEDS, type EnquiryNeed } from "@/config/constants";
+import { asksForService, ENQUIRY_SERVICES, type EnquiryService } from "@/config/constants";
 import { contactCopy } from "@/content/pages";
 import { isPakistaniMobile } from "@/lib/validation/quote";
 import { BtnLabel, btnClass } from "../ui/site-button";
 import { WhatsAppLink } from "../ui/whatsapp-link";
+import { MultiSelect } from "./multi-select";
 import { useEnquiry } from "./use-enquiry";
 
 const copy = contactCopy.form;
@@ -18,8 +19,8 @@ export function ContactForm({
 }: {
   whatsappNumber: string;
   turnstileSiteKey: string | null;
-  /** Set on a service page: hides the "what do you need" chips and tags the enquiry with the service. */
-  service?: { name: string; heading: string; lede: string };
+  /** Set on a service page: that service starts ticked. */
+  service?: { name: EnquiryService; heading: string; lede: string };
 }) {
   const { widgetRef, busy, fieldErrors, setFieldErrors, formError, sent, submit, clearError } =
     useEnquiry(turnstileSiteKey);
@@ -27,21 +28,23 @@ export function ContactForm({
   const phoneRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const cityRef = useRef<HTMLInputElement>(null);
-  const [need, setNeed] = useState<EnquiryNeed>("product");
+  const [services, setServices] = useState<EnquiryService[]>(service ? [service.name] : []);
+  const servicesRef = useRef<HTMLButtonElement>(null);
   const [biz, setBiz] = useState("Café");
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
   const [message, setMessage] = useState("");
 
-  const needLabel = service?.name ?? copy.needs.find(([k]) => k === need)?.[1] ?? "";
+  const wanted = services.join(", ") || "[service]";
   const waMessage =
-    `Hi KE, I'm ${name.trim() || "[name]"} (${biz}${city.trim() ? `, ${city.trim()}` : ""}). I need: ${needLabel}. ${message.trim()}`.trim();
+    `Hi KE, I'm ${name.trim() || "[name]"} (${biz}${city.trim() ? `, ${city.trim()}` : ""}). I'm asking about: ${wanted}. ${message.trim()}`.trim();
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const phone = String(form.get("phone") ?? "").trim();
     const errs: Record<string, string> = {};
+    if (!services.length) errs.services = copy.servicesError;
     if (name.trim().length < 2) errs.name = copy.nameError;
     if (!isPakistaniMobile(phone)) errs.phone = copy.phoneError;
     const email = String(form.get("email") ?? "").trim();
@@ -50,23 +53,22 @@ export function ContactForm({
       errs.email = "That email doesn't look right.";
     if (city.trim().length < 2) errs.city = "Your city, please.";
     setFieldErrors(errs);
+    if (errs.services) return servicesRef.current?.focus();
     if (errs.name) return nameRef.current?.focus();
     if (errs.phone) return phoneRef.current?.focus();
     if (errs.email) return emailRef.current?.focus();
     if (errs.city) return cityRef.current?.focus();
     await submit(
       {
-        kind: service || need === "kitchen" ? "b2b" : "general",
-        need: service ? "kitchen" : need,
+        kind: asksForService(services) ? "b2b" : "general",
+        services,
         name: name.trim(),
         phone,
         email,
         fullContact: true,
         city: city.trim(),
         business: biz,
-        message: service
-          ? `Service: ${service.name}. ${message.trim() || "Quote request from the service page."}`
-          : message.trim() || `${needLabel} enquiry from the Contact page.`,
+        message: message.trim() || "No details added.",
         website: String(form.get("website") ?? ""),
       },
       copy.failed,
@@ -100,27 +102,19 @@ export function ContactForm({
         {service?.lede ?? copy.lede}
       </p>
 
-      {!service && (
-        <fieldset className="pg-field">
-          <legend className="pg-fl" style={{ marginBottom: 7 }}>
-            {copy.needLegend}
-          </legend>
-          <div className="pg-chips">
-            {ENQUIRY_NEEDS.map((k) => (
-              <label key={k} className="pg-chip">
-                <input
-                  type="radio"
-                  name="need"
-                  value={k}
-                  checked={need === k}
-                  onChange={() => setNeed(k)}
-                />
-                <span>{copy.needs.find(([key]) => key === k)?.[1]}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )}
+      <MultiSelect
+        label={copy.servicesLegend}
+        hint={copy.servicesHint}
+        placeholder={copy.servicesPlaceholder}
+        options={ENQUIRY_SERVICES}
+        value={services}
+        onChange={(next) => {
+          setServices(next);
+          if (fieldErrors.services) clearError("services");
+        }}
+        error={fieldErrors.services}
+        toggleRef={servicesRef}
+      />
       <fieldset className="pg-field">
         <legend className="pg-fl" style={{ marginBottom: 7 }}>
           {copy.bizLegend}

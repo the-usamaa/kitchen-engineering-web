@@ -54,11 +54,13 @@ export const seedCodedPages: Record<CodedPageKey, SeedPage> = {
     secondaryKeywords:
       "commercial kitchen, restaurant kitchen equipment, restaurant setup, cafe setup, bakery setup, commercial kitchen installation, hotel kitchen equipment",
   },
+  "service-cold-rooms": pageOf("coldroom"),
   "service-design": pageOf("design"),
   "service-fabrication": pageOf("fabrication"),
   "service-ventilation": pageOf("ventilation"),
   "service-ducting": pageOf("ducting"),
   "service-maintenance": pageOf("maintenance"),
+  "service-pos": pageOf("pos"),
   contact: {
     title: "Contact",
     slug: "contact",

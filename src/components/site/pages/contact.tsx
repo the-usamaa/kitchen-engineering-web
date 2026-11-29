@@ -1,3 +1,4 @@
+import { MOBILE_ART } from "@/lib/media/mobile-art";
 import { env } from "@/config/env";
 import { contactCopy, PAGE_IMAGES } from "@/content/pages";
 import { getPublicSettings } from "@/db/queries/public/settings";
@@ -28,6 +29,7 @@ async function ContactPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
       <PageHero
         short
         image={hero.src}
+        mobileImage={MOBILE_ART[PAGE_IMAGES.contactHero]}
         alt={hero.alt}
         breadcrumbs={breadcrumbs}
         title={<Headline parts={c.hero.h1} />}

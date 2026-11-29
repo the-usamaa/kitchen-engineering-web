@@ -1,3 +1,4 @@
+import { MOBILE_ART } from "@/lib/media/mobile-art";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -8,6 +9,8 @@ import { resolveContact } from "@/lib/site/contact";
 import { ProjectsIndex } from "../home/projects-index";
 import "../home/home.css";
 import { SERVICES, SERVICE_CARD_IMG } from "@/content/services";
+import { BUILD_PATH } from "@/lib/content/paths";
+import { servicePath } from "./service";
 import { JsonLd } from "../json-ld";
 import { Reveal } from "../ui/reveal";
 import { BtnLabel, btnClass } from "../ui/site-button";
@@ -30,13 +33,14 @@ async function AboutPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
       <JsonLd nodes={jsonLd} />
       <PageHero
         image={hero.src}
+        mobileImage={MOBILE_ART[PAGE_IMAGES.aboutHero]}
         alt={hero.alt}
         breadcrumbs={breadcrumbs}
         title={<Headline parts={c.hero.h1} />}
         lede={c.hero.lede}
       >
         <div className="pg-row">
-          <Link href="/commercial-kitchen-setup" className={btnClass("primary")}>
+          <Link href={BUILD_PATH} className={btnClass("primary")}>
             <BtnLabel>Commercial kitchen setup</BtnLabel>
           </Link>
           <Link href="/contact" className={btnClass("ghost")}>
@@ -107,7 +111,7 @@ async function AboutPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
           <ProjectsIndex
             bare
             items={c.servicesLinks.items.map((s) => {
-              const def = Object.values(SERVICES).find((d) => s.href === `/${d.seo.slug}`);
+              const def = Object.values(SERVICES).find((d) => s.href === servicePath(d.key));
               return {
                 title: s.name,
                 href: s.href,
@@ -217,7 +221,7 @@ async function AboutPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
         lede={c.cta.lede}
         whatsappNumber={contact.whatsappNumber}
         whatsappMessage={c.cta.whatsapp}
-        secondary={{ label: "Commercial kitchen setup", href: "/commercial-kitchen-setup" }}
+        secondary={{ label: "Commercial kitchen setup", href: BUILD_PATH }}
       />
     </main>
   );

@@ -11,11 +11,13 @@ type Faq = { question: string; answer: string };
  * GI is used for ducts) is written as industry background, never as a KE claim.
  */
 export const SERVICE_KEYS = [
+  "coldroom",
   "design",
   "fabrication",
   "ventilation",
   "ducting",
   "maintenance",
+  "pos",
 ] as const;
 export type ServiceKey = (typeof SERVICE_KEYS)[number];
 
@@ -24,6 +26,8 @@ export type ServiceDef = {
   pageKey: CodedPageKey;
   /** Short name for cards, nav and breadcrumbs. */
   name: string;
+  /** Wording for "your … job" in the quote form, when the lowercased name reads badly. */
+  quoteName?: string;
   /** One line for the card on /services and the related-services row. */
   card: string;
   img: string;
@@ -62,7 +66,7 @@ export const CLIENTS = [
 export const servicesCopy = {
   hero: {
     h1: ["Every part of your ", "kitchen", ". One team."] as Parts,
-    lede: "Design, steelwork, hoods, ducting, setup and repair for restaurants, cafés, hotels, schools and hospitals. Hire us for one service or all of them.",
+    lede: "Cold rooms, design, steelwork, hoods, ducting, POS, setup and repair for restaurants, cafés, hotels, schools and hospitals. Hire us for one service or all of them.",
     alt: "A clean commercial kitchen with a stainless steel exhaust hood and work tables",
     img: PAGE_IMAGES.servicesHero,
   },
@@ -144,6 +148,8 @@ export const servicesCopy = {
 export const SERVICE_CARD_IMG: Record<ServiceKey | "setup", string> = {
   setup: "/site/cards/setup-v2.jpg",
   design: "/site/cards/design-v2.jpg",
+  coldroom: "/site/cards/cold-rooms.jpg",
+  pos: "/site/cards/pos.jpg",
   fabrication: "/site/cards/fabrication.jpg",
   ventilation: "/site/cards/ventilation.jpg",
   ducting: "/site/cards/ducting.jpg",
@@ -155,6 +161,26 @@ export const SERVICE_VISUALS: Record<
   ServiceKey,
   { intro: { src: string; alt: string }; detail: { src: string; alt: string } }
 > = {
+  coldroom: {
+    intro: {
+      src: "/site/service-cold-rooms-intro.jpg",
+      alt: "A technician fitting an insulated cold room panel below a cooling unit",
+    },
+    detail: {
+      src: "/site/service-cold-rooms-detail.jpg",
+      alt: "Shelves of vegetables and covered trays inside a walk-in cold room",
+    },
+  },
+  pos: {
+    intro: {
+      src: "/site/service-pos-intro.jpg",
+      alt: "A waiter taking a payment on a touchscreen POS terminal at a restaurant counter",
+    },
+    detail: {
+      src: "/site/service-pos-detail.jpg",
+      alt: "A chef reading orders from a kitchen display screen above the pass",
+    },
+  },
   design: {
     intro: {
       src: "/site/service-design-intro.jpg",
@@ -208,6 +234,102 @@ export const SERVICE_VISUALS: Record<
 };
 
 export const SERVICES: Record<ServiceKey, ServiceDef> = {
+  coldroom: {
+    key: "coldroom",
+    pageKey: "service-cold-rooms",
+    name: "Cold rooms",
+    quoteName: "cold room",
+    card: "Imported walk-in cold rooms, sized to your space.",
+    img: PAGE_IMAGES.serviceColdRooms,
+    alt: "A chef carrying a crate of vegetables out of a walk-in cold room",
+    h1: ["Walk-in ", "cold rooms", " sized to your space."],
+    lede: "Imported commercial cold rooms and walk-in coolers with PU insulated panels, 2 to 20 tons by model, for kitchens, hotels and stores across Pakistan.",
+    intro: {
+      label: "What we do",
+      heading: "Cold storage you can walk into.",
+      paragraphs: [
+        "A cold room is an insulated room with its own cooling unit. It holds far more stock than a row of fridges, and your team can walk in, see everything and take what they need.",
+        "We supply imported commercial cold rooms and walk-in coolers. Panels are stainless or galvanised steel with PU (polyurethane) insulation, and dimensions are made to your model and space.",
+        "They suit restaurants, hotels, catering kitchens, supermarkets and wholesale stores. Tell us what you store and how much, and we will tell you what size makes sense.",
+      ],
+    },
+    steps: {
+      label: "How it works",
+      heading: "Four things to settle.",
+      lede: "Have these ready and your quote is quicker and closer.",
+      items: [
+        { title: "What you store", text: "Vegetables, dairy, meat or drinks, and how much." },
+        { title: "Space", text: "Floor area, ceiling height and the way in." },
+        { title: "Power", text: "Your supply. Cold rooms here run on 380 to 415V, 50Hz." },
+        { title: "Quote", text: "We match a model and size to your answers and price it." },
+      ],
+    },
+    list: {
+      label: "Specifications",
+      heading: "What is in the room.",
+      lede: "Exact figures depend on the model and size you choose.",
+      items: [
+        "Capacity from 2 to 20 tons",
+        "PU insulated stainless or galvanised steel panels",
+        "High-efficiency compressor",
+        "Temperature control",
+        "Anti-condensation panels",
+        "LED lighting",
+        "2 to 10 kW, 380 to 415V, 50Hz",
+        "Custom dimensions",
+      ],
+    },
+    faq: {
+      heading: "Questions about cold rooms.",
+      items: [
+        {
+          question: "What sizes do cold rooms come in?",
+          answer:
+            "Capacity runs from 2 to 20 tons depending on the model, and dimensions are made to your space.",
+        },
+        {
+          question: "What power does a cold room need?",
+          answer:
+            "Between 2 and 10 kW on 380 to 415V, 50Hz, depending on the model. Check your supply before you order.",
+        },
+        {
+          question: "What is the difference between a cold room and a freezer room?",
+          answer:
+            "A cold room, or walk-in chiller, keeps food cold but above freezing. A freezer room holds it frozen. Tell us what you store and we will say what we can supply.",
+        },
+        {
+          question: "How much does a cold room cost in Pakistan?",
+          answer:
+            "The price depends on size, model and your site, so we quote each one. Send us your space and what you store.",
+        },
+        {
+          question: "Do you supply outside Karachi?",
+          answer: "Yes. We deliver equipment and provide our services all over Pakistan.",
+        },
+      ],
+    },
+    related: ["setup", "design", "fabrication"],
+    cta: {
+      heading: "Size your cold room.",
+      lede: "Send us your space and what you need to keep cold.",
+      whatsapp: "Hi KE, I need a cold room. Can we talk?",
+    },
+    schema: {
+      name: "Commercial cold rooms",
+      serviceType: "Walk-in cold room supply for commercial kitchens and food businesses",
+    },
+    seo: {
+      title: "Cold Rooms",
+      seoTitle: "Cold Room & Walk-in Chiller in Pakistan | KE",
+      slug: "cold-rooms",
+      description:
+        "Imported walk-in cold rooms with PU insulated panels, 2 to 20 tons by model, for restaurants, hotels and stores across Pakistan. Ask for a quote.",
+      focusKeyword: "cold room",
+      secondaryKeywords:
+        "cold storage, cold store, freezer room, walk in cooler, walk in freezer, walk in chiller, chiller room, walk in cold room, cold room price in pakistan, cold room panel, commercial refrigeration",
+    },
+  },
+
   design: {
     key: "design",
     pageKey: "service-design",
@@ -744,6 +866,105 @@ export const SERVICES: Record<ServiceKey, ServiceDef> = {
       focusKeyword: "commercial kitchen appliance repair",
       secondaryKeywords:
         "kitchen hood repair, kitchen hood cleaning, hood cleaning, oven repair, commercial dishwasher repair, commercial appliance repair, annual maintenance contract, after sales service, kitchen equipment maintenance",
+    },
+  },
+  pos: {
+    key: "pos",
+    pageKey: "service-pos",
+    name: "POS systems",
+    quoteName: "POS system",
+    card: "Terminals, printers, cash drawers and software.",
+    img: PAGE_IMAGES.servicePos,
+    alt: "A cashier taking an order on a touchscreen POS terminal at a restaurant counter",
+    h1: ["POS that keeps the ", "kitchen", " in sync."],
+    lede: "Branded POS terminals, thermal printers and cash drawers with cloud, inventory and accounting software, installed for you and supported 24/7.",
+    intro: {
+      label: "What we do",
+      heading: "From the order to the pass.",
+      paragraphs: [
+        "A point of sale (POS) system takes the order, prints the bill and sends the order to the kitchen. It also records what sold, so you can see your stock and your day.",
+        "HS Trading Co. imports branded hardware, and Kitchen Engineering is the authorised seller, integrator and local service partner.",
+        "Packages run from entry level to premium. You choose single or dual screen, and a network kitchen printer or a rear kitchen display.",
+      ],
+    },
+    steps: {
+      label: "How it works",
+      heading: "Build your package.",
+      lede: "Pick what your counter needs. We install it.",
+      items: [
+        { title: "Screens", text: "A single or dual screen terminal." },
+        { title: "Kitchen orders", text: "A network kitchen printer or a rear kitchen display." },
+        {
+          title: "Accessories",
+          text: "Cash drawer, receipt printer, wireless keyboard and mouse.",
+        },
+        { title: "Installation", text: "We set up the full package for you." },
+      ],
+    },
+    list: {
+      label: "What's included",
+      heading: "Hardware and software.",
+      lede: "Choose the modules your business uses.",
+      items: [
+        "POS terminals",
+        "Industrial cash drawers",
+        "Fast thermal and receipt printers",
+        "Cloud sync",
+        "Inventory and sales analytics",
+        "Accounting",
+        "Loyalty and CRM",
+        "RFID",
+      ],
+    },
+    proof: {
+      label: "On site",
+      heading: "Who uses our POS.",
+      text: "POS clients include these businesses.",
+      clients: ["Coffee Works", "ASF Foundation"],
+    },
+    faq: {
+      heading: "Questions about POS systems.",
+      items: [
+        {
+          question: "What comes in a POS package?",
+          answer:
+            "A terminal with a single or dual screen, a kitchen printer or kitchen display, a cash drawer, printers and full installation. Packages run from entry level to premium.",
+        },
+        {
+          question: "What can the software do?",
+          answer:
+            "Modules include cloud sync, inventory and sales analytics, accounting, loyalty, CRM and RFID.",
+        },
+        {
+          question: "How do I get support?",
+          answer: "Support runs 24/7 through a WhatsApp group and remote access with AnyDesk.",
+        },
+        {
+          question: "How much does a POS system cost?",
+          answer:
+            "The price depends on the hardware and software you choose, so we quote each package.",
+        },
+      ],
+    },
+    related: ["setup", "design", "maintenance"],
+    cta: {
+      heading: "Plan your counter.",
+      lede: "Tell us how you take orders and we will suggest a package.",
+      whatsapp: "Hi KE, I need a POS system for my business. Can we talk?",
+    },
+    schema: {
+      name: "Restaurant POS systems",
+      serviceType: "Point of sale hardware, software, installation and support",
+    },
+    seo: {
+      title: "POS Systems",
+      seoTitle: "Restaurant POS System in Pakistan: Hardware & Software | KE",
+      slug: "restaurant-pos-system",
+      description:
+        "Branded POS terminals, thermal printers and cash drawers with cloud, inventory and accounting software. Build your package and get 24/7 support.",
+      focusKeyword: "pos system",
+      secondaryKeywords:
+        "restaurant pos system, pos software, point of sale software, pos machine, pos machine price in pakistan, restaurant pos, cloud pos, thermal printer, cash drawer",
     },
   },
 };

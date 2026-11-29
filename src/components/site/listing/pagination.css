@@ -47,7 +47,7 @@
 .pager .step.off {
   opacity: 0.3;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .pager ol a:hover {
     border-color: var(--ash);
   }
@@ -68,7 +68,7 @@
   border-color: #fff;
   color: var(--ash);
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .on-dark .pager ol a:hover {
     border-color: #fff;
   }

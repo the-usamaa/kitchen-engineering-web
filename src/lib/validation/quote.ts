@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { ENQUIRY_NEEDS } from "@/config/constants";
+import { customisationFields } from "./customisation";
 
 /** Pakistani mobile: 03xx xxxxxxx, with an optional +92 / 0092 prefix. Spaces and dashes are ignored. */
 export function isPakistaniMobile(value: string): boolean {
@@ -23,6 +24,7 @@ export const quoteRequestSchema = z.object({
   city: optionalText(80),
   business: optionalText(120),
   message: optionalText(2000),
+  ...customisationFields,
   /** Honeypot: hidden from people, so anything in it means a bot. */
   website: z.string().max(200).optional(),
   turnstileToken: z.string().max(4000).optional(),

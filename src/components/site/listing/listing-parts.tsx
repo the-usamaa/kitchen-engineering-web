@@ -76,7 +76,6 @@ export type CategoryChip = { name: string; href: string; count: number; current?
 export function CategoryHero({
   name,
   description,
-  image,
   count,
   chips,
   insideChips,
@@ -84,7 +83,6 @@ export function CategoryHero({
 }: {
   name: string;
   description: string | null;
-  image: { url: string; alt: string } | null;
   count: number;
   chips: CategoryChip[];
   /** Sub-categories of this category, when it has any. */
@@ -115,7 +113,16 @@ export function CategoryHero({
     </ul>
   );
   return (
-    <section className={`ct-hero cg-hero on-dark${image ? "" : "no-art"}`} aria-labelledby="ct-h">
+    <section className="ct-hero cg-hero on-dark" aria-labelledby="ct-h">
+      <Image
+        className="cg-bg"
+        src="/home/workshop.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        aria-hidden="true"
+      />
       <div className="site-wrap">
         <div className="ct-top">
           <div>
@@ -141,19 +148,6 @@ export function CategoryHero({
               </div>
             </dl>
           </div>
-          {image && (
-            <div className="cg-art rise" style={rise(2).style}>
-              <i className="mk tl" aria-hidden="true" />
-              <i className="mk br" aria-hidden="true" />
-              <Image
-                src={image.url}
-                alt={image.alt || name}
-                fill
-                sizes="(max-width: 860px) 100vw, 45vw"
-                priority
-              />
-            </div>
-          )}
         </div>
         {insideChips.length > 0 && chipRow(insideChips, `${copy.inside} ${name}`)}
         {chipRow(chips, "Other categories", {

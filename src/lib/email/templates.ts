@@ -1,4 +1,5 @@
 import type { EnquiryForEmail } from "./enquiry-notification";
+import { asksForService } from "@/config/constants";
 import { whatsappDigits } from "@/lib/site/whatsapp";
 
 /**
@@ -13,6 +14,13 @@ const TYPE_LABELS = {
   product: "Equipment enquiry",
   b2b: "B2B / project enquiry",
 } as const;
+
+/** A contact or service-page enquiry that ticked a real service gets its own wording. */
+const labelFor = (e: EnquiryForEmail) =>
+  asksForService(e.services) ? "Service enquiry" : TYPE_LABELS[e.type];
+
+const servicesList = (e: EnquiryForEmail) =>
+  e.services?.length ? oneLine(e.services.join(", "), 240) : null;
 
 const C = { ash: "#161515", crimson: "#d40000", grey: "#5c5c5c", line: "#e4e4e4", soft: "#f4f4f4" };
 
@@ -75,11 +83,24 @@ function detailRows(rows: [string, string | null | undefined][]) {
 const messageBlock = (message: string) =>
   `<div style="margin:6px 0 4px;padding:16px 18px;background:${C.soft};border-left:3px solid ${C.crimson};font:15px/1.65 Arial,Helvetica,sans-serif;color:${C.ash}">${multiline(message)}</div>`;
 
+const customisationBlock = (value: string | null | undefined) =>
+  value
+    ? `<div style="margin:6px 0 12px;padding:16px 18px;border:2px solid ${C.crimson};font:15px/1.65 Arial,Helvetica,sans-serif;color:${C.ash}"><strong style="display:block;margin:0 0 6px;font:600 11px/1.5 Arial,Helvetica,sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:${C.crimson}">Customisation requested</strong>${multiline(value)}</div>`
+    : "";
+
+const customisationLines = (value: string | null | undefined) =>
+  value ? ["CUSTOMISATION REQUESTED:", value.trim(), ""] : [];
+
 /** Email to the business. Reply-To is set by the caller to the visitor's address. */
 export function buildAdminEmail(e: EnquiryForEmail, siteUrl: string) {
-  const label = TYPE_LABELS[e.type];
+  const label = labelFor(e);
+  const isService = asksForService(e.services);
+  const services = servicesList(e);
+  const about = e.productTitle ?? (isService ? services : null);
+  // The contact and service forms ask what kind of business it is, not a company name.
+  const companyLabel = e.services?.length ? "Business" : "Company";
   const subject = oneLine(
-    `New ${label.toLowerCase()} from ${e.name}${e.productTitle ? ` – ${e.productTitle}` : ""}`,
+    `New ${label.toLowerCase()}${e.customisation ? " (customisation)" : ""} from ${e.name}${about ? ` – ${about}` : ""}`,
     150,
   );
   const wa = whatsappDigits(e.phone);
@@ -96,8 +117,9 @@ export function buildAdminEmail(e: EnquiryForEmail, siteUrl: string) {
         : null,
     ],
     ["Phone", e.phone ? escapeHtml(oneLine(e.phone, 40)) : null],
+    [isService ? "Services" : "About", services ? escapeHtml(services) : null],
     ["Needs", e.need ? escapeHtml(oneLine(e.need)) : null],
-    ["Company", e.company ? escapeHtml(oneLine(e.company)) : null],
+    [companyLabel, e.company ? escapeHtml(oneLine(e.company)) : null],
     ["City", e.city ? escapeHtml(oneLine(e.city)) : null],
     ["Equipment", e.productTitle ? escapeHtml(oneLine(e.productTitle, 160)) : null],
   ];
@@ -112,9 +134,10 @@ export function buildAdminEmail(e: EnquiryForEmail, siteUrl: string) {
     title: subject,
     preheader: `${name}: ${oneLine(e.message, 90)}`,
     body: `<p style="margin:0 0 4px;font:600 11px/1.4 Arial,Helvetica,sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:${C.crimson}">${escapeHtml(label)} #${e.id}</p>
-<h1 style="margin:0 0 6px;font:600 24px/1.25 Arial,Helvetica,sans-serif">${escapeHtml(name)} sent an enquiry</h1>
+<h1 style="margin:0 0 6px;font:600 24px/1.25 Arial,Helvetica,sans-serif">${escapeHtml(name)} ${isService ? "is asking about a service" : "sent an enquiry"}</h1>
 <p style="margin:0 0 20px;color:${C.grey};font-size:14px">${e.email ? "Press Reply: your answer goes straight to them." : "No email was given; use the phone or WhatsApp."}</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px">${detailRows(rows)}</table>
+${customisationBlock(e.customisation)}
 ${messageBlock(e.message)}
 <div style="margin:22px 0 8px">${buttons}</div>`,
     footer: `Came from: ${escapeHtml(e.sourcePage ?? "unknown page")}${e.referrer ? ` · referrer ${escapeHtml(e.referrer)}` : ""}${campaign ? ` · campaign ${escapeHtml(campaign)}` : ""}`,
@@ -129,11 +152,13 @@ ${messageBlock(e.message)}
     `Name:    ${name}`,
     `Email:   ${e.email ? oneLine(e.email, 254) : "-"}`,
     e.phone ? `Phone:   ${oneLine(e.phone, 40)}` : null,
+    services ? `${isService ? "Services" : "About"}: ${services}` : null,
     e.need ? `Needs:   ${oneLine(e.need)}` : null,
-    e.company ? `Company: ${oneLine(e.company)}` : null,
+    e.company ? `${companyLabel}: ${oneLine(e.company)}` : null,
     e.city ? `City:    ${oneLine(e.city)}` : null,
     e.productTitle ? `Equipment: ${oneLine(e.productTitle, 160)}` : null,
     "",
+    ...customisationLines(e.customisation),
     "Message:",
     e.message.trim(),
     "",
@@ -163,19 +188,30 @@ export function buildConfirmationEmail(
   },
 ) {
   const first = oneLine(e.name, 40).split(" ")[0] || "there";
-  const label = TYPE_LABELS[e.type];
-  const subject = "We've received your enquiry | Kitchen Engineering";
+  const label = labelFor(e);
+  const isService = asksForService(e.services);
+  const services = servicesList(e);
+  const noun = isService ? "service enquiry" : "enquiry";
+  const subject = `We've received your ${noun} | Kitchen Engineering`;
   const rows: [string, string | null][] = [
     ["Enquiry", escapeHtml(label)],
     ["Equipment", e.productTitle ? escapeHtml(oneLine(e.productTitle, 160)) : null],
+    [isService ? "Services" : "About", services ? escapeHtml(services) : null],
     ["Needs", e.need ? escapeHtml(oneLine(e.need)) : null],
+    ["Business", e.services?.length && e.company ? escapeHtml(oneLine(e.company)) : null],
     ["City", e.city ? escapeHtml(oneLine(e.city)) : null],
   ];
-  const steps = [
-    "We read every enquiry and match it with the right person on our team.",
-    "We reply within one working day (Monday to Saturday).",
-    "For a kitchen project we suggest a site visit and measurements before any quote.",
-  ];
+  const steps = isService
+    ? [
+        "The person on our team who handles that service reads your enquiry.",
+        "We reply within one working day (Monday to Saturday), usually with a few questions.",
+        "Where the job needs it, we arrange a site visit and measurements before any quote.",
+      ]
+    : [
+        "We read every enquiry and match it with the right person on our team.",
+        "We reply within one working day (Monday to Saturday).",
+        "For a kitchen project we suggest a site visit and measurements before any quote.",
+      ];
   const buttons = [
     opts.whatsappUrl ? button(opts.whatsappUrl, "Message us on WhatsApp", true) : "",
     button(`tel:${opts.phoneTel}`, opts.phoneDisplay, false),
@@ -186,8 +222,9 @@ export function buildConfirmationEmail(
     title: subject,
     preheader: "Thank you. Here is a copy of what you sent and what happens next.",
     body: `<h1 style="margin:0 0 12px;font:600 24px/1.25 Arial,Helvetica,sans-serif">Thank you, ${escapeHtml(first)}.</h1>
-<p style="margin:0 0 18px">We've received your enquiry and a member of our team will be in touch shortly. Here is a copy for your records.</p>
+<p style="margin:0 0 18px">We've received your ${noun} and a member of our team will be in touch shortly. Here is a copy for your records.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 10px">${detailRows(rows)}</table>
+${customisationBlock(e.customisation)}
 ${messageBlock(e.message)}
 <h2 style="margin:26px 0 8px;font:600 14px/1.4 Arial,Helvetica,sans-serif;letter-spacing:0.12em;text-transform:uppercase">What happens next</h2>
 <ol style="margin:0 0 20px;padding-left:20px;color:${C.ash}">${steps.map((s) => `<li style="margin:0 0 6px">${escapeHtml(s)}</li>`).join("")}</ol>
@@ -199,13 +236,16 @@ ${messageBlock(e.message)}
   const text = [
     `Thank you, ${first}.`,
     "",
-    "We've received your enquiry and a member of our team will be in touch shortly. Here is a copy for your records.",
+    `We've received your ${noun} and a member of our team will be in touch shortly. Here is a copy for your records.`,
     "",
     `Enquiry: ${label}`,
     e.productTitle ? `Equipment: ${oneLine(e.productTitle, 160)}` : null,
+    services ? `${isService ? "Services" : "About"}: ${services}` : null,
     e.need ? `Needs: ${oneLine(e.need)}` : null,
+    e.services?.length && e.company ? `Business: ${oneLine(e.company)}` : null,
     e.city ? `City: ${oneLine(e.city)}` : null,
     "",
+    ...customisationLines(e.customisation),
     "Your message:",
     e.message.trim(),
     "",

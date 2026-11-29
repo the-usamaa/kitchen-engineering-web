@@ -25,6 +25,7 @@ const sample = {
   utmMedium: null,
   utmCampaign: null,
   productTitle: "Two-group espresso machine",
+  customisation: "A narrower body to fit a 700 mm counter, in a matte black finish.",
 };
 
 mkdirSync(".email-preview/brand", { recursive: true });
@@ -40,4 +41,26 @@ writeFileSync(
     email: "info@kitchenengineering.com.pk",
   }).html,
 );
-console.log("Wrote .email-preview/admin.html and .email-preview/visitor.html");
+const service = {
+  ...sample,
+  type: "b2b" as const,
+  need: null,
+  company: "Bakery",
+  sourcePage: "/services/cold-rooms",
+  message: "We need a walk-in cold room behind the bakery, about 8 by 10 feet.",
+  productTitle: null,
+  customisation: null,
+  services: ["Cold rooms", "Hoods and ventilation"],
+};
+writeFileSync(".email-preview/service-admin.html", buildAdminEmail(service, siteUrl).html);
+writeFileSync(
+  ".email-preview/service-visitor.html",
+  buildConfirmationEmail(service, {
+    siteUrl,
+    phoneDisplay: "+92 315 3000476",
+    phoneTel: "+923153000476",
+    whatsappUrl: "https://wa.me/923153000476",
+    email: "info@kitchenengineering.com.pk",
+  }).html,
+);
+console.log("Wrote product and service emails to .email-preview/");

@@ -36,7 +36,7 @@ export function ServicesRow({
             {allLabel} <ArrowIcon />
           </Link>
         </Reveal>
-        <Reveal as="ol" className="ind-grid fire-grid">
+        <Reveal as="ol" className="ind-grid fire-grid svc-grid">
           {items.map((it, i) => (
             <li key={it.href} style={{ display: "contents" }}>
               <Link href={it.href} className="ind fire">

@@ -15,6 +15,7 @@ import { FloatingWhatsApp } from "@/components/site/chrome/floating-whatsapp";
 import { KeLogo } from "@/components/site/motion/ke-logo";
 import { PageLoader } from "@/components/site/motion/page-loader";
 import { KeMotion } from "@/components/site/motion/ke-motion";
+import { TouchHover } from "@/components/site/motion/touch-hover";
 import { SiteCursor } from "@/components/site/ui/site-cursor";
 import { SiteFooter } from "@/components/site/chrome/site-footer";
 import { SiteHeader } from "@/components/site/chrome/site-header";
@@ -83,6 +84,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
       <PageLoader />
       <SiteCursor />
       <KeMotion />
+      <TouchHover />
       <a href="#main" className="skip-link">
         Skip to content
       </a>

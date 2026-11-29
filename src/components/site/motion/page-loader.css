@@ -3,8 +3,11 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
   background: #111;
   opacity: 0;
   visibility: hidden;
@@ -37,4 +40,11 @@
   .kp.out {
     transition: none;
   }
+}
+
+.kp-bar {
+  width: min(240px, 60vw);
+}
+.kp-bar span {
+  text-align: center;
 }

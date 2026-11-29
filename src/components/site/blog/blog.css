@@ -125,14 +125,14 @@
     background 200ms var(--ease),
     border-color 200ms var(--ease);
 }
-@media (hover: hover) and (pointer: fine) {
-  .bl-card:hover .ph img {
+@media (min-width: 0px) {
+  .bl-card:is(:hover, .is-hover) .ph img {
     transform: scale(1.04);
   }
-  .bl-card:hover .t::before {
+  .bl-card:is(:hover, .is-hover) .t::before {
     width: 100%;
   }
-  .bl-card:hover .go {
+  .bl-card:is(:hover, .is-hover) .go {
     background: var(--crimson);
     border-color: var(--crimson);
   }
@@ -216,6 +216,7 @@
 }
 .bl-crumbs {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: clamp(28px, 4vw, 56px);
   font: 400 11.5px var(--font-label);

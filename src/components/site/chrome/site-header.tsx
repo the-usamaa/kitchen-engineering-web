@@ -147,6 +147,7 @@ export function SiteHeader({
         whatsappNumber={whatsappNumber}
         whatsappMessage={whatsappMessage}
         phoneTel={phoneTel}
+        cta={cta}
       />
     </>
   );

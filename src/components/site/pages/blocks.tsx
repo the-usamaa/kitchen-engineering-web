@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { responsiveSrcSet } from "@/lib/media/image-loader";
+import { MOBILE_ART, MOBILE_ART_QUERY } from "@/lib/media/mobile-art";
 import { BtnLabel, btnClass } from "../ui/site-button";
 import { Reveal } from "../ui/reveal";
 import { WhatsAppLink } from "../ui/whatsapp-link";
@@ -26,6 +28,7 @@ export function Label({ children }: { children: ReactNode }) {
 /** Full-width photo hero with scrim and fire glow. Photo is live text-free; copy sits on top. */
 export function PageHero({
   image,
+  mobileImage,
   alt,
   breadcrumbs,
   title,
@@ -34,6 +37,8 @@ export function PageHero({
   children,
 }: {
   image: string;
+  /** Portrait version for phones (see lib/media/mobile-art.ts); defaults to the map's entry. */
+  mobileImage?: string;
   alt: string;
   breadcrumbs: Crumb[];
   title: ReactNode;
@@ -41,15 +46,31 @@ export function PageHero({
   short?: boolean;
   children?: ReactNode;
 }) {
+  const mobile = mobileImage ?? MOBILE_ART[image];
   return (
     <section className={short ? "pg-hero short on-dark" : "pg-hero on-dark"}>
-      <Image className="pg-hero-img" src={image} alt={alt} fill priority sizes="100vw" />
+      {mobile ? (
+        <picture>
+          <source media={MOBILE_ART_QUERY} srcSet={responsiveSrcSet(mobile)} sizes="100vw" />
+          <img
+            className="pg-hero-img pg-hero-pic"
+            src={image}
+            srcSet={responsiveSrcSet(image)}
+            sizes="100vw"
+            alt={alt}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+      ) : (
+        <Image className="pg-hero-img" src={image} alt={alt} fill priority sizes="100vw" />
+      )}
       <canvas className="ke-grid" aria-hidden="true" />
       <div className="site-wrap">
         <nav aria-label="Breadcrumb" className="pg-crumbs">
           {breadcrumbs.map((c, i) => (
             <span key={c.path}>
-              {i > 0 && <span aria-hidden="true">/ </span>}
+              {i > 0 && <span aria-hidden="true">/ </span>}
               {i === breadcrumbs.length - 1 ? (
                 <span aria-current="page">{c.name}</span>
               ) : (

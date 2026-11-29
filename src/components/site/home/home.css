@@ -336,19 +336,19 @@
     border-color 300ms ease,
     transform 300ms var(--ease-out);
 }
-@media (hover: hover) and (pointer: fine) {
-  .cat:hover .img img {
+@media (min-width: 0px) {
+  .cat:is(:hover, .is-hover) .img img {
     transform: scale(1.05);
   }
-  .cat:hover .meta svg {
+  .cat:is(:hover, .is-hover) .meta svg {
     opacity: 1;
     transform: translateX(4px);
   }
-  .cat.all:hover .img {
+  .cat.all:is(:hover, .is-hover) .img {
     background: var(--fire);
     color: var(--ash);
   }
-  .cat.all:hover .go {
+  .cat.all:is(:hover, .is-hover) .go {
     background: #fff;
     color: var(--ash);
     border-color: #fff;
@@ -421,20 +421,15 @@
   color: var(--muted-on-light);
   margin-top: -8px;
 }
-@media (hover: hover) and (pointer: fine) {
-  .prod:hover .img .alt {
+@media (min-width: 0px) {
+  .prod:is(:hover, .is-hover) .img .alt {
     opacity: 1;
     transform: none;
   }
-  .prod:hover .view,
+  .prod:is(:hover, .is-hover) .view,
   .prod:focus-visible .view,
   .prod:focus-within .view {
     transform: none;
-  }
-}
-@media (hover: none) {
-  .prod .view {
-    display: none;
   }
 }
 
@@ -544,7 +539,7 @@
   outline: 2px solid #fff;
   outline-offset: 4px;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .svc-play:hover .disc {
     background: #fff;
     color: var(--ash);
@@ -819,7 +814,7 @@
   color: var(--ash);
   border-color: #fff !important;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .pick:hover {
     border-color: #fff !important;
     transform: translateY(-2px);
@@ -848,7 +843,7 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
   padding-bottom: 3px;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .cta .call:hover {
     color: #fff;
     border-color: #fff;
@@ -1225,15 +1220,15 @@
   color: var(--muted-on-light);
   transition: color 300ms var(--ease-out);
 }
-@media (hover: hover) and (pointer: fine) {
-  .ind:hover {
+@media (min-width: 0px) {
+  .ind:is(:hover, .is-hover) {
     color: #fff;
   }
-  .ind:hover::before {
+  .ind:is(:hover, .is-hover)::before {
     clip-path: inset(0);
   }
-  .ind:hover .n,
-  .ind:hover p {
+  .ind:is(:hover, .is-hover) .n,
+  .ind:is(:hover, .is-hover) p {
     color: var(--grey-300);
   }
 }
@@ -1283,7 +1278,7 @@
   outline: 2px solid var(--ash);
   outline-offset: 2px;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .testi-tools button:hover {
     background: var(--ash);
     color: #fff;
@@ -1541,7 +1536,7 @@
   background: var(--crimson-600);
   transition: transform 200ms var(--ease-out);
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .reel-play:hover i {
     transform: scale(1.08);
   }
@@ -1627,7 +1622,7 @@
   z-index: -1;
   transition: height 0.15s ease;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .reel-bar:hover i,
   .reel-bar:hover::before {
     height: 6px;
@@ -1647,4 +1642,48 @@
   color: #fff;
   background: var(--crimson-600, #e00000);
   cursor: pointer;
+}
+
+/* Touch: no hover, so the second product picture is a sideways swipe (see motion/touch-hover.tsx). */
+@media (hover: none) {
+  .prod:not([data-alt]) .img .alt {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  .prod[data-alt] .img .alt {
+    opacity: 1;
+    transform: none;
+  }
+  .prod .img:has(.alt)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    z-index: 1;
+    width: 26px;
+    height: 3px;
+    translate: -50% 0;
+    background: linear-gradient(90deg, #fff 50%, rgb(255 255 255 / 0.4) 50%);
+    transition: background-position 300ms var(--ease-out);
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    pointer-events: none;
+  }
+  .prod[data-alt] .img:has(.alt)::after {
+    background-position: 0 0;
+  }
+}
+
+/* Phones show a portrait picture; --pos keeps its subject clear of the side crop. */
+@media (max-width: 760px) {
+  .hero .slide .bg img {
+    object-position: var(--pos, 50% 50%);
+  }
+}
+
+/* Services: eight tiles sit 4 + 4 on wide screens */
+@media (min-width: 1101px) {
+  .ind-grid.svc-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }

@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import type { EnquiryService } from "@/config/constants";
 import { env } from "@/config/env";
-import { BUILD_PATH } from "@/lib/content/paths";
+import { BUILD_PATH, codedPagePath } from "@/lib/content/paths";
 import { setupCopy } from "@/content/pages";
 import {
   SERVICES,
@@ -25,7 +26,8 @@ import type { CodedPage, CodedPageProps } from "./types";
 const h2Style = { fontSize: "clamp(30px,3.6vw,54px)" } as const;
 
 /** Public path of a service page, from its default slug (the parent page links the same way). */
-export const servicePath = (key: ServiceKey) => `/${SERVICES[key].seo.slug}`;
+export const servicePath = (key: ServiceKey) =>
+  codedPagePath(SERVICES[key].pageKey, SERVICES[key].seo.slug);
 
 function relatedLink(key: ServiceDef["related"][number]) {
   return key === "setup"
@@ -247,7 +249,7 @@ function makeServicePage(def: ServiceDef): CodedPage {
             <Reveal>
               <Label>Get a quote</Label>
               <h2 className="h2" style={h2Style}>
-                Tell us about your {def.name.toLowerCase()} job.
+                Tell us about your {def.quoteName ?? def.name.toLowerCase()} job.
               </h2>
               <p className="pg-lede">
                 Share your space, your menu and your timeline. We reply within one working day,
@@ -259,9 +261,9 @@ function makeServicePage(def: ServiceDef): CodedPage {
                 whatsappNumber={contact.whatsappNumber}
                 turnstileSiteKey={env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null}
                 service={{
-                  name: def.name,
+                  name: def.name as EnquiryService,
                   heading: "Request a quote.",
-                  lede: `For ${def.name.toLowerCase()}. We reply within one working day.`,
+                  lede: `For ${def.quoteName ?? def.name.toLowerCase()}. We reply within one working day.`,
                 }}
               />
             </Reveal>
@@ -290,6 +292,8 @@ function makeServicePage(def: ServiceDef): CodedPage {
   };
 }
 
+export const coldRoomsPage = makeServicePage(SERVICES.coldroom);
+export const posPage = makeServicePage(SERVICES.pos);
 export const designPage = makeServicePage(SERVICES.design);
 export const fabricationPage = makeServicePage(SERVICES.fabrication);
 export const ventilationPage = makeServicePage(SERVICES.ventilation);

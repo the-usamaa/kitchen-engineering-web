@@ -6,6 +6,7 @@
  *
  *   npm run db:services              local database
  *   npm run db:services -- --allow-remote
+ *   npm run db:services -- --missing-only   only add new pages; leave existing SEO as it is
  */
 import { eq } from "drizzle-orm";
 
@@ -29,6 +30,7 @@ async function main() {
       secondaryKeywords: want.secondaryKeywords,
     };
     const [row] = await db.select({ id: pages.id }).from(pages).where(eq(pages.key, key));
+    if (row && process.argv.includes("--missing-only")) continue;
     if (row) {
       await db.update(pages).set(seo).where(eq(pages.id, row.id));
       console.log(`${key}: SEO updated`);

@@ -16,7 +16,6 @@ import { LISTING_FALLBACK_TITLES } from "@/config/listing-pages";
 import { homeCopy } from "@/content/home";
 import { listingCopy } from "@/content/listing";
 import { getCategoryBySlug, listCatalogue } from "@/db/queries/public/catalogue";
-import { getPublicMedia } from "@/db/queries/public/media";
 import { getHomePage } from "@/db/queries/public/pages";
 import { getPublicSettings } from "@/db/queries/public/settings";
 import { BUILD_PATH, PRODUCTS_BASE } from "@/lib/content/paths";
@@ -78,12 +77,8 @@ export default async function CategoryPage({
   ]);
   if (page > result.pageCount) notFound();
 
-  const [cards, media] = await Promise.all([
-    toListingCards(result.items),
-    getPublicMedia([category.imageId]),
-  ]);
+  const cards = await toListingCards(result.items);
   const { whatsappNumber } = resolveContact(settings.contact);
-  const art = category.imageId ? media[category.imageId] : undefined;
 
   // The top-level category this page belongs to; its sub-categories get their own chip row.
   const top = category.parent ?? category;
@@ -112,7 +107,6 @@ export default async function CategoryPage({
       <CategoryHero
         name={category.name}
         description={category.description}
-        image={art ? { url: art.url, alt: art.alt } : null}
         count={result.total}
         chips={chips}
         insideChips={insideChips}

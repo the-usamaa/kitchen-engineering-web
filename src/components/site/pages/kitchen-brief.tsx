@@ -53,7 +53,7 @@ export function KitchenBrief({
     await submit(
       {
         kind: "b2b",
-        need: "kitchen",
+        services: ["Commercial kitchen setup"],
         name: name.trim(),
         phone,
         city: city.trim(),

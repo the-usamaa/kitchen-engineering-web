@@ -10,6 +10,7 @@ import { eq } from "drizzle-orm";
 
 import { CODED_PAGE_KEYS } from "@/config/constants";
 import { env } from "@/config/env";
+import { codedPagePath } from "@/lib/content/paths";
 import { closeDb, db } from "../client";
 import { pages, redirects } from "../schema";
 import { seedCodedPages } from "../seed-data/pages";
@@ -31,12 +32,12 @@ async function main() {
       await db
         .insert(redirects)
         .values({
-          fromPath: `/${row.slug}`,
-          toPath: `/${want.slug}`,
+          fromPath: codedPagePath(key, row.slug),
+          toPath: codedPagePath(key, want.slug),
           statusCode: 301,
           automatic: true,
         })
-        .onDuplicateKeyUpdate({ set: { toPath: `/${want.slug}` } });
+        .onDuplicateKeyUpdate({ set: { toPath: codedPagePath(key, want.slug) } });
     }
     console.log(`${key}: /${row.slug} -> /${want.slug}`);
   }

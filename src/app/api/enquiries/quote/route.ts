@@ -9,6 +9,7 @@ import { isSameOrigin } from "@/lib/auth/guards";
 import { getRequestMeta } from "@/lib/auth/request";
 import { notifyNewEnquiry } from "@/lib/email/notify";
 import { verifyTurnstile } from "@/lib/site/turnstile";
+import { customisationRequest, withCustomisation } from "@/lib/validation/customisation";
 import { cleanReferrer } from "@/lib/validation/lead-click";
 import { quoteRequestSchema } from "@/lib/validation/quote";
 import { ENQUIRY_NEED_LABELS } from "@/lib/validation/enquiries";
@@ -61,7 +62,7 @@ export async function POST(request: Request) {
 
   const referer = request.headers.get("referer");
   const sourcePage = cleanReferrer(referer ?? undefined) ?? env.NEXT_PUBLIC_SITE_URL;
-  const message =
+  const note =
     data.message || `Quote request: ${product.title}${product.sku ? ` (${product.sku})` : ""}.`;
   const values = {
     type: "product" as const,
@@ -70,7 +71,7 @@ export async function POST(request: Request) {
     phone: data.phone,
     company: data.business || null,
     city: data.city || null,
-    message,
+    message: withCustomisation(note, data),
     need: data.need,
     sourcePage,
     referrer: cleanReferrer(data.referrer),
@@ -87,6 +88,8 @@ export async function POST(request: Request) {
     id,
     ...values,
     need: ENQUIRY_NEED_LABELS[data.need],
+    message: note,
+    customisation: customisationRequest(data),
     productTitle: product.title,
   }).catch(() => false);
 

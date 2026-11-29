@@ -64,7 +64,7 @@
 .back svg {
   transition: transform 250ms var(--ease-out);
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .back:hover {
     color: #fff;
   }
@@ -150,7 +150,7 @@
   opacity: 0.3;
   cursor: default;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .cats-tools .arr:not(:disabled):hover {
     background: #fff;
     color: var(--ash);
@@ -321,12 +321,12 @@
 .cat.all[aria-current="page"] .mosaic img {
   opacity: 0.9;
 }
-@media (hover: hover) and (pointer: fine) {
-  .cat:hover > img {
+@media (min-width: 0px) {
+  .cat:is(:hover, .is-hover) > img {
     opacity: 0.95;
     transform: scale(1.06);
   }
-  .cat:hover {
+  .cat:is(:hover, .is-hover) {
     outline-color: rgba(255, 255, 255, 0.6);
   }
 }
@@ -404,7 +404,7 @@
 .pill.on .chev {
   color: #fff;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .pill select:hover {
     border-color: var(--ash);
   }
@@ -457,7 +457,7 @@
 .chips-f a[aria-current="true"] small {
   color: #cfcfcf;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .chips-f a:hover {
     border-color: var(--ash);
   }
@@ -632,9 +632,9 @@
   }
 }
 
-/* Category page hero: split, the category's own image on the right */
+/* Category page hero: text only (title, description, product count, sub-categories) */
 .cg-hero {
-  min-height: clamp(460px, 66vh, 720px);
+  min-height: clamp(340px, 46vh, 520px);
   display: flex;
   align-items: center;
 }
@@ -642,32 +642,11 @@
   width: 100%;
 }
 .cg-hero .ct-top {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  align-items: center;
-  padding-bottom: clamp(28px, 3.4vw, 48px);
-}
-.cg-hero.no-art .ct-top {
   grid-template-columns: 1fr;
+  padding-bottom: clamp(28px, 3.4vw, 48px);
 }
 .cg-hero .ct-count {
   margin-top: 28px;
-}
-.cg-art {
-  position: relative;
-  aspect-ratio: 4/3;
-  overflow: hidden;
-  background: #0b0b0b;
-}
-.cg-art img {
-  object-fit: cover;
-}
-.cg-art .mk.tl {
-  left: 0;
-  top: 0;
-}
-.cg-art .mk.br {
-  right: 0;
-  bottom: 0;
 }
 .cg-hero .back {
   margin-bottom: 18px;
@@ -713,7 +692,7 @@
   color: var(--ash);
   border-color: #fff;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .subcats a:hover {
     border-color: #fff;
     color: #fff;
@@ -795,7 +774,7 @@
     border-color 200ms ease,
     color 200ms ease;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .pop a:hover {
     border-color: #fff;
     color: #fff;
@@ -825,7 +804,7 @@
 .more-cats .cat {
   color: #fff;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .more-cats .cats-tools .arr:not(:disabled):hover {
     background: var(--ash);
     color: #fff;
@@ -885,14 +864,6 @@
   .cats-tools .arr {
     display: none;
   }
-  .cg-hero .ct-top {
-    grid-template-columns: 1fr;
-  }
-  .cg-art {
-    order: -1;
-    aspect-ratio: 16/10;
-    margin: 0 calc(-1 * var(--site-gutter));
-  }
   .sbox .btn {
     display: none;
   }
@@ -940,4 +911,38 @@
 .sbox .x:active,
 .clear:active {
   transform: scale(0.97);
+}
+
+/* Phones: the next card already peeks in from the edge, which shows the rail scrolls. The fade
+   box sat at the content edge instead of the screen edge and looked like a white block. */
+@media (max-width: 860px) {
+  .cats-shell::after,
+  .more-cats .cats-shell::after {
+    display: none;
+  }
+}
+
+/* Category hero background: the workshop photo (as on the whole-kitchen band) under a dark scrim. */
+.cg-hero .cg-bg {
+  z-index: -3;
+  object-fit: cover;
+}
+.cg-hero::before {
+  z-index: -2;
+  background:
+    radial-gradient(60% 70% at 85% 120%, rgba(254, 0, 0, 0.22), transparent 70%),
+    linear-gradient(
+      90deg,
+      rgba(14, 13, 13, 0.9) 0%,
+      rgba(14, 13, 13, 0.62) 55%,
+      rgba(14, 13, 13, 0.4) 100%
+    ),
+    linear-gradient(0deg, rgba(14, 13, 13, 0.7) 0%, transparent 45%);
+}
+@media (max-width: 860px) {
+  .cg-hero::before {
+    background:
+      radial-gradient(70% 50% at 85% 120%, rgba(254, 0, 0, 0.22), transparent 70%),
+      linear-gradient(180deg, rgba(14, 13, 13, 0.72) 0%, rgba(14, 13, 13, 0.86) 100%);
+  }
 }

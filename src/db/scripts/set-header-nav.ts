@@ -5,9 +5,12 @@
  */
 import { eq } from "drizzle-orm";
 
+import { CODED_PAGE_KEYS } from "@/config/constants";
 import { env } from "@/config/env";
+import { codedPagePath, isServiceChild } from "@/lib/content/paths";
 import { closeDb, db } from "../client";
 import { settings } from "../schema";
+import { seedCodedPages } from "../seed-data/pages";
 import { isLocalDatabaseUrl } from "../url";
 
 const HEADER = [
@@ -62,15 +65,33 @@ async function main() {
       {
         heading: "Services",
         items: [
-          { label: "Commercial kitchen setup", url: "/commercial-kitchen-setup" },
-          { label: "Design and layouts", url: "/commercial-kitchen-design" },
-          { label: "Stainless steel fabrication", url: "/stainless-steel-fabrication" },
-          { label: "Hoods and ventilation", url: "/kitchen-exhaust-hood" },
-          { label: "Kitchen ducting", url: "/kitchen-ducting" },
-          { label: "Maintenance and repair", url: "/commercial-kitchen-maintenance" },
+          { label: "Commercial kitchen setup", url: "/services/commercial-kitchen-setup" },
+          { label: "Cold rooms", url: "/services/cold-rooms" },
+          { label: "Design and layouts", url: "/services/commercial-kitchen-design" },
+          { label: "Stainless steel fabrication", url: "/services/stainless-steel-fabrication" },
+          { label: "Hoods and ventilation", url: "/services/kitchen-exhaust-hood" },
+          { label: "Kitchen ducting", url: "/services/kitchen-ducting" },
+          { label: "Maintenance and repair", url: "/services/commercial-kitchen-maintenance" },
+          { label: "POS systems", url: "/services/restaurant-pos-system" },
         ],
       },
     );
+  }
+  // Service pages moved under /services/: rewrite the saved footer links.
+  for (const item of footerGroups.flatMap((g) => g.items)) {
+    const key = CODED_PAGE_KEYS.find(
+      (k) => isServiceChild(k) && item.url === `/${seedCodedPages[k].slug}`,
+    );
+    if (key) item.url = codedPagePath(key, seedCodedPages[key].slug);
+  }
+  // Newer service pages join an existing footer "Services" group.
+  for (const g of footerGroups.filter((x) => x.heading === "Services")) {
+    for (const item of [
+      { label: "Cold rooms", url: "/services/cold-rooms" },
+      { label: "POS systems", url: "/services/restaurant-pos-system" },
+    ]) {
+      if (!g.items.some((i) => i.url === item.url)) g.items.push(item);
+    }
   }
   const next = { ...value, header: HEADER, footerGroups };
   await db.update(settings).set({ value: next }).where(eq(settings.key, "navigation"));

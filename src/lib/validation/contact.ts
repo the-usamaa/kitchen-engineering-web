@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { ENQUIRY_NEEDS } from "@/config/constants";
+import { ENQUIRY_SERVICES } from "@/config/constants";
 import { isPakistaniMobile } from "./quote";
 
 const optionalText = (max: number) => z.string().trim().max(max).optional().default("");
@@ -13,7 +13,10 @@ const utmValue = z.string().trim().max(100).optional();
 export const contactRequestSchema = z
   .object({
     kind: z.enum(["general", "b2b"]),
-    need: z.enum(ENQUIRY_NEEDS).optional(),
+    services: z
+      .array(z.enum(ENQUIRY_SERVICES))
+      .min(1, "Pick at least one service.")
+      .max(ENQUIRY_SERVICES.length),
     name: z.string().trim().min(2, "Your name, please.").max(120),
     phone: z
       .string()

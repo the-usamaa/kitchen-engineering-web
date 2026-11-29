@@ -124,7 +124,7 @@ html.ke-pre .site-header {
   height: 2px;
   background: var(--fire);
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .nav a:hover .nav-t > span,
   .nav a:hover .nav-t::after {
     transform: translateY(-100%);
@@ -282,7 +282,7 @@ html.ke-pre .site-header .head-r > * {
 .foot a {
   transition: color 150ms ease;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .foot a:hover {
     color: #fff;
   }
@@ -320,7 +320,7 @@ html.ke-pre .site-header .head-r > * {
     background-color 200ms ease,
     color 200ms ease;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .socials a:hover {
     background: #fff;
     color: var(--ash);
@@ -350,7 +350,7 @@ html.ke-pre .site-header .head-r > * {
 .wa-float:active {
   transform: scale(0.95);
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .wa-float:hover {
     background: var(--fire);
     color: var(--ash) !important;
@@ -546,7 +546,7 @@ html.ke-pre .site-header .head-r > * {
   color: var(--muted-on-dark);
   font-size: 14px;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .hs-list a:hover {
     background: rgba(255, 255, 255, 0.08);
   }
@@ -630,7 +630,7 @@ html.ke-pre .site-header .head-r > * {
   background: transparent;
   color: #fff;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .cookie-bar__btn:hover {
     background: var(--fire);
     border-color: var(--fire);

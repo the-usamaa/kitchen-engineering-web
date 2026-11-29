@@ -210,31 +210,31 @@ canvas.ke-grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:n
 /* card: frame line draws round, squares land on two corners, dots point the way */
 .ke-card{position:relative;display:block;background:#17171a;padding:26px;min-height:190px;transition:background .3s;color:inherit;text-decoration:none}
 .ke-card::before{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.55);clip-path:inset(0 100% 100% 0);transition:clip-path .6s var(--ke-reveal);pointer-events:none}
-.ke-card:hover::before,.ke-card:focus-visible::before{clip-path:inset(0)}
+.ke-card:is(:hover, .is-hover)::before,.ke-card:focus-visible::before{clip-path:inset(0)}
 .ke-card .c{position:absolute;width:8px;height:8px;background:var(--ke-red);transform:scale(0);transition:transform .3s var(--ke-land)}
 .ke-card .c.a{left:-4px;top:-4px}.ke-card .c.z{right:-4px;bottom:-4px;transition-delay:.35s}
-.ke-card:hover .c,.ke-card:focus-visible .c{transform:scale(1)}.ke-card:hover{background:#1c1c20}
+.ke-card:is(:hover, .is-hover) .c,.ke-card:focus-visible .c{transform:scale(1)}.ke-card:is(:hover, .is-hover){background:#1c1c20}
 .ke-card .go{position:absolute;right:22px;top:24px;display:flex;gap:4px}.ke-card .go i{width:6px;height:6px;border-radius:50%;background:var(--ke-dim);transition:background .2s}
-.ke-card:hover .go i{background:var(--ke-light)}.ke-card:hover .go i:nth-child(2){transition-delay:.07s}.ke-card:hover .go i:nth-child(3){transition-delay:.14s;background:var(--ke-red)}
+.ke-card:is(:hover, .is-hover) .go i{background:var(--ke-light)}.ke-card:is(:hover, .is-hover) .go i:nth-child(2){transition-delay:.07s}.ke-card:is(:hover, .is-hover) .go i:nth-child(3){transition-delay:.14s;background:var(--ke-red)}
 .ke-card__n{font:500 12px var(--ke-font-accent);letter-spacing:.14em;color:var(--ke-red)}
 /* photo tile: corner markers close in, the picture lights up, the caption gets its bar */
 .ke-photo{position:relative;margin:0;overflow:hidden;background:#000;display:block}
 .ke-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s var(--ke-reveal),filter .5s;filter:saturate(.85) brightness(.82)}
-.ke-photo:hover img{transform:scale(1.06);filter:none}
+.ke-photo:is(:hover, .is-hover) img{transform:scale(1.06);filter:none}
 .ke-photo .c{position:absolute;width:10px;height:10px;background:var(--ke-red);transition:transform .45s var(--ke-land)}
 .ke-photo .c:nth-of-type(1){left:0;top:0;transform:translate(-12px,-12px)}.ke-photo .c:nth-of-type(2){right:0;top:0;transform:translate(12px,-12px)}.ke-photo .c:nth-of-type(3){left:0;bottom:0;transform:translate(-12px,12px)}.ke-photo .c:nth-of-type(4){right:0;bottom:0;transform:translate(12px,12px)}
-.ke-photo:hover .c:nth-of-type(1){transform:translate(16px,16px)}.ke-photo:hover .c:nth-of-type(2){transform:translate(-16px,16px)}.ke-photo:hover .c:nth-of-type(3){transform:translate(16px,-16px)}.ke-photo:hover .c:nth-of-type(4){transform:translate(-16px,-16px)}
+.ke-photo:is(:hover, .is-hover) .c:nth-of-type(1){transform:translate(16px,16px)}.ke-photo:is(:hover, .is-hover) .c:nth-of-type(2){transform:translate(-16px,16px)}.ke-photo:is(:hover, .is-hover) .c:nth-of-type(3){transform:translate(16px,-16px)}.ke-photo:is(:hover, .is-hover) .c:nth-of-type(4){transform:translate(-16px,-16px)}
 .ke-photo figcaption{position:absolute;left:34px;bottom:30px;color:#fff;font:400 13px var(--ke-font-accent);letter-spacing:.14em;text-transform:uppercase;padding-bottom:8px;background:linear-gradient(var(--ke-red),var(--ke-red)) left bottom/0 3px no-repeat;transition:background-size .5s var(--ke-reveal) .1s}
-.ke-photo:hover figcaption{background-size:100% 3px}
+.ke-photo:is(:hover, .is-hover) figcaption{background-size:100% 3px}
 /* product tile: the machine lifts a little, the name gets its bar and square */
 .ke-product{position:relative;display:block;color:inherit;text-decoration:none}
 .ke-product__img{position:relative;overflow:hidden;background:#0c0c0d;aspect-ratio:3/4}
 .ke-product__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ke-land)}
-.ke-product:hover img,.ke-product:focus-visible img{transform:scale(1.045) translateY(-1.2%)}
+.ke-product:is(:hover, .is-hover) img,.ke-product:focus-visible img{transform:scale(1.045) translateY(-1.2%)}
 .ke-product__name{display:flex;justify-content:space-between;align-items:center;padding:14px 0 10px;font:400 12.5px var(--ke-font-accent);letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(var(--ke-red),var(--ke-red)) left bottom/0 2px no-repeat;transition:background-size .5s var(--ke-reveal)}
-.ke-product:hover .ke-product__name,.ke-product:focus-visible .ke-product__name{background-size:100% 2px}
+.ke-product:is(:hover, .is-hover) .ke-product__name,.ke-product:focus-visible .ke-product__name{background-size:100% 2px}
 .ke-product__name::after{content:"";width:6px;height:6px;background:var(--ke-dim);transition:background .2s .25s,transform .4s var(--ke-land) .25s}
-.ke-product:hover .ke-product__name::after{background:var(--ke-red);transform:scale(1.3)}
+.ke-product:is(:hover, .is-hover) .ke-product__name::after{background:var(--ke-red);transform:scale(1.3)}
 
 /* ==========================================================================
    09  STRIPS AND BANNERS

@@ -3,7 +3,7 @@ import { alias } from "drizzle-orm/mysql-core";
 
 import { db } from "@/db/client";
 import { blogPosts, caseStudies, pages, productCategories, products } from "@/db/schema";
-import { productPath } from "@/lib/content/paths";
+import { codedPagePath, isServiceChild, productPath } from "@/lib/content/paths";
 import { isLive } from "./live";
 
 export type PathResolution =
@@ -41,7 +41,11 @@ export async function resolvePublicPath(segments: string[]): Promise<PathResolut
     if (segments.length !== 2) return { kind: "pass" };
     return liveIf(SLUG.test(second) && (await caseStudyIsLive(second)));
   }
-  if (segments.length === 1) return liveIf(SLUG.test(first) && (await pageIsLive(first)));
+  if (first === "services" && segments.length === 2) {
+    const key = SLUG.test(second) ? await livePageKey(second) : null;
+    return liveIf(key !== null && isServiceChild(key));
+  }
+  if (segments.length === 1) return pageResolution(first);
   return { kind: "pass" };
 }
 
@@ -95,12 +99,21 @@ async function blogPostIsLive(slug: string) {
   return Boolean(row);
 }
 
-/** Static pages live at `/slug`; home only at "/", which the proxy never resolves. */
-async function pageIsLive(slug: string) {
+/** Static pages live at `/slug`; a service page asked for there moves to /services/slug. */
+async function pageResolution(slug: string): Promise<PathResolution> {
+  const key = SLUG.test(slug) ? await livePageKey(slug) : null;
+  if (key === null) return { kind: "missing" };
+  return isServiceChild(key)
+    ? { kind: "redirect", to: codedPagePath(key, slug) }
+    : { kind: "live" };
+}
+
+/** Key of the live page with this slug. Home lives only at "/", which is never resolved. */
+async function livePageKey(slug: string) {
   const [row] = await db
-    .select({ id: pages.id })
+    .select({ key: pages.key })
     .from(pages)
     .where(and(eq(pages.slug, slug), ne(pages.key, "home"), isLive(pages)))
     .limit(1);
-  return Boolean(row);
+  return row?.key ?? null;
 }

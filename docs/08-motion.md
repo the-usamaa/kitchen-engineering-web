@@ -50,7 +50,7 @@ JS off → all visible; reduced motion → nothing moves, nothing missing; 375 p
 
 ## Images (Flow)
 
-Generate new page imagery in Google Flow (see the flow skill), Pakistani and documentary in look: real workshops and kitchens in Karachi, South Asian crews, natural light, no stock feel; dark studio shots with red rim light for products (see the pack's `demo-img/` and `_reference/ke-pk-flow/`). Mark AI illustrations as such in captions. Keep raw output in `_reference/`, copy only the final into `public/site/`.
+Generate new page imagery in Google Flow (see the flow skill), Pakistani and documentary in look: real workshops and kitchens in Karachi, South Asian crews, natural light, no stock feel; dark studio shots with red rim light for products (see the pack's `demo-img/` and `_reference/flow/ke-pk-flow/`). Mark AI illustrations as such in captions. Keep raw output in `_reference/`, copy only the final into `public/site/`.
 
 ## Type and contrast (2026-11-22)
 
@@ -86,3 +86,27 @@ The home hero shows each picture as it is: no zoom or Ken Burns. Slides change w
 The old mark-and-wordmark preloader is gone. `motion/page-loader.tsx` is the pack's logo-mark loader (`ke-logo--loading`) on a dark curtain, on every public page load, timed to the page instead of a clock: a page that loads within 300 ms never shows it; a slower one shows it from 300 ms, for at least 500 ms, and the curtain lifts (the pack's heavy-curve wipe) as soon as the window `load` event fires, or after 8 s at most. It is markup plus a tiny inline script, so it works before React hydrates, and it fires `ke:ready` when finished or not needed (the hero and header entrances wait for it only while it is visible). Navigating between pages inside the site uses `RouteLoader` (same mark) instead.
 
 Home page exception: the loader always shows there, from the first paint, for at least 1 s (longer if the page is still loading), as the brand moment. All other pages keep the timed-to-load behaviour above.
+
+## Staging round: speed, touch, loader (2026-11-25)
+
+- **Images:** `npm run images` (scripts/optimize-public-images.mjs) writes WebP copies of every JPG/PNG in `public/{home,site,brand}` at 480/960/1600 px into `public/_w/`. The image loader points `next/image` and the hero `srcset` at them, so nothing in `/public` is resized on the server. Re-run it after adding a picture and commit `public/_w/`. `/_w` is excluded from the proxy and cached for a year; `/home`, `/site`, `/brand` for 30 days, `/motion` for a day.
+- **Touch:** every hover effect on a card (`.cat .prod .ind .pg-card .pg-tile .pg-fig .feat .bl-card .cs-card .kit .ke-card .ke-photo .ke-product`) is written as `:is(:hover, .is-hover)`; `motion/touch-hover.tsx` adds `.is-hover` on touch devices while a card is in the middle of the screen (flame, corner marks, "view" button). Product cards also swipe sideways between their two pictures (`data-alt`). New card hover rules must use the same pattern, and the old `(hover: hover) and (pointer: fine)` guard is gone (blocks use `min-width: 0px`).
+- **Loaders:** `PageLoader` and `RouteLoader` are both a full-screen dark overlay with the logo mark and the pack's fire bar (`ke-bar`) underneath. The bar is not a real percentage: it eases toward 92% while loading and jumps to 100% when the page is ready.
+
+## Mobile art (2026-11-25)
+
+A wide hero photo cropped to a phone screen is blown up and goes soft, so the big full-screen pictures have portrait versions made in Google Flow (9:16, the same scene recomposed, subject in the top ~55%, the lower ~40% left empty for the text, as the wide ones leave the left side empty). They live in `public/home/m/` and `public/site/m/`; `src/lib/media/mobile-art.ts` maps each wide picture to its portrait one (`MOBILE_ART`) and sets where the subject sits (`MOBILE_FOCUS`). The home hero and `PageHero` render a `<picture>` that switches at 760 px; WebP copies come from `npm run images` like everything else.
+
+- Covered: the three home hero slides and the About, Commercial Kitchen Setup (B2B), Contact, FAQs and Services heroes.
+- `PageHero` uses the portrait picture for its page even when a dashboard featured image is set: if the client swaps a hero image in the dashboard, make a new portrait file and update the map, or the phone keeps the old scene.
+- Pictures uploaded in the dashboard (case studies, blog, products) have no portrait version; they use the normal responsive WebP sizes.
+- Originals of the Flow output (768x1376, plus the unused extra variations) are in `_reference/flow/ke-mobile-art/`.
+
+## Fixes (2026-11-25, round 2)
+
+- **Breadcrumbs on phones:** `.pg-crumbs` items no longer break between the "/" and the name; the "/" is glued to the name (non-breaking space) and a long trail wraps item by item. The case study and blog trails also wrap.
+- **Product image audit:** all 104 product photos and 156 feature images in `content/launch/images` were checked. One was broken: `curved-glass-cake-display-chiller-in-use.jpg` was a 2716x1894 collage of nine small copies. It is replaced by a single 896x1200 photo made in Flow. `npm run db:replace-image -- <filename>` swaps a file that is already in the media library (sync-catalogue never replaces by filename); on staging use Dashboard, Media, Replace file instead.
+- `white-espresso-machine.jpg` showed the back of the machine (a plain white panel); replaced with a front three-quarter studio shot made in Flow (896x1200). Same staging step as above: Dashboard, Media, Replace file.
+- Category page hero (`CategoryHero`) is text only: the category picture on the right was removed on desktop and phones (title, description, product count and category chips remain). The dashboard's category image field is no longer shown on the category page.
+- Kitchen-build card in product grids (`KitCard`): the workshop photo (`/home/workshop.jpg`, same as the whole-kitchen band) sits behind a dark scrim, so the card is no longer flat black. On phones the category rails (hero chips and "Explore other categories") no longer have the white fade box at the right; the next card peeking in already shows the rail scrolls.
+- Category page hero (`CategoryHero`) has a background: the workshop photo (`/home/workshop.jpg`, the same one as the whole-kitchen band) under a dark scrim, so the hero is no longer flat black. Text and chips sit over it as before.

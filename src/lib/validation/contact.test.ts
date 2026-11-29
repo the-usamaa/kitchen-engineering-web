@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { ENQUIRY_SERVICES } from "@/config/constants";
+import { setupCopy } from "@/content/pages";
+import { SERVICE_KEYS, SERVICES } from "@/content/services";
 import { contactRequestSchema } from "./contact";
 
 const base = {
@@ -7,6 +10,7 @@ const base = {
   name: "Ali Raza",
   phone: "0300 1234567",
   message: "Need a deck oven.",
+  services: ["Equipment" as const],
 };
 
 describe("contactRequestSchema", () => {
@@ -42,8 +46,16 @@ describe("contactRequestSchema", () => {
   });
   it("only allows the general and b2b kinds", () => {
     expect(contactRequestSchema.safeParse({ ...base, kind: "product" }).success).toBe(false);
-    expect(contactRequestSchema.safeParse({ ...base, kind: "b2b", need: "kitchen" }).success).toBe(
-      true,
+    expect(contactRequestSchema.safeParse({ ...base, kind: "b2b" }).success).toBe(true);
+  });
+  it("needs at least one known service", () => {
+    expect(contactRequestSchema.safeParse({ ...base, services: [] }).success).toBe(false);
+    expect(contactRequestSchema.safeParse({ ...base, services: ["Free money"] }).success).toBe(
+      false,
     );
+  });
+  it("lists every service page by its name", () => {
+    const names = [setupCopy.services.name, ...SERVICE_KEYS.map((k) => SERVICES[k].name)];
+    expect(ENQUIRY_SERVICES).toEqual(expect.arrayContaining(names));
   });
 });

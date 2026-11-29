@@ -200,7 +200,7 @@
 .g-arrows button:active {
   transform: scale(0.94);
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .thumbs button:hover {
     opacity: 1;
   }
@@ -237,7 +237,7 @@
 .back svg {
   transition: transform 250ms var(--ease-out);
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .back:hover {
     color: #fff;
   }
@@ -266,9 +266,11 @@
   border-bottom: 1px solid var(--line-dark);
 }
 .keys div {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  align-content: start;
+  row-gap: 8px;
   padding: 18px 0 16px;
 }
 .keys div + div {
@@ -276,17 +278,20 @@
   border-left: 1px solid var(--line-dark);
 }
 .keys dt {
-  order: 2;
+  grid-row: 2;
   font: 400 11px var(--font-label);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted-on-dark);
 }
 .keys dd {
+  grid-row: 1;
+  align-self: start;
   margin: 0;
   font: 300 clamp(26px, 2.4vw, 36px) / 1 var(--font-head);
   letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .keys dd small {
   margin-left: 4px;
@@ -412,8 +417,8 @@
   object-fit: cover;
   transition: transform 900ms var(--ease-out);
 }
-@media (hover: hover) and (pointer: fine) {
-  .feat:hover .ph img {
+@media (min-width: 0px) {
+  .feat:is(:hover, .is-hover) .ph img {
     transform: scale(1.05);
   }
 }
@@ -652,7 +657,7 @@
 .pd-bar nav a.on::after {
   transform: none;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .pd-bar nav a:hover {
     color: #fff;
   }
@@ -782,7 +787,7 @@ body.bar-on .ke-float {
 .qd-x:active {
   transform: scale(0.94);
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .qd-x:hover {
     border-color: var(--ash);
     background: var(--ash);
@@ -865,7 +870,7 @@ body.bar-on .ke-float {
 .chips label:active span {
   transform: scale(0.97);
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .chips label:hover span {
     border-color: var(--ash);
   }
@@ -1097,6 +1102,25 @@ body.bar-on .ke-float {
   }
   .pd-bar .acts .btn-primary {
     padding: 0 16px;
+  }
+}
+@media (max-width: 560px) {
+  .ctas .btn-primary,
+  .ctas .btn-ghost {
+    flex: 1 1 100%;
+  }
+  .keys dd {
+    font-size: clamp(17px, 4.9vw, 24px);
+  }
+  .keys dd small {
+    margin-left: 3px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  .keys dt {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
   }
 }
 @media (max-width: 420px) {

@@ -5,10 +5,12 @@ import { contactPage } from "./contact";
 import { faqsPage } from "./faqs";
 import { homePage } from "./home";
 import {
+  coldRoomsPage,
   designPage,
   ductingPage,
   fabricationPage,
   maintenancePage,
+  posPage,
   ventilationPage,
 } from "./service";
 import { servicesPage } from "./services";
@@ -22,11 +24,13 @@ export const CODED_PAGES: Record<CodedPageKey, CodedPage> = {
   about: aboutPage,
   services: servicesPage,
   b2b: b2bPage,
+  "service-cold-rooms": coldRoomsPage,
   "service-design": designPage,
   "service-fabrication": fabricationPage,
   "service-ventilation": ventilationPage,
   "service-ducting": ductingPage,
   "service-maintenance": maintenancePage,
+  "service-pos": posPage,
   contact: contactPage,
   faqs: faqsPage,
   privacy: privacyPage,

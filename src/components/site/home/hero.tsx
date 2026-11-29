@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { responsiveSrcSet } from "@/lib/media/image-loader";
+import { MOBILE_ART, MOBILE_ART_QUERY, MOBILE_FOCUS } from "@/lib/media/mobile-art";
 import { splitWords } from "@/lib/site/motion";
 import { SiteButton } from "../ui/site-button";
 
@@ -115,14 +117,29 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
             inert={n === active ? undefined : true}
           >
             <div className="bg" aria-hidden="true">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={s.image}
-                alt=""
-                decoding="async"
-                fetchPriority={n === 0 ? "high" : "low"}
-                loading="eager"
-              />
+              <picture>
+                {MOBILE_ART[s.image] ? (
+                  <source
+                    media={MOBILE_ART_QUERY}
+                    srcSet={responsiveSrcSet(MOBILE_ART[s.image])}
+                    sizes="100vw"
+                  />
+                ) : null}
+                <img
+                  src={s.image}
+                  srcSet={responsiveSrcSet(s.image)}
+                  sizes="100vw"
+                  style={
+                    MOBILE_FOCUS[s.image]
+                      ? ({ "--pos": MOBILE_FOCUS[s.image] } as React.CSSProperties)
+                      : undefined
+                  }
+                  alt=""
+                  decoding="async"
+                  fetchPriority={n === 0 ? "high" : "low"}
+                  loading={n === 0 ? "eager" : "lazy"}
+                />
+              </picture>
             </div>
             <div className="hero-body">
               {s.eyebrow ? <p className="eyebrow">{s.eyebrow}</p> : null}

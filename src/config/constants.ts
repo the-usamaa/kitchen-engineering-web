@@ -19,11 +19,13 @@ export const CODED_PAGE_KEYS = [
   "about",
   "services",
   "b2b",
+  "service-cold-rooms",
   "service-design",
   "service-fabrication",
   "service-ventilation",
   "service-ducting",
   "service-maintenance",
+  "service-pos",
   "contact",
   "faqs",
   "privacy",
@@ -40,6 +42,28 @@ export type EnquiryType = (typeof ENQUIRY_TYPES)[number];
 /** The choice on the product quote popup: this product, several pieces, or a full kitchen build. */
 export const ENQUIRY_NEEDS = ["product", "several", "kitchen"] as const;
 export type EnquiryNeed = (typeof ENQUIRY_NEEDS)[number];
+
+/**
+ * What a visitor can tick on the contact and service-page forms. The first eight are the
+ * service pages (names must match src/content/services.ts); the last two are not services.
+ */
+export const ENQUIRY_SERVICES = [
+  "Commercial kitchen setup",
+  "Cold rooms",
+  "Design and layouts",
+  "Stainless steel fabrication",
+  "Hoods and ventilation",
+  "Kitchen ducting",
+  "Maintenance and repair",
+  "POS systems",
+  "Equipment",
+  "Something else",
+] as const;
+export type EnquiryService = (typeof ENQUIRY_SERVICES)[number];
+
+/** True when at least one ticked option is a real service. */
+export const asksForService = (services: readonly string[] | null | undefined) =>
+  (services ?? []).some((s) => s !== "Equipment" && s !== "Something else");
 
 /** Contact actions that leave the site, so we only learn about them by logging the click. */
 export const LEAD_EVENT_TYPES = ["whatsapp_click", "phone_click", "email_click"] as const;

@@ -8,7 +8,6 @@ import { getRequestMeta } from "@/lib/auth/request";
 import { notifyNewEnquiry } from "@/lib/email/notify";
 import { verifyTurnstile } from "@/lib/site/turnstile";
 import { contactRequestSchema } from "@/lib/validation/contact";
-import { ENQUIRY_NEED_LABELS } from "@/lib/validation/enquiries";
 import { cleanReferrer } from "@/lib/validation/lead-click";
 
 const json = (status: number, body: Record<string, unknown>) => Response.json(body, { status });
@@ -57,8 +56,9 @@ export async function POST(request: Request) {
     phone: data.phone,
     company: data.business || null,
     city: data.city || null,
-    message: data.message,
-    need: data.need ?? null,
+    // No column of its own: the ticked services lead the stored message.
+    message: `Services: ${data.services.join(", ")}\n\n${data.message}`,
+    need: null,
     sourcePage,
     referrer: cleanReferrer(data.referrer),
     utmSource: data.utm?.source || null,
@@ -72,7 +72,9 @@ export async function POST(request: Request) {
   await notifyNewEnquiry({
     id,
     ...values,
-    need: data.need ? ENQUIRY_NEED_LABELS[data.need] : null,
+    need: null,
+    services: data.services,
+    message: data.message,
     productTitle: null,
   }).catch(() => false);
 

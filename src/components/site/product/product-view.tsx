@@ -1,3 +1,4 @@
+import { BUILD_PATH } from "@/lib/content/paths";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
@@ -19,8 +20,6 @@ import { QuoteDialog } from "./quote-dialog";
 const MAX_GALLERY = 6;
 
 type Img = { url: string; alt: string };
-
-const KITCHEN_SETUP_PATH = "/commercial-kitchen-setup";
 
 export type ProductViewProps = {
   id: number;
@@ -235,7 +234,7 @@ export function ProductView(p: ProductViewProps) {
                     <h3>{copy.shared.shippingHeading}</h3>
                     <p>
                       {copy.shared.shipping}{" "}
-                      <Link href={KITCHEN_SETUP_PATH}>{copy.shared.kitchenLink}</Link>.
+                      <Link href={BUILD_PATH}>{copy.shared.kitchenLink}</Link>.
                     </p>
                   </div>
                   <div>

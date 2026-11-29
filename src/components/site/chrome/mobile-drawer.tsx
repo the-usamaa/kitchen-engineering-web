@@ -16,6 +16,7 @@ export function MobileDrawer({
   whatsappNumber,
   whatsappMessage,
   phoneTel,
+  cta,
 }: {
   open: boolean;
   onClose: () => void;
@@ -24,6 +25,7 @@ export function MobileDrawer({
   whatsappNumber: string;
   whatsappMessage: string;
   phoneTel: string;
+  cta: NavItem;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -65,10 +67,13 @@ export function MobileDrawer({
           ))}
         </nav>
         <div className="p-foot">
+          <Link href={cta.href} className={btnClass("primary")} onClick={onClose}>
+            <BtnLabel>{cta.label}</BtnLabel>
+          </Link>
           <WhatsAppLink
             number={whatsappNumber}
             message={whatsappMessage}
-            className={btnClass("primary")}
+            className={btnClass("ghost")}
           >
             <WhatsAppIcon />
             <BtnLabel>WhatsApp us</BtnLabel>

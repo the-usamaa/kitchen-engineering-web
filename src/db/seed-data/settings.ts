@@ -59,12 +59,14 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
       {
         heading: "Services",
         items: [
-          { label: "Commercial kitchen setup", url: "/commercial-kitchen-setup" },
-          { label: "Design and layouts", url: "/commercial-kitchen-design" },
-          { label: "Stainless steel fabrication", url: "/stainless-steel-fabrication" },
-          { label: "Hoods and ventilation", url: "/kitchen-exhaust-hood" },
-          { label: "Kitchen ducting", url: "/kitchen-ducting" },
-          { label: "Maintenance and repair", url: "/commercial-kitchen-maintenance" },
+          { label: "Commercial kitchen setup", url: "/services/commercial-kitchen-setup" },
+          { label: "Cold rooms", url: "/services/cold-rooms" },
+          { label: "Design and layouts", url: "/services/commercial-kitchen-design" },
+          { label: "Stainless steel fabrication", url: "/services/stainless-steel-fabrication" },
+          { label: "Hoods and ventilation", url: "/services/kitchen-exhaust-hood" },
+          { label: "Kitchen ducting", url: "/services/kitchen-ducting" },
+          { label: "Maintenance and repair", url: "/services/commercial-kitchen-maintenance" },
+          { label: "POS systems", url: "/services/restaurant-pos-system" },
         ],
       },
       {

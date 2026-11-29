@@ -124,7 +124,7 @@ button:where(.site *) {
 .site-link svg {
   transition: transform 200ms var(--ease-out);
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .site-link:hover svg {
     transform: translateX(4px);
   }
@@ -222,7 +222,7 @@ button:where(.site *) {
   width: 42px;
   padding: 0;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 0px) {
   .btn:hover {
     color: var(--hover-ink);
     border-color: var(--sweep);
@@ -264,7 +264,7 @@ button:where(.site *) {
   .btn-t::after {
     transition: none;
   }
-  @media (hover: hover) and (pointer: fine) {
+  @media (min-width: 0px) {
     .btn:hover .btn-t > span,
     .btn:hover .btn-t::after {
       transform: none;
@@ -355,4 +355,59 @@ html.ke-fb .hero .hl .w > span {
 }
 html.ke-fb body {
   overflow: auto !important;
+}
+
+/* Customisation box on every enquiry form: always visible, so it isn't missed */
+.site .cust {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--ash);
+  border-left: 3px solid var(--crimson-600);
+  color: var(--ash);
+  text-align: left;
+}
+.site .cust-tick {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.site .cust input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--crimson-600);
+}
+.site .cust b {
+  display: block;
+  font-weight: 500;
+}
+.site .cust small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted-on-light);
+}
+.site .cust-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.site .cust-body label {
+  font-size: 13px;
+}
+.site .cust textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #bdbdbd;
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ash);
+  font: 400 16px var(--font-body);
+  resize: vertical;
+}
+.site .pg-panel > .cust {
+  margin: 0 0 20px;
 }

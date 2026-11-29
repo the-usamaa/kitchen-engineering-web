@@ -48,6 +48,14 @@ const IMAGES: Partial<Record<CodedPageKey, { file: string; alt: string }>> = {
     file: "public/site/service-ventilation.jpg",
     alt: "Two installers fitting a stainless steel exhaust hood in a commercial kitchen",
   },
+  "service-cold-rooms": {
+    file: "public/site/service-cold-rooms.jpg",
+    alt: "A chef carrying a crate of vegetables out of a walk-in cold room",
+  },
+  "service-pos": {
+    file: "public/site/service-pos.jpg",
+    alt: "A cashier taking an order on a touchscreen POS terminal at a restaurant counter",
+  },
   "service-ducting": {
     file: "public/site/service-ducting.jpg",
     alt: "A technician fitting galvanised exhaust ducting above a kitchen hood",

@@ -69,7 +69,7 @@ for f in "$ROOT"/.env "$ROOT"/.env.local "$ROOT"/.env.*.local "$ROOT"/.env.produ
     case "$line" in ''|\#*) continue ;; esac
     key="${line%%=*}"; val="${line#*=}"; val="${val%\"}"; val="${val#\"}"
     [ "${#val}" -ge 12 ] || continue
-    case "$val" in http://localhost*|https://staging.kitchenengineering.com.pk*|https://kitchenengineering.com.pk*) continue ;; esac
+    case "$val" in http://localhost*|https://staging.kitchenengineering.com.pk*|https://kitchenengineering.com.pk*|info@kitchenengineering.com.pk) continue ;; esac  # public addresses ship in the site
     if grep -rqF -- "$val" "$STAGE"; then echo "FAIL  value of $key from $(basename "$f") found in archive"; leaks=1; fi
   done < "$f"
 done

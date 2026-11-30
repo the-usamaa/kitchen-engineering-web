@@ -10,7 +10,7 @@ import { Industries } from "@/components/site/home/industries";
 import { Testimonials, type TestimonialItem } from "@/components/site/home/testimonials";
 import { StartHere } from "@/components/site/home/start-here";
 import "@/components/site/home/home.css";
-import { clientLogos, homeCopy, placeholderProducts, placeholderProjects } from "@/content/home";
+import { clientLogos, homeCopy, placeholderProducts } from "@/content/home";
 import { PRODUCTS_BASE, CASE_STUDIES_BASE } from "@/lib/content/paths";
 import { formatPriceRange } from "@/lib/content/price";
 import { resolveContact } from "@/lib/site/contact";
@@ -20,8 +20,8 @@ import { JsonLd } from "../json-ld";
 import type { CodedPage, CodedPageProps } from "./types";
 
 // Coded page: layout and copy live here and in src/content/home.ts; the dashboard edits
-// only URL, status and SEO. Sections fall back to the approved placeholder content until the
-// catalogue and case studies have published entries with images.
+// only URL, status and SEO. Projects and testimonials show only real published entries and are
+// hidden until there are some; featured products fall back to placeholders on an empty catalogue.
 async function HomePage({ jsonLd }: CodedPageProps) {
   const { products, projects, testimonials, media, settings } = await getHomeData();
   const contact = resolveContact(settings.contact);
@@ -56,9 +56,6 @@ async function HomePage({ jsonLd }: CodedPageProps) {
       alt: media[p.featuredImageId!]?.alt ?? "",
       meta: [p.industry, p.location].filter(Boolean).join(" · "),
     }));
-  const projs: ProjectItem[] =
-    liveProjects.length >= 2 ? liveProjects : placeholderProjects.map((p) => ({ ...p, alt: "" }));
-
   const quotes: TestimonialItem[] = settings.testimonials.enabled
     ? testimonials.map((t) => ({
         quote: t.quote,
@@ -109,7 +106,7 @@ async function HomePage({ jsonLd }: CodedPageProps) {
       <ProcessFilm src={c.process.src} poster={c.process.poster} />
       <StatsBand label={c.stats.label} heading={c.stats.heading} items={c.stats.items} />
       <ProjectsIndex
-        items={projs}
+        items={liveProjects}
         label={c.projects.label}
         heading={c.projects.heading}
         allLabel={c.projects.all}

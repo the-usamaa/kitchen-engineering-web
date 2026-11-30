@@ -134,31 +134,33 @@ async function AboutPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
         </div>
       </section>
 
-      <section className="sec">
-        <div className="site-wrap">
-          <Label>{c.crew.label}</Label>
-          <h2 className="h2 pg-head" style={{ fontSize: "clamp(30px,3.6vw,54px)" }}>
-            {c.crew.heading}
-          </h2>
-          <p className="pg-lede">{c.crew.lede}</p>
-          <div className="pg-cards c3">
-            {c.crew.people.map((p) => (
-              <Reveal key={p.role}>
-                <figure className="pg-fig">
-                  <Image
-                    src={p.img}
-                    alt={p.alt}
-                    width={900}
-                    height={1200}
-                    sizes="(max-width: 620px) 100vw, 33vw"
-                  />
-                  <figcaption>{p.role}</figcaption>
-                </figure>
-              </Reveal>
-            ))}
+      {c.crew.show && (
+        <section className="sec">
+          <div className="site-wrap">
+            <Label>{c.crew.label}</Label>
+            <h2 className="h2 pg-head" style={{ fontSize: "clamp(30px,3.6vw,54px)" }}>
+              {c.crew.heading}
+            </h2>
+            <p className="pg-lede">{c.crew.lede}</p>
+            <div className="pg-cards c3">
+              {c.crew.people.map((p) => (
+                <Reveal key={p.role}>
+                  <figure className="pg-fig">
+                    <Image
+                      src={p.img}
+                      alt={p.alt}
+                      width={900}
+                      height={1200}
+                      sizes="(max-width: 620px) 100vw, 33vw"
+                    />
+                    <figcaption>{p.role}</figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="sec pg-silver">
         <div className="site-wrap">
@@ -180,26 +182,30 @@ async function AboutPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
 
       <section className="sec">
         <div className="site-wrap">
-          <Label>{c.kitchens.label}</Label>
-          <h2 className="h2 pg-head" style={{ fontSize: "clamp(30px,3.6vw,54px)" }}>
-            {c.kitchens.heading}
-          </h2>
-          <div className="pg-cards c4">
-            {c.kitchens.tiles.map((t) => (
-              <Reveal key={t.title} className="pg-tile">
-                <Image
-                  src={t.img}
-                  alt=""
-                  fill
-                  sizes="(max-width: 620px) 100vw, (max-width: 900px) 50vw, 25vw"
-                />
-                <div>
-                  <span className="site-label">{t.tag}</span>
-                  <h3>{t.title}</h3>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          {c.kitchens.show && (
+            <>
+              <Label>{c.kitchens.label}</Label>
+              <h2 className="h2 pg-head" style={{ fontSize: "clamp(30px,3.6vw,54px)" }}>
+                {c.kitchens.heading}
+              </h2>
+              <div className="pg-cards c4">
+                {c.kitchens.tiles.map((t) => (
+                  <Reveal key={t.title} className="pg-tile">
+                    <Image
+                      src={t.img}
+                      alt=""
+                      fill
+                      sizes="(max-width: 620px) 100vw, (max-width: 900px) 50vw, 25vw"
+                    />
+                    <div>
+                      <span className="site-label">{t.tag}</span>
+                      <h3>{t.title}</h3>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </>
+          )}
           <p className="site-label" style={{ margin: "56px 0 26px" }}>
             {c.kitchens.clientsLabel}
           </p>

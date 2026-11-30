@@ -97,7 +97,7 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
     caseStudiesSeoDescription:
       "Commercial kitchen projects by Kitchen Engineering for restaurants, hotels and cafés across Pakistan.",
   },
-  testimonials: { enabled: true, heading: "In their words." },
+  testimonials: { enabled: false, heading: "In their words." },
   seoDefaults: {
     defaultDescription:
       "Commercial kitchen equipment, design and installation in Karachi with delivery and service across Pakistan.",

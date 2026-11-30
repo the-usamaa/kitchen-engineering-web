@@ -116,6 +116,8 @@ export const aboutCopy = {
   },
   process: { label: "How a build runs", heading: "Measured before it's built." },
   crew: {
+    // Hidden until real photos arrive (AI stand-in portraits).
+    show: false as boolean,
     label: "The crew",
     heading: "The people behind your kitchen.",
     lede: "Led by founder Saifuddin Najmuddin, who has worked in this field for 10 years alongside his father. Specialists cover POS systems, kitchen equipment, ventilation and ducting. Certified by Interface and verified by the Pakistan Engineering Council.",
@@ -157,6 +159,8 @@ export const aboutCopy = {
     ],
   },
   kitchens: {
+    // Hidden until real photos arrive (sample photos and captions; the client logos stay).
+    show: false as boolean,
     label: "Kitchens",
     heading: "Kitchens that keep up.",
     tiles: [

@@ -6,7 +6,7 @@ export const caseStudyCopy = {
     count: { one: "Project", many: "Projects" },
     filterLabel: "Filter by industry",
     all: "All",
-    empty: "Nothing here yet.",
+    empty: "Project stories are coming soon.",
     next: "Next",
     prev: "Previous",
   },

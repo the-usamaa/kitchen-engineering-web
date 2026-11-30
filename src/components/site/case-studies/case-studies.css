@@ -102,7 +102,7 @@
       rgba(14, 13, 13, 0.4) 68%,
       rgba(14, 13, 13, 0.15) 100%
     ),
-    url("/site/cases-hero.jpg") center / cover no-repeat;
+    url("/_w/site/cases-hero-1600.webp") center / cover no-repeat;
 }
 .cs-a-hero > .site-wrap {
   width: 100%;

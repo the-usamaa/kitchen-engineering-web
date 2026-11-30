@@ -10,7 +10,7 @@
       rgba(14, 13, 13, 0.5) 55%,
       rgba(14, 13, 13, 0.25) 100%
     ),
-    url("/home/rebrand-1.jpg") center / cover no-repeat;
+    url("/_w/home/rebrand-1-1600.webp") center / cover no-repeat;
   min-height: clamp(440px, 64vh, 700px);
 }
 .bl-a-hero .cs-h1 {

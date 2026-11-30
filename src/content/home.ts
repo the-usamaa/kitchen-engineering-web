@@ -160,7 +160,7 @@ export const homeCopy = {
     cta: "Plan your kitchen",
     imageAlt: "A welder joining a stainless steel counter in the workshop",
   },
-  process: { src: "/home/process.mp4", poster: "/home/process-poster.jpg" },
+  process: { src: "/home/process.mp4", poster: "/_w/home/process-poster-1600.webp" },
   projects: { label: "Projects", heading: "Recent kitchens.", all: "All projects" },
   start: {
     label: "Start here",

@@ -10,7 +10,8 @@ import Link from "next/link";
 import { connection } from "next/server";
 
 import { siteFonts } from "@/app/fonts";
-import { Analytics } from "@/components/site/chrome/analytics";
+import { CookieBanner } from "@/components/site/chrome/analytics";
+import { TrackingTags } from "@/components/site/chrome/tracking-tags";
 import { FloatingWhatsApp } from "@/components/site/chrome/floating-whatsapp";
 import { KeLogo } from "@/components/site/motion/ke-logo";
 import { PageLoader } from "@/components/site/motion/page-loader";
@@ -30,22 +31,14 @@ import { getMaintenanceState } from "@/db/queries/public/maintenance";
 import { getPublicSettings } from "@/db/queries/public/settings";
 import { getCurrentSession } from "@/lib/auth/session";
 import { MaintenanceView } from "@/components/site/maintenance/maintenance-view";
+import { verificationMetadata } from "@/lib/seo/verification";
 import { resolveContact } from "@/lib/site/contact";
 
 export const instant = false;
 
 /** Search Console and Bing site-verification tags (Settings → Analytics), on every public page. */
 export async function generateMetadata(): Promise<Metadata> {
-  const { analytics } = await getPublicSettings();
-  const google = analytics.gscVerification.trim();
-  const bing = analytics.bingVerification.trim();
-  if (!google && !bing) return {};
-  return {
-    verification: {
-      ...(google ? { google } : {}),
-      ...(bing ? { other: { "msvalidate.01": bing } } : {}),
-    },
-  };
+  return verificationMetadata((await getPublicSettings()).analytics);
 }
 
 // Runs before first paint: marks JS as available (reveals hide only then).
@@ -61,7 +54,12 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
   const maintenance = await getMaintenanceState();
   const adminSession = maintenance.enabled ? await getCurrentSession() : null;
   if (maintenance.enabled && !adminSession) {
-    return <MaintenanceView state={maintenance} contact={contact} />;
+    return (
+      <>
+        <TrackingTags settings={settings} />
+        <MaintenanceView state={maintenance} contact={contact} />
+      </>
+    );
   }
   const nav = settings.navigation.header.length
     ? settings.navigation.header.map((n) => ({ label: n.label, href: n.url }))
@@ -106,10 +104,12 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
         socials={settings.social.links}
         logoSlot={<KeLogo />}
       />
-      <Analytics
-        enabled={!env.NEXT_PUBLIC_NOINDEX}
-        ga4Id={settings.analytics.ga4MeasurementId}
-        clarityId={settings.analytics.clarityProjectId}
+      <TrackingTags settings={settings} />
+      <CookieBanner
+        enabled={
+          !env.NEXT_PUBLIC_NOINDEX &&
+          Boolean(settings.analytics.ga4MeasurementId || settings.analytics.clarityProjectId)
+        }
         banner={settings.cookieBanner}
       />
       <FloatingWhatsApp

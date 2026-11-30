@@ -65,6 +65,7 @@ export const privacyCopy = {
             "Essential cookies that keep the site secure and remember basic settings.",
           ],
         },
+        "Where a cookie notice is shown, Google Analytics and Clarity run without cookies until you accept. If you decline, they are not loaded again in that browser.",
         "You can block or delete cookies in your browser settings, and the site will still work, although some features may behave differently.",
       ],
     },

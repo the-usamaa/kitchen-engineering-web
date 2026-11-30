@@ -99,7 +99,7 @@ What the first deployment showed. Trust these over guesses; re-check if Hostinge
 - Changes go to staging first, then the same commit to production. Never straight to production.
 - The old WordPress site was deleted. Its All-in-One WP Migration backup is in `/home/u217069425/ke-backups/`.
 - **Never delete or re-create the main website without saving the DNS zone first.** Doing so on 2026-11-30 removed the Google Workspace MX, DKIM, DMARC, site verification and staging records; they were re-added by hand (hPanel → Domains → DNS; its history tab lists removed records). Mail is Google Workspace, not Hostinger Email.
-- Opening to search later: set `NEXT_PUBLIC_NOINDEX=false` and redeploy, allow indexing in Settings → Search engines, turn coming soon off in Settings → Maintenance mode.
+- Production runs with `NEXT_PUBLIC_NOINDEX=false` (true only on staging; it also switches analytics off there). Opening to search later is dashboard-only: allow indexing in Settings → Search engines and turn coming soon off in Settings → Maintenance mode.
 
 ## Environment variables (example names)
 

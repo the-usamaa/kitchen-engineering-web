@@ -2,6 +2,12 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-11-30 — Analytics are independent of indexing; tags load cookieless before consent (user's choice)
+
+- **Decision:** the live site runs with `NEXT_PUBLIC_NOINDEX=false`; hiding it from search engines is only Settings → Search engines (like WordPress). The variable stays `true` on staging, which also keeps analytics off there. GA4 and Clarity are inline in the server HTML, including on the maintenance page, so setup checkers find them. With the cookie banner off in Settings everything is collected, ad storage included. With it on, they run consent-denied (no cookies) until the visitor chooses; accept allows analytics cookies, decline stops them loading, and ad storage stays denied.
+- **Why:** with the tags injected only after consent, and switched off by the noindex variable, the platforms could not detect them.
+- **Alternatives:** keep "nothing loads until accept" (not detectable); always ask for consent (not needed for a Pakistan audience, per the user).
+
 ## 2026-11-30 — Users can be deleted; the row is kept (user's choice)
 
 - **Decision:** admins can delete another user (never themselves or the last active admin). It sets `users.deleted_at`, deactivates, replaces the password hash, swaps the email for `deleted-<id>@deleted.invalid` and removes sessions and reset links. Deactivate stays for temporary removal.

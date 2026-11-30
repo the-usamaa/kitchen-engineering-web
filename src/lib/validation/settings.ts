@@ -238,7 +238,7 @@ export const settingsSchemas = {
   robots: z.object({
     allowIndexing: z.boolean().meta(
       m("Allow search engines to index the site", {
-        help: "Turn on only for the live production site. Staging stays noindex regardless (NEXT_PUBLIC_NOINDEX).",
+        help: "Turn off to hide the whole site from search engines for now. Analytics keep working either way. Staging is always hidden.",
       }),
     ),
   }),

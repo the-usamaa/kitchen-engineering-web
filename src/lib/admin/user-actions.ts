@@ -1,13 +1,22 @@
 "use server";
 
+import { redirect } from "next/navigation";
+
 import { env } from "@/config/env";
 import { recordAudit } from "@/db/queries/audit";
 import { createUser, insertResetToken, replacePassword } from "@/db/queries/auth";
-import { getUserForAdmin, isEmailTaken, LastAdminError, updateUser } from "@/db/queries/users";
+import {
+  deleteUser,
+  getUserForAdmin,
+  isEmailTaken,
+  LastAdminError,
+  updateUser,
+} from "@/db/queries/users";
 import { generatePassword, generateToken, hashToken } from "@/lib/auth/crypto";
 import { authorizeAction } from "@/lib/auth/guards";
 import { hashPassword } from "@/lib/auth/password";
 import { INVITE_TOKEN_TTL_MS, RESET_TOKEN_TTL_MS, selfChangeProblem } from "@/lib/auth/policy";
+import { buildAdminResetEmail, buildInviteEmail } from "@/lib/email/account-emails";
 import { isEmailConfigured, sendEmail } from "@/lib/email/send";
 import { failure, success, type ActionResult } from "@/lib/utils/action-result";
 import { fieldErrorsFromZod } from "@/lib/validation/errors";
@@ -34,19 +43,9 @@ async function sendSetPasswordLink(
   await insertResetToken(user.id, hashToken(token), new Date(Date.now() + ttl));
   const link = `${env.NEXT_PUBLIC_SITE_URL}/admin/reset-password?token=${token}`;
 
-  const sent = await sendEmail(
-    kind === "invite"
-      ? {
-          to: user.email,
-          subject: "You've been invited to the Kitchen Engineering dashboard",
-          text: `Hi ${user.name},\n\nAn account has been created for you on the Kitchen Engineering website dashboard. Use this link to set your password. It works once and expires in 72 hours:\n\n${link}\n\nAfter that, sign in at ${env.NEXT_PUBLIC_SITE_URL}/admin with this email address.`,
-        }
-      : {
-          to: user.email,
-          subject: "Reset your Kitchen Engineering admin password",
-          text: `Hi ${user.name},\n\nAn administrator has reset your dashboard password. Use this link to set a new one. It expires in 30 minutes and works once:\n\n${link}`,
-        },
-  );
+  const build = kind === "invite" ? buildInviteEmail : buildAdminResetEmail;
+  const mail = build({ name: user.name, link, siteUrl: env.NEXT_PUBLIC_SITE_URL });
+  const sent = await sendEmail({ to: user.email, ...mail });
   return sent && isEmailConfigured() ? null : link;
 }
 
@@ -106,6 +105,32 @@ export async function updateUserAction(id: number, values: unknown): Promise<Act
     diff: shallowDiff({ name: user.name, role: user.role, active: user.active }, next),
   });
   return success();
+}
+
+/** Removes the user for good (see `deleteUser`); redirects to the list on success. */
+export async function deleteUserAction(id: number): Promise<ActionResult> {
+  const auth = await authorizeAction(ADMIN);
+  if ("denied" in auth) return auth.denied;
+
+  if (!Number.isInteger(id)) return failure("This user no longer exists.");
+  if (id === auth.user.id) return failure("You can't delete your own account.");
+
+  let removed;
+  try {
+    removed = await deleteUser(id, await hashPassword(generatePassword(32)));
+  } catch (error) {
+    if (error instanceof LastAdminError) return failure(error.message);
+    throw error;
+  }
+  if (!removed) return failure("This user no longer exists.");
+  await recordAudit({
+    userId: auth.user.id,
+    action: "delete",
+    entity: "user",
+    entityId: id,
+    diff: removed,
+  });
+  redirect("/admin/users?deleted=1");
 }
 
 /** Signs the user out everywhere, voids their password and sends a fresh link. */

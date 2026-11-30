@@ -14,11 +14,13 @@ export function ConfirmDeleteButton({
   title,
   description,
   confirmLabel = "Delete",
+  triggerLabel = "Delete",
 }: {
   action: () => Promise<{ ok: boolean; error?: string } | void>;
   title: string;
   description: string;
   confirmLabel?: string;
+  triggerLabel?: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [pending, startTransition] = useTransition();
@@ -37,7 +39,7 @@ export function ConfirmDeleteButton({
   return (
     <>
       <Button type="button" variant="danger" onClick={() => dialog.current?.showModal()}>
-        Delete
+        {triggerLabel}
       </Button>
       <dialog
         ref={dialog}

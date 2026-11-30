@@ -13,7 +13,8 @@ type Email = {
   to: string;
   subject: string;
   text: string;
-  html?: string;
+  /** Required: build it with `layout.ts` so no email goes out unbranded. */
+  html: string;
   /** Overrides EMAIL_FROM. */
   from?: string;
   /** Where a reply goes; a validated address, optionally with a display name. */
@@ -38,7 +39,7 @@ function smtp(): Transporter {
 }
 
 /**
- * Sends a transactional email (plain text, plus HTML when given) over SMTP (Hostinger Email in production).
+ * Sends a transactional email (HTML with a plain-text part) over SMTP (Hostinger Email in production).
  * Callers pass fixed subjects; `to` is a validated address, so headers cannot be injected.
  * Without SMTP settings in development the message is logged instead.
  */

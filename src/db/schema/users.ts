@@ -16,6 +16,8 @@ export const users = mysqlTable("users", {
   lockedUntil: dateTime(),
   // Sessions created before this are invalid (password change kills other sessions).
   passwordChangedAt: dateTime(),
+  // Removed from the dashboard. The row stays so past actions keep their name.
+  deletedAt: dateTime(),
   ...timestamps,
 });
 

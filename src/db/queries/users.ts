@@ -1,4 +1,4 @@
-import { and, count, desc, eq, isNull, like, ne, or, type SQL } from "drizzle-orm";
+import { and, count, desc, eq, isNull, like, or, type SQL } from "drizzle-orm";
 
 import type { UserRole } from "@/config/constants";
 import { db } from "@/db/client";
@@ -24,7 +24,7 @@ const listColumns = {
 };
 
 function userWhere(filters: UserFilters) {
-  const conditions: SQL[] = [];
+  const conditions: SQL[] = [isNull(users.deletedAt)];
   if (filters.q) {
     const term = `%${filters.q.replace(/[%_]/g, "")}%`;
     conditions.push(or(like(users.name, term), like(users.email, term))!);
@@ -35,7 +35,7 @@ function userWhere(filters: UserFilters) {
   if (filters.status === "invited") {
     conditions.push(and(eq(users.active, true), isNull(users.lastLoginAt))!);
   }
-  return conditions.length ? and(...conditions) : undefined;
+  return and(...conditions);
 }
 
 export async function listUsers(filters: UserFilters & { page?: number }) {
@@ -54,8 +54,10 @@ export async function listUsers(filters: UserFilters & { page?: number }) {
   return { items, total, page, pageCount: Math.max(1, Math.ceil(total / USERS_PAGE_SIZE)) };
 }
 
+const present = (id: number) => and(eq(users.id, id), isNull(users.deletedAt));
+
 export async function getUserForAdmin(id: number) {
-  const [row] = await db.select(listColumns).from(users).where(eq(users.id, id)).limit(1);
+  const [row] = await db.select(listColumns).from(users).where(present(id)).limit(1);
   return row;
 }
 
@@ -75,6 +77,28 @@ export class LastAdminError extends Error {
   }
 }
 
+type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
+/**
+ * Refuses to leave the dashboard without an active admin. Locks every active admin row,
+ * in id order, so two admins demoting or deleting each other can't both pass.
+ */
+async function assertAnotherAdmin(tx: Tx, id: number) {
+  const admins = await tx
+    .select({ id: users.id })
+    .from(users)
+    .where(and(eq(users.role, "admin"), eq(users.active, true)))
+    .orderBy(users.id)
+    .for("update");
+  if (!admins.some((a) => a.id !== id)) throw new LastAdminError();
+}
+
+/** Signs the user out everywhere and voids their set-password links. */
+async function revokeAccess(tx: Tx, id: number) {
+  await tx.delete(sessions).where(eq(sessions.userId, id));
+  await tx.delete(passwordResetTokens).where(eq(passwordResetTokens.userId, id));
+}
+
 /**
  * Saves name, role and active. In one transaction, refuses to demote or deactivate the
  * last active admin, and signs a deactivated user out everywhere (sessions and reset
@@ -85,20 +109,37 @@ export async function updateUser(
   next: { name: string; role: UserRole; active: boolean },
 ) {
   await db.transaction(async (tx) => {
-    const stillAdmin = next.role === "admin" && next.active;
-    if (!stillAdmin) {
-      const [{ others }] = await tx
-        .select({ others: count() })
-        .from(users)
-        .where(and(eq(users.role, "admin"), eq(users.active, true), ne(users.id, id)))
-        // Locks the other admins' rows so two admins demoting each other can't both pass.
-        .for("update");
-      if (others === 0) throw new LastAdminError();
-    }
-    await tx.update(users).set(next).where(eq(users.id, id));
-    if (!next.active) {
-      await tx.delete(sessions).where(eq(sessions.userId, id));
-      await tx.delete(passwordResetTokens).where(eq(passwordResetTokens.userId, id));
-    }
+    if (next.role !== "admin" || !next.active) await assertAnotherAdmin(tx, id);
+    await tx.update(users).set(next).where(present(id));
+    if (!next.active) await revokeAccess(tx, id);
+  });
+}
+
+/**
+ * Removes a user from the dashboard but keeps the row, so past actions still name them.
+ * The email moves to a placeholder so the address can be invited again. Returns what was
+ * removed, or undefined if there was no such user.
+ */
+export async function deleteUser(id: number, passwordHash: string) {
+  return db.transaction(async (tx) => {
+    // Admin rows are locked before the target, the same order as updateUser.
+    await assertAnotherAdmin(tx, id);
+    const [user] = await tx
+      .select({ email: users.email, name: users.name, role: users.role })
+      .from(users)
+      .where(present(id))
+      .for("update");
+    if (!user) return undefined;
+    await tx
+      .update(users)
+      .set({
+        email: `deleted-${id}@deleted.invalid`,
+        passwordHash,
+        active: false,
+        deletedAt: new Date(),
+      })
+      .where(eq(users.id, id));
+    await revokeAccess(tx, id);
+    return user;
   });
 }

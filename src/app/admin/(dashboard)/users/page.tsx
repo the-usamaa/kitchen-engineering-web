@@ -5,6 +5,7 @@ import { ListFilters } from "@/components/admin/list-filters";
 import { PageHeader } from "@/components/admin/page-header";
 import { Pagination } from "@/components/admin/pagination";
 import { UserStateBadge, userState } from "@/components/admin/users/user-state-badge";
+import { Alert } from "@/components/ui/alert";
 import { EmptyState } from "@/components/ui/empty-state";
 import { USER_ROLES } from "@/config/constants";
 import { listUsers, type UserFilters } from "@/db/queries/users";
@@ -50,6 +51,7 @@ export default async function UsersPage({ searchParams }: PageProps<"/admin/user
           </Link>
         }
       />
+      {params.deleted === "1" && <Alert tone="success">User deleted.</Alert>}
       <ListFilters
         q={q}
         selects={[

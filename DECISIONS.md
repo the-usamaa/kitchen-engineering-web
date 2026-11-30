@@ -2,6 +2,12 @@
 
 Choices that would be painful to rediscover. Newest first. Format: date — decision — why — alternatives considered.
 
+## 2026-11-30 — Users can be deleted; the row is kept (user's choice)
+
+- **Decision:** admins can delete another user (never themselves or the last active admin). It sets `users.deleted_at`, deactivates, replaces the password hash, swaps the email for `deleted-<id>@deleted.invalid` and removes sessions and reset links. Deactivate stays for temporary removal.
+- **Why:** admins need to remove people, and past actions must still name them. Freeing the email lets the address be invited again.
+- **Alternatives:** hard delete (no migration, but audit log and authorship lose the person).
+
 ## 2026-11-24 — Services are coded pages, not a content type; `_reference/` is the only home for source material
 
 - **Decision:** the five service pages and `/services` are coded static pages (copy in `src/content/services.ts`), with only slug, status and SEO in the dashboard, like the other static pages. Testimonials are the new editable content type. Raw Flow output, zips, prototypes and SEO research live in `_reference/` (gitignored) and only compressed, used files go to `public/`.
@@ -106,7 +112,7 @@ Choices that would be painful to rediscover. Newest first. Format: date — deci
 - **Invites, not admin-set passwords:** new users get a random password nobody knows and a single-use set-password link (72 h), reusing the reset token table and page. Admins never see or choose another person's password (docs/04).
 - **Show-once fallback:** while Resend isn't configured, the link is returned to the admin once (never stored readable) so onboarding isn't blocked. Once `EMAIL_API_KEY`/`EMAIL_FROM` are set, links only go by email.
 - **Lock-out protection:** self-deactivation/demotion is refused in the action; "at least one active admin" is enforced in the same transaction as the write so two admins demoting each other at once can't both succeed.
-- **Deactivate, never delete:** keeps audit history attributable (`audit_log.user_id`); sessions and reset links are deleted on deactivation, and the session check already rejects inactive users.
+- _Superseded 2026-11-30 (users can be deleted):_ **Deactivate, never delete:** keeps audit history attributable (`audit_log.user_id`); sessions and reset links are deleted on deactivation, and the session check already rejects inactive users.
 - **Admin reset voids the old password** (random hash + `replacePassword`, which also revokes sessions), so a suspected-compromised account is locked immediately.
 
 ## 2026-10-23 — Redirects manager

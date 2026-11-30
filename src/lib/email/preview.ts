@@ -1,9 +1,10 @@
 /**
- * Writes the two enquiry emails as HTML files you can open in a browser (nothing is sent):
- *   npm run email:preview      → .email-preview/admin.html and .email-preview/visitor.html
+ * Writes every website email as HTML files you can open in a browser (nothing is sent):
+ *   npm run email:preview      → .email-preview/*.html
  */
 import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 
+import { buildAdminResetEmail, buildForgotPasswordEmail, buildInviteEmail } from "./account-emails";
 import { buildAdminEmail, buildConfirmationEmail } from "./templates";
 
 // Previews load the logo from the preview folder itself, so no running site is needed.
@@ -63,4 +64,12 @@ writeFileSync(
     email: "info@kitchenengineering.com.pk",
   }).html,
 );
-console.log("Wrote product and service emails to .email-preview/");
+const account = {
+  name: "Ayesha Khan",
+  link: `${siteUrl}/admin/reset-password?token=sample`,
+  siteUrl,
+};
+writeFileSync(".email-preview/invite.html", buildInviteEmail(account).html);
+writeFileSync(".email-preview/admin-reset.html", buildAdminResetEmail(account).html);
+writeFileSync(".email-preview/forgot-password.html", buildForgotPasswordEmail(account).html);
+console.log("Wrote enquiry and account emails to .email-preview/");

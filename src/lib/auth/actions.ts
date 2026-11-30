@@ -18,6 +18,7 @@ import {
   replacePassword,
 } from "@/db/queries/auth";
 import { consumeRateLimit, deleteExpiredRateLimits } from "@/db/queries/rate-limits";
+import { buildForgotPasswordEmail } from "@/lib/email/account-emails";
 import { sendEmail } from "@/lib/email/send";
 import { failure, success, type ActionResult } from "@/lib/utils/action-result";
 import {
@@ -128,11 +129,12 @@ export async function requestPasswordResetAction(
       const token = generateToken();
       await insertResetToken(user.id, hashToken(token), new Date(Date.now() + RESET_TOKEN_TTL_MS));
       const link = `${env.NEXT_PUBLIC_SITE_URL}/admin/reset-password?token=${token}`;
-      await sendEmail({
-        to: user.email,
-        subject: "Reset your Kitchen Engineering admin password",
-        text: `Hi ${user.name},\n\nUse this link to set a new password. It expires in 30 minutes and works once:\n\n${link}\n\nIf you didn't ask for this, you can ignore this email.`,
+      const mail = buildForgotPasswordEmail({
+        name: user.name,
+        link,
+        siteUrl: env.NEXT_PUBLIC_SITE_URL,
       });
+      await sendEmail({ to: user.email, ...mail });
     });
   }
 

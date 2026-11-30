@@ -84,3 +84,58 @@ describe("consumeResetToken", () => {
     expect(await auth.consumeResetToken("missing")).toBeUndefined();
   });
 });
+
+describe("deleteUser", () => {
+  it("hides the user, frees their email and signs them out, keeping the name", async () => {
+    const user = await addUser("gone@example.test", "editor");
+    await auth.insertSession({
+      id: "s-gone",
+      userId: user.id,
+      expiresAt: new Date(Date.now() + 60_000),
+      ipHash: null,
+      userAgent: null,
+    });
+    await auth.insertResetToken(user.id, "t-gone", new Date(Date.now() + 60_000));
+
+    expect(await q.deleteUser(user.id, "y")).toEqual({
+      email: "gone@example.test",
+      name: "gone@example.test",
+      role: "editor",
+    });
+    expect(await q.getUserForAdmin(user.id)).toBeUndefined();
+    expect((await q.listUsers({ q: "gone@" })).total).toBe(0);
+    expect(await q.isEmailTaken("gone@example.test")).toBe(false);
+    expect(
+      await db.select().from(schema.sessions).where(eq(schema.sessions.userId, user.id)),
+    ).toEqual([]);
+    expect(await auth.isResetTokenUsable("t-gone")).toBe(false);
+
+    const row = await auth.findUserById(user.id);
+    expect(row).toMatchObject({
+      name: "gone@example.test",
+      email: `deleted-${user.id}@deleted.invalid`,
+      passwordHash: "y",
+      active: false,
+    });
+    expect(row?.deletedAt).toBeInstanceOf(Date);
+
+    expect(await q.deleteUser(user.id, "z")).toBeUndefined();
+    await q.updateUser(user.id, { name: "Back", role: "admin", active: true });
+    expect((await auth.findUserById(user.id))?.active).toBe(false);
+  });
+
+  it("never deletes the last active admin, even when two delete each other", async () => {
+    await db.update(schema.users).set({ role: "editor" });
+    const one = await addUser("one@example.test", "admin");
+    const two = await addUser("two@example.test", "admin");
+
+    const results = await Promise.allSettled([
+      q.deleteUser(one.id, "y"),
+      q.deleteUser(two.id, "y"),
+    ]);
+    expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    const left = await q.listUsers({ role: "admin", status: "active" });
+    expect(left.total).toBe(1);
+    await expect(q.deleteUser(left.items[0].id, "y")).rejects.toBeInstanceOf(q.LastAdminError);
+  });
+});

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ConfirmDeleteButton } from "@/components/admin/confirm-delete-button";
 import { PageHeader } from "@/components/admin/page-header";
 import { ResetPasswordButton } from "@/components/admin/users/reset-password-button";
 import { UserEditForm } from "@/components/admin/users/user-edit-form";
@@ -10,6 +11,7 @@ import { Alert } from "@/components/ui/alert";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getUserForAdmin } from "@/db/queries/users";
+import { deleteUserAction } from "@/lib/admin/user-actions";
 import { hasRole, requireUser } from "@/lib/auth/session";
 import { formatDateTime } from "@/lib/utils/format";
 
@@ -80,6 +82,22 @@ export default async function EditUserPage({
               <p className="text-muted text-sm">Reactivate this user to send a reset link.</p>
             )}
           </Card>
+          {!isMe && (
+            <Card>
+              <h2 className="mb-2 font-semibold">Delete user</h2>
+              <p className="text-muted mb-3 text-sm">
+                Removes them from the dashboard for good. To block access for a while, deactivate
+                them instead.
+              </p>
+              <ConfirmDeleteButton
+                action={deleteUserAction.bind(null, user.id)}
+                title={`Delete ${user.name}?`}
+                description={`${user.email} is signed out everywhere and can't sign in again. Past changes keep their name, and the address can be invited again. This can't be undone.`}
+                triggerLabel="Delete user"
+                confirmLabel="Delete user"
+              />
+            </Card>
+          )}
         </div>
       </div>
     </>

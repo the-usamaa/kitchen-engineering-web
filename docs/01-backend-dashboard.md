@@ -12,7 +12,7 @@ Database: MariaDB on Hostinger (MySQL 8.4 locally); schema in `src/db/schema`, w
 
 Use snake_case columns, integer primary keys or nanoid text ids (pick one, stay consistent), `created_at`, `updated_at` on everything.
 
-- `users` — email (unique), password_hash, role (`admin` | `editor`), active, last_login_at
+- `users` — email (unique), password_hash, role (`admin` | `editor`), active, last_login_at, deleted_at (deleted users keep their row; see DECISIONS.md)
 - `sessions` — id, user_id, expires_at, ip, user_agent
 - `settings` — key/value JSON (site name, logo media id, contact details, social links, default SEO, analytics ids, header/footer nav)
 - `media` — id, url/path, filename, mime, size, width, height, alt_text, caption, created_by

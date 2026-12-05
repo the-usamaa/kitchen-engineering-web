@@ -62,67 +62,78 @@ export function HeaderSearch() {
 
   return (
     <div className={open ? "hs open" : "hs"} ref={root}>
-      <form
-        role="search"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (term) {
-            router.push(all);
-            close();
-          }
-        }}
+      <button
+        type="button"
+        className="hs-toggle"
+        aria-label={open ? "Close search" : "Open search"}
+        aria-expanded={open}
+        onClick={() => (open ? close() : setOpen(true))}
       >
-        <input
-          ref={input}
-          type="search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          onKeyDown={(e) => e.key === "Escape" && close()}
-          placeholder="Search equipment"
-          aria-label="Search equipment"
-          aria-controls={`${id}-list`}
-          autoComplete="off"
-          maxLength={80}
-          tabIndex={open ? 0 : -1}
-        />
-        <button
-          type={open && term ? "submit" : "button"}
-          className="hs-btn"
-          aria-label={open && term ? "Search" : "Open search"}
-          aria-expanded={open}
-          onClick={() => !open && setOpen(true)}
+        <SearchIcon size={18} />
+      </button>
+      <div className="hs-panel">
+        <form
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (term) {
+              router.push(all);
+              close();
+            }
+          }}
         >
-          <SearchIcon size={16} />
-        </button>
-      </form>
-      {showHits && (
-        <ul className="hs-list" id={`${id}-list`}>
-          {hits.length === 0 ? (
-            <li className="hs-empty">No equipment matches “{term}”.</li>
-          ) : (
-            <>
-              {hits.map((h) => (
-                <li key={h.href}>
-                  <Link href={h.href} onClick={close}>
-                    <span className="hs-img">
-                      {h.image && <Image src={h.image} alt="" fill sizes="44px" />}
-                    </span>
-                    <span>
-                      <b>{h.title}</b>
-                      <small>{h.category}</small>
-                    </span>
+          <input
+            ref={input}
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => e.key === "Escape" && close()}
+            placeholder="Search equipment"
+            aria-label="Search equipment"
+            aria-controls={`${id}-list`}
+            autoComplete="off"
+            maxLength={80}
+            tabIndex={open ? 0 : -1}
+          />
+          <button
+            type={open && term ? "submit" : "button"}
+            className="hs-btn"
+            aria-label={open && term ? "Search" : "Open search"}
+            aria-expanded={open}
+            onClick={() => !open && setOpen(true)}
+          >
+            <SearchIcon size={16} />
+          </button>
+        </form>
+        {showHits && (
+          <ul className="hs-list" id={`${id}-list`}>
+            {hits.length === 0 ? (
+              <li className="hs-empty">No equipment matches “{term}”.</li>
+            ) : (
+              <>
+                {hits.map((h) => (
+                  <li key={h.href}>
+                    <Link href={h.href} onClick={close}>
+                      <span className="hs-img">
+                        {h.image && <Image src={h.image} alt="" fill sizes="44px" />}
+                      </span>
+                      <span>
+                        <b>{h.title}</b>
+                        <small>{h.category}</small>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href={all} className="hs-all" onClick={close}>
+                    See all {total} results
                   </Link>
                 </li>
-              ))}
-              <li>
-                <Link href={all} className="hs-all" onClick={close}>
-                  See all {total} results
-                </Link>
-              </li>
-            </>
-          )}
-        </ul>
-      )}
+              </>
+            )}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }

@@ -86,7 +86,12 @@ export function SiteFooter({
             </div>
           </div>
           <div className="bottom">
-            <span>© {new Date().getFullYear()} Kitchen Engineering</span>
+            <span>
+              © {new Date().getFullYear()} Kitchen Engineering
+              <span className="credit">
+                {" · "}Rebranded by <a href="mailto:puranastudioo@gmail.com">Purana Studioo</a>
+              </span>
+            </span>
             <nav aria-label="Legal">
               <Link href="/privacy-policy">Privacy</Link>
               <Link href="/terms">Terms</Link>

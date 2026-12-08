@@ -108,7 +108,7 @@ async function main() {
   for (const category of grown) {
     const inCategory = launch.products.filter((p) => p.category === category);
     const rows = await db
-      .select({ id: products.id, slug: products.slug })
+      .select({ id: products.id, slug: products.slug, related: products.relatedProductIds })
       .from(products)
       .where(
         inArray(
@@ -119,7 +119,15 @@ async function main() {
     for (const row of rows) {
       await db
         .update(products)
-        .set({ relatedProductIds: rows.filter((r) => r.id !== row.id).map((r) => r.id) })
+        // Keeps relations already set in the dashboard and adds the new neighbours.
+        .set({
+          relatedProductIds: [
+            ...new Set([
+              ...(row.related ?? []),
+              ...rows.filter((r) => r.id !== row.id).map((r) => r.id),
+            ]),
+          ],
+        })
         .where(eq(products.id, row.id));
     }
   }

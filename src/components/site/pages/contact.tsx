@@ -23,6 +23,8 @@ async function ContactPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
   });
   const contact = resolveContact(settings.contact);
   const hours = settings.contact.openingHours?.[0];
+  const address = settings.contact.addressLines?.filter(Boolean).join(", ");
+  const map = settings.contact.mapEmbedUrl;
   return (
     <main id="main" className="pg">
       <JsonLd nodes={jsonLd} />
@@ -76,7 +78,7 @@ async function ContactPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
               <div>
                 <span className="site-label">Visit</span>
                 <div>
-                  <b>{contact.location}</b>
+                  <b>{address ? `${address}, ${contact.location}` : contact.location}</b>
                   <small>{c.visit}</small>
                 </div>
               </div>
@@ -89,6 +91,20 @@ async function ContactPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
             />
           </Reveal>
         </div>
+        {map ? (
+          <div className="site-wrap">
+            <Reveal>
+              <iframe
+                className="pg-map"
+                src={map}
+                title="Kitchen Engineering on Google Maps"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </Reveal>
+          </div>
+        ) : null}
       </section>
     </main>
   );

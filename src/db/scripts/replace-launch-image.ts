@@ -6,6 +6,7 @@
  *   npm run db:replace-image -- curved-glass-cake-display-chiller-in-use.jpg
  *   npm run db:replace-image -- <file> --allow-remote
  */
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -29,7 +30,10 @@ async function main() {
       console.log(`not in the media library: ${file}`);
       continue;
     }
-    const buffer = await readFile(path.join(process.cwd(), "content/launch/images", file));
+    // Feature close-ups live in a subfolder but are stored under their bare filename.
+    const dir = path.join(process.cwd(), "content/launch/images");
+    const inRoot = path.join(dir, file);
+    const buffer = await readFile(existsSync(inRoot) ? inRoot : path.join(dir, "features", file));
     for (const row of rows) {
       await replaceMedia(row.id, buffer, file);
       console.log(`replaced #${row.id} ${file}`);

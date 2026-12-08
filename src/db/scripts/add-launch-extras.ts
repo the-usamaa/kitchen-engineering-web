@@ -6,6 +6,8 @@
  *   npm run db:launch-extras              local database
  *   npm run db:launch-extras -- --allow-remote
  */
+import path from "node:path";
+
 import { eq, inArray } from "drizzle-orm";
 
 import { env } from "@/config/env";
@@ -24,7 +26,10 @@ async function main() {
 
   const files = [
     ...launch.categories.map((c) => c.image),
-    ...launch.products.flatMap((p) => p.images),
+    ...launch.products.flatMap((p) => [
+      ...p.images,
+      ...(p.features ?? []).flatMap((f) => (f.image ? [path.basename(f.image)] : [])),
+    ]),
   ];
   const existing = await db
     .select({ id: media.id, name: media.originalFilename })
@@ -32,10 +37,11 @@ async function main() {
     .where(inArray(media.originalFilename, files));
   const byName = new Map(existing.map((m) => [m.name, m.id]));
   const upload = async (file: string, alt: string) => {
-    const known = byName.get(file);
+    const name = path.basename(file);
+    const known = byName.get(name);
     if (known) return known;
-    const { id } = await uploadMedia(launchImage(file), file, null, alt);
-    byName.set(file, id);
+    const { id } = await uploadMedia(launchImage(file), name, null, alt);
+    byName.set(name, id);
     return id;
   };
 
@@ -56,6 +62,10 @@ async function main() {
         name: c.name,
         slug: c.slug,
         description: c.description,
+        seoTitle: c.seoTitle ?? null,
+        seoDescription: c.seoDescription ?? null,
+        focusKeyword: c.focusKeyword ?? null,
+        secondaryKeywords: c.secondaryKeywords ?? null,
         imageId,
         sortOrder: order++,
         ...published,
@@ -72,12 +82,15 @@ async function main() {
     if (known.has(p.sku)) continue;
     const ids: number[] = [];
     for (const file of p.images) ids.push(await upload(file, p.alt));
+    const featureIds: (number | null)[] = [];
+    for (const f of p.features ?? [])
+      featureIds.push(f.image ? await upload(f.image, f.alt ?? p.title) : null);
     await db.insert(products).values({
       title: p.title,
       slug: p.slug,
       sku: p.sku,
       categoryId: categoryIds.get(p.category)!,
-      ...launchTemplateValues(p, []),
+      ...launchTemplateValues(p, featureIds),
       imageIds: ids,
       priceDisplay: "on_request",
       availability: "in_stock",

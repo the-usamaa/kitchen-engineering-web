@@ -169,7 +169,7 @@ export const aboutCopy = {
       { img: PAGE_IMAGES.aboutCafe, tag: "Café", title: "Coffee bar and pastry counter" },
       { img: PAGE_IMAGES.aboutBrand, tag: "Cloud kitchen", title: "Built for delivery speed" },
     ],
-    clientsLabel: "Trusted by kitchens across Pakistan",
+    clientsLabel: "Trusted by",
   },
   cta: {
     label: "Next step",
@@ -335,7 +335,7 @@ export const contactCopy = {
     whatsapp: "Hi KE, I'm on your Contact page.",
   },
   hours: "Mon to Sat, 10am to 7pm",
-  visit: "Workshop address to be added. Visits by appointment.",
+  visit: "Visits by appointment.",
   form: {
     heading: "Send an enquiry.",
     lede: "We reply within one working day.",

@@ -1066,7 +1066,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  animation: clients-scroll 70s linear infinite;
+  animation: clients-scroll 120s linear infinite;
 }
 .clients-track li {
   flex: none;

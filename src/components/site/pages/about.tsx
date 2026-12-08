@@ -6,6 +6,7 @@ import { PAGE_IMAGES, PROCESS, aboutCopy } from "@/content/pages";
 import { clientLogos } from "@/content/home";
 import { getPublicSettings } from "@/db/queries/public/settings";
 import { resolveContact } from "@/lib/site/contact";
+import { ClientStrip } from "../home/client-strip";
 import { ProjectsIndex } from "../home/projects-index";
 import "../home/home.css";
 import { SERVICES, SERVICE_CARD_IMG } from "@/content/services";
@@ -180,44 +181,34 @@ async function AboutPage({ page, breadcrumbs, jsonLd }: CodedPageProps) {
         </div>
       </section>
 
-      <section className="sec">
-        <div className="site-wrap">
-          {c.kitchens.show && (
-            <>
-              <Label>{c.kitchens.label}</Label>
-              <h2 className="h2 pg-head" style={{ fontSize: "clamp(30px,3.6vw,54px)" }}>
-                {c.kitchens.heading}
-              </h2>
-              <div className="pg-cards c4">
-                {c.kitchens.tiles.map((t) => (
-                  <Reveal key={t.title} className="pg-tile">
-                    <Image
-                      src={t.img}
-                      alt=""
-                      fill
-                      sizes="(max-width: 620px) 100vw, (max-width: 900px) 50vw, 25vw"
-                    />
-                    <div>
-                      <span className="site-label">{t.tag}</span>
-                      <h3>{t.title}</h3>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-            </>
-          )}
-          <p className="site-label" style={{ margin: "56px 0 26px" }}>
-            {c.kitchens.clientsLabel}
-          </p>
-          <ul className="pg-logos">
-            {clientLogos.map((l) => (
-              <li key={l.name}>
-                <Image src={l.src} alt={l.name} width={160} height={68} unoptimized />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {c.kitchens.show && (
+        <section className="sec">
+          <div className="site-wrap">
+            <Label>{c.kitchens.label}</Label>
+            <h2 className="h2 pg-head" style={{ fontSize: "clamp(30px,3.6vw,54px)" }}>
+              {c.kitchens.heading}
+            </h2>
+            <div className="pg-cards c4">
+              {c.kitchens.tiles.map((t) => (
+                <Reveal key={t.title} className="pg-tile">
+                  <Image
+                    src={t.img}
+                    alt=""
+                    fill
+                    sizes="(max-width: 620px) 100vw, (max-width: 900px) 50vw, 25vw"
+                  />
+                  <div>
+                    <span className="site-label">{t.tag}</span>
+                    <h3>{t.title}</h3>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <ClientStrip label={c.kitchens.clientsLabel} items={clientLogos} />
 
       <CtaBand
         image={c.cta.img}

@@ -1099,18 +1099,24 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* No auto-scroll, but still one row the visitor can swipe: a wrapped grid reads as a broken, stacked strip on phones. */
   .clients-track {
     animation: none;
-    width: auto;
-    flex-wrap: wrap;
+    width: max-content;
     padding: 0 var(--site-gutter);
   }
   .clients-track li[aria-hidden] {
     display: none;
   }
   .clients-viewport {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
     mask-image: none;
     -webkit-mask-image: none;
+  }
+  .clients-viewport::-webkit-scrollbar {
+    display: none;
   }
 }
 

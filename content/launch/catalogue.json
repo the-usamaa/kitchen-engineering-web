@@ -11756,6 +11756,1384 @@
         "depth": 762,
         "height": 864
       }
+    },
+    {
+      "sku": "KE-120",
+      "slug": "conveyor-toaster",
+      "title": "Conveyor Toaster",
+      "category": "buffet-food-warmers",
+      "shortDescription": "An electric conveyor toaster that browns bread continuously, around 300 slices an hour.",
+      "images": [
+        "conveyor-toaster.jpg",
+        "conveyor-toaster-in-use.jpg"
+      ],
+      "alt": "Conveyor Toaster",
+      "overviewHeading": "Toast without the queue.",
+      "overviewIntro": "Bread rides through on a belt and drops into the front tray, so staff keep loading while guests are served.",
+      "features": [
+        {
+          "title": "Continuous conveyor",
+          "text": "Load slices as fast as you serve.",
+          "image": "features/conveyor-toaster-continuous-conveyor.jpg",
+          "alt": "Continuous conveyor: Conveyor Toaster"
+        },
+        {
+          "title": "Browning controls",
+          "text": "Set the colour once.",
+          "image": "features/conveyor-toaster-browning-controls.jpg",
+          "alt": "Browning controls: Conveyor Toaster"
+        },
+        {
+          "title": "Front collection tray",
+          "text": "Finished toast slides down here.",
+          "image": "features/conveyor-toaster-front-collection-tray.jpg",
+          "alt": "Front collection tray: Conveyor Toaster"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Output",
+          "value": "300",
+          "unit": "slices/hr",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Power",
+          "value": "2.2",
+          "unit": "kW",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "304 stainless",
+          "unit": "",
+          "highlight": false
+        },
+        {
+          "group": "General",
+          "label": "Voltage",
+          "value": "220V / 50Hz",
+          "unit": "",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Hotel breakfast buffets, caterers, canteens and bakeries.</p><h3>Before it arrives</h3><p>Give it a 15A socket and a counter with space at the front to load.</p>",
+      "seoTitle": "Conveyor Toaster | Kitchen Engineering",
+      "seoDescription": "Electric conveyor toaster for hotels and buffets, about 300 slices an hour. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "conveyor toaster",
+      "secondaryKeywords": "commercial toaster, bread toaster machine, buffet toaster",
+      "businessTypes": [
+        "hotel",
+        "restaurant",
+        "cafe",
+        "bakery"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
+    },
+    {
+      "sku": "KE-121",
+      "slug": "single-panini-grill",
+      "title": "Single Panini Grill",
+      "category": "fryers-griddles",
+      "shortDescription": "A compact electric contact grill with ribbed cast iron plates for paninis and sandwiches.",
+      "images": [
+        "single-panini-grill.jpg",
+        "single-panini-grill-in-use.jpg"
+      ],
+      "alt": "Single Panini Grill",
+      "overviewHeading": "Grill marks in minutes.",
+      "overviewIntro": "The hinged top plate presses as it cooks, so both sides are done at once.",
+      "features": [
+        {
+          "title": "Ribbed cast iron plates",
+          "text": "Even heat and clear grill lines.",
+          "image": "features/single-panini-grill-ribbed-cast-iron-plates.jpg",
+          "alt": "Ribbed cast iron plates: Single Panini Grill"
+        },
+        {
+          "title": "Padded press handle",
+          "text": "Press down comfortably.",
+          "image": "features/single-panini-grill-padded-press-handle.jpg",
+          "alt": "Padded press handle: Single Panini Grill"
+        },
+        {
+          "title": "Temperature dial",
+          "text": "Hold the heat you need.",
+          "image": "features/single-panini-grill-temperature-dial.jpg",
+          "alt": "Temperature dial: Single Panini Grill"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Plates",
+          "value": "Ribbed cast iron",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Heads",
+          "value": "1",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Power",
+          "value": "1.8",
+          "unit": "kW",
+          "highlight": false
+        },
+        {
+          "group": "General",
+          "label": "Voltage",
+          "value": "220V / 50Hz",
+          "unit": "",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Cafés, snack bars, school canteens and sandwich counters.</p><h3>Before it arrives</h3><p>A 13A or 15A socket and a heat-safe counter.</p>",
+      "seoTitle": "Single Panini Grill | Kitchen Engineering",
+      "seoDescription": "Single electric panini grill with ribbed cast iron plates for cafés. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "panini grill",
+      "secondaryKeywords": "sandwich press, contact grill, sandwich griller",
+      "businessTypes": [
+        "restaurant",
+        "hotel",
+        "fastfood",
+        "cafe"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
+    },
+    {
+      "sku": "KE-122",
+      "slug": "double-panini-grill",
+      "title": "Double Panini Grill",
+      "category": "fryers-griddles",
+      "shortDescription": "A two-head contact grill with separate controls for busier sandwich counters.",
+      "images": [
+        "double-panini-grill.jpg",
+        "double-panini-grill-in-use.jpg"
+      ],
+      "alt": "Double Panini Grill",
+      "overviewHeading": "Two orders, two heats.",
+      "overviewIntro": "Each side lifts and heats on its own, so one head can rest while the other works.",
+      "features": [
+        {
+          "title": "Two separate heads",
+          "text": "Cook two items at once.",
+          "image": "features/double-panini-grill-two-separate-heads.jpg",
+          "alt": "Two separate heads: Double Panini Grill"
+        },
+        {
+          "title": "Independent dials",
+          "text": "Each side holds its own heat.",
+          "image": "features/double-panini-grill-independent-dials.jpg",
+          "alt": "Independent dials: Double Panini Grill"
+        },
+        {
+          "title": "Ribbed plates",
+          "text": "Clear grill lines on bread and meat.",
+          "image": "features/double-panini-grill-ribbed-plates.jpg",
+          "alt": "Ribbed plates: Double Panini Grill"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Heads",
+          "value": "2",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Plates",
+          "value": "Ribbed cast iron",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Power",
+          "value": "3.6",
+          "unit": "kW",
+          "highlight": false
+        },
+        {
+          "group": "General",
+          "label": "Voltage",
+          "value": "220V / 50Hz",
+          "unit": "",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Fast food outlets, hotel cafés and sandwich shops with a steady lunch rush.</p><h3>Before it arrives</h3><p>Give it a 20A socket and about 60 cm of counter.</p>",
+      "seoTitle": "Double Panini Grill | Kitchen Engineering",
+      "seoDescription": "Double panini grill with two heads and separate controls. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "double panini grill",
+      "secondaryKeywords": "two head contact grill, commercial sandwich press",
+      "businessTypes": [
+        "restaurant",
+        "hotel",
+        "fastfood",
+        "cafe"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
+    },
+    {
+      "sku": "KE-123",
+      "slug": "gas-pressure-fryer",
+      "title": "Gas Pressure Fryer",
+      "category": "fryers-griddles",
+      "shortDescription": "A floor-standing gas pressure fryer for juicy, fast-cooked fried chicken.",
+      "images": [
+        "gas-pressure-fryer.jpg",
+        "gas-pressure-fryer-in-use.jpg"
+      ],
+      "alt": "Gas Pressure Fryer",
+      "overviewHeading": "Fried chicken, sealed in.",
+      "overviewIntro": "The locking lid builds pressure over the oil, so chicken cooks faster and stays moist.",
+      "features": [
+        {
+          "title": "Locking pressure lid",
+          "text": "Seals the pot while frying.",
+          "image": "features/gas-pressure-fryer-locking-pressure-lid.jpg",
+          "alt": "Locking pressure lid: Gas Pressure Fryer"
+        },
+        {
+          "title": "Simple gas controls",
+          "text": "Heat and time on the front.",
+          "image": "features/gas-pressure-fryer-simple-gas-controls.jpg",
+          "alt": "Simple gas controls: Gas Pressure Fryer"
+        },
+        {
+          "title": "Lockable castors",
+          "text": "Roll out to clean.",
+          "image": "features/gas-pressure-fryer-lockable-castors.jpg",
+          "alt": "Lockable castors: Gas Pressure Fryer"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Fuel",
+          "value": "Gas",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Floor standing",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless",
+          "unit": "",
+          "highlight": false
+        },
+        {
+          "group": "General",
+          "label": "Gas type",
+          "value": "LPG or natural gas",
+          "unit": "",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Fried chicken outlets, fast food chains and hotel kitchens.</p><h3>Before it arrives</h3><p>Needs a gas line, an extraction hood and staff shown how to release pressure safely.</p>",
+      "seoTitle": "Gas Pressure Fryer | Kitchen Engineering",
+      "seoDescription": "Gas pressure fryer for fried chicken outlets and hotels. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "pressure fryer",
+      "secondaryKeywords": "gas pressure fryer, broast machine, fried chicken machine",
+      "businessTypes": [
+        "restaurant",
+        "hotel",
+        "fastfood"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
+    },
+    {
+      "sku": "KE-124",
+      "slug": "digital-pressure-fryer",
+      "title": "Digital Pressure Fryer",
+      "category": "fryers-griddles",
+      "shortDescription": "A floor-standing pressure fryer with a digital panel for repeatable fried chicken.",
+      "images": [
+        "digital-pressure-fryer.jpg",
+        "digital-pressure-fryer-in-use.jpg"
+      ],
+      "alt": "Digital Pressure Fryer",
+      "overviewHeading": "Same result, every batch.",
+      "overviewIntro": "Preset timing and temperature take the guesswork out of each load.",
+      "features": [
+        {
+          "title": "Digital control panel",
+          "text": "Preset times and temperatures.",
+          "image": "features/digital-pressure-fryer-digital-control-panel.jpg",
+          "alt": "Digital control panel: Digital Pressure Fryer"
+        },
+        {
+          "title": "Pressure lid",
+          "text": "Holds moisture in the chicken.",
+          "image": "features/digital-pressure-fryer-pressure-lid.jpg",
+          "alt": "Pressure lid: Digital Pressure Fryer"
+        },
+        {
+          "title": "Steel cabinet",
+          "text": "Wipes clean and rolls on castors.",
+          "image": "features/digital-pressure-fryer-steel-cabinet.jpg",
+          "alt": "Steel cabinet: Digital Pressure Fryer"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Controls",
+          "value": "Digital",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Floor standing",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless",
+          "unit": "",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Fried chicken chains that need the same result from every shift.</p><h3>Before it arrives</h3><p>Tell us your gas and power supply, and keep an extraction hood above.</p>",
+      "seoTitle": "Digital Pressure Fryer | Kitchen Engineering",
+      "seoDescription": "Digital pressure fryer with preset controls for fried chicken chains. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "digital pressure fryer",
+      "secondaryKeywords": "computerised pressure fryer, broaster, chicken pressure fryer",
+      "businessTypes": [
+        "restaurant",
+        "hotel",
+        "fastfood"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
+    },
+    {
+      "sku": "KE-125",
+      "slug": "electric-fryer-single",
+      "title": "Electric Table Top Fryer, Single",
+      "category": "fryers-griddles",
+      "shortDescription": "A 6 litre single-tank electric fryer that sits on the counter.",
+      "images": [
+        "electric-fryer-single.jpg",
+        "electric-fryer-single-in-use.jpg"
+      ],
+      "alt": "Electric Table Top Fryer, Single",
+      "overviewHeading": "Crisp fries from a small footprint.",
+      "overviewIntro": "One tank and one basket suit a small menu or an extra station.",
+      "features": [
+        {
+          "title": "Fry basket",
+          "text": "Lift, shake and drain.",
+          "image": "features/electric-fryer-single-fry-basket.jpg",
+          "alt": "Fry basket: Electric Table Top Fryer, Single"
+        },
+        {
+          "title": "Temperature dial",
+          "text": "Set the oil heat.",
+          "image": "features/electric-fryer-single-temperature-dial.jpg",
+          "alt": "Temperature dial: Electric Table Top Fryer, Single"
+        },
+        {
+          "title": "Tank lid",
+          "text": "Keeps oil clean between batches.",
+          "image": "features/electric-fryer-single-tank-lid.jpg",
+          "alt": "Tank lid: Electric Table Top Fryer, Single"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Tank",
+          "value": "6",
+          "unit": "L",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Power",
+          "value": "2.5",
+          "unit": "kW",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Baskets",
+          "value": "1",
+          "unit": "",
+          "highlight": false
+        },
+        {
+          "group": "General",
+          "label": "Voltage",
+          "value": "220V / 50Hz",
+          "unit": "",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Cafés, snack counters and small restaurants.</p><h3>Before it arrives</h3><p>A 15A socket and a level, heat-safe counter.</p>",
+      "seoTitle": "Electric Table Top Fryer, Single | Kitchen Engineering",
+      "seoDescription": "Single tank electric table top fryer, 6 litre. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "electric fryer",
+      "secondaryKeywords": "table top fryer, deep fryer 6 litre, fries machine",
+      "businessTypes": [
+        "cafe",
+        "fastfood",
+        "restaurant"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
+    },
+    {
+      "sku": "KE-126",
+      "slug": "electric-fryer-double",
+      "title": "Electric Table Top Fryer, Double",
+      "category": "fryers-griddles",
+      "shortDescription": "A twin-tank electric countertop fryer, 6 litres each side.",
+      "images": [
+        "electric-fryer-double.jpg",
+        "electric-fryer-double-in-use.jpg"
+      ],
+      "alt": "Electric Table Top Fryer, Double",
+      "overviewHeading": "Fries one side, chicken the other.",
+      "overviewIntro": "Two tanks with their own controls keep flavours apart and let you run one when it is quiet.",
+      "features": [
+        {
+          "title": "Twin tanks",
+          "text": "Fry two things separately.",
+          "image": "features/electric-fryer-double-twin-tanks.jpg",
+          "alt": "Twin tanks: Electric Table Top Fryer, Double"
+        },
+        {
+          "title": "Separate controls",
+          "text": "Each tank has its own dial.",
+          "image": "features/electric-fryer-double-separate-controls.jpg",
+          "alt": "Separate controls: Electric Table Top Fryer, Double"
+        },
+        {
+          "title": "Basket handles",
+          "text": "Cool grips for draining.",
+          "image": "features/electric-fryer-double-basket-handles.jpg",
+          "alt": "Basket handles: Electric Table Top Fryer, Double"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Tanks",
+          "value": "6 + 6",
+          "unit": "L",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Power",
+          "value": "2.5 + 2.5",
+          "unit": "kW",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Voltage",
+          "value": "220V / 50Hz",
+          "unit": "",
+          "highlight": false
+        },
+        {
+          "group": "Dimensions",
+          "label": "Width",
+          "value": "570",
+          "unit": "mm",
+          "highlight": true
+        },
+        {
+          "group": "Dimensions",
+          "label": "Depth",
+          "value": "460",
+          "unit": "mm",
+          "highlight": false
+        },
+        {
+          "group": "Dimensions",
+          "label": "Height",
+          "value": "315",
+          "unit": "mm",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Fast food counters, cafés and canteens.</p><h3>Before it arrives</h3><p>Two 15A sockets and about 60 cm of counter.</p>",
+      "seoTitle": "Electric Table Top Fryer, Double | Kitchen Engineering",
+      "seoDescription": "Double tank electric table top fryer, 6 + 6 litre. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "double electric fryer",
+      "secondaryKeywords": "twin tank fryer, countertop deep fryer",
+      "businessTypes": [
+        "cafe",
+        "fastfood",
+        "restaurant"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit.",
+      "dimensions": {
+        "width": 570,
+        "depth": 460,
+        "height": 315
+      }
+    },
+    {
+      "sku": "KE-127",
+      "slug": "waffle-cone-maker-single",
+      "title": "Waffle Cone Maker, Single",
+      "category": "dessert-snack-machines",
+      "shortDescription": "A single-plate electric cone baker for fresh ice cream cones at the counter.",
+      "images": [
+        "waffle-cone-maker-single.jpg",
+        "waffle-cone-maker-single-in-use.jpg"
+      ],
+      "alt": "Waffle Cone Maker, Single",
+      "overviewHeading": "Fresh cones, baked in front of guests.",
+      "overviewIntro": "Pour batter, close the lid, then roll the warm disc into a cone.",
+      "features": [
+        {
+          "title": "Patterned baking plate",
+          "text": "Gives the classic waffle grid.",
+          "image": "features/waffle-cone-maker-single-patterned-baking-plate.jpg",
+          "alt": "Patterned baking plate: Waffle Cone Maker, Single"
+        },
+        {
+          "title": "Heat and time knobs",
+          "text": "Bake to the colour you like.",
+          "image": "features/waffle-cone-maker-single-heat-and-time-knobs.jpg",
+          "alt": "Heat and time knobs: Waffle Cone Maker, Single"
+        },
+        {
+          "title": "Spring handle",
+          "text": "Open and close safely.",
+          "image": "features/waffle-cone-maker-single-spring-handle.jpg",
+          "alt": "Spring handle: Waffle Cone Maker, Single"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Plates",
+          "value": "1",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Power",
+          "value": "1.3",
+          "unit": "kW",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Temperature",
+          "value": "0 to 300",
+          "unit": "°C",
+          "highlight": false
+        },
+        {
+          "group": "General",
+          "label": "Timer",
+          "value": "0 to 5",
+          "unit": "min",
+          "highlight": false
+        },
+        {
+          "group": "General",
+          "label": "Voltage",
+          "value": "220V / 50Hz",
+          "unit": "",
+          "highlight": false
+        },
+        {
+          "group": "Dimensions",
+          "label": "Width",
+          "value": "360",
+          "unit": "mm",
+          "highlight": true
+        },
+        {
+          "group": "Dimensions",
+          "label": "Depth",
+          "value": "260",
+          "unit": "mm",
+          "highlight": false
+        },
+        {
+          "group": "Dimensions",
+          "label": "Height",
+          "value": "230",
+          "unit": "mm",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Ice cream parlours, dessert cafés and food stalls.</p><h3>Before it arrives</h3><p>A 13A socket and a counter near the scoop freezer.</p>",
+      "seoTitle": "Waffle Cone Maker, Single | Kitchen Engineering",
+      "seoDescription": "Single waffle cone maker, 1.3 kW, for ice cream shops. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "waffle cone maker",
+      "secondaryKeywords": "ice cream cone machine, cone baker",
+      "businessTypes": [
+        "cafe",
+        "fastfood",
+        "bakery"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit.",
+      "dimensions": {
+        "width": 360,
+        "depth": 260,
+        "height": 230
+      }
+    },
+    {
+      "sku": "KE-128",
+      "slug": "waffle-cone-maker-double",
+      "title": "Waffle Cone Maker, Double",
+      "category": "dessert-snack-machines",
+      "shortDescription": "A two-plate cone baker that keeps cones coming at busy dessert counters.",
+      "images": [
+        "waffle-cone-maker-double.jpg",
+        "waffle-cone-maker-double-in-use.jpg"
+      ],
+      "alt": "Waffle Cone Maker, Double",
+      "overviewHeading": "Two cones on the go.",
+      "overviewIntro": "While one side bakes, you roll and fill from the other.",
+      "features": [
+        {
+          "title": "Twin baking plates",
+          "text": "Double the output.",
+          "image": "features/waffle-cone-maker-double-twin-baking-plates.jpg",
+          "alt": "Twin baking plates: Waffle Cone Maker, Double"
+        },
+        {
+          "title": "Side by side controls",
+          "text": "Set each plate on its own.",
+          "image": "features/waffle-cone-maker-double-side-by-side-controls.jpg",
+          "alt": "Side by side controls: Waffle Cone Maker, Double"
+        },
+        {
+          "title": "Coiled lid handles",
+          "text": "Stay comfortable to hold.",
+          "image": "features/waffle-cone-maker-double-coiled-lid-handles.jpg",
+          "alt": "Coiled lid handles: Waffle Cone Maker, Double"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Plates",
+          "value": "2",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Voltage",
+          "value": "220V / 50Hz",
+          "unit": "",
+          "highlight": false
+        },
+        {
+          "group": "Dimensions",
+          "label": "Width",
+          "value": "330",
+          "unit": "mm",
+          "highlight": true
+        },
+        {
+          "group": "Dimensions",
+          "label": "Depth",
+          "value": "508",
+          "unit": "mm",
+          "highlight": false
+        },
+        {
+          "group": "Dimensions",
+          "label": "Height",
+          "value": "279",
+          "unit": "mm",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Dessert shops and ice cream counters with queues at weekends.</p><h3>Before it arrives</h3><p>A 15A socket and counter space for both lids to open.</p>",
+      "seoTitle": "Waffle Cone Maker, Double | Kitchen Engineering",
+      "seoDescription": "Double waffle cone maker for busy ice cream counters. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "double waffle cone maker",
+      "secondaryKeywords": "cone baker machine, ice cream cone maker",
+      "businessTypes": [
+        "cafe",
+        "fastfood",
+        "bakery"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit.",
+      "dimensions": {
+        "width": 330,
+        "depth": 508,
+        "height": 279
+      }
+    },
+    {
+      "sku": "KE-129",
+      "slug": "cone-moulding-machine",
+      "title": "Cone Moulding Machine",
+      "category": "dessert-snack-machines",
+      "shortDescription": "A twin-mould machine that presses crisp, evenly shaped cones.",
+      "images": [
+        "cone-moulding-machine.jpg",
+        "cone-moulding-machine-in-use.jpg"
+      ],
+      "alt": "Cone Moulding Machine",
+      "overviewHeading": "Pressed cones, one shape every time.",
+      "overviewIntro": "Heated cones come down into matching moulds and form two shells at once.",
+      "features": [
+        {
+          "title": "Twin cone moulds",
+          "text": "Two cones per press.",
+          "image": "features/cone-moulding-machine-twin-cone-moulds.jpg",
+          "alt": "Twin cone moulds: Cone Moulding Machine"
+        },
+        {
+          "title": "Lever press frame",
+          "text": "Steady, even pressure.",
+          "image": "features/cone-moulding-machine-lever-press-frame.jpg",
+          "alt": "Lever press frame: Cone Moulding Machine"
+        },
+        {
+          "title": "Heat controls",
+          "text": "Keep the mould at temperature.",
+          "image": "features/cone-moulding-machine-heat-controls.jpg",
+          "alt": "Heat controls: Cone Moulding Machine"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Moulds",
+          "value": "2",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Operation",
+          "value": "Lever press",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Voltage",
+          "value": "220V / 50Hz",
+          "unit": "",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Cone producers, ice cream makers and larger dessert kitchens.</p><h3>Before it arrives</h3><p>Tell us the cone size you want and your expected output.</p>",
+      "seoTitle": "Cone Moulding Machine | Kitchen Engineering",
+      "seoDescription": "Twin mould ice cream cone moulding machine. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "cone moulding machine",
+      "secondaryKeywords": "ice cream cone making machine, pizza cone machine",
+      "businessTypes": [
+        "bakery",
+        "cafe",
+        "restaurant"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
+    },
+    {
+      "sku": "KE-130",
+      "slug": "soft-serve-ice-cream-machine",
+      "title": "Soft Serve Ice Cream Machine",
+      "category": "blenders-slush-machines",
+      "shortDescription": "A floor-standing three-head soft serve machine making about 26 to 30 litres an hour.",
+      "images": [
+        "soft-serve-ice-cream-machine.jpg",
+        "soft-serve-ice-cream-machine-in-use.jpg"
+      ],
+      "alt": "Soft Serve Ice Cream Machine",
+      "overviewHeading": "Two flavours and a twist.",
+      "overviewIntro": "Three spouts and a touch screen let one person serve a queue.",
+      "features": [
+        {
+          "title": "Three dispensing heads",
+          "text": "Two flavours and a mix.",
+          "image": "features/soft-serve-ice-cream-machine-three-dispensing-heads.jpg",
+          "alt": "Three dispensing heads: Soft Serve Ice Cream Machine"
+        },
+        {
+          "title": "Touch screen",
+          "text": "Settings at a glance.",
+          "image": "features/soft-serve-ice-cream-machine-touch-screen.jpg",
+          "alt": "Touch screen: Soft Serve Ice Cream Machine"
+        },
+        {
+          "title": "Drip tray",
+          "text": "Catches spills for a tidy front.",
+          "image": "features/soft-serve-ice-cream-machine-drip-tray.jpg",
+          "alt": "Drip tray: Soft Serve Ice Cream Machine"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Output",
+          "value": "26 to 30",
+          "unit": "L/hr",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Heads",
+          "value": "3",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Cooling",
+          "value": "Air cooled",
+          "unit": "",
+          "highlight": false
+        },
+        {
+          "group": "General",
+          "label": "Refrigerant",
+          "value": "R410A",
+          "unit": "",
+          "highlight": false
+        },
+        {
+          "group": "General",
+          "label": "Voltage",
+          "value": "220V / 50Hz",
+          "unit": "",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Ice cream parlours, fast food outlets and wedding caterers.</p><h3>Before it arrives</h3><p>Leave air space at the sides and give it its own socket.</p>",
+      "seoTitle": "Soft Serve Ice Cream Machine | Kitchen Engineering",
+      "seoDescription": "Three head soft serve ice cream machine, 26 to 30 L per hour. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "soft serve ice cream machine",
+      "secondaryKeywords": "softy machine, ice cream machine price Pakistan",
+      "businessTypes": [
+        "cafe",
+        "fastfood",
+        "restaurant"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
+    },
+    {
+      "sku": "KE-131",
+      "slug": "burger-patty-press",
+      "title": "Burger Patty Press, 130 mm",
+      "category": "food-prep-machines",
+      "shortDescription": "A manual press that forms even 130 mm burger patties.",
+      "images": [
+        "burger-patty-press.jpg",
+        "burger-patty-press-in-use.jpg"
+      ],
+      "alt": "Burger Patty Press, 130 mm",
+      "overviewHeading": "Every patty the same.",
+      "overviewIntro": "Drop in the meat, pull down, and lift out a neat round patty.",
+      "features": [
+        {
+          "title": "130 mm mould",
+          "text": "Consistent size and thickness.",
+          "image": "features/burger-patty-press-130-mm-mould.jpg",
+          "alt": "130 mm mould: Burger Patty Press, 130 mm"
+        },
+        {
+          "title": "Lever handle",
+          "text": "Quick pressing by hand.",
+          "image": "features/burger-patty-press-lever-handle.jpg",
+          "alt": "Lever handle: Burger Patty Press, 130 mm"
+        },
+        {
+          "title": "Suction feet",
+          "text": "Stays put on the counter.",
+          "image": "features/burger-patty-press-suction-feet.jpg",
+          "alt": "Suction feet: Burger Patty Press, 130 mm"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Patty size",
+          "value": "130",
+          "unit": "mm",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Operation",
+          "value": "Manual",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Power needed",
+          "value": "None",
+          "unit": "",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Burger shops and kitchens that portion by the hundred.</p><h3>Before it arrives</h3><p>Only a clean, firm counter.</p>",
+      "seoTitle": "Burger Patty Press, 130 mm | Kitchen Engineering",
+      "seoDescription": "Manual burger patty press, 130 mm, for burger shops. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "burger patty press",
+      "secondaryKeywords": "patty maker, hamburger press",
+      "businessTypes": [
+        "fastfood",
+        "restaurant",
+        "hotel"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
+    },
+    {
+      "sku": "KE-132",
+      "slug": "cheese-grater-machine",
+      "title": "Cheese Grater Machine",
+      "category": "food-prep-machines",
+      "shortDescription": "An electric grater with a 3/4 HP motor for about 40 kg of hard cheese an hour.",
+      "images": [
+        "cheese-grater-machine.jpg",
+        "cheese-grater-machine-in-use.jpg"
+      ],
+      "alt": "Cheese Grater Machine",
+      "overviewHeading": "Grate cheese by the kilo.",
+      "overviewIntro": "Feed blocks into the hopper and collect in the tray below.",
+      "features": [
+        {
+          "title": "Feed hopper and pusher",
+          "text": "Keeps hands clear of the drum.",
+          "image": "features/cheese-grater-machine-feed-hopper-and-pusher.jpg",
+          "alt": "Feed hopper and pusher: Cheese Grater Machine"
+        },
+        {
+          "title": "Collection tray",
+          "text": "Catches the grated cheese.",
+          "image": "features/cheese-grater-machine-collection-tray.jpg",
+          "alt": "Collection tray: Cheese Grater Machine"
+        },
+        {
+          "title": "On and off buttons",
+          "text": "Simple to run.",
+          "image": "features/cheese-grater-machine-on-and-off-buttons.jpg",
+          "alt": "On and off buttons: Cheese Grater Machine"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Output",
+          "value": "40",
+          "unit": "kg/hr",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Motor",
+          "value": "0.75",
+          "unit": "HP",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Polished aluminium",
+          "unit": "",
+          "highlight": false
+        },
+        {
+          "group": "General",
+          "label": "Voltage",
+          "value": "220V / 50Hz",
+          "unit": "",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Pizza kitchens, Italian restaurants and bakeries.</p><h3>Before it arrives</h3><p>A standard socket and a stable prep table.</p>",
+      "seoTitle": "Cheese Grater Machine | Kitchen Engineering",
+      "seoDescription": "Electric cheese grater machine, about 40 kg an hour. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "cheese grater machine",
+      "secondaryKeywords": "cheese crusher, commercial cheese grater",
+      "businessTypes": [
+        "restaurant",
+        "fastfood",
+        "hotel",
+        "bakery"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
+    },
+    {
+      "sku": "KE-133",
+      "slug": "drip-coffee-maker",
+      "title": "Drip Coffee Maker",
+      "category": "coffee-machines",
+      "shortDescription": "A stainless steel filter coffee machine with a glass decanter, 10 to 12 cups a cycle.",
+      "images": [
+        "drip-coffee-maker.jpg",
+        "drip-coffee-maker-in-use.jpg"
+      ],
+      "alt": "Drip Coffee Maker",
+      "overviewHeading": "Filter coffee, ready and warm.",
+      "overviewIntro": "Brew into the decanter and keep it hot on the plate while you serve.",
+      "features": [
+        {
+          "title": "Filter basket",
+          "text": "Easy to fill and empty.",
+          "image": "features/drip-coffee-maker-filter-basket.jpg",
+          "alt": "Filter basket: Drip Coffee Maker"
+        },
+        {
+          "title": "Glass decanter",
+          "text": "Pour straight to the cup.",
+          "image": "features/drip-coffee-maker-glass-decanter.jpg",
+          "alt": "Glass decanter: Drip Coffee Maker"
+        },
+        {
+          "title": "Brew switches",
+          "text": "Brew and keep warm.",
+          "image": "features/drip-coffee-maker-brew-switches.jpg",
+          "alt": "Brew switches: Drip Coffee Maker"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Cups per brew",
+          "value": "10 to 12",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Voltage",
+          "value": "220V / 50Hz",
+          "unit": "",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Hotels, offices, cafés and breakfast buffets.</p><h3>Before it arrives</h3><p>A standard socket and a counter away from splashes.</p>",
+      "seoTitle": "Drip Coffee Maker | Kitchen Engineering",
+      "seoDescription": "Commercial drip coffee maker, 10 to 12 cups per cycle. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "drip coffee maker",
+      "secondaryKeywords": "filter coffee machine, coffee brewer",
+      "businessTypes": [
+        "hotel",
+        "cafe",
+        "restaurant"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
+    },
+    {
+      "sku": "KE-134",
+      "slug": "meat-bone-saw",
+      "title": "Meat and Bone Saw",
+      "category": "food-prep-machines",
+      "shortDescription": "An upright band saw for cutting bone-in meat and frozen blocks.",
+      "images": [
+        "meat-bone-saw.jpg",
+        "meat-bone-saw-in-use.jpg"
+      ],
+      "alt": "Meat and Bone Saw",
+      "overviewHeading": "Clean cuts through bone.",
+      "overviewIntro": "A tensioned blade and steel table give straight, repeatable portions.",
+      "features": [
+        {
+          "title": "Band blade",
+          "text": "Cuts straight through bone.",
+          "image": "features/meat-bone-saw-band-blade.jpg",
+          "alt": "Band blade: Meat and Bone Saw"
+        },
+        {
+          "title": "Steel work table",
+          "text": "Room to guide the cut.",
+          "image": "features/meat-bone-saw-steel-work-table.jpg",
+          "alt": "Steel work table: Meat and Bone Saw"
+        },
+        {
+          "title": "Tension knob",
+          "text": "Keeps the blade tight.",
+          "image": "features/meat-bone-saw-tension-knob.jpg",
+          "alt": "Tension knob: Meat and Bone Saw"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Band saw",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Table",
+          "value": "Steel",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Voltage",
+          "value": "220V / 50Hz",
+          "unit": "",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Butchers, caterers, mandi and BBQ kitchens.</p><h3>Before it arrives</h3><p>Place it away from the walkway and train staff on the guard and pusher.</p>",
+      "seoTitle": "Meat and Bone Saw | Kitchen Engineering",
+      "seoDescription": "Meat and bone saw machine for butchers and caterers. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "bone saw machine",
+      "secondaryKeywords": "meat cutting machine, bone cutter",
+      "businessTypes": [
+        "restaurant",
+        "hotel"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
+    },
+    {
+      "sku": "KE-135",
+      "slug": "potato-spiral-cutter",
+      "title": "Potato Spiral Cutter",
+      "category": "food-prep-machines",
+      "shortDescription": "A stainless steel cutter that turns a potato into one long spiral for twister fries.",
+      "images": [
+        "potato-spiral-cutter.jpg",
+        "potato-spiral-cutter-in-use.jpg"
+      ],
+      "alt": "Potato Spiral Cutter",
+      "overviewHeading": "Twister potatoes in seconds.",
+      "overviewIntro": "Fix the potato on the spindle, run the cutter and stretch the spiral onto a skewer.",
+      "features": [
+        {
+          "title": "Spindle drive",
+          "text": "Holds the potato while it turns.",
+          "image": "features/potato-spiral-cutter-spindle-drive.jpg",
+          "alt": "Spindle drive: Potato Spiral Cutter"
+        },
+        {
+          "title": "Crank handle",
+          "text": "Turn it from the side.",
+          "image": "features/potato-spiral-cutter-crank-handle.jpg",
+          "alt": "Crank handle: Potato Spiral Cutter"
+        },
+        {
+          "title": "Steel base",
+          "text": "Easy to wipe down.",
+          "image": "features/potato-spiral-cutter-steel-base.jpg",
+          "alt": "Steel base: Potato Spiral Cutter"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless",
+          "unit": "",
+          "highlight": true
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Food stalls, fast food counters and event caterers.</p><h3>Before it arrives</h3><p>A firm counter near the fryer. Ask us whether your unit needs a socket.</p>",
+      "seoTitle": "Potato Spiral Cutter | Kitchen Engineering",
+      "seoDescription": "Potato spiral cutter for twister fries. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "potato spiral cutter",
+      "secondaryKeywords": "twister potato machine, potato tornado cutter",
+      "businessTypes": [
+        "fastfood",
+        "cafe",
+        "restaurant"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
+    },
+    {
+      "sku": "KE-136",
+      "slug": "chocolate-fountain",
+      "title": "Chocolate Fountain",
+      "category": "buffet-food-warmers",
+      "shortDescription": "A multi-tier fountain that keeps melted chocolate flowing for buffets and events.",
+      "images": [
+        "chocolate-fountain.jpg",
+        "chocolate-fountain-in-use.jpg"
+      ],
+      "alt": "Chocolate Fountain",
+      "overviewHeading": "A dessert table centrepiece.",
+      "overviewIntro": "Chocolate rises through the centre and falls tier by tier for guests to dip.",
+      "features": [
+        {
+          "title": "Tiered cascade",
+          "text": "Chocolate on show from every side.",
+          "image": "features/chocolate-fountain-tiered-cascade.jpg",
+          "alt": "Tiered cascade: Chocolate Fountain"
+        },
+        {
+          "title": "Warming bowl",
+          "text": "Keeps chocolate fluid.",
+          "image": "features/chocolate-fountain-warming-bowl.jpg",
+          "alt": "Warming bowl: Chocolate Fountain"
+        },
+        {
+          "title": "Red base",
+          "text": "Stands steady on the buffet.",
+          "image": "features/chocolate-fountain-red-base.jpg",
+          "alt": "Red base: Chocolate Fountain"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Tiers",
+          "value": "5",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Bowl and tiers",
+          "value": "Stainless",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Voltage",
+          "value": "220V / 50Hz",
+          "unit": "",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Hotels, banquet halls, wedding caterers and dessert shops.</p><h3>Before it arrives</h3><p>A level table, a socket close by and couverture or thinned chocolate.</p>",
+      "seoTitle": "Chocolate Fountain | Kitchen Engineering",
+      "seoDescription": "Chocolate fountain for buffets, weddings and dessert counters. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "chocolate fountain",
+      "secondaryKeywords": "chocolate fountain machine, buffet fountain",
+      "businessTypes": [
+        "hotel",
+        "restaurant",
+        "bakery"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
+    },
+    {
+      "sku": "KE-137",
+      "slug": "corn-steamer",
+      "title": "Corn Steamer",
+      "category": "dessert-snack-machines",
+      "shortDescription": "An electric stainless steel steamer that keeps sweet corn hot and ready.",
+      "images": [
+        "corn-steamer.jpg",
+        "corn-steamer-in-use.jpg"
+      ],
+      "alt": "Corn Steamer",
+      "overviewHeading": "Hot corn all day.",
+      "overviewIntro": "A domed lid holds the steam and a side gauge shows the water level.",
+      "features": [
+        {
+          "title": "Domed lid",
+          "text": "Traps heat and steam.",
+          "image": "features/corn-steamer-domed-lid.jpg",
+          "alt": "Domed lid: Corn Steamer"
+        },
+        {
+          "title": "Water level gauge",
+          "text": "See when to top up.",
+          "image": "features/corn-steamer-water-level-gauge.jpg",
+          "alt": "Water level gauge: Corn Steamer"
+        },
+        {
+          "title": "Heat dial",
+          "text": "Hold at serving temperature.",
+          "image": "features/corn-steamer-heat-dial.jpg",
+          "alt": "Heat dial: Corn Steamer"
+        }
+      ],
+      "specifications": [
+        {
+          "group": "General",
+          "label": "Type",
+          "value": "Electric",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Body",
+          "value": "Stainless",
+          "unit": "",
+          "highlight": true
+        },
+        {
+          "group": "General",
+          "label": "Voltage",
+          "value": "220V / 50Hz",
+          "unit": "",
+          "highlight": false
+        }
+      ],
+      "description": "<h3>Who it suits</h3><p>Food stalls, cinemas, cafés and snack counters.</p><h3>Before it arrives</h3><p>A standard socket and a supply of clean water.</p>",
+      "seoTitle": "Corn Steamer | Kitchen Engineering",
+      "seoDescription": "Electric corn steamer for stalls and snack counters. Ask Kitchen Engineering for the price in Pakistan.",
+      "focusKeyword": "corn steamer",
+      "secondaryKeywords": "sweet corn machine, corn boiler",
+      "businessTypes": [
+        "cafe",
+        "fastfood"
+      ],
+      "specStatus": "Typical, confirm on the unit",
+      "specSource": "WhatsApp catalogue listing and typical commercial values. Confirm on the unit."
     }
   ]
 }

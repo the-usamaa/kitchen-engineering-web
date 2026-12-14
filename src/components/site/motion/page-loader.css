@@ -1,4 +1,4 @@
-/* Page loader (see page-loader.tsx). Hidden unless the page is slow to load. */
+/* Page loader (see page-loader.tsx). Hidden unless the page is slow to show its first view. */
 .kp {
   position: fixed;
   inset: 0;
@@ -7,7 +7,6 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 28px;
   background: #111;
   opacity: 0;
   visibility: hidden;
@@ -27,7 +26,7 @@
   opacity: 1;
   visibility: visible;
   transform: translateY(-101%);
-  transition: transform 0.8s var(--ke-heavy, cubic-bezier(0.75, 0, 0.18, 1));
+  transition: transform 0.55s var(--ke-heavy, cubic-bezier(0.75, 0, 0.18, 1));
 }
 .kp.gone {
   display: none;
@@ -40,11 +39,4 @@
   .kp.out {
     transition: none;
   }
-}
-
-.kp-bar {
-  width: min(240px, 60vw);
-}
-.kp-bar span {
-  text-align: center;
 }

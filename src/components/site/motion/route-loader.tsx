@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { KE_MARK_SVG } from "./ke-logo-svg";
 import "./route-loader.css";
@@ -11,8 +11,7 @@ const MARK = KE_MARK_SVG.replace('class="ke-logo"', 'class="ke-logo ke-logo--loa
 );
 
 /**
- * Route loader: the logo mark as a loader (knobs light one by one, the bar fills, from the motion
- * pack) while a link to another page is loading. The page behind stays until the next one is
+ * Route loader: the logo mark as a loader (knobs light one by one, from the motion pack) while a link to another page is loading. The page behind stays until the next one is
  * ready, so there is never a blank or skeleton page; it appears after 250 ms via CSS.
  *
  * Paging or filtering inside an archive instead marks the card grid `data-pending`, which turns
@@ -23,28 +22,6 @@ const MARK = KE_MARK_SVG.replace('class="ke-logo"', 'class="ke-logo ke-logo--loa
  */
 export function RouteLoader() {
   const [busy, setBusy] = useState(false);
-  const bar = useRef<HTMLDivElement>(null);
-
-  // Fake but honest-feeling progress: eases toward 90% while the page loads, so the bar always
-  // moves; the last stretch is skipped when the page arrives and the overlay hides.
-  useEffect(() => {
-    const el = bar.current;
-    if (!el) return;
-    if (!busy) {
-      el.style.setProperty("--ke-v", "0");
-      return;
-    }
-    const t0 = performance.now();
-    let raf = 0;
-    const tick = (now: number) => {
-      const s = (now - t0) / 1000;
-      el.style.setProperty("--ke-v", String(0.92 * (1 - Math.exp(-s / 1.4))));
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [busy]);
-
   useEffect(() => {
     let timer = 0;
     const where = () => location.pathname + location.search;
@@ -94,10 +71,6 @@ export function RouteLoader() {
   return (
     <div className={busy ? "rl on" : "rl"} role="status" aria-live="polite">
       <span className="rl-mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: MARK }} />
-      <div className="ke-bar rl-bar" ref={bar} style={{ "--ke-v": 0 } as React.CSSProperties}>
-        <i />
-        <span>Loading</span>
-      </div>
       <span className="rl-sr">{busy ? "Loading" : ""}</span>
     </div>
   );

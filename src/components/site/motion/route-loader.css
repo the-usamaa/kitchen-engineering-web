@@ -1,14 +1,12 @@
-/* Route loader: full-screen dark overlay, logo mark and fire bar from the motion pack
-   (keyframes and .ke-bar live in ke-motion.css). Appears after 250 ms of loading. */
+/* Route loader: full-screen dark overlay, logo mark from the motion pack
+   (keyframes live in ke-motion.css). Appears after 250 ms of loading. */
 .rl {
   position: fixed;
   inset: 0;
   z-index: 9995;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 28px;
   background: #111;
   opacity: 0;
   visibility: hidden;
@@ -29,12 +27,6 @@
   display: block;
   height: 84px;
   width: auto;
-}
-.rl-bar {
-  width: min(240px, 60vw);
-}
-.rl-bar span {
-  text-align: center;
 }
 .rl-sr {
   position: absolute;

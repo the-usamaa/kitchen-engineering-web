@@ -8,7 +8,7 @@ export const PLACEHOLDER_CONTACT = {
   phoneTel: "+923153000476",
   whatsappNumber: "923153000476",
   email: "info@kitchenengineering.com.pk",
-  location: "Plot No. 24C, Badar Commercial, Street 5, Phase V, DHA, Karachi",
+  location: "Plots 4 & 8, E, 98 Main Korangi Road, P&T Society, Sector 31-D, Korangi, Karachi",
 } as const;
 
 export const DEFAULT_WHATSAPP_MESSAGE = "Hi KE, I'm on your website.";

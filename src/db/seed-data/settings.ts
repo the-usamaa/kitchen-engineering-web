@@ -14,7 +14,7 @@ export const seedSettings: { [K in SettingsKey]: SettingsValue<K> } = {
     email: "info@kitchenengineering.com.pk",
     phone: "+92 315 3000476",
     whatsappNumber: "923153000476",
-    addressLines: ["Plot No. 24C, Badar Commercial, Street 5", "Phase V, DHA"],
+    addressLines: ["Plots 4 & 8, E, 98 Main Korangi Road", "P&T Society, Sector 31-D, Korangi"],
     city: "Karachi",
     country: "Pakistan",
     mapEmbedUrl: null,
